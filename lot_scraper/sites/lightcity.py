@@ -15,7 +15,7 @@ def parse(page):
         p = p[:300]
         n = re.match(r'№ (\d\d-\d\d-\d\d)', p).group(1)
         price = re.search(r'\|\s*([\d ]{6,}?)\s*₽', p)
-        area = re.search(r'Площадь\|\s*([\d]+[.,]?\d*)\s*м', p)
+        area = re.search(r'Площадь\|\s*([\d ]+[.,]?\d*)\s*м', p)
         fl = re.search(r'Этаж\|\s*(-?\d+)\s*/\s*\d+', p)
         pm = re.search(r'Цена за м\|2\|\s*([\d ]+?)\s*₽', p)
         if n in lots and not (price and area):
