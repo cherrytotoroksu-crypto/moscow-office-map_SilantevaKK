@@ -105,14 +105,14 @@ def run(t):
     for url, method, obj in bodies:
         cands += [(s['score'], url, method, p, arr, s) for p, arr, s in A.find_lot_arrays(obj)[:2]]
     for h in blobs:
-        for obj in A.json_blobs(h):
+        for obj in A.json_blobs(h) + A.embedded_arrays(h):
             cands += [(s['score'], t['url'], 'HTML', p, arr, s) for p, arr, s in A.find_lot_arrays(obj)[:2]]
     if not cands:
         r.error = 'автоопределение: данных, похожих на лоты, нет (сайт мог отдать пустой список или данные не в JSON; нужен отдельный парсер или проверка вручную)'
         return r
     cands.sort(key=lambda x: -x[0])
     _sc, url, method, path, arr, sch = cands[0]
-    rows = list(arr)
+    rows = list({json.dumps(x, sort_keys=True, default=str): x for x in arr}.values())      # точные дубли строк (сайт повторяет блок) схлопываем
     if method == 'GET':
         rows += _more_pages(url, arr, path)
     r.notes.append(f'автоопределение: {len(rows)} строк из {urlparse(url).path[:60]} {path}; поля: площадь={sch["area"]}, '

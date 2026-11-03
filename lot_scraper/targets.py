@@ -103,3 +103,7 @@ _stone(194, '02', 'STONE Савеловская', 'Башня 2', 'catalog/offic
 # --- Upside Ямская
 add('upside_yamskaya', 208, '01', 'Upside Ямская', 'Корпус 1', 'https://upside-yamskaya.ru/vizualnyj-vybor',
     ay_complex='3c8fc3b8-ea20-4162-913f-9a704692f66f', ay_building=1)
+
+# --- платформа Monique/Ida: KORP, РЕ:ПОРТ (карточки отрисовывает скрипт; догрузка кнопкой «Показать ещё»)
+add('monique', 251, '01', 'KORP. Молодежная', 'Корпус 1', 'https://korp-akvilon.ru/commercial')
+add('monique', 288, '01', 'БЦ «РЕ:ПОРТ»', 'РЕ:ПОРТ', 'https://plus.dev/commercial')

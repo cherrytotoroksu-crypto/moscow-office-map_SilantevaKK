@@ -1,0 +1,63 @@
+200 1382 k 2 json | https://a101.ru/commercial/projects/ofisnyj-centr/?deal=sell | Офисный центр на улице Эдвара Грига в Ти | a101.ru_commercial_projects_ofisnyj-centr_a7e86b
+200 365 k 6 json | https://afi-development.com/commerce?project=00000000-0000-0000-0000-0 | Купить коммерческую недвижимость и помещ | afi-development.com_commerce_50830f
+200 3377 k 2 json | https://bc-sirenevyj-park.ru/office/19/ | Офис 485 м² (Помещение 13)  в БЦ Сиренев | bc-sirenevyj-park.ru_office_19_5e4cb4
+200 1339 k 4 json | https://business.level.ru/filter/?project=wv | Подбор коммерческих помещений от застрой | business.level.ru_filter_6ffaf5
+301 747 k 4 json | https://business.level.ru/southport/office/13-N9#info | Купить коммерческое помещение для ритейл | business.level.ru_southport_office_13-N9_118d25
+200 1305 k 5 json | https://business.level.ru/filter/?project=wn&category=office | Подбор коммерческих помещений от застрой | business.level.ru_filter_10e4f0
+200 703 k 2 json | https://d-a.ru/projects/offices/noon/choose/#/list/offices | Выбрать офис по параметрам в БЦ Noon | d-a.ru_projects_offices_noon_choose_476dfa
+200 677 k 4 json | https://d-a.ru/projects/offices/qoob/choose/#/list/offices/ | Выбрать офис по параметрам в БЦ КУБ | d-a.ru_projects_offices_qoob_choose_a4dc9d
+200 700 k 0 json | https://dius-mfk.ru/commercial | Диус | Выбор коммерческой недвижимости | dius-mfk.ru_commercial_2efbdd
+200 635 k 1 json | https://euler.moscow/ | Бизнес-центр «Эйлер» — официальный сайт  | euler.moscow_c8ee71
+200 906 k 3 json | https://gk-osnova.ru/emotion/office-premises?plosh=77,146&etazh=5,17&p | Все доступные офисные помещения в ЖК ЭМО | gk-osnova.ru_emotion_office-premises_a98be9
+200 433 k 0 json | https://glincom.com/solo-office/plans/ | Официальный сайт БЦ Solo | glincom.com_solo-office_plans_063c37
+301 641 k 0 json | https://granelle.ru/offices/biznec-centr-mnevniki/68046 | Granelle | Error - 404 | granelle.ru_offices_biznec-centr-mnevniki_68046_c5a23b
+200 796 k 0 json | https://korp-akvilon.ru/commercial | КОРП.Молодёжная | Выбор коммерческой нед | korp-akvilon.ru_commercial_45b57b
+200 648 k 11 json | https://krost.ru/commercial/objects/988 | Помещение №нж108 | Концерн КРОСТ | krost.ru_commercial_objects_988_9fb010
+200 204 k 0 json | https://lightcity.moscow/catalog | Выбор помещения | Light City (Лайт Сити) | lightcity.moscow_catalog_6eacf1
+200 511 k 5 json | https://mirapolis.city/offices | Офисные помещения в «Мираполис» - купить | mirapolis.city_offices_804a66
+200 289 k 2 json | https://park-offices.ru/commerce?type=office&price=413110%2C1000000&ar | Подбор офиса в ЖК Родина Парк | park-offices.ru_commerce_b74b15
+200 539 k 1 json | https://peredelkino-park.ru/vybor-po-parametram/?building=3&realty_typ | Выбор по параметрам офисов в бизнес-парк | peredelkino-park.ru_vybor-po-parametram_874bc0
+200 479 k 1 json | https://peredelkino-park.ru/vybor-po-parametram/?building=2&realty_typ | Выбор по параметрам офисов в бизнес-парк | peredelkino-park.ru_vybor-po-parametram_f87222
+200 572 k 1 json | https://peredelkino-park.ru/vybor-po-parametram/?building=1&realty_typ | Выбор по параметрам офисов в бизнес-парк | peredelkino-park.ru_vybor-po-parametram_a94edc
+200 5032 k 0 json | https://pioneer.ru/commercial-offices?projectsType=offices&project=bot | Аренда и продажа коммерческой недвижимос | pioneer.ru_commercial-offices_68253d
+200 870 k 1 json | https://plus.dev/commercial | Plus Development | Выбор коммерческой не | plus.dev_commercial_3f1a19
+200 150 k 0 json | https://raila.ru/params?type=%D0%9Офис&area_from=60.64&area_to=1676.2& | Купить офис в новом бизнес-центре: Басма | raila.ru_params_37e887
+200 705 k 13 json | https://rb-park.ru/#/profitbase/house/105658/plans?facadeId=42060&filt | Купить офис в Москве. Бизнес центр Ruble | rb-park.ru_5904d5
+200 446 k 2 json | https://sales.tovarishestvo.com/ | Башня Рябов | sales.tovarishestvo.com_3edbcc
+200 1026 k 7 json | https://stone.ru/catalog/offices/dmitrovskaya | Офисы на Дмитровской класса А: купить от | stone.ru_catalog_offices_dmitrovskaya_3e6032
+200 1051 k 12 json | https://stone.ru/catalog/offices/kaluzhskaya | Купить офис класса А и Прайм в Москве от | stone.ru_catalog_offices_kaluzhskaya_dfd9f4
+200 1014 k 8 json | https://stone.ru/catalog/offices/mnyovniki-1-2 | Офисы в Мневниках (1-2 очередь): купить  | stone.ru_catalog_offices_mnyovniki-1-2_24674d
+200 1059 k 12 json | https://stone.ru/catalog/offices/mnyovniki-3 | Офисы Мневники корпус 3: купить премиум  | stone.ru_catalog_offices_mnyovniki-3_a9fa8b
+200 1054 k 11 json | https://stone.ru/catalog/offices/rimskaya | Офисы на Римской: купить кабинет в БЦ кл | stone.ru_catalog_offices_rimskaya_3e1ece
+200 1001 k 5 json | https://stone.ru/catalog/offices/savelovskaya | Офисы на Савеловской: купить в БЦ класса | stone.ru_catalog_offices_savelovskaya_e1035c
+200 1017 k 5 json | https://stone.ru/catalog/offices/khodyinka-1 | Офисы Ходынка 1: купить у метро ЦСКА с в | stone.ru_catalog_offices_khodyinka-1_cf0166
+200 1042 k 7 json | https://stone.ru/catalog/offices/khodyinka-2 | Купить офис класса А и Прайм в Москве от | stone.ru_catalog_offices_khodyinka-2_495f6e
+200 1066 k 13 json | https://stone.ru/catalog/offices/sky-khodyinka | Офисы SKY ХОДЫНКА: купить эксклюзивный п | stone.ru_catalog_offices_sky-khodyinka_c21a87
+200 1075 k 9 json | https://stone.ru/commercial/tower-e | Купить офис в бизнес центре клубного фор | stone.ru_commercial_tower-e_225356
+200 1097 k 13 json | https://stone.ru/catalog/offices/savelovskaya2 | Купить офис класса А и Прайм в Москве от | stone.ru_catalog_offices_savelovskaya2_25236e
+200 1365 k 4 json | https://twist-office.ru/vybor-pomeshcheniya/#/visual/7 | Деловой центр Twist — Выбор помещения по | twist-office.ru_vybor-pomeshcheniya_f62655
+200 205 k 1 json | https://upside-ostankino.ru/plans?building=2&section=1&floor=2 | Выбрать офис - Upside Останкино | upside-ostankino.ru_plans_d9e831
+200 191 k 1 json | https://upside-ostankino.ru/plans | Выбрать офис - Upside Останкино | upside-ostankino.ru_plans_63ece8
+200 305 k 2 json | https://upside-yamskaya.ru/vizualnyj-vybor | Upside Ямская. Новый бизнес-центр класса | upside-yamskaya.ru_vizualnyj-vybor_2faa12
+200 52 k 0 json | https://valtri.moscow/offices | VÁLTRI – Выбрать офис | valtri.moscow_offices_e28058
+400 0 k 0 json | https://varshavskaya.amo.ru/685816000 — на сайте 471 505 281 ₽ без НДС | 400 Bad Request | varshavskaya.amo.ru_685816000_на_сайте_471_505_281_без_НДС_cc9119
+200 1443 k 1 json | https://workplace.forma.ru/flat/1036966 |  | workplace.forma.ru_flat_1036966_57e5c7
+200 540 k 1 json | https://workplace.forma.ru/list?projects=2227 |  | workplace.forma.ru_list_2106fe
+200 539 k 1 json | https://workplace.forma.ru/list?projects=2125 |  | workplace.forma.ru_list_5f4212
+200 479 k 0 json | https://workplace.forma.ru/list?projects=2178 |  | workplace.forma.ru_list_0470d9
+200 492 k 1 json | https://workplace.forma.ru/list?projects=2079 |  | workplace.forma.ru_list_7d62a3
+200 556 k 1 json | https://workplace.forma.ru/list?projects=2120 |  | workplace.forma.ru_list_ac7747
+404 30 k 1 json | https://workplace.forma.ru/flat/1067280 |  | workplace.forma.ru_flat_1067280_cb4c72
+200 1147 k 33 json | https://wwgroup.ru/varst#/catalog/house/145922/list?facadeId=66727&fil | Бизнес-центр «ВАРСТ» (БЦ «ВАРСТ»), Москв | wwgroup.ru_varst_c50b26
+200 1485 k 28 json | https://wwgroup.ru/kaminskiy | Деловой центр «Каминский» (ДЦ «Каминский | wwgroup.ru_kaminskiy_494bf5
+403 16 k 1 json | https://www.cian.ru/sale/commercial/332809345/ | Ошибка - Циан | www.cian.ru_sale_commercial_332809345_755605
+403 1 k 0 json | https://www.mr-group.ru/offices/pomeshcheniya/bell-offices/ |  | www.mr-group.ru_offices_pomeshcheniya_bell-offices_0d2a97
+403 1 k 0 json | https://www.mr-group.ru/offices/pomeshcheniya/bc-icity/ |  | www.mr-group.ru_offices_pomeshcheniya_bc-icity_eb539f
+403 1 k 0 json | https://www.mr-group.ru/catalog/office/8-16-0816/ |  | www.mr-group.ru_catalog_office_8-16-0816_6367fc
+403 1 k 0 json | https://www.mr-group.ru/offices/pomeshcheniya/mind-offices/ |  | www.mr-group.ru_offices_pomeshcheniya_mind-offices_3f3c85
+403 1 k 0 json | https://www.mr-group.ru/catalog/office/one-1-1-kn-f-6-1-0601f/ |  | www.mr-group.ru_catalog_office_one-1-1-kn-f-6-1-0601f_386f86
+403 1 k 0 json | https://www.mr-group.ru/offices/pomeshcheniya/top-tower-offices/ |  | www.mr-group.ru_offices_pomeshcheniya_top-tower-offices_767c3b
+403 1 k 0 json | https://www.mr-group.ru/offices/pomeshcheniya/set-offices/ |  | www.mr-group.ru_offices_pomeshcheniya_set-offices_af74aa
+403 1 k 0 json | https://www.mr-group.ru/offices/pomeshcheniya/cityzen-offices/ |  | www.mr-group.ru_offices_pomeshcheniya_cityzen-offices_cb6074
+200 2690 k 0 json | https://www.sminex.com/podbor-nedvizhimosti/manufaktura-xix-ofis-o52-0 | Офис О52 198,7 кв. м — в креативном дело | www.sminex.com_podbor-nedvizhimosti_manufaktura-xix-ofis-o52_1ded5f
+200 103 k 2 json | https://www.upside-business.ru/list/ | Upside Кунцево | Официальный сайт бизнес | www.upside-business.ru_list_598666

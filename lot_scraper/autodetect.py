@@ -5,7 +5,7 @@ import re, json
 
 AREA = re.compile(r'(^|_)(area|square|sq|sqm|plosh\w*|s_?total|total_?area|actual_?area|area_?total|areatotal|size)(_|$)', re.I)
 PRICE = re.compile(r'(price|cost|stoim\w*|summ?a?|total_?price|full_?price)', re.I)
-PRICE_M2 = re.compile(r'(price_?m2|price_?per|ppm|meter_?(price|cost)|cost_?m2|price_?sqm|per_?m)', re.I)
+PRICE_M2 = re.compile(r'(price_?m($|_)|price_?m2|price_?per|ppm|meter_?(price|cost)|cost_?m2|price_?sqm|per_?m)', re.I)
 PRICE_OLD = re.compile(r'(old|base|before|start|origin|без_?скид)', re.I)
 FLOOR = re.compile(r'(^|_)(floor|etazh|level|storey)(_?number|_?num|_?no)?($|_)', re.I)
 ID = re.compile(r'(^|_)(number|num|no|article|lot_?id|flat_?id|id|name|title|code)($|_)', re.I)
@@ -98,7 +98,7 @@ def analyse(arr):
     kv = {k: v for k, v in kv.items() if len(v) >= 0.6 * len(rows)}
     area = _pick(kv, AREA, 3, 20000)
     price_m2 = _pick(kv, PRICE_M2, 20000, 3_000_000)
-    price = _pick(kv, PRICE, 300_000, 5_000_000_000, exclude=re.compile(PRICE_OLD.pattern + '|' + PRICE_M2.pattern, re.I))
+    price = _pick(kv, PRICE, 300_000, 50_000_000_000, exclude=re.compile(PRICE_OLD.pattern + '|' + PRICE_M2.pattern, re.I))
     floor = _pick(kv, FLOOR, -5, 150)
     if not area or not (price or price_m2):
         return None
@@ -111,7 +111,7 @@ def analyse(arr):
                 if re.search(r'number|num|article|lot', k, re.I):
                     break
     status = next((k for k in kv if STATUS.search(k)), None)
-    old = _pick(kv, re.compile(r'price|cost', re.I), 300_000, 5_000_000_000, exclude=PRICE_M2)
+    old = _pick(kv, re.compile(r'price|cost', re.I), 300_000, 50_000_000_000, exclude=PRICE_M2)
     return dict(n=len(arr), area=area, price=price, price_m2=price_m2, floor=floor, id=ident, status=status,
                 score=len(arr) * (1 + (price is not None) + (floor is not None) + (ident is not None)))
 
@@ -140,6 +140,27 @@ def json_blobs(html):
             out.append(json.loads(m.group(1)))
         except ValueError:
             pass
+    return out
+
+
+def embedded_arrays(html, limit=600):
+    """Массивы объектов, лежащие в тексте страницы как данные (Next.js flight `self.__next_f.push`, window-переменные и т.п.),
+    включая экранированные \\" . Только разбор JSON (raw_decode), никакой исполнение чужого кода."""
+    out, dec = [], json.JSONDecoder()
+    for text in (html, html.replace('\\"', '"')):
+        n = 0
+        for m in re.finditer(r'\[\s*\{\s*"', text):
+            if n >= limit:
+                break
+            try:
+                arr, _ = dec.raw_decode(text, m.start())
+            except ValueError:
+                continue
+            if isinstance(arr, list) and len(arr) >= 2 and all(isinstance(x, dict) for x in arr):
+                out.append(arr)
+                n += 1
+        if out:
+            break
     return out
 
 
