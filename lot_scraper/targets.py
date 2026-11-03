@@ -116,3 +116,6 @@ add('mr_manual', 134, '02', 'Jois', 'MAST', _MR, mr_project='JOIS')
 add('mr_manual', 152, '01', 'Mind', 'Корпус 1', _MR, mr_project='MIND')
 add('mr_manual', 164, '01', 'One Tower', 'Башня One', _MR, mr_project='ONE')
 add('mr_manual', 204, '01', 'Top Tower', 'CITY 2', _MR, mr_project='TOP TOWER')
+
+# --- Light City (список в HTML)
+add('lightcity', 147, '01', 'Light City', 'Корпус 1', 'https://lightcity.moscow/catalog')
