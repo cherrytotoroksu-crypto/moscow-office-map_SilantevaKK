@@ -11,7 +11,7 @@ def parse(page):
     t = re.sub(r'\s*\n\s*', '|', t)
     claimed = re.search(r'Подходящих помещений:\|(\d+)', t)
     lots = {}
-    for p in re.split(r'(?=№ \d\d-\d\d-\d\d\|)', t)[1:]:
+    for p in re.split(r'(?=№ \d\d-\d\d-\d\d[ |(])', t)[1:]:
         p = p[:300]
         n = re.match(r'№ (\d\d-\d\d-\d\d)', p).group(1)
         price = re.search(r'\|\s*([\d ]{6,}?)\s*₽', p)
