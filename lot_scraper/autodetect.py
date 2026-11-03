@@ -164,6 +164,33 @@ def embedded_arrays(html, limit=600):
     return out
 
 
+def merge_floor_blocks(arr, sch):
+    """Сайт показывает один лот на нескольких этажах («17-24») и в данных повторяет строку по этажам: совпадают все поля, кроме этажа,
+    и есть общий идентификатор. Такие строки схлопываем в одну (этаж = минимальный) и говорим об этом."""
+    fk = sch.get('floor')
+    if not fk or len(arr) < 3:
+        return arr, []
+    groups, order = {}, []
+    for x in arr:
+        f = _flat(x) if isinstance(x, dict) else {}
+        key = json.dumps({k: v for k, v in f.items() if k != fk and not isinstance(v, (dict, list))}, sort_keys=True, default=str)
+        if not any(k in f and f[k] not in (None, '') for k in ('id', 'number', 'num')):
+            key += f'#{len(order)}'                    # без идентификатора не склеиваем
+        if key not in groups:
+            groups[key] = []
+            order.append(key)
+        groups[key].append(x)
+    out, notes = [], []
+    for k in order:
+        g = groups[k]
+        out.append(g[0])
+        if len(g) > 1:
+            fl = sorted(n for n in (_num(_flat(x).get(fk)) for x in g) if n is not None)
+            if fl:
+                notes.append(f'{len(g)} строк с этажами {fl[0]:g}–{fl[-1]:g} -> 1 лот')
+    return out, notes
+
+
 def to_lots(arr, sch):
     """Сопоставление строк массива полям core.FIELDS. Возвращает список dict для Result.add()."""
     lots = []

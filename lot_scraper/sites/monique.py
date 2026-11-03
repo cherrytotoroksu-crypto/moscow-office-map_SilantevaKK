@@ -59,7 +59,8 @@ def _render(url):
                 if n == prev:
                     break
                 prev = n
-            return pg.inner_text('body')
+            cards = [e.inner_text() for e in pg.query_selector_all('.Monique__Realty__Commercial__Item__wrapper')]
+            return pg.inner_text('body'), cards
         finally:
             b.close()
 
@@ -67,11 +68,15 @@ def _render(url):
 def run(t):
     r = Result(t)
     try:
-        text = _render(t['url'])
+        text, dom_cards = _render(t['url'])
     except Exception as e:                           # noqa: BLE001
         r.error = f'{type(e).__name__}: {str(e)[:120]}'
         return r
     cards = parse_text(text)
+    got = {c[0] for c in cards}
+    lost = [c for c in dom_cards if not any(f'№ {g}' in c.replace(' ', ' ') for g in got)]
+    for c in lost[:3]:                               # карточки, которые не разобрались: показываем текст, чтобы поправить разбор
+        r.notes.append('не разобрана карточка: ' + re.sub(r'\s+', ' ', c)[:160])
     m = re.search(r'Смотреть\s+(\d+)\s+объект', text)
     expected = int(m.group(1)) if m else None
     for num_, floor, kind, area, p_old, p_new, pm2, tail in cards:

@@ -117,6 +117,9 @@ def run(t):
         rows += _more_pages(url, arr, path)
     r.notes.append(f'автоопределение: {len(rows)} строк из {urlparse(url).path[:60]} {path}; поля: площадь={sch["area"]}, '
                    f'цена={sch["price"] or sch["price_m2"]}, этаж={sch["floor"]}, номер={sch["id"]}')
+    rows, blocks = A.merge_floor_blocks(rows, sch)
+    if blocks:
+        r.notes.append('блоки этажей (одна запись на сайте): ' + '; '.join(blocks))
     rows, fnotes = A.filter_rows(rows, t['corpus'], t['project'])
     r.notes += fnotes
     for lot in A.to_lots(rows, sch):
