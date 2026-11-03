@@ -107,3 +107,12 @@ add('upside_yamskaya', 208, '01', 'Upside Ямская', 'Корпус 1', 'http
 # --- платформа Monique/Ida: KORP, РЕ:ПОРТ (карточки отрисовывает скрипт; догрузка кнопкой «Показать ещё»)
 add('monique', 251, '01', 'KORP. Молодежная', 'Корпус 1', 'https://korp-akvilon.ru/commercial')
 add('monique', 288, '01', 'БЦ «РЕ:ПОРТ»', 'РЕ:ПОРТ', 'https://plus.dev/commercial')
+
+# --- MR Group: сайт за проверкой на бота, страницы каталога сохраняет человек (manual/mr-group/*.html), см. sites/mr_manual.py
+_MR = 'https://www.mr-group.ru/offices/pomeshcheniya/'
+add('mr_manual', 117, '01', 'Bell', 'Bell', _MR, mr_project='BELL')
+add('mr_manual', 129, '02', 'iCITY (Space)', 'Space Tower', _MR, mr_project='iCITY')
+add('mr_manual', 134, '02', 'Jois', 'MAST', _MR, mr_project='JOIS')
+add('mr_manual', 152, '01', 'Mind', 'Корпус 1', _MR, mr_project='MIND')
+add('mr_manual', 164, '01', 'One Tower', 'Башня One', _MR, mr_project='ONE')
+add('mr_manual', 204, '01', 'Top Tower', 'CITY 2', _MR, mr_project='TOP TOWER')
