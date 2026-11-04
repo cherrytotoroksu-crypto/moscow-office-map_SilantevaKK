@@ -119,3 +119,6 @@ add('mr_manual', 204, '01', 'Top Tower', 'CITY 2', _MR, mr_project='TOP TOWER')
 
 # --- Light City (список в HTML)
 add('lightcity', 147, '01', 'Light City', 'Корпус 1', 'https://lightcity.moscow/catalog')
+
+# --- AFI2B Сиреневый парк (ajax-фрагмент по этажам)
+add('afi2b', 108, '01', 'AFI2B Tagilskaya', 'Бизнес-центр «Сиреневый парк» (АФИ2B Тагильская)', 'https://bc-sirenevyj-park.ru/')
