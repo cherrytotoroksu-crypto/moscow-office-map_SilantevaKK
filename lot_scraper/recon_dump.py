@@ -69,7 +69,11 @@ def dump(pw, url, out_root, clicks=()):
         for sel in clicks:                               # клики для подгрузки страниц списка / вкладок
             try:
                 pg.locator(sel).first.click(timeout=8000)
-                pg.wait_for_timeout(3500)
+                try:
+                    pg.wait_for_load_state('networkidle', timeout=10000)      # дождаться, пока ответ запроса после клика дочитается
+                except Exception:                    # noqa: BLE001
+                    pass
+                pg.wait_for_timeout(3000)
             except Exception as e:                       # noqa: BLE001
                 print(f'  клик «{sel}» не сработал: {str(e)[:80]}')
         (d / 'page_rendered.html').write_text(pg.content(), encoding='utf-8')
