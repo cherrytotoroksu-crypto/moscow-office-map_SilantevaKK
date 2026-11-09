@@ -1,6 +1,6 @@
 """business.level.ru: GET /api/filter/?category=office&project=<slug>&limit&offset (JSON, без куки).
 price — цена, которую показывает сайт (с учётом скидки застройщика), old_price — до скидки; ppm — ₽/м² по цене price."""
-from core import get, num, Result
+from core import get, num, terr, Result
 
 _cache = {}
 PAGE = 100
@@ -41,7 +41,7 @@ def run(t):
         r.add(lot_id=x.get('article') or x.get('pk'), lot_name=x.get('functional_purpose_text') or 'Офис',
               area=num(x.get('actual_area') or x.get('area')), floor=x.get('floor'), status='В продаже',
               price_total=num(x.get('price')) if x.get('show_price', True) else None, price_m2=num(x.get('ppm')),
-              url=t['url'], flags='; '.join(dict.fromkeys(flags)) or None)
+              url=t['url'], flags='; '.join(dict.fromkeys(flags)) or None, terrace=terr(x.get('terrace')))
     if count != len(res):
         r.notes.append(f'сайт заявил {count}, получено {len(res)}')
     return r

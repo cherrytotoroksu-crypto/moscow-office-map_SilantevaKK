@@ -28,7 +28,8 @@ def run(t):
               floor=num(x.get('floor')), status='В продаже',
               price_total=num(re.sub(r'р\..*', '', x.get('total-ru') or '')),
               price_m2=num(re.sub(r'р\..*', '', x.get('kv-ru') or '')), url=t['url'],
-              flags=None if vat else 'НДС в цене не подтверждён')
+              flags=None if vat else 'НДС в цене не подтверждён',
+              terrace='да' if re.search('террас', (x.get('name-ru') or '') + ' ' + (x.get('name') or ''), re.I) else None)
     if other:
         r.notes.append('не взято: ' + ', '.join(f'{k}: {v}' for k, v in other.items()))
     return r

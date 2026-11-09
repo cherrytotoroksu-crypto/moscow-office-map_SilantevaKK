@@ -2,6 +2,7 @@
 Используется веб-интерфейсом (server.py + scraper.html) и командной строкой:
     python engine.py --all            выгрузить всё, что есть парсер
     python engine.py 216|04 279|02    только перечисленные корпуса (project_id|sub_id)
+    python engine.py --terraces       выгрузить всё и сохранить только лоты с террасами (out/Террасы_*.xlsx)
 """
 import re, sys, csv, json, collections, time, socket, statistics, datetime, importlib, threading, concurrent.futures as cf
 from pathlib import Path
@@ -312,6 +313,51 @@ def summary(results):
             'no_area': sum(1 for r in results for lot in r.lots if not lot['area'])}
 
 
+# Источники, где сайт отдаёт признак террасы (поле или название лота); для остальных террасу из данных сайта не определить
+TERRACE_SOURCE = {'stone': 'поле terrace + площадь летних помещений', 'level': 'поле terrace', 'chalet': 'слово в названии лота',
+                  'auto': 'автопоиск поля terrace / опций / названия лота'}
+
+
+def export_terraces(results):
+    """Только лоты с террасой -> out/Террасы_<дата>.xlsx: лист лотов, сводка по корпусам и покрытие источников."""
+    import openpyxl
+    from openpyxl.styles import Font, PatternFill
+    OUT.mkdir(exist_ok=True)
+    stamp = datetime.datetime.now().strftime('%d.%m.%Y_%H%M')
+    path = OUT / f'Террасы_{stamp}.xlsx'
+    wb = openpyxl.Workbook()
+    ws = wb.active
+    ws.title = 'Лоты с террасами'
+    head = ['Проект', 'Корпус', 'Лот', 'Площадь, м²', 'Терраса (м² / да)', 'Этаж', 'Отделка', 'Цена, ₽', 'Цена, ₽/м²', 'Ссылка', 'Дата выгрузки', 'Пометки']
+    ws.append(head)
+    rows = []
+    for r in results:
+        for lot in r.lots:
+            if lot.get('terrace'):
+                rows.append([lot['project'], lot['corpus'], lot['lot_id'], lot['area'], lot['terrace'], lot['floor'], lot['finish'],
+                             lot['price_total'], lot['price_m2'], lot['url'], lot['collected'], lot['flags']])
+    rows.sort(key=lambda x: (str(x[0]), str(x[1]), -(x[3] or 0)))
+    for x in rows:
+        ws.append(x)
+    ws2 = wb.create_sheet('Сводка по корпусам')
+    ws2.append(['Проект', 'Корпус', 'Лотов в выгрузке', 'С террасой', 'Площадь лотов с террасой, м²', 'Источник признака террасы', 'Замечание'])
+    for r in results:
+        n = [lot for lot in r.lots if lot.get('terrace')]
+        src = TERRACE_SOURCE.get(r.t['site'], 'нет данных на сайте / не разобрано')
+        ws2.append([r.t['project'], r.t['corpus'], len(r.lots), len(n), round(sum(x['area'] or 0 for x in n), 1) or None, src,
+                    ('ОШИБКА: ' + r.error) if r.error else ('; '.join(r.notes)[:200] or None)])
+    for w in (ws, ws2):
+        for c in w[1]:
+            c.font = Font(bold=True)
+            c.fill = PatternFill('solid', fgColor='DDEBF7')
+        w.freeze_panes = 'A2'
+        for col in 'ABCDEFGHIJKL':
+            w.column_dimensions[col].width = 18
+    ws.column_dimensions['J'].width = 45
+    wb.save(path)
+    return path.name, len(rows)
+
+
 # Корпуса без своего парсера, но со ссылкой на сайт застройщика — универсальный сборщик (sites/auto.py).
 # Сайты с защитой от ботов (403) не трогаем: обход запрещён правилами проекта.
 AUTO_SKIP = ('mr-group.ru', 'cian.ru')
@@ -337,10 +383,17 @@ if __name__ == '__main__':
     if not args:
         print(__doc__)
         sys.exit(0)
+    terr_only = '--terraces' in args
+    args = [a for a in args if a != '--terraces'] or (['--all'] if terr_only else [])
     chosen = T if args == ['--all'] else [t for t in T if key_of(t['project_id'], t['sub_id']) in args]
     if not chosen:
         sys.exit('Нет парсеров для указанных корпусов')
     res = run_targets(chosen, lambda k, s, r: print(k, s, (len(r.lots) if r else '')))
+    if terr_only:
+        name, n = export_terraces(res)
+        print(summary(res))
+        print('Лотов с террасой:', n, '. Файл в', OUT, ':', name)
+        sys.exit(0)
     raw, table, st = export(res, '' if args == ['--all'] else '_выборка')
     print(summary(res))
     print('Файлы в', OUT, ':', raw, table)

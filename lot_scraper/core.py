@@ -4,7 +4,23 @@ import re, time, datetime, requests
 UA = 'Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:151.0) Gecko/20100101 Firefox/151.0'
 HEAD = {'User-Agent': UA, 'Accept-Language': 'ru'}
 FIELDS = ['project_id', 'sub_id', 'project', 'corpus', 'lot_id', 'lot_name', 'area', 'floor',
-          'finish', 'status', 'price_total', 'price_m2', 'url', 'source', 'collected', 'flags']
+          'finish', 'status', 'price_total', 'price_m2', 'url', 'source', 'collected', 'flags', 'terrace']
+
+
+def terr(v):
+    """Признак террасы из поля сайта: число > 0 -> площадь террасы, м²; True / непустой текст -> 'да'; иначе None."""
+    if v is None or v is False or v == '' or v == 0:
+        return None
+    if isinstance(v, bool):
+        return 'да'
+    if isinstance(v, (int, float)):
+        return float(v) if v > 0 else None
+    if isinstance(v, str):
+        n = num(v)
+        if n is not None and re.fullmatch(r'[\d\s.,]+(м.*)?', v.strip()):
+            return n if n > 0 else None
+        return 'да' if v.strip().lower() not in ('нет', 'false', '0', 'no', 'n') else None
+    return 'да'
 
 
 def num(s):

@@ -191,6 +191,36 @@ def merge_floor_blocks(arr, sch):
     return out, notes
 
 
+TERR_KEY = re.compile(r'(terrac|terras|террас|summer_?premises)', re.I)
+NAME_KEY = re.compile(r'(^|_)(name|title|lot_?name|flat_?name)($|_)', re.I)
+
+
+def terrace_of(f):
+    """Терраса у лота по плоской строке: поле «terrace/with_terrace/…» (число -> площадь, True -> 'да'), список опций со словом
+    «терраса», либо слово в названии лота (не в длинном описании — там маркетинг проекта)."""
+    for k, v in f.items():
+        if TERR_KEY.search(k) and not isinstance(v, (dict, list)):
+            t = _terr(v)
+            if t:
+                return t
+        if isinstance(v, list) and any(isinstance(i, str) and re.search('террас', i, re.I) for i in v):
+            return 'да'
+        if NAME_KEY.search(k) and isinstance(v, str) and len(v) < 120 and re.search('террас', v, re.I):
+            return 'да'
+    return None
+
+
+def _terr(v):
+    if v is None or v is False or v == '' or v == 0:
+        return None
+    if isinstance(v, bool):
+        return 'да'
+    n = _num(v)
+    if n is not None:
+        return n if n > 0 else None
+    return 'да' if str(v).strip().lower() not in ('нет', 'false', 'no', 'n', '0') else None
+
+
 def to_lots(arr, sch):
     """Сопоставление строк массива полям core.FIELDS. Возвращает список dict для Result.add()."""
     lots = []
@@ -202,6 +232,7 @@ def to_lots(arr, sch):
                          floor=_num(f.get(sch['floor'])) if sch['floor'] else None,
                          price_total=_num(f.get(sch['price'])) if sch['price'] else None,
                          price_m2=_num(f.get(sch['price_m2'])) if sch['price_m2'] else None,
+                         terrace=terrace_of(f),
                          _status=f.get(sch['status']) if sch['status'] else None))
     return lots
 

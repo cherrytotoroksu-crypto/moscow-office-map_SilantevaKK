@@ -1,6 +1,6 @@
 """stone.ru: GET /api/lots (JSON, без куки). Один запрос на набор проектов, корпус выбирается по полю housing.
 status=1 в фильтре = свободно. Цена selling_price уже со скидкой застройщика; цена до скидки идёт в пометку."""
-from core import get, num, Result
+from core import get, num, terr, Result
 from targets import T
 
 _cache = {}
@@ -46,7 +46,8 @@ def run(t):
             flags.append('сайт скрывает цену')
         r.add(lot_id=x.get('number'), lot_name=x.get('sub_type_name') or x.get('type_name'), area=num(x.get('area')),
               floor=num(x.get('floor')), status='В продаже', price_total=num(x.get('selling_price')),
-              price_m2=num(x.get('selling_price_per_meter')), url=t['url'], flags='; '.join(flags) or None)
+              price_m2=num(x.get('selling_price_per_meter')), url=t['url'], flags='; '.join(flags) or None,
+              terrace=terr(num(x.get('area_summer_premises'))) or terr(x.get('terrace')))
     if other:
         r.notes.append('на сайте есть корпуса вне реестра Q3: ' + ', '.join(f'{k}: {v}' for k, v in sorted(other.items(), key=lambda i: str(i[0]))))
     if total != len(lots):
