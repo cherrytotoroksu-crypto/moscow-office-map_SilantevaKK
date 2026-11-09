@@ -512,6 +512,22 @@
     <label class="check-row"><input type="checkbox" class="flt-sale" value="да" checked> В продаже</label>
     <label class="check-row"><input type="checkbox" class="flt-sale" value="нет"> Не в продаже</label>
     <label class="check-row"><input type="checkbox" class="flt-sale" value=""> Не указано</label>
+    <h3 style="margin-top:5px;">Схема сделки</h3>
+    <div id="schemeFilterItems">
+      <label class="check-row"><input type="checkbox" class="flt-scheme" value="ДКП" checked> ДКП</label>
+      <label class="check-row"><input type="checkbox" class="flt-scheme" value="ДКПБВ" checked> ДКПБВ</label>
+      <label class="check-row"><input type="checkbox" class="flt-scheme" value="ДДУ" checked> ДДУ</label>
+      <label class="check-row"><input type="checkbox" class="flt-scheme" value="ДДУ или ДКПБВ" checked> ДДУ или ДКПБВ</label>
+      <label class="check-row"><input type="checkbox" class="flt-scheme" value="не указана" checked> Не указана</label>
+    </div>
+    <h3 style="margin-top:5px;">Отделка (лоты)</h3>
+    <div id="saleFinishFilterItems">
+      <label class="check-row"><input type="checkbox" class="flt-sfinish" value="Без отделки" checked> Без отделки</label>
+      <label class="check-row"><input type="checkbox" class="flt-sfinish" value="С отделкой" checked> С отделкой</label>
+      <label class="check-row"><input type="checkbox" class="flt-sfinish" value="другая" checked> Другая</label>
+      <label class="check-row"><input type="checkbox" class="flt-sfinish" value="не указана" checked> Не указана</label>
+    </div>
+    <div style="font-size:10px;color:#767676;margin:2px 0 0;">Фильтры пересчитывают цену и объём зданий по оставшимся лотам. Отделка известна не для всех лотов (сверка с CRM, Q3 2026).</div>
   </div>
   <div id="rentFilterWrap" style="display:none;">
     <label class="check-row"><input type="checkbox" class="flt-rent" value="да" checked> В аренде</label>
@@ -921,7 +937,7 @@ function ensureDraw() {
 //  и допиши строку в начало этого списка (новые сверху).
 // ============================================================
 const QUARTERS = [
-  { id: '202609', label: 'Q3 2026', file: 'data/buildings_202609.json', lots: 'data/lots_202609.json', rent: 'data/rent_lots_202609.json' },
+  { id: '202609', label: 'Q3 2026', file: 'data/buildings_202609.json', lots: 'data/lots_202609.json', rent: 'data/rent_lots_202609.json', finish: 'data/sale_finish_202609.json' },
   { id: '202606', label: 'Q2 2026', file: 'data/buildings_202606.json', lots: 'data/lots_202606.json', rent: 'data/rent_lots_202606.json', coworking: 'data/coworking_202606.json' },
   { id: '202603', label: 'Q1 2026', file: 'data/buildings_202603.json', lots: 'data/lots_202603.json', rent: 'data/rent_lots_202603.json', coworking: 'data/coworking_202603.json' },
   { id: '202512', label: 'Q4 2025', file: 'data/buildings_202512.json', lots: 'data/lots_202512.json', rent: 'data/rent_lots_202512.json', coworking: 'data/coworking_202512.json' },
@@ -1021,6 +1037,33 @@ let dataLoaded = false;
 // ============================================================
 let filterStatus = new Set(['Строится', 'Построен']);
 let filterOnSale  = new Set(['да']);
+// --- Фильтры лотов продажи: схема сделки и отделка ---
+const SCHEME_ALL = ['ДКП','ДКПБВ','ДДУ','ДДУ или ДКПБВ','не указана'];
+const SFINISH_ALL = ['Без отделки','С отделкой','другая','не указана'];
+let filterScheme = new Set(SCHEME_ALL);
+let filterSaleFinish = new Set(SFINISH_ALL);
+function lotSchemeKey(l) { return SCHEME_ALL.includes(l.scheme) ? l.scheme : 'не указана'; }
+function lotFinishKey(l) { return !l.finish || l.finish === 'Не указано' ? 'не указана' : (l.finish === 'Без отделки' || l.finish === 'С отделкой' ? l.finish : 'другая'); }
+function saleLotFiltersActive() { return filterScheme.size < SCHEME_ALL.length || filterSaleFinish.size < SFINISH_ALL.length; }
+function lotPassesSaleFilters(l) { return filterScheme.has(lotSchemeKey(l)) && filterSaleFinish.has(lotFinishKey(l)); }
+// Пересчёт volume/price/lots зданий по лотам, прошедшим фильтры. Без активных фильтров
+// возвращает исходные значения из buildings_*.json (никаких отличий от прежнего поведения).
+function applySaleLotFilters() {
+  const active = saleLotFiltersActive();
+  for (const b of buildingsData) {
+    if (b._v0 === undefined) { b._v0 = b.volume; b._p0 = b.price; b._n0 = b.lots; }
+    b._saleEmpty = false;
+    if (!active) { b.volume = b._v0; b.price = b._p0; b.lots = b._n0; continue; }
+    const all = lotsData[b.name] || lotsData[b.name_orig] || [];
+    const ls = all.filter(lotPassesSaleFilters);
+    if (!ls.length) { b.volume = 0; b.price = 0; b.lots = 0; b._saleEmpty = true; continue; }
+    const a = ls.reduce((t,l)=>t+(l.area||0),0);
+    b.volume = Math.round(a*10)/10;
+    b.price = a ? Math.round(ls.reduce((t,l)=>t+(l.area||0)*(l.price||0),0)/a) : 0;
+    b.lots = ls.length;
+  }
+  buildingPoints = buildingsData.map(b => ({ lat: b.lat, lng: b.lng, area: b.volume, price: b.price }));
+}
 let filterOnRent  = new Set(['да']);
 let filterClass   = new Set(['Prime', 'A', 'B+', 'B', '']);
 let priceRange = { min: null, max: null }; // фильтр «Диапазон: цена/ставка»
@@ -1061,6 +1104,7 @@ function getFilteredBuildings() {
       const sale = (b.on_sale || '').trim().toLowerCase() === 'да' ? 'да'
                  : (b.on_sale || '').trim().toLowerCase() === 'нет' ? 'нет' : '';
       if (!filterOnSale.has(sale)) return false;
+      if (b._saleEmpty) return false;
     }
     if (!filterClass.has(b.cls || '')) return false;
     if (priceRange.min != null || priceRange.max != null || areaRange.min != null || areaRange.max != null) {
@@ -1083,6 +1127,7 @@ function updateFilterStats() {
 
 async function applyFilters() {
   if (!dataLoaded) return;
+  applySaleLotFilters();
   updateFilterStats();
   await recomputeAll();
   await renderChoropleth();
@@ -2320,15 +2365,19 @@ function fetchJSONRequired(url) {
 async function loadBuildings() {
   const status = document.getElementById('fileStatus');
   try {
-    const [data, lots, rent] = await Promise.all([
+    const [data, lots, rent, finishMap] = await Promise.all([
       fetchJSONRequired(currentQuarter.file),
       currentQuarter.lots ? fetchJSON(currentQuarter.lots, {}) : Promise.resolve({}),
       currentQuarter.rent ? fetchJSON(currentQuarter.rent, {}) : Promise.resolve({}),
+      currentQuarter.finish ? fetchJSON(currentQuarter.finish, {}) : Promise.resolve({}),
       loadCoworking(), // сама пишет в coworkingData + обновляет статус коворкингов
     ]);
     buildingsData = data;
     applyBuildingDates(buildingsData, currentQuarter.id);
     lotsData = lots;
+    for (const [bn, m] of Object.entries(finishMap || {})) {
+      (lotsData[bn] || []).forEach(l => { const f = m[`${l.floor}|${l.area}|${l.price}`]; if (f) l.finish = f; });
+    }
     rentLotsData = rent;
     const rentCount = Object.keys(rentLotsData).length;
     const elRentCount = document.getElementById('rentBldgCount');
@@ -2337,10 +2386,7 @@ async function loadBuildings() {
     if (elRentCount) elRentCount.textContent = rentCount;
     if (elRentQLabel) elRentQLabel.textContent = currentQuarter.label;
     if (elModeRent) elModeRent.title = '';
-    buildingPoints = data.map(b => ({
-      lat: b.lat, lng: b.lng,
-      area: b.volume, price: b.price
-    }));
+    applySaleLotFilters();
     dataLoaded = true;
     status.textContent = `✓ ${currentQuarter.label}: ${data.length} зданий`;
     status.style.color = '#16a34a';
@@ -2438,7 +2484,11 @@ function syncURL() {
   if (!coworkingMode && !projectsMode) {
     p.set('status', [...filterStatus].join(','));
     if (rentMode) p.set('rentf', [...filterOnRent].join(','));
-    else p.set('salef', [...filterOnSale].join(','));
+    else {
+      p.set('salef', [...filterOnSale].join(','));
+      if (filterScheme.size < SCHEME_ALL.length) p.set('schf', [...filterScheme].join(','));
+      if (filterSaleFinish.size < SFINISH_ALL.length) p.set('sfinf', [...filterSaleFinish].join(','));
+    }
     p.set('cls', [...filterClass].join(','));
     if (priceRange.min != null) p.set('pmin', priceRange.min);
     if (priceRange.max != null) p.set('pmax', priceRange.max);
@@ -2516,6 +2566,14 @@ function applyStateFromURL() {
   } else if (p.has('salef')) {
     filterOnSale = new Set(p.get('salef').split(',').filter(Boolean));
     document.querySelectorAll('.flt-sale').forEach(cb => cb.checked = filterOnSale.has(cb.value));
+  }
+  if (p.has('schf')) {
+    filterScheme = new Set(p.get('schf').split(',').filter(Boolean));
+    document.querySelectorAll('.flt-scheme').forEach(cb => cb.checked = filterScheme.has(cb.value));
+  }
+  if (p.has('sfinf')) {
+    filterSaleFinish = new Set(p.get('sfinf').split(',').filter(Boolean));
+    document.querySelectorAll('.flt-sfinish').forEach(cb => cb.checked = filterSaleFinish.has(cb.value));
   }
   if (p.has('cls')) {
     filterClass = new Set(p.get('cls').split(','));
@@ -2687,6 +2745,20 @@ document.querySelectorAll('.flt-sale').forEach(cb => {
     syncURL();
   });
 });
+document.querySelectorAll('.flt-scheme').forEach(cb => {
+  cb.addEventListener('change', function() {
+    if (this.checked) filterScheme.add(this.value); else filterScheme.delete(this.value);
+    applyFilters();
+    syncURL();
+  });
+});
+document.querySelectorAll('.flt-sfinish').forEach(cb => {
+  cb.addEventListener('change', function() {
+    if (this.checked) filterSaleFinish.add(this.value); else filterSaleFinish.delete(this.value);
+    applyFilters();
+    syncURL();
+  });
+});
 document.querySelectorAll('.flt-rent').forEach(cb => {
   cb.addEventListener('change', function() {
     if (this.checked) filterOnRent.add(this.value); else filterOnRent.delete(this.value);
@@ -2741,18 +2813,18 @@ window.openLotsModal = function(idx) {
   const b = buildingsData[idx];
   if (!b) return;
   currentLotsBuilding = b;
-  const lots = lotsData[b.name] || lotsData[b.name_orig] || [];
+  const lots = (lotsData[b.name] || lotsData[b.name_orig] || []).filter(lotPassesSaleFilters);
   document.getElementById('lotsModalTitle').textContent = b.name || 'Лоты';
   document.getElementById('lotsModalSub').textContent =
     `${currentQuarter.label} · лотов: ${lots.length}` + (b.address ? ` · ${b.address}` : '');
   const lotTotal = l => (l.total != null ? l.total : (l.area!=null && l.price!=null ? l.area*l.price : null));
-  const head = `<tr><th>Блок</th><th>Этаж</th><th>Площадь, кв.м</th><th>Цена, руб/кв.м</th><th>Стоимость, руб</th><th>Схема</th><th>Размер</th></tr>`;
+  const head = `<tr><th>Блок</th><th>Этаж</th><th>Площадь, кв.м</th><th>Цена, руб/кв.м</th><th>Стоимость, руб</th><th>Схема</th><th>Отделка</th><th>Размер</th></tr>`;
   const body = lots.map(l => `<tr>
     <td>${l.block || '—'}</td><td>${l.floor || '—'}</td>
     <td>${l.area != null ? fmt(l.area) : '—'}</td>
     <td>${l.price != null ? fmt(Math.round(l.price)) : '—'}</td>
     <td>${lotTotal(l) != null ? fmt(Math.round(lotTotal(l))) : '—'}</td>
-    <td>${l.scheme || '—'}</td><td>${l.size || '—'}</td></tr>`).join('');
+    <td>${l.scheme || '—'}</td><td>${l.finish || '—'}</td><td>${l.size || '—'}</td></tr>`).join('');
   document.getElementById('lotsModalBody').innerHTML =
     `<table class="lots-table"><thead>${head}</thead><tbody>${body}</tbody></table>`;
   lotsModalIsRent = false;
@@ -3893,12 +3965,12 @@ document.getElementById('lotsModalDownload').addEventListener('click', async fun
     }));
     fname = `${translit(b.name)}_аренда_${currentQuarter.id}.xlsx`;
   } else {
-    const lots = lotsData[b.name] || lotsData[b.name_orig] || [];
+    const lots = (lotsData[b.name] || lotsData[b.name_orig] || []).filter(lotPassesSaleFilters);
     rows = lots.map(l => ({
       'Блок': l.block, 'Этаж': l.floor, 'Площадь, кв.м': l.area,
       'Цена, руб/кв.м с НДС': l.price,
       'Стоимость, руб': l.total != null ? l.total : (l.area!=null && l.price!=null ? Math.round(l.area*l.price) : null),
-      'Схема продажи': l.scheme, 'Размер блока': l.size
+      'Схема продажи': l.scheme, 'Отделка': l.finish, 'Размер блока': l.size
     }));
     fname = `${translit(b.name)}_${currentQuarter.id}_${new Date().getFullYear()}.xlsx`;
   }
