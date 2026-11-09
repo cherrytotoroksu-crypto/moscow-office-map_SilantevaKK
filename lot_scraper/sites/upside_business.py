@@ -1,6 +1,6 @@
 """upside-business.ru (Upside Кунцево): GET /local/app/api/flats/list.php (Bitrix, JSON, без куки).
 Берём продажу (RENT=N) со статусом AVAILABLE; корпус — PROPERTIES.BUILDING (korpus-1/korpus-2)."""
-from core import get, num, Result
+from core import get, num, terr, Result
 
 _cache = {}
 PER = 100
@@ -33,6 +33,6 @@ def run(t):
             continue
         r.add(lot_id=p.get('NUM_PRINT') or p.get('NUM'), lot_name='Офис', area=num(p.get('SQ')), floor=num(p.get('FLOOR')),
               finish=p.get('FINISHING') or None, status='В продаже', price_total=num(p.get('PRICE') or p.get('REAL_PRICE')),
-              price_m2=num(p.get('PRICE_SQM')), url=t['url'])
+              price_m2=num(p.get('PRICE_SQM')), url=t['url'], terrace=terr(num(p.get('TERRACE_SIZE'))))
     r.notes.append(f'на сайте всего {total_all}, в продаже и не в аренду {filtered}')
     return r
