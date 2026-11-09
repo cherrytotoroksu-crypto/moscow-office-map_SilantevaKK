@@ -523,11 +523,11 @@
     <h3 style="margin-top:5px;">Отделка (лоты)</h3>
     <div id="saleFinishFilterItems">
       <label class="check-row"><input type="checkbox" class="flt-sfinish" value="Без отделки" checked> Без отделки</label>
+      <label class="check-row"><input type="checkbox" class="flt-sfinish" value="Предчистовая" checked> Предчистовая</label>
       <label class="check-row"><input type="checkbox" class="flt-sfinish" value="С отделкой" checked> С отделкой</label>
-      <label class="check-row"><input type="checkbox" class="flt-sfinish" value="другая" checked> Другая</label>
       <label class="check-row"><input type="checkbox" class="flt-sfinish" value="не указана" checked> Не указана</label>
     </div>
-    <div style="font-size:10px;color:#767676;margin:2px 0 0;">Фильтры пересчитывают цену и объём зданий по оставшимся лотам. Отделка известна не для всех лотов (сверка с CRM, Q3 2026).</div>
+    <div style="font-size:10px;color:#767676;margin:2px 0 0;">Фильтры пересчитывают цену и объём зданий по оставшимся лотам. Отделка по Своду Q3 2026; для старых кварталов не заполнена.</div>
   </div>
   <div id="rentFilterWrap" style="display:none;">
     <label class="check-row"><input type="checkbox" class="flt-rent" value="да" checked> В аренде</label>
@@ -1039,11 +1039,14 @@ let filterStatus = new Set(['Строится', 'Построен']);
 let filterOnSale  = new Set(['да']);
 // --- Фильтры лотов продажи: схема сделки и отделка ---
 const SCHEME_ALL = ['ДКП','ДКПБВ','ДДУ','ДДУ или ДКПБВ','не указана'];
-const SFINISH_ALL = ['Без отделки','С отделкой','другая','не указана'];
+const SFINISH_ALL = ['Без отделки','Предчистовая','С отделкой','не указана'];
+// Группы отделки по Своду Q3: «Без отделки» = без отделки/черновая/под отделку; «С отделкой» = готовая/чистовая/дизайнерская/премиальная.
+const SFINISH_GROUP = {'Без отделки':'Без отделки','Черновая отделка':'Без отделки','Под отделку':'Без отделки','Предчистовая':'Предчистовая',
+  'Готовая отделка':'С отделкой','Чистовая':'С отделкой','Дизайнерская отделка':'С отделкой','Премиальная отделка, встроенная мебель и техника':'С отделкой','С отделкой':'С отделкой'};
 let filterScheme = new Set(SCHEME_ALL);
 let filterSaleFinish = new Set(SFINISH_ALL);
 function lotSchemeKey(l) { return SCHEME_ALL.includes(l.scheme) ? l.scheme : 'не указана'; }
-function lotFinishKey(l) { return !l.finish || l.finish === 'Не указано' ? 'не указана' : (l.finish === 'Без отделки' || l.finish === 'С отделкой' ? l.finish : 'другая'); }
+function lotFinishKey(l) { return SFINISH_GROUP[l.finish] || 'не указана'; }
 function saleLotFiltersActive() { return filterScheme.size < SCHEME_ALL.length || filterSaleFinish.size < SFINISH_ALL.length; }
 function lotPassesSaleFilters(l) { return filterScheme.has(lotSchemeKey(l)) && filterSaleFinish.has(lotFinishKey(l)); }
 // Пересчёт volume/price/lots зданий по лотам, прошедшим фильтры. Без активных фильтров

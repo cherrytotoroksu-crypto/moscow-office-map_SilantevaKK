@@ -1,106 +1,36 @@
 {
+ "source": "Свод Q3 2026, лист «Продажа Q3 NEW»",
  "lots_total": 3843,
- "lots_with_finish": 898,
- "conflicting_finish_skipped": 0,
- "name_pairs(site -> crm)": {
-  "ASPACE Хорошевская": {
-   "ASPACE Хорошевская": 3
+ "lots_with_finish_value": 3840,
+ "ambiguous_skipped": 0,
+ "no_match_in_svod": [
+  {
+   "building": "LIKOVA",
+   "floor": "-",
+   "area": 32138.0,
+   "price": 233369
   },
-  "Ahead": {
-   "AHEAD": 1
+  {
+   "building": "Orbital-2",
+   "floor": "-",
+   "area": 39667.0,
+   "price": 500000
   },
-  "Avium (Башня B)": {
-   "Avium": 3
-  },
-  "Bell": {
-   "Bell": 33
-  },
-  "Cityzen (Башня Б)": {
-   "CITYZEN": 45
-  },
-  "JOIS (MAST)": {
-   "Jois": 120
-  },
-  "Lakes 2": {
-   "Lakes 2": 57
-  },
-  "Mind": {
-   "Mind": 26
-  },
-  "Mount": {
-   "MOUNT WORKPLACE": 34
-  },
-  "One Tower": {
-   "One Tower": 28
-  },
-  "Opus": {
-   "OPUS": 3
-  },
-  "SEZAR TOWER": {
-   "Sezar Tower": 8
-  },
-  "STONE Дмитровская": {
-   "Stone Дмитровская": 26
-  },
-  "STONE Калужская (K2)": {
-   "Stone Калужская": 8
-  },
-  "STONE Мневники I": {
-   "Stone Мневники": 3
-  },
-  "STONE Мневники II": {
-   "Stone Мневники": 13
-  },
-  "STONE Римская (R1)": {
-   "Stone Римская": 9
-  },
-  "STONE Римская (R2)": {
-   "Stone Римская": 2
-  },
-  "STONE Ходынка I (H1)": {
-   "Stone Ходынка": 5
-  },
-  "STONE Ходынка I (H2)": {
-   "Stone Ходынка": 1
-  },
-  "STONE Ходынка I (H3)": {
-   "Stone Ходынка": 2
-  },
-  "STONE SKY Ходынка (F1)": {
-   "Stone Sky Ходынка": 208
-  },
-  "Solo": {
-   "SOLO": 5
-  },
-  "Top Tower": {
-   "Top Tower": 99
-  },
-  "Valtri": {
-   "VALTRI / ВАЛТРИ": 1
-  },
-  "iCITY (Space)": {
-   "iCITY (Space)": 14
-  },
-  "Башня Рябов": {
-   "Башня Рябов": 6
-  },
-  "Минто (бывший — Workplace Волоколамское)": {
-   "МИНТО WORKPLACE": 117
-  },
-  "Поле": {
-   "ПОЛЕ": 9
-  },
-  "Рублево Бизнес-Парк (Корпус 2)": {
-   "Рублево Бизнес-Парк (Cтр. 2)": 2
-  },
-  "Цетлин": {
-   "Цетлин": 4
-  },
-  "Эйлер": {
-   "Эйлер": 2
-  },
-  "STONE Towers. Tower D": {
-   "Stone towers": 1
+  {
+   "building": "МФК Крёкшино",
+   "floor": "-",
+   "area": 8564.0,
+   "price": 256889
   }
+ ],
+ "finish_distribution": {
+  "Без отделки": 3091,
+  "Не указано": 421,
+  "Предчистовая": 53,
+  "Готовая отделка": 188,
+  "Чистовая": 1,
+  "Черновая отделка": 55,
+  "Под отделку": 1,
+  "Премиальная отделка, встроенная мебель и техника": 30
  }
 }
