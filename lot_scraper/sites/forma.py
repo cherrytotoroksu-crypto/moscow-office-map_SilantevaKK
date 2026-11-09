@@ -49,6 +49,13 @@ def _load(project):
     return _cache[project]
 
 
+def _terrace(x):
+    """Признак «Терраса Forma» из флагов лота (attributes.terrasaForma или attributesData.*.terrasaForma.value)."""
+    if (x.get('attributes') or {}).get('terrasaForma'):
+        return True
+    return any(isinstance(g, dict) and (g.get('terrasaForma') or {}).get('value') for g in (x.get('attributesData') or {}).values())
+
+
 def run(t):
     r = Result(t)
     try:
@@ -72,7 +79,8 @@ def run(t):
         finish = 'Без отделки' if a.get('unfinished') else 'С отделкой' if a.get('finish') else None
         r.add(lot_id=x.get('number') or x.get('id'), lot_name='Офис', area=num(x.get('area')), floor=x.get('floor'),
               finish=finish, status='В продаже', price_total=num(x.get('price')), price_m2=num(x.get('meterPrice')),
-              url=f"https://workplace.forma.ru/flat/{x['id']}", flags='; '.join(dict.fromkeys(flags)) or None)
+              url=f"https://workplace.forma.ru/flat/{x['id']}", flags='; '.join(dict.fromkeys(flags)) or None,
+              terrace='да' if _terrace(x) else None)
     if total and total != len(flats):
         r.notes.append(f'сайт заявил {total}, получено {len(flats)}')
         if notes:                                    # частичная выгрузка хуже честной ошибки: не подсовываем 21 лот вместо 75
