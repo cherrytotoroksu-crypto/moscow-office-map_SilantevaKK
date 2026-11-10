@@ -87,6 +87,8 @@ add('forma', 861, '01', 'Сплит', 'Корпус 1', _FM + '2144', forma_proj
 add('forma', 863, '01', 'Изофабрика (Forma Workplace)', 'Корпус 2', _FM + '2526', forma_project=2526)
 add('manual_csv', 864, '01', 'Риплейс (Страна.Офисы, Рижская)', 'Башня А', 'https://strana.com/msk/offices/premium/', manual_file='strana/riplace.csv', manual_expected=29,
     manual_note='внесено вручную со снимка каталога 10.11.2026 (strana.com закрыт для скриптов): сверить')
+add('sminex_manual', 865, '01', 'Лужнецкий (Sminex)', 'Лужнецкий', 'https://www.sminex.com/podbor-nedvizhimosti?type=commercial&profiles=office', sminex_project='Лужнецкий')
+add('sminex_manual', 270, '01', 'Мануфактура XIX', 'Мануфактура XIX', 'https://www.sminex.com/podbor-nedvizhimosti?type=commercial&profiles=office', sminex_project='Мануфактура XIX')
 
 # --- Krost (krost.ru)
 add('krost', 155, '01', 'Nevsky Plaza', 'Башня Север', 'https://krost.ru/commercial/objects/988', krost_building=52)
