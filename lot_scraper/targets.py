@@ -83,6 +83,8 @@ add('forma', 153, '01', 'Mount', 'Маунт', _FM + '2178', forma_project=2178)
 add('forma', 214, '01', 'Минто (бывший — Workplace Волоколамское)', 'Корпус 1', _FM + '2079', forma_project=2079)
 add('forma', 247, '01', 'Технопарк Густав', 'Корпус 1', _FM + '2120', forma_project=2120)
 add('forma', 861, '01', 'Сплит', 'Корпус 1', _FM + '2144', forma_project=2144)
+# новые проекты старта Q4 2026 (нет в реестре Q3, id присвоены здесь с 863)
+add('forma', 863, '01', 'Изофабрика (Forma Workplace)', 'Корпус 2', _FM + '2526', forma_project=2526)
 
 # --- Krost (krost.ru)
 add('krost', 155, '01', 'Nevsky Plaza', 'Башня Север', 'https://krost.ru/commercial/objects/988', krost_building=52)
