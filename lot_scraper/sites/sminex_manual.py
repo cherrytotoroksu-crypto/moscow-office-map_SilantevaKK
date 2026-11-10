@@ -38,7 +38,9 @@ def parse_file(path):
         prices = [x.get_text(' ', strip=True) for x in c.select('[class*="LowerSection_prices"] span')]
         total = _money(prices[0]) if prices else None
         ppm = _money(prices[1]) if len(prices) > 1 else None
-        out[code] = dict(code=code, project=proj.get_text(strip=True) if proj else None, number=field.get('номер'),
+        tip = [e.get('data-tooltip-content') for e in c.select('[data-tooltip-content]') if e.get('data-tooltip-content')]
+        number = tip[0] if tip else field.get('номер')            # в подсказке полный номер («О22+О23+О24»), на карточке он обрезан
+        out[code] = dict(code=code, project=proj.get_text(strip=True) if proj else None, number=number,
                          floor=num(field.get('этаж')), area=num(area.group(1)) if area else None,
                          total=total, ppm=ppm, ceiling=field.get('потолки'), url=a['href'])
     return out
