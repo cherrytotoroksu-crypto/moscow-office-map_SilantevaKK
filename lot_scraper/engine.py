@@ -328,32 +328,34 @@ def export_terraces(results):
     wb = openpyxl.Workbook()
     ws = wb.active
     ws.title = 'Лоты с террасами'
-    head = ['Проект', 'Корпус', 'Лот', 'Площадь, м²', 'Терраса (м² / да)', 'Этаж', 'Отделка', 'Цена, ₽', 'Цена, ₽/м²', 'Ссылка', 'Дата выгрузки', 'Пометки']
+    head = ['Проект', 'Корпус', 'Лот', 'Площадь, м²', 'Есть терраса', 'Площадь террасы, м²', 'Этаж', 'Отделка', 'Цена, ₽', 'Цена, ₽/м²', 'Ссылка', 'Дата выгрузки', 'Пометки']
     ws.append(head)
     rows = []
     for r in results:
         for lot in r.lots:
             if lot.get('terrace'):
-                rows.append([lot['project'], lot['corpus'], lot['lot_id'], lot['area'], lot['terrace'], lot['floor'], lot['finish'],
+                rows.append([lot['project'], lot['corpus'], lot['lot_id'], lot['area'], 'да',
+                             lot['terrace'] if isinstance(lot['terrace'], (int, float)) else None, lot['floor'], lot['finish'],
                              lot['price_total'], lot['price_m2'], lot['url'], lot['collected'], lot['flags']])
     rows.sort(key=lambda x: (str(x[0]), str(x[1]), -(x[3] or 0)))
     for x in rows:
         ws.append(x)
     ws2 = wb.create_sheet('Сводка по корпусам')
-    ws2.append(['Проект', 'Корпус', 'Лотов в выгрузке', 'С террасой', 'Площадь лотов с террасой, м²', 'Источник признака террасы', 'Замечание'])
+    ws2.append(['Проект', 'Корпус', 'Лотов в выгрузке', 'С террасой', 'Площадь лотов с террасой, м²', 'Площадь террас, м²', 'Источник признака террасы', 'Замечание'])
     for r in results:
         n = [lot for lot in r.lots if lot.get('terrace')]
         src = TERRACE_SOURCE.get(r.t['site'], 'нет данных на сайте / не разобрано')
-        ws2.append([r.t['project'], r.t['corpus'], len(r.lots), len(n), round(sum(x['area'] or 0 for x in n), 1) or None, src,
+        ws2.append([r.t['project'], r.t['corpus'], len(r.lots), len(n), round(sum(x['area'] or 0 for x in n), 1) or None,
+                    round(sum(x['terrace'] for x in n if isinstance(x['terrace'], (int, float))), 1) or None, src,
                     ('ОШИБКА: ' + r.error) if r.error else ('; '.join(r.notes)[:200] or None)])
     for w in (ws, ws2):
         for c in w[1]:
             c.font = Font(bold=True)
             c.fill = PatternFill('solid', fgColor='DDEBF7')
         w.freeze_panes = 'A2'
-        for col in 'ABCDEFGHIJKL':
+        for col in 'ABCDEFGHIJKLM':
             w.column_dimensions[col].width = 18
-    ws.column_dimensions['J'].width = 45
+    ws.column_dimensions['K'].width = 45
     wb.save(path)
     return path.name, len(rows)
 
