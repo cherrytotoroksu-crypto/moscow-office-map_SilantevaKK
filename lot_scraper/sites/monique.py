@@ -42,12 +42,12 @@ def _render(url):
         pg = b.new_page()
         try:
             pg.goto(url, wait_until='domcontentloaded', timeout=60000)
-            pg.wait_for_selector('.Monique__Realty__Commercial__Item__wrapper', timeout=40000)
+            pg.wait_for_selector('[class$="Realty__Commercial__Item__wrapper"]', timeout=40000)
             prev = -1
             for _ in range(60):
                 pg.mouse.wheel(0, 5000)
                 pg.wait_for_timeout(900)
-                n = len(pg.query_selector_all('.Monique__Realty__Commercial__Item__wrapper'))
+                n = len(pg.query_selector_all('[class$="Realty__Commercial__Item__wrapper"]'))
                 btn = next((e for e in pg.query_selector_all('button, a') if e.is_visible() and MORE.search((e.inner_text() or ''))), None)
                 if btn:
                     try:
@@ -59,7 +59,7 @@ def _render(url):
                 if n == prev:
                     break
                 prev = n
-            cards = [e.inner_text() for e in pg.query_selector_all('.Monique__Realty__Commercial__Item__wrapper')]
+            cards = [e.inner_text() for e in pg.query_selector_all('[class$="Realty__Commercial__Item__wrapper"]')]
             return pg.inner_text('body'), cards
         finally:
             b.close()

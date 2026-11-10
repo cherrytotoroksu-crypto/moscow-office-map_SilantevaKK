@@ -35,6 +35,7 @@ add('a101', 216, '02', 'А101 Прокшино', 'Корпус 2.1', _P + 'bk-pr
 add('a101', 278, '01', 'Бизнес-хаб Потапово', 'Корпус В (1.1)', _P + 'biznes-hab-potapovo', a101_project='biznes-hab-potapovo', a101_building='В')
 add('a101', 278, '02', 'Бизнес-хаб Потапово', 'Корпус С (1.2)', _P + 'biznes-hab-potapovo', a101_project='biznes-hab-potapovo', a101_building='С')
 add('a101', 278, '03', 'Бизнес-хаб Потапово', 'Корпус Д (1.3)', _P + 'biznes-hab-potapovo', a101_project='biznes-hab-potapovo', a101_building='Д')
+add('a101', 226, '01', 'БЦ на ул. Эдварда Грига', 'Корп. 1.1', 'https://a101.ru/commercial/projects/ofisnyj-centr/?deal=sell', a101_project='ofisnyj-centr', a101_building='1.1', a101_types=['Офис'])
 
 add('tsetlin', 249, '01', 'Цетлин', 'Цетлин', 'https://tsetlin.moscow/')
 
@@ -69,6 +70,7 @@ add('hydra_commerce', 253, '01', 'Upside Останкино', 'Корпус 1', 
 # --- Level (business.level.ru), Мираполис (API gk-osnova), Twist
 add('level', 144, '01', 'Level Воронцовская', 'Корпус 1', 'https://business.level.ru/filter/?project=wv', level_project='wv')
 add('level', 267, '01', 'Level Нижегородская', 'Корпус 1', 'https://business.level.ru/filter/?project=wn&category=office', level_project='wn')
+add('level', 146, '01', 'Level Южнопортовая', 'Стилобат', 'https://business.level.ru/southport/office/13-N9', level_project='southport')
 add('mirapolis', 284, '01', 'Мираполис', 'Мираполис', 'https://mirapolis.city/offices', mir_project=12)
 add('twist', 205, '01', 'Twist', 'Корпус 1', 'https://twist-office.ru/vybor-pomeshcheniya/')
 
@@ -80,6 +82,7 @@ add('forma', 141, '01', 'Lavin', 'Корпус 1', _FM + '2125', forma_project=2
 add('forma', 153, '01', 'Mount', 'Маунт', _FM + '2178', forma_project=2178)
 add('forma', 214, '01', 'Минто (бывший — Workplace Волоколамское)', 'Корпус 1', _FM + '2079', forma_project=2079)
 add('forma', 247, '01', 'Технопарк Густав', 'Корпус 1', _FM + '2120', forma_project=2120)
+add('forma', 861, '01', 'Сплит', 'Корпус 1', _FM + '2144', forma_project=2144)
 
 # --- Krost (krost.ru)
 add('krost', 155, '01', 'Nevsky Plaza', 'Башня Север', 'https://krost.ru/commercial/objects/988', krost_building=52)
@@ -107,6 +110,7 @@ add('upside_yamskaya', 208, '01', 'Upside Ямская', 'Корпус 1', 'http
 # --- платформа Monique/Ida: KORP, РЕ:ПОРТ (карточки отрисовывает скрипт; догрузка кнопкой «Показать ещё»)
 add('monique', 251, '01', 'KORP. Молодежная', 'Корпус 1', 'https://korp-akvilon.ru/commercial')
 add('monique', 288, '01', 'БЦ «РЕ:ПОРТ»', 'РЕ:ПОРТ', 'https://plus.dev/commercial')
+add('monique', 269, '01', 'DIUS', 'Корпус 0', 'https://dius-mfk.ru/commercial')
 
 # --- MR Group: сайт за проверкой на бота, страницы каталога сохраняет человек (manual/mr-group/*.html), см. sites/mr_manual.py
 _MR = 'https://www.mr-group.ru/offices/pomeshcheniya/'
@@ -119,6 +123,9 @@ add('mr_manual', 204, '01', 'Top Tower', 'CITY 2', _MR, mr_project='TOP TOWER')
 
 # --- Light City (список в HTML)
 add('lightcity', 147, '01', 'Light City', 'Корпус 1', 'https://lightcity.moscow/catalog')
+
+# --- Solo (Glincom): SVG-планы этажей + ajax-фрагмент лота
+add('glincom', 175, '01', 'Solo', 'Корпус 1', 'https://glincom.com/solo-office/plans/')
 
 # --- AFI2B Сиреневый парк (ajax-фрагмент по этажам)
 add('afi2b', 108, '01', 'AFI2B Tagilskaya', 'Бизнес-центр «Сиреневый парк» (АФИ2B Тагильская)', 'https://bc-sirenevyj-park.ru/')
