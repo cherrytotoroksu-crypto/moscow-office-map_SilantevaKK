@@ -100,7 +100,7 @@ def stale_fallback(r):
     last = load_last(r.t)
     if not last or not last.get('lots'):
         return r
-    r.lots = last['lots']
+    r.lots = [{**{f: None for f in FIELDS}, **lot} for lot in last['lots']]     # старые выгрузки без новых колонок (terrace)
     for lot in r.lots:
         lot['flags'] = ((lot.get('flags') or '') + '; ' if lot.get('flags') else '') + f'УСТАРЕВШИЕ ДАННЫЕ от {_fmt_date(last["date"])}'
     r.notes.append(f'УСТАРЕЛО: сайт не ответил ({r.error}); показаны данные последней удачной выгрузки от {_fmt_date(last["date"])}')

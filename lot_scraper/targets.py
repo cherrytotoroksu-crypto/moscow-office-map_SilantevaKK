@@ -117,15 +117,37 @@ add('upside_yamskaya', 208, '01', 'Upside Ямская', 'Корпус 1', 'http
 add('monique', 251, '01', 'KORP. Молодежная', 'Корпус 1', 'https://korp-akvilon.ru/commercial')
 add('monique', 288, '01', 'БЦ «РЕ:ПОРТ»', 'РЕ:ПОРТ', 'https://plus.dev/commercial')
 add('monique', 269, '01', 'DIUS', 'Корпус 0', 'https://dius-mfk.ru/commercial')
+add('monique', 280, '01', 'Поле', 'Поле', 'https://pole-office.moscow/commercial')
 
-# --- MR Group: сайт за проверкой на бота, страницы каталога сохраняет человек (manual/mr-group/*.html), см. sites/mr_manual.py
+# --- Корпуса без лотов в продаже (ручная отметка с датой проверки, см. sites/sold_out.py)
+add('sold_out', 170, '01', 'Plaza Botanica', 'Корпус 1', 'https://pioneer.ru/commercial-offices?projectsType=offices&project=botanica',
+    sold_out_note='распродан: на pioneer.ru 0 предложений, проекта нет в списке (проверено 11.11.2026, подтверждено пользователем)')
+
+# --- Пионер (pioneer.ru/commercial-offices): виртуализированный список, прокрутка и сбор по data-id (sites/pioneer.py).
+# ОПУС собирается отдельно (hydra, opus-bc.ru); Норд Гейта на карте Q3 нет, номер 866 присвоен здесь
+_PI = 'https://pioneer.ru/commercial-offices?projectsType=offices'
+add('pioneer', 274, '05', 'Останкино (К6)', 'К6', _PI, pioneer_project='Ostankino business park', pioneer_corpus=6)
+add('pioneer', 866, '01', 'Норд Гейт', 'Корпус 1', _PI, pioneer_project='НОРД ГЕЙТ', pioneer_corpus=1)
+
+add('sold_out', 293, '01', 'Мнёвники от Гранель', 'Офисное здание', 'https://granelle.ru/offices/',
+    sold_out_note='нет в продаже: страница проекта на granelle.ru отдаёт 404, в списке офисов Гранели только Звенигородская и Павелецкая (проверено 11.11.2026, пользователем не подтверждено)')
+
+# --- Roomfi: агрегатор, берём только объявления «от собственника» там, где сайт застройщика не читается (sites/roomfi.py)
+add('roomfi', 171, '01', 'QOOB', 'Корпус B/Q', 'https://roomfi.ru/prodazha-ofisov-v-moskve/obj-53067-biznes-tsentr-qoob/',
+    roomfi_url='https://roomfi.ru/prodazha-ofisov-v-moskve/obj-53067-biznes-tsentr-qoob/')
+
+# --- MR Group: сайт за проверкой на бота, список лотов человек выгружает из браузера (manual/mr-group/*.json), см. sites/mr_api.py
+# (старый разбор сохранённых html-страниц остался в sites/mr_manual.py)
 _MR = 'https://www.mr-group.ru/offices/pomeshcheniya/'
-add('mr_manual', 117, '01', 'Bell', 'Bell', _MR, mr_project='BELL')
-add('mr_manual', 129, '02', 'iCITY (Space)', 'Space Tower', _MR, mr_project='iCITY')
-add('mr_manual', 134, '02', 'Jois', 'MAST', _MR, mr_project='JOIS')
-add('mr_manual', 152, '01', 'Mind', 'Корпус 1', _MR, mr_project='MIND')
-add('mr_manual', 164, '01', 'One Tower', 'Башня One', _MR, mr_project='ONE')
-add('mr_manual', 204, '01', 'Top Tower', 'CITY 2', _MR, mr_project='TOP TOWER')
+add('mr_api', 117, '01', 'Bell', 'Bell', _MR, mr_project='BELL')
+add('mr_api', 129, '02', 'iCITY (Space)', 'Space Tower', _MR, mr_project='iCITY')
+add('mr_api', 134, '02', 'Jois', 'MAST', _MR, mr_project='JOIS')
+add('mr_api', 152, '01', 'Mind', 'Корпус 1', _MR, mr_project='MIND')
+add('mr_api', 164, '01', 'One Tower', 'Башня One', _MR, mr_project='ONE')
+add('mr_api', 204, '01', 'Top Tower', 'CITY 2', _MR, mr_project='TOP TOWER')
+add('mr_api', 261, '01', 'Set', 'К1', _MR, mr_project='СЕТ', mr_building='Башня К1')
+add('mr_api', 261, '02', 'Set', 'К2', _MR, mr_project='СЕТ', mr_building='Башня К2')
+add('mr_api', 263, '02', 'Cityzen', 'Башня Б', _MR, mr_project='CITYZEN', mr_building='Cityzen корпус Б')   # Башни А в каталоге MR пока нет
 
 # --- Light City (список в HTML)
 add('lightcity', 147, '01', 'Light City', 'Корпус 1', 'https://lightcity.moscow/catalog')
