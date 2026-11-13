@@ -1378,13 +1378,16 @@ function computeStats(layerKey, geojson, blds, useRent, rentSource) {
   const result = {};
   for (const f of geojson.features) {
     const name = f.properties[cfg.nameField];
-    result[name] = { sumPriceArea: 0, sumArea: 0, sumPrice: 0, count: 0, validCount: 0, lots: 0 };
+    result[name] = { sumPriceArea: 0, sumArea: 0, sumAreaPriced: 0, sumPrice: 0, count: 0, validCount: 0, lots: 0 };
   }
-  const add = (name, area, price, lots) => {
+  const add = (name, area, price, lots, pw) => {
+    if (pw == null) pw = area;   // площадь, по которой взвешивается цена (без лотов без цены)
     if (!(name in result)) return;
-    if (isFinite(area) && isFinite(price) && area > 0) {
-      result[name].sumPriceArea += price * area;
-      result[name].sumArea += area;
+    if (isFinite(area) && area > 0) result[name].sumArea += area;   // площадь — по всем объектам
+    // цена — только по объектам с ценой > 0 (price:0 = «цена не указана», иначе разбавляет среднее)
+    if (isFinite(area) && isFinite(price) && price > 0 && area > 0) {
+      result[name].sumPriceArea += price * pw;
+      result[name].sumAreaPriced += pw;
       result[name].sumPrice += price;
       result[name].validCount += 1;
     }
@@ -1392,7 +1395,7 @@ function computeStats(layerKey, geojson, blds, useRent, rentSource) {
     result[name].lots += (lots || 0);
   };
   for (const b of data) {
-    let area, price, lots;
+    let area, price, lots, pw;
     if (useRent) {
       const rLots = rentLots[b.name] || rentLots[b.name_orig] || [];
       if (!rLots.length) continue; // здания без данных аренды не учитываются
@@ -1402,17 +1405,21 @@ function computeStats(layerKey, geojson, blds, useRent, rentSource) {
       lots = rLots.length;
     } else {
       area = b.volume; price = b.price; lots = b.lots || 0;
+      pw = area - (b.volume_unpriced || 0);
     }
     if (cfg.groupBy) {
       // группировка по атрибуту здания (для деловых районов)
       const name = b[cfg.groupBy];
-      if (name) add(name, area, price, lots);
+      if (name) add(name, area, price, lots, pw);
     } else {
       // point-in-polygon по реальным полигонам
       if (!isFinite(b.lat) || !isFinite(b.lng)) continue;
+      // здание, которое отчёт NF GROUP не относит к формирующимся деловым районам
+      // (b.exclude_forming_biz), в статистике этого слоя не учитывается
+      if (layerKey === 'bizForming' && b.exclude_forming_biz) continue;
       for (const f of geojson.features) {
         if (pointInFeature(b.lng, b.lat, f)) {
-          add(f.properties[cfg.nameField], area, price, lots);
+          add(f.properties[cfg.nameField], area, price, lots, pw);
           break;
         }
       }
@@ -1422,7 +1429,7 @@ function computeStats(layerKey, geojson, blds, useRent, rentSource) {
   for (const [name, s] of Object.entries(result)) {
     if (s.count === 0) { out[name] = null; continue; }
     out[name] = {
-      wavg:   s.sumArea > 0    ? s.sumPriceArea / s.sumArea : null,
+      wavg:   s.sumAreaPriced > 0 ? s.sumPriceArea / s.sumAreaPriced : null,
       avg:    s.validCount > 0 ? s.sumPrice / s.validCount : null,
       volume: s.sumArea,
       count:  s.count,
@@ -1509,11 +1516,11 @@ function computeCoworkingStats(layerKey, geojson, cwList) {
 function computeDrawnSaleStats(blds, layers, useRent, rentSource) {
   if (!layers.length) return null;
   const rentLots = rentSource || rentLotsData;
-  const s = { sumPriceArea: 0, sumArea: 0, sumPrice: 0, count: 0, validCount: 0, lots: 0 };
+  const s = { sumPriceArea: 0, sumArea: 0, sumAreaPriced: 0, sumPrice: 0, count: 0, validCount: 0, lots: 0 };
   for (const b of blds) {
     if (!isFinite(b.lat) || !isFinite(b.lng)) continue;
     if (!layersContainPoint(layers, b.lat, b.lng)) continue;
-    let area, price, lots;
+    let area, price, lots, pw;
     if (useRent) {
       const rLots = rentLots[b.name] || rentLots[b.name_orig] || [];
       if (!rLots.length) continue;
@@ -1523,10 +1530,13 @@ function computeDrawnSaleStats(blds, layers, useRent, rentSource) {
       lots = rLots.length;
     } else {
       area = b.volume; price = b.price; lots = b.lots || 0;
+      pw = area - (b.volume_unpriced || 0);
     }
-    if (isFinite(area) && isFinite(price) && area > 0) {
-      s.sumPriceArea += price * area;
-      s.sumArea += area;
+    if (pw == null) pw = area;
+    if (isFinite(area) && area > 0) s.sumArea += area;
+    if (isFinite(area) && isFinite(price) && price > 0 && area > 0) {
+      s.sumPriceArea += price * pw;
+      s.sumAreaPriced += pw;
       s.sumPrice += price;
       s.validCount += 1;
     }
@@ -1535,7 +1545,7 @@ function computeDrawnSaleStats(blds, layers, useRent, rentSource) {
   }
   if (s.count === 0) return null;
   return {
-    wavg:   s.sumArea > 0    ? s.sumPriceArea / s.sumArea : null,
+    wavg:   s.sumAreaPriced > 0 ? s.sumPriceArea / s.sumAreaPriced : null,
     avg:    s.validCount > 0 ? s.sumPrice / s.validCount : null,
     volume: s.sumArea,
     count:  s.count,
@@ -2025,7 +2035,7 @@ function parseGeoJSON(text) {
 // в аренде — площадь в аренду и средневзв. ставка по лотам аренды.
 function getStatsPoints(buildings) {
   if (!rentMode) {
-    return buildings.map(b => ({ lat: b.lat, lng: b.lng, area: b.volume, price: b.price }));
+    return buildings.map(b => ({ lat: b.lat, lng: b.lng, area: b.volume, pw: b.volume - (b.volume_unpriced || 0), price: b.price }));
   }
   return buildings.map(b => {
     const lots = rentLotsData[b.name] || rentLotsData[b.name_orig] || [];
@@ -2051,10 +2061,14 @@ function updateGlobalStats(pts) {
     return;
   }
   document.getElementById('statCount').textContent = fmt(pts.length);
-  const valid = pts.filter(p => isFinite(p.area) && isFinite(p.price) && p.area > 0);
-  const totalArea = valid.reduce((s, p) => s + p.area, 0);
+  const withArea = pts.filter(p => isFinite(p.area) && p.area > 0);
+  const totalArea = withArea.reduce((s, p) => s + p.area, 0);
+  // цена — только по объектам с ценой > 0 (price:0 = «цена не указана»)
+  const valid = withArea.filter(p => isFinite(p.price) && p.price > 0);
+  const pw = p => (p.pw != null ? p.pw : p.area);
+  const pricedArea = valid.reduce((s, p) => s + pw(p), 0);
   const avgPrice = valid.length ? valid.reduce((s, p) => s + p.price, 0) / valid.length : NaN;
-  const wavgPrice = totalArea ? valid.reduce((s, p) => s + p.price * p.area, 0) / totalArea : NaN;
+  const wavgPrice = pricedArea ? valid.reduce((s, p) => s + p.price * pw(p), 0) / pricedArea : NaN;
   document.getElementById('statAvgPrice').textContent = isFinite(avgPrice) ? fmt(Math.round(avgPrice)) : '—';
   document.getElementById('statWAvgPrice').textContent = isFinite(wavgPrice) ? fmt(Math.round(wavgPrice)) : '—';
   document.getElementById('statVolume').textContent = totalArea ? fmt(Math.round(totalArea)) : '—';
@@ -4416,10 +4430,12 @@ document.getElementById('exportXlsx').addEventListener('click', async function()
   }
 
   // ── Продажа ──
-  const valid = inside.filter(b => isFinite(b.volume) && isFinite(b.price) && b.volume > 0);
-  const totalArea = valid.reduce((s,b) => s + b.volume, 0);
+  const valid = inside.filter(b => isFinite(b.volume) && isFinite(b.price) && b.price > 0 && b.volume > 0);   // price:0 = цена не указана
+  const pwB = b => b.volume - (b.volume_unpriced || 0);
+  const totalArea = inside.reduce((s,b) => s + (isFinite(b.volume) && b.volume > 0 ? b.volume : 0), 0);
+  const pricedAreaB = valid.reduce((s,b) => s + pwB(b), 0);
   const avg = valid.length ? valid.reduce((s,b) => s + b.price, 0) / valid.length : null;
-  const wavg = totalArea ? valid.reduce((s,b) => s + b.price * b.volume, 0) / totalArea : null;
+  const wavg = pricedAreaB ? valid.reduce((s,b) => s + b.price * pwB(b), 0) / pricedAreaB : null;
   const totalLots = inside.reduce((s,b) => s + ((lotsData[b.name]||lotsData[b.name_orig]||[]).length || b.lots || 0), 0);
 
   const summary = [

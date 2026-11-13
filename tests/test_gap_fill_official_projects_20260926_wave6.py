@@ -44,7 +44,7 @@ class OfficialProjectsGapFillWave6Tests(unittest.TestCase):
 
     def test_building_dates_are_synchronized(self):
         expected = {
-            "эйлер": ("proj-250", 2026, "202609"),
+            "эйлер": ("proj-250", 2026, None),  # 2026-10-01: плановый Q3 2026 без подтверждения РНВ -> commission_q=null
             "мфк крёкшино": ("proj-add-krekshino-20260917", 2026, None),
             "на берзарина": ("proj-57", 2024, None),
             "парк легенд класс в+": ("proj-103", 2024, None),
