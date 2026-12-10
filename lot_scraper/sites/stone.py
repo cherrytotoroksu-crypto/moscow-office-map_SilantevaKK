@@ -1,5 +1,6 @@
 """stone.ru: GET /api/lots (JSON, без куки). Один запрос на набор проектов, корпус выбирается по полю housing.
 status=1 в фильтре = свободно. Цена selling_price уже со скидкой застройщика; цена до скидки идёт в пометку."""
+import json
 import re
 
 from bs4 import BeautifulSoup
@@ -83,6 +84,21 @@ def _terrace_fields(lot):
     return {'terrace': 'да', 'terrace_evidence': evidence}
 
 
+def _finish_fields(lot, source):
+    """Use explicit finish text; retain STONE's ambiguous decoration bit for review."""
+    result = from_fields(lot, source)
+    evidence = {}
+    if lot.get('repair_type') not in (None, ''):
+        evidence['repair_type'] = lot['repair_type']
+    if lot.get('is_decoration') is not None:
+        evidence['is_decoration'] = lot['is_decoration']
+    if evidence:
+        result = result or {'finish': None}
+        result.update(finish_evidence=json.dumps(evidence, ensure_ascii=False, sort_keys=True),
+                      finish_source=source, finish_scope='lot')
+    return result
+
+
 def run(t):
     r = Result(t)
     try:
@@ -109,7 +125,7 @@ def run(t):
         if not x.get('show_price_flg', True):
             flags.append('сайт скрывает цену')
         r.add(lot_id=x.get('number'), lot_name=x.get('sub_type_name') or x.get('type_name'), area=num(x.get('area')),
-              **from_fields(x, t['url']),
+              **_finish_fields(x, t['url']),
               floor=num(x.get('floor')), status='В продаже', price_total=num(x.get('selling_price')),
               price_m2=num(x.get('selling_price_per_meter')), url=t['url'], flags='; '.join(flags) or None,
               **_terrace_fields(x))
