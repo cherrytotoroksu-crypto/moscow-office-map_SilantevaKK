@@ -2,6 +2,7 @@
 похожие на лоты (есть площадь и цена/этаж), и сопоставляет их поля со схемой core.FIELDS по названию и значениям.
 Ничего не знает о конкретном сайте: используется и офлайн (по снимкам recon), и онлайн (по ответам страницы в браузере)."""
 import re, json
+from core import terr
 
 AREA = re.compile(r'(^|_)(area|square|sq|sqm|plosh\w*|s_?total|total_?area|actual_?area|area_?total|areatotal|size)(_|$)', re.I)
 PRICE = re.compile(r'(price|cost|stoim\w*|summ?a?|total_?price|full_?price)', re.I)
@@ -191,34 +192,29 @@ def merge_floor_blocks(arr, sch):
     return out, notes
 
 
-TERR_KEY = re.compile(r'(terrac|terras|террас|summer_?premises)', re.I)
+TERR_KEY = re.compile(r'(terrac|terras|террас)', re.I)
 NAME_KEY = re.compile(r'(^|_)(name|title|lot_?name|flat_?name)($|_)', re.I)
+NON_PRIVATE = re.compile(r'общ\w*|обществен\w*|common|shared|без\s+террас|выход\s+на\s+стилобат', re.I)
+PRIVATE_LABEL = re.compile(r'с\s+(?:(?:приватной|собственной)\s+)?террасой|(?:приватная|собственная)\s+терраса', re.I)
 
 
 def terrace_of(f):
     """Терраса у лота по плоской строке: поле «terrace/with_terrace/…» (число -> площадь, True -> 'да'), список опций со словом
     «терраса», либо слово в названии лота (не в длинном описании — там маркетинг проекта)."""
+    labels = []
     for k, v in f.items():
-        if TERR_KEY.search(k) and not isinstance(v, (dict, list)):
-            t = _terr(v)
-            if t:
-                return t
-        if isinstance(v, list) and any(isinstance(i, str) and re.search('террас', i, re.I) for i in v):
-            return 'да'
-        if NAME_KEY.search(k) and isinstance(v, str) and len(v) < 120 and re.search('террас', v, re.I):
-            return 'да'
-    return None
-
-
-def _terr(v):
-    if v is None or v is False or v == '' or v == 0:
-        return None
-    if isinstance(v, bool):
-        return 'да'
-    n = _num(v)
-    if n is not None:
-        return n if n > 0 else None
-    return 'да' if str(v).strip().lower() not in ('нет', 'false', 'no', 'n', '0') else None
+        if TERR_KEY.search(k) and not NON_PRIVATE.search(k):
+            value = terr(v)
+            if isinstance(value, (int, float)):
+                return value
+            if value:
+                labels.append(value)
+        if NAME_KEY.search(k) and isinstance(v, str) and len(v) < 120:
+            labels.append(v)
+        if isinstance(v, list) and re.search(r'features|options|advantages', k, re.I):
+            labels.extend(i for i in v if isinstance(i, str))
+    return 'да' if any(not NON_PRIVATE.search(label) and (label == 'да' or PRIVATE_LABEL.search(label))
+                      for label in labels) else None
 
 
 def to_lots(arr, sch):

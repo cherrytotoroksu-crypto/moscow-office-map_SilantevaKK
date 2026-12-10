@@ -14,7 +14,7 @@ HISTORY = HERE / 'history'      # последний удачный резуль
 sys.path.insert(0, str(HERE))
 sys.path.insert(0, str(HERE / 'sites'))
 
-from core import FIELDS, Result          # noqa: E402
+from core import FIELDS, Result, normalize_sub_id          # noqa: E402
 from targets import T                     # noqa: E402
 
 WORKERS = 6
@@ -26,7 +26,7 @@ DEV_ALIAS = {'A101': 'А101', 'AFI Девелопмент': 'AFI Development', '
 
 
 def key_of(pid, sub):
-    return f'{int(pid)}|{sub}'
+    return f'{int(pid)}|{normalize_sub_id(sub)}'
 
 
 def ensure_registry():
@@ -50,10 +50,37 @@ def catalog():
                 note = 'парсера пока нет (сайт ' + r['domain'] + ')'
             else:
                 note = 'нет сайта застройщика: данные из прайса / по запросу'
-            rows.append({'key': k, 'project_id': int(r['project_id']), 'sub_id': r['sub_id'],
-                         'developer': DEV_ALIAS.get(r['developer'], r['developer']), 'project': r['project'], 'corpus': r['corpus'],
+            rows.append({'key': k, 'project_id': int(r['project_id']), 'sub_id': normalize_sub_id(r['sub_id']),
+                         'developer': t.get('developer', DEV_ALIAS.get(r['developer'], r['developer'])) if t else DEV_ALIAS.get(r['developer'], r['developer']), 'project': r['project'], 'corpus': r['corpus'],
                          'q3_lots': int(r['q3_lots']), 'q3_area': float(r['q3_area']), 'domain': r['domain'],
-                         'url': r['url'], 'has_parser': bool(t), 'site': t['site'] if t else None, 'note': note})
+                         'url': t.get('page', t['url']) if t else r['url'], 'has_parser': bool(t), 'site': t['site'] if t else None, 'note': note})
+    # Каталог Q3 — база сравнения, а не ограничение списка новых продаж.
+    have = {row['key'] for row in rows}
+    developers = {int(row['project_id']): row['developer'] for row in rows}
+    for target in T:
+        key = key_of(target['project_id'], target['sub_id'])
+        if key in have:
+            continue
+        rows.append({'key': key, 'project_id': int(target['project_id']), 'sub_id': target['sub_id'],
+                     'developer': target.get('developer') or developers.get(int(target['project_id'])) or 'Уточняется',
+                     'project': target['project'], 'corpus': target['corpus'], 'q3_lots': 0, 'q3_area': 0,
+                     'domain': urlparse(target['url']).netloc, 'url': target.get('page', target['url']),
+                     'has_parser': True, 'site': target['site'], 'note': 'Корпус вне базы сравнения Q3'})
+        have.add(key)
+    from launches import load_launches
+    for launch in load_launches():
+        key = key_of(launch['project_id'], launch['sub_id'])
+        if key in have:
+            row = next(row for row in rows if row['key'] == key)
+            row['note'] = '; '.join(filter(None, (row['note'], launch['status'], launch['note'])))
+            continue
+        rows.append({'key': key, 'project_id': launch['project_id'], 'sub_id': launch['sub_id'],
+                     'developer': launch['developer'], 'project': launch['project'], 'corpus': launch['corpus'],
+                     'q3_lots': 0, 'q3_area': 0, 'domain': urlparse(launch['url']).netloc, 'url': launch['url'],
+                     'has_parser': False, 'site': None, 'note': launch['status'] + '; ' + launch['note']})
+        have.add(key)
+    for row in rows:
+        row['shared_section'] = bool(parsers.get(row['key'], {}).get('shared_section'))
     return rows
 
 
@@ -102,6 +129,7 @@ def stale_fallback(r):
         return r
     r.lots = [{**{f: None for f in FIELDS}, **lot} for lot in last['lots']]     # старые выгрузки без новых колонок (terrace)
     for lot in r.lots:
+        lot['collected'] = lot.get('collected') or last['date']
         lot['flags'] = ((lot.get('flags') or '') + '; ' if lot.get('flags') else '') + f'УСТАРЕВШИЕ ДАННЫЕ от {_fmt_date(last["date"])}'
     r.notes.append(f'УСТАРЕЛО: сайт не ответил ({r.error}); показаны данные последней удачной выгрузки от {_fmt_date(last["date"])}')
     r.stale = last['date']
@@ -141,18 +169,23 @@ def check_anomalies(r, prev=None):
 
 
 def _run_one(t, dead=False):
+    # Do not call a parser when its host failed the TCP preflight. Several adapters
+    # retry internally with long timeouts, so the former "one attempt" still took
+    # minutes before the engine could fall back to the last snapshot.
+    if dead:
+        r = Result(t)
+        r.error = 'домен не отвечает (проверка связи)'
+        return r
     # сети нестабильны: при ошибке повторяем парсер до 3 раз
-    for attempt in range(1 if dead else 3):
+    for attempt in range(3):
         try:
             r = importlib.import_module(t['site']).run(t)
         except Exception as e:                      # noqa: BLE001 - парсер не должен ронять весь запуск
             r = Result(t)
             r.error = f'сбой парсера: {e}'
-        if not r.error:
+        if not r.error or getattr(r, 'no_retry', False):
             break
         time.sleep(4 * (attempt + 1))
-    if r.error and dead:
-        r.error = 'домен не отвечает (проверка связи)'
     return r
 
 
@@ -258,7 +291,7 @@ def write_raw(results, path):
     q3 = {}
     with open(HERE / 'registry_q3.csv', encoding='utf-8-sig') as f:
         for r in csv.DictReader(f, delimiter=';'):
-            q3[(int(r['project_id']), r['sub_id'])] = (int(r['q3_lots']), float(r['q3_area']))
+            q3[(int(r['project_id']), normalize_sub_id(r['sub_id']))] = (int(r['q3_lots']), float(r['q3_area']))
     wb = openpyxl.Workbook()
     ws = wb.active
     ws.title = 'Лоты (сырые)'
@@ -271,7 +304,10 @@ def write_raw(results, path):
             c.font = Font(bold=True)
     for r in results:
         for lot in r.lots:
-            ws.append([lot[f] for f in FIELDS])
+            metadata = lot.get('object_metadata')
+            if isinstance(metadata, dict):
+                lot = {**lot, 'object_metadata': json.dumps(metadata, ensure_ascii=False)}
+            ws.append([lot.get(f) for f in FIELDS])
         n = len(r.lots)
         area = sum(lot['area'] or 0 for lot in r.lots)
         q = q3.get((int(r.t['project_id']), r.t['sub_id']), (None, None))
@@ -313,49 +349,103 @@ def summary(results):
             'no_area': sum(1 for r in results for lot in r.lots if not lot['area'])}
 
 
-# Источники, где сайт отдаёт признак террасы (поле или название лота); для остальных террасу из данных сайта не определить
-TERRACE_SOURCE = {'stone': 'поле terrace + площадь летних помещений', 'level': 'поле terrace', 'chalet': 'описание лота (площадь террасы)',
-                  'auto': 'автопоиск поля terrace / опций / названия лота'}
+TERRACE_SOURCE = {'stone': 'Поле terrace в карточке STONE', 'level': 'Поле terrace в каталоге Level',
+                  'chalet': 'Параметры и описание конкретного офиса', 'forma': 'Поле terrasaForma в карточке',
+                  'euler': 'Инфографика конкретного офиса «Эйлера»',
+                  'upside_business': 'Поле TERRACE_SIZE', 'sminex_manual': 'Сохранённый фильтр Sminex',
+                  'auto': 'Поля и преимущества лота, извлечённые автоматически'}
+TERRACE_REVIEW_SITES = {'sminex_manual', 'mr_api', 'mr_price_pdf', 'manual_csv', 'manual_lots', 'auto', 'roomfi'}
+
+
+def terrace_review_reason(result, lot, today):
+    if not lot.get('terrace'):
+        return 'Терраса не подтверждена источником'
+    if result.error or result.stale or lot.get('collected') != today:
+        return 'Требуется повторная проверка наличия'
+    if result.t['site'] in TERRACE_REVIEW_SITES:
+        return 'Требуется проверка карточки по исходному источнику'
+    if lot.get('status') != 'В продаже':
+        return lot.get('status') or 'Статус продажи не подтверждён'
+    if 'забронирован' in (lot.get('flags') or '').casefold():
+        return 'Забронирован'
+    return None
 
 
 def export_terraces(results):
     """Только лоты с террасой -> out/Террасы_<дата>.xlsx: лист лотов, сводка по корпусам и покрытие источников."""
     import openpyxl
     from openpyxl.styles import Font, PatternFill
+    from build_39 import collected_date
     OUT.mkdir(exist_ok=True)
     stamp = datetime.datetime.now().strftime('%d.%m.%Y_%H%M')
     path = OUT / f'Террасы_{stamp}.xlsx'
     wb = openpyxl.Workbook()
     ws = wb.active
     ws.title = 'Лоты с террасами'
-    head = ['Проект', 'Корпус', 'Лот', 'Площадь, м²', 'Есть терраса', 'Площадь террасы, м²', 'Этаж', 'Отделка', 'Цена, ₽', 'Цена, ₽/м²', 'Ссылка', 'Дата выгрузки', 'Пометки']
+    head = ['Проект', 'Корпус', 'Лот', 'Площадь, м²', 'Есть терраса', 'Площадь террасы, м²', 'Этаж', 'Отделка',
+            'Цена, ₽', 'Цена, ₽/м²', 'Ссылка', 'Дата выгрузки', 'Пометки', 'Основание', 'Статус проверки',
+            'Ссылка на подтверждение']
     ws.append(head)
-    rows = []
+    review = wb.create_sheet('Требуют проверки')
+    review.append(head)
+    rows, review_rows = [], []
+    today = datetime.date.today().isoformat()
+    counts = collections.defaultdict(list)
     for r in results:
         for lot in r.lots:
-            if lot.get('terrace'):
-                rows.append([lot['project'], lot['corpus'], lot['lot_id'], lot['area'], 'да',
-                             lot['terrace'] if isinstance(lot['terrace'], (int, float)) else None, lot['floor'], lot['finish'],
-                             lot['price_total'], lot['price_m2'], lot['url'], lot['collected'], lot['flags']])
+            terrace = lot.get('terrace')
+            evidence = lot.get('terrace_evidence')
+            if not terrace and not evidence:
+                continue
+            reason = terrace_review_reason(r, lot, today)
+            row = [lot['project'], lot['corpus'], lot['lot_id'], lot['area'], 'да' if terrace else None,
+                   terrace if isinstance(terrace, (int, float)) else None, lot['floor'], lot['finish'],
+                   lot['price_total'], lot['price_m2'], lot['url'], collected_date(lot['collected']), lot['flags'],
+                   evidence or TERRACE_SOURCE.get(r.t['site']), reason or 'В продаже',
+                   lot.get('terrace_source') or lot['url']]
+            if reason:
+                review_rows.append(row)
+            else:
+                rows.append(row)
+            counts[key_of(r.t['project_id'], r.t['sub_id'])].append((lot, reason))
     rows.sort(key=lambda x: (str(x[0]), str(x[1]), -(x[3] or 0)))
     for x in rows:
         ws.append(x)
+    for x in review_rows:
+        review.append(x)
     ws2 = wb.create_sheet('Сводка по корпусам')
-    ws2.append(['Проект', 'Корпус', 'Лотов в выгрузке', 'С террасой', 'Площадь лотов с террасой, м²', 'Площадь террас, м²', 'Источник признака террасы', 'Замечание'])
+    ws2.append(['Проект', 'Корпус', 'Лотов в выгрузке', 'С террасой', 'Площадь лотов с террасой, м²',
+                'Площадь террас, м²', 'Источник признака террасы', 'Замечание', 'Требуют проверки'])
     for r in results:
-        n = [lot for lot in r.lots if lot.get('terrace')]
-        src = TERRACE_SOURCE.get(r.t['site'], 'нет данных на сайте / не разобрано')
+        relevant = counts[key_of(r.t['project_id'], r.t['sub_id'])]
+        n = [lot for lot, reason in relevant if not reason]
+        src = TERRACE_SOURCE.get(r.t['site'], 'Признак террасы не проверен')
+        if r.t.get('terrace_plans'):
+            src = 'Сверка с официальным планом конкретного офиса'
         ws2.append([r.t['project'], r.t['corpus'], len(r.lots), len(n), round(sum(x['area'] or 0 for x in n), 1) or None,
                     round(sum(x['terrace'] for x in n if isinstance(x['terrace'], (int, float))), 1) or None, src,
-                    ('ОШИБКА: ' + r.error) if r.error else ('; '.join(r.notes)[:200] or None)])
-    for w in (ws, ws2):
+                    ('ОШИБКА: ' + r.error) if r.error else ('; '.join(r.notes)[:200] or None),
+                    sum(bool(reason) for _, reason in relevant)])
+    for w in (ws, review, ws2):
         for c in w[1]:
             c.font = Font(bold=True)
             c.fill = PatternFill('solid', fgColor='DDEBF7')
         w.freeze_panes = 'A2'
+        w.auto_filter.ref = w.dimensions
         for col in 'ABCDEFGHIJKLM':
             w.column_dimensions[col].width = 18
-    ws.column_dimensions['K'].width = 45
+    for w in (ws, review):
+        w.column_dimensions['K'].width = 45
+        w.column_dimensions['N'].width = 56
+        w.column_dimensions['O'].width = 38
+        w.column_dimensions['P'].width = 52
+        for cell in w['L'][1:]:
+            cell.number_format = 'dd.mm.yyyy'
+        for column in ('K', 'P'):
+            for cell in w[column][1:]:
+                if isinstance(cell.value, str) and cell.value.startswith(('https://', 'http://')):
+                    cell.hyperlink = cell.value
+                    cell.style = 'Hyperlink'
     wb.save(path)
     return path.name, len(rows)
 
@@ -373,7 +463,7 @@ def add_auto_targets():
             m = re.match(r'https?://\S+', (r['url'] or '').strip())
             if not m or not r['domain'] or any(d in r['domain'] for d in AUTO_SKIP) or key_of(r['project_id'], r['sub_id']) in have:
                 continue
-            T.append(dict(site='auto', auto=True, project_id=int(r['project_id']), sub_id=r['sub_id'], project=r['project'],
+            T.append(dict(site='auto', auto=True, project_id=int(r['project_id']), sub_id=normalize_sub_id(r['sub_id']), project=r['project'],
                           corpus=r['corpus'], url=m.group(0)))
 
 

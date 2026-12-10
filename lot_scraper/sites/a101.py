@@ -1,5 +1,6 @@
 """a101.ru: GET /api/commercial/ (JSON, без куки). status 1 = свободно, 4/5 = бронь, 2/3 = продано."""
 from core import get, num, Result
+from finishes import from_fields
 
 _cache = {}
 
@@ -31,6 +32,7 @@ def run(t):
             skipped[f"статус {x.get('status')}"] = skipped.get(f"статус {x.get('status')}", 0) + 1
             continue
         r.add(lot_id=x.get('article'), lot_name=typ, area=num(x.get('area')), floor=num(x.get('floor')),
+              **from_fields(x, t['url']),
               status='В продаже', price_total=num(x.get('actual_price')), price_m2=num(x.get('actual_ppm')),
               url=t['url'], flags=None if x.get('actual_price') else 'цена не опубликована')
     if skipped:

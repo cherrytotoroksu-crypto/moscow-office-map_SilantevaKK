@@ -11,11 +11,11 @@ def run(t):
     r = Result(t)
     base = f"{BASE}{t['ay_complex']}/buildings/{t['ay_building']}"
     try:
-        b = get(base + Q, timeout=40, headers=HDR).json()
+        b = get(base + Q, timeout=15, retries=1, headers=HDR).json()
         floors = [f['floor_number'] for f in b.get('floors', []) if f.get('total_count')]
         items = []
         for n in floors:
-            items += get(f'{base}/floors/{n}{Q}', timeout=40, headers=HDR).json().get('real_estates', [])
+            items += get(f'{base}/floors/{n}{Q}', timeout=15, retries=1, headers=HDR).json().get('real_estates', [])
     except Exception as e:                           # noqa: BLE001
         r.error = str(e)
         return r

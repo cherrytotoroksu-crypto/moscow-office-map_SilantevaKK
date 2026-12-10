@@ -4,6 +4,7 @@ import csv, collections, urllib.parse
 from pathlib import Path
 import openpyxl
 import build_39
+from core import normalize_sub_id
 
 HERE = Path(__file__).resolve().parent
 
@@ -17,7 +18,8 @@ def build():
     for r in rows[1:]:
         if r[0] is None:
             continue
-        d = g.setdefault((r[0], r[1]), dict(dev=r[3], proj=r[4], corp=r[5], n=0, area=0, links=collections.Counter()))
+        d = g.setdefault((r[0], normalize_sub_id(r[1])),
+                         dict(dev=r[3], proj=r[4], corp=r[5], n=0, area=0, links=collections.Counter()))
         d['n'] += 1
         d['area'] += r[18] or 0
         d['links'][r[L]] += 1

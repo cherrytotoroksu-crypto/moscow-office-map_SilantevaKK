@@ -1122,10 +1122,11 @@ function getFilteredBuildings() {
 }
 
 function updateFilterStats() {
-  const n = getFilteredBuildings().length;
-  const total = buildingsData.length;
+  const projectKey = b => String(b.canonical_project_id ?? b.project_id ?? b.id ?? b.name_orig ?? b.name ?? '');
+  const n = new Set(getFilteredBuildings().map(projectKey)).size;
+  const total = new Set(buildingsData.map(projectKey)).size;
   document.getElementById('filterStats').textContent =
-    n === total ? '' : `Показано: ${n} из ${total}`;
+    n === total ? `Проектов: ${n}` : `Показано проектов: ${n} из ${total}`;
 }
 
 async function applyFilters() {
@@ -1141,6 +1142,7 @@ async function applyFilters() {
 // Слои Leaflet
 let choroplethLayer = null;
 let buildingsLayer = null;
+let buildingGroups = {};    // gid -> {marker, list} — проекты из нескольких корпусов в одной точке
 let buildingMarkers = {};   // idx -> circleMarker (для поиска/перелёта)
 const overlayLayers = {};   // key -> L.geoJSON
 
@@ -2191,6 +2193,37 @@ function buildingCardRows(b) {
   ];
 }
 
+// Карточка проекта из нескольких корпусов в одной точке + переход к карточке корпуса.
+function groupSummaryHtml(gid, title) {
+  const g = buildingGroups[gid]; if (!g) return '';
+  const list = g.list, e = escapeHtml;
+  const vol = list.reduce((s, x) => s + (x.b.volume || 0), 0);
+  let pa = 0, pv = 0;
+  list.forEach(x => { const pr = x.b.price > 0 ? x.b.price : 0; if (!pr) return;
+    const w = Math.max(0, (x.b.volume || 0) - (x.b.volume_unpriced || 0)) || (x.b.volume || 0); pa += w; pv += pr * w; });
+  const lots = list.reduce((s, x) => s + (x.nLots || 0), 0);
+  const b0 = list[0].b;
+  const rows = [
+    ['Адрес', e(b0.address) || '—'], ['Девелопер', e(b0.developer) || '—'],
+    ['Корпусов', fmt(list.length)],
+    ['Объём на продажу, кв.м', fmt(Math.round(vol))],
+    ['Ср. взв. цена, руб/кв.м', pa > 0 ? fmt(Math.round(pv / pa)) : '—'],
+    ['Лотов, шт.', fmt(lots)],
+  ];
+  const btns = list.map((x, i) => `<button class="popup-lots-btn" style="display:block;width:100%;margin-top:4px;text-align:left;" onclick="groupShowCorpus('${gid}',${i},this)">${e(x.b.name || 'Корпус')} — ${fmt(Math.round(x.b.volume || 0))} кв.м${x.b.price > 0 ? ', ' + fmt(Math.round(x.b.price)) + ' ₽' : ''}</button>`).join('');
+  const back = `<button class="popup-lots-btn" style="background:#6b7280;margin-bottom:6px;" onclick="groupShowCorpus('${gid}',-1,this)">← К проекту</button><br>`;
+  const cards = list.map((x, i) => `<div class="grp-card" data-i="${i}" style="display:none">${back}${x.html}</div>`).join('');
+  return `<div class="grp-wrap"><div class="grp-sum"><b>${e(title)}</b>` +
+    rows.map(([l, v]) => `<div class="prow"><span class="plabel">${l}</span><span class="pval">${v}</span></div>`).join('') +
+    `<div style="margin-top:8px;font-size:12px;color:#666;">Карточки корпусов:</div>${btns}</div>${cards}</div>`;
+}
+function groupShowCorpus(gid, i, el) {
+  const g = buildingGroups[gid]; const wrap = el && el.closest('.grp-wrap'); if (!g || !wrap) return;
+  wrap.querySelector('.grp-sum').style.display = i < 0 ? '' : 'none';
+  wrap.querySelectorAll('.grp-card').forEach(c => { c.style.display = (+c.dataset.i === i) ? '' : 'none'; });
+  const pop = g.marker.getPopup(); if (pop && pop._container) { pop._updateLayout(); pop._updatePosition(); }  // update() пересобрал бы функцию-контент
+}
+
 function renderBuildings() {
   if (buildingsLayer) map.removeLayer(buildingsLayer);
   const clustered = document.getElementById('ovCluster').checked;
@@ -2204,6 +2237,7 @@ function renderBuildings() {
       })
     : L.layerGroup();
   buildingMarkers = {};
+  const items = [];
   const filteredSet = new Set(getFilteredBuildings());
   buildingsData.forEach((b, idx) => {
     const bCoworkings = coworkingsInBuilding(b);
@@ -2232,11 +2266,11 @@ function renderBuildings() {
         }
       }
     }
-    const marker = L.circleMarker([b.lat, b.lng], {
-      radius: rentMode ? (hasRent ? buildingRadius(rentLots.reduce((s,l)=>s+l.area,0)) : 5) : buildingRadius(b.volume),
-      fillColor, color: strokeColor, weight: strokeWeight, opacity: 1, fillOpacity
-    });
-    buildingMarkers[idx] = marker;
+    const rentArea = rentLots.reduce((s,l)=>s+l.area,0);
+    const item = { b, idx, rentArea: rentMode && hasRent ? rentArea : 0,
+      radius: rentMode ? (hasRent ? buildingRadius(rentArea) : 5) : buildingRadius(b.volume),
+      fillColor, strokeColor, strokeWeight, fillOpacity, html: '', nLots: 0 };
+    items.push(item);
     const nLots = (lotsData[b.name] || lotsData[b.name_orig] || []).length || (b.lots ?? 0);
     const nRentLots = rentLots.length;
 
@@ -2305,8 +2339,43 @@ function renderBuildings() {
     const html = `<b>${b.name || 'Без названия'}</b>` +
       rows.map(([l,v]) => `<div class="prow"><span class="plabel">${l}</span><span class="pval">${v}</span></div>`).join('') +
       `<div style="margin-top:8px;">${btns}</div>`;
-    marker.bindPopup(html, { maxHeight: 340, maxWidth: 320, minWidth: 280 });
-    marker.bindTooltip(b.name || '', { direction: 'top' });
+    item.html = html; item.nLots = nLots;
+  });
+  // Один маркер на проект, даже если его корпуса стоят в разных точках.
+  // Корпуса и их лоты остаются отдельными карточками внутри карточки проекта.
+  const groups = new Map();
+  items.forEach(it => {
+    const pid = it.b.canonical_project_id ?? it.b.project_id ?? it.b.id;
+    const key = pid != null && pid !== '' ? `p|${pid}` : `solo|${it.idx}`;
+    if (!groups.has(key)) groups.set(key, []);
+    groups.get(key).push(it);
+  });
+  buildingGroups = {};
+  let gSeq = 0;
+  groups.forEach(list => {
+    const first = list[0];
+    const located = list.filter(x => x.b.lat != null && x.b.lng != null && Number.isFinite(+x.b.lat) && Number.isFinite(+x.b.lng));
+    const markerLat = located.length ? located.reduce((sum, x) => sum + +x.b.lat, 0) / located.length : +first.b.lat;
+    const markerLng = located.length ? located.reduce((sum, x) => sum + +x.b.lng, 0) / located.length : +first.b.lng;
+    const marker = L.circleMarker([markerLat, markerLng], {
+      radius: list.length === 1 ? first.radius
+        : (rentMode ? buildingRadius(list.reduce((s, x) => s + x.rentArea, 0) || 0) : buildingRadius(list.reduce((s, x) => s + (x.b.volume || 0), 0))),
+      fillColor: first.fillColor, color: list.find(x => x.strokeWeight > 1)?.strokeColor || first.strokeColor,
+      weight: Math.max(...list.map(x => x.strokeWeight)), opacity: 1, fillOpacity: first.fillOpacity
+    });
+    list.forEach(x => { buildingMarkers[x.idx] = marker; });
+    if (list.length === 1) {
+      marker.bindPopup(first.html, { maxHeight: 340, maxWidth: 320, minWidth: 280 });
+      marker.bindTooltip(first.b.name || '', { direction: 'top' });
+    } else {
+      const gid = 'g' + (gSeq++);
+      buildingGroups[gid] = { marker, list };
+      const names = list.map(x => x.b.name || '');
+      const base = (names[0].split(' (')[0] || names[0]).trim();
+      const title = names.every(n => n.startsWith(base)) ? base : names[0];
+      marker.bindPopup(() => groupSummaryHtml(gid, title), { maxHeight: 340, maxWidth: 320, minWidth: 280 });
+      marker.bindTooltip(`${title} · ${list.length} корп.`, { direction: 'top' });
+    }
     buildingsLayer.addLayer(marker);
   });
   if (document.getElementById('ovBuildings').checked) buildingsLayer.addTo(map);
@@ -3189,6 +3258,7 @@ const MARKET_CHANNEL_LABEL = { sale: 'Продажа', rent: 'Аренда', cow
 function mapAllProjectsLayerRecord(r) {
   return {
     id: r.canonical_project_id,
+    canonical_building_id: r.canonical_building_id,
     project_no: r.project_no,
     project_name: r.project_name,
     subid: r.subid,
@@ -3199,6 +3269,7 @@ function mapAllProjectsLayerRecord(r) {
     developer: r.developer,
     gba: r.gba,
     gla: r.gla != null ? r.gla : r.office_area,
+    area_scope: r.area_scope,
     cls: r.cls,
     commission_quarter: r.input_quarter,
     commission_year: r.input_year,
@@ -3218,6 +3289,38 @@ function mapAllProjectsLayerRecord(r) {
     offer_status: r.offer_status,
     entity_grain: r.entity_grain,
   };
+}
+
+function groupClassifierProjects(rows) {
+  const groups = new Map();
+  rows.forEach((p, index) => {
+    const key = p.id != null && p.id !== '' ? `project|${p.id}` : `row|${index}`;
+    if (!groups.has(key)) groups.set(key, []);
+    groups.get(key).push(p);
+  });
+  return [...groups.values()].map(members => {
+    if (members.length === 1) return { ...members[0], corpora: members };
+    const first = members[0];
+    const uniqueValues = field => [...new Set(members.map(p => p[field]).filter(v => v != null && v !== ''))];
+    const coords = members.filter(p => p.lat != null && p.lng != null && Number.isFinite(+p.lat) && Number.isFinite(+p.lng));
+    const projectAreas = field => {
+      const values = members.map(p => p[field] == null || p[field] === '' ? NaN : Number(p[field])).filter(Number.isFinite);
+      if (!values.length) return null;
+      return members.every(p => p.area_scope === 'building') ? values.reduce((a, b) => a + b, 0) : Math.max(...values);
+    };
+    return {
+      ...first,
+      name: first.project_name || first.name || first.canonical_name,
+      address: uniqueValues('address').length > 1 ? 'Адреса указаны по корпусам' : first.address,
+      lat: coords.length ? coords.reduce((s, p) => s + +p.lat, 0) / coords.length : null,
+      lng: coords.length ? coords.reduce((s, p) => s + +p.lng, 0) / coords.length : null,
+      gba: projectAreas('gba'),
+      gla: projectAreas('gla'),
+      market_channel: [...new Set(members.flatMap(p => p.market_channel || []))],
+      needs_review: members.some(p => p.needs_review),
+      corpora: members,
+    };
+  });
 }
 
 // Сопоставление кандидата из устаревшего свода с реестром — по нормализованному
@@ -3245,10 +3348,9 @@ async function loadFutureProjects() {
     // duplicate_of отмечает записи, уже представленные другой канонической
     // строкой того же проекта — на карте не дублируем.
     const live = layer.filter(r => !r.duplicate_of);
-    const withCoordsRaw = live.filter(r => r.latitude != null && r.longitude != null);
-    const noCoordsRaw = live.filter(r => r.latitude == null || r.longitude == null);
-    const registryProjects = withCoordsRaw.map(mapAllProjectsLayerRecord);
-    const registryNoCoords = noCoordsRaw.map(mapAllProjectsLayerRecord);
+    const registryRows = groupClassifierProjects(live.map(mapAllProjectsLayerRecord));
+    const registryProjects = registryRows.filter(r => r.lat != null && r.lng != null);
+    const registryNoCoords = registryRows.filter(r => r.lat == null || r.lng == null);
 
     // Устаревший свод (705 записей) шире реестра по охвату — многие проекты
     // (особенно старые «сданные» без канала продажи/аренды) в реестр не
@@ -3662,8 +3764,7 @@ function fpPopupHtml(p) {
   const rows = [
     ['ID проекта', p.project_no],
     ['Название проекта', p.project_name],
-    ['SubID корпуса', p.subid],
-    ['Название корпуса', p.tower_label],
+    ['Корпусов в проекте', p.corpora?.length || 1],
     ['ID записи реестра', p.id],
     ['Каноническое название', p.canonical_name],
     ['Адрес', p.address],
@@ -3689,7 +3790,14 @@ function fpPopupHtml(p) {
     ['Примечание проверки', p.review_notes],
     ['Конфликты', p.conflicts],
   ];
-  return `<b>${escapeHtml(p.name || 'Проект')}</b>` + legacyBadge + enrichedBadge + warningBadge +
+  const corpusDetails = (p.corpora || []).map(c => {
+    const label = [c.subid, c.tower_label || c.canonical_name || c.name].filter(Boolean).join(' — ');
+    return `<tr><td style="padding:3px 6px;border-bottom:1px solid #eee;">${escapeHtml(label || 'Корпус')}</td><td style="padding:3px 6px;border-bottom:1px solid #eee;">${escapeHtml(c.address || '—')}</td><td style="padding:3px 6px;border-bottom:1px solid #eee;">${coordsCell(c)}</td></tr>`;
+  }).join('');
+  const corpusTable = (p.corpora || []).length > 1
+    ? `<details style="margin:7px 0"><summary style="cursor:pointer">Корпуса проекта (${p.corpora.length})</summary><table style="width:100%;font-size:10px;margin-top:4px"><thead><tr><th>Корпус</th><th>Адрес</th><th>Координаты</th></tr></thead><tbody>${corpusDetails}</tbody></table></details>`
+    : '';
+  return `<b>${escapeHtml(p.name || 'Проект')}</b>` + legacyBadge + enrichedBadge + warningBadge + corpusTable +
     rows.map(([l, v]) =>
       `<div class="prow"><span class="plabel">${l}</span><span class="pval">${l === 'Координаты' ? v : (v == null || v === '' ? '—' : escapeHtml(String(v)))}</span></div>`
     ).join('') +
@@ -4327,8 +4435,9 @@ document.getElementById('exportXlsx').addEventListener('click', async function()
     ];
     // паспорт объекта — те же поля, что в карточке на карте (fpPopupHtml), плюс координаты
     const rows = inside.map(p => ({
-      'ID проекта': p.project_no, 'SubID корпуса': p.subid, 'Название проекта': p.project_name,
-      'Название корпуса': p.tower_label, 'Здание': p.name, 'Каноническое название': p.canonical_name,
+      'ID проекта': p.project_no, 'Название проекта': p.project_name || p.name,
+      'Корпуса': (p.corpora || []).map(c => [c.subid, c.tower_label || c.canonical_name || c.name].filter(Boolean).join(' — ')).join('; '),
+      'Здание': p.name, 'Каноническое название': p.canonical_name,
       'Адрес': p.address, 'Девелопер': p.developer,
       'GBA, кв.м': p.gba, 'GLA, кв.м': p.gla, 'Класс': p.cls,
       'Квартал ввода': p.commission_quarter, 'Год ввода': p.commission_year, 'Статус': p.status,
@@ -4341,10 +4450,17 @@ document.getElementById('exportXlsx').addEventListener('click', async function()
       'Примечание проверки': p.review_notes, 'Конфликты': p.conflicts,
       'Широта': p.lat, 'Долгота': p.lng,
     }));
+    const corpusRows = inside.flatMap(p => (p.corpora || [p]).map(c => ({
+      'ID проекта': p.project_no || p.id, 'Проект': p.project_name || p.name,
+      'SubID корпуса': c.subid, 'Название корпуса': c.tower_label || c.canonical_name || c.name,
+      'Адрес': c.address, 'Широта': c.lat, 'Долгота': c.lng,
+      'GBA, кв.м': c.gba, 'GLA, кв.м': c.gla,
+    })));
 
     const wb = XLSX.utils.book_new();
     XLSX.utils.book_append_sheet(wb, XLSX.utils.aoa_to_sheet(summary), 'Показатели');
     XLSX.utils.book_append_sheet(wb, XLSX.utils.json_to_sheet(rows), 'Проекты');
+    XLSX.utils.book_append_sheet(wb, XLSX.utils.json_to_sheet(corpusRows), 'Корпуса');
     XLSX.writeFile(wb, `${drawnFileBase()}_projects.xlsx`);
     return;
   }

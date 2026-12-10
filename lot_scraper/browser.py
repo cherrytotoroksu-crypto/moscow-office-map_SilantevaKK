@@ -15,11 +15,12 @@ def render(url, selector, scroll=True, timeout=45000, wait_ms=2500, click=None):
             return _cache[key]
         with sync_playwright() as p:
             proxy = os.environ.get('HTTPS_PROXY') or os.environ.get('https_proxy')
-            b = p.chromium.launch(proxy={'server': proxy} if proxy else None)
+            b = p.chromium.launch(proxy={'server': proxy} if proxy else None,
+                                  timeout=min(timeout, 15000))
             pg = b.new_page()
             try:
                 pg.goto(url, wait_until='domcontentloaded', timeout=timeout)
-                pg.wait_for_selector(selector, timeout=30000)
+                pg.wait_for_selector(selector, timeout=min(timeout, 15000))
                 if click:
                     for _ in range(60):
                         btn = pg.query_selector(click)

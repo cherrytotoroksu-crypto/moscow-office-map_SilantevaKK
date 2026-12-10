@@ -3,6 +3,7 @@
 import re
 from bs4 import BeautifulSoup
 from core import num, Result
+from finishes import finish_fields, normalize_finish
 from browser import render
 
 
@@ -29,7 +30,7 @@ def run(t):
         m_n = re.search(r'из\s*\d+\s*\|\s*([\d.]+)', txt)
         prices = [num(x) for x in re.findall(r'[\d ]{6,}\s*₽(?!\s*/)', txt.replace('\xa0', ' '))]
         ppm = re.search(r'([\d ]+)\s*₽\s*/\s*м²', txt.replace('\xa0', ' '))
-        fin = 'Готовая отделка' if 'отделк' in txt.lower() else None
+        fin = next((part.strip() for part in txt.split('|') if normalize_finish(part)), None)
         flags = None
         disc = re.search(r'-\d+(?:\.\d+)?%', txt)
         if len(prices) >= 2:
@@ -39,7 +40,8 @@ def run(t):
             total = prices[0] if prices else None
         a = c.find('a', href=True)
         r.add(lot_id=m_n.group(1) if m_n else ('этаж ' + m_f.group(1) if m_f else None), lot_name=re.search(r'(?:Офис|Этаж),[^|]*', txt).group(0) if m_a else None,
-              area=num(m_a.group(1)) if m_a else None, floor=(int(m_f.group(1)) if m_f.group(1).isdigit() else m_f.group(1)) if m_f else None, finish=fin,
+              area=num(m_a.group(1)) if m_a else None, floor=(int(m_f.group(1)) if m_f.group(1).isdigit() else m_f.group(1)) if m_f else None,
+              **finish_fields(fin, t['url']),
               status='В продаже', price_total=total, price_m2=num(ppm.group(1)) if ppm else None,
               url=('https://coldy.city' + a['href']) if a and a['href'].startswith('/') else t['url'], flags=flags)
     if reserved:

@@ -3,7 +3,8 @@
 price — цена, которую показывает сайт; «Выгодная цена N%» (benefits.cash) — акция при полной оплате, идёт в пометки.
 Забронированные (status=reserve) берём, но помечаем."""
 import time, requests
-from core import HEAD, num, Result
+from core import HEAD, num, terr, Result
+from finishes import forma_finish
 
 _cache = {}
 MAX_PAGES = 40
@@ -51,9 +52,10 @@ def _load(project):
 
 def _terrace(x):
     """Признак «Терраса Forma» из флагов лота (attributes.terrasaForma или attributesData.*.terrasaForma.value)."""
-    if (x.get('attributes') or {}).get('terrasaForma'):
+    if terr((x.get('attributes') or {}).get('terrasaForma')):
         return True
-    return any(isinstance(g, dict) and (g.get('terrasaForma') or {}).get('value') for g in (x.get('attributesData') or {}).values())
+    return any(isinstance(g, dict) and isinstance(g.get('terrasaForma'), dict)
+               and terr(g['terrasaForma'].get('value')) for g in (x.get('attributesData') or {}).values())
 
 
 def run(t):
@@ -75,12 +77,14 @@ def run(t):
                 flags.append(f"{b['name']}: {b['benefitPrice']:,.0f} ₽ при полной оплате".replace(',', ' '))
         if x.get('redPrice'):
             flags.append('красная цена на сайте')
-        a = x.get('attributes') or {}
-        finish = 'Без отделки' if a.get('unfinished') else 'С отделкой' if a.get('finish') else None
+        terrace = _terrace(x)
         r.add(lot_id=x.get('number') or x.get('id'), lot_name='Офис', area=num(x.get('area')), floor=x.get('floor'),
-              finish=finish, status='В продаже', price_total=num(x.get('price')), price_m2=num(x.get('meterPrice')),
+              **forma_finish(x, f"https://workplace.forma.ru/flat/{x['id']}"),
+              status='Забронирован' if x.get('status') == 'reserve' else 'В продаже',
+              price_total=num(x.get('price')), price_m2=num(x.get('meterPrice')),
               url=f"https://workplace.forma.ru/flat/{x['id']}", flags='; '.join(dict.fromkeys(flags)) or None,
-              terrace='да' if _terrace(x) else None)
+              terrace='да' if terrace else None,
+              terrace_evidence='Признак «Терраса» в карточке лота FORMA' if terrace else None)
     if total and total != len(flats):
         r.notes.append(f'сайт заявил {total}, получено {len(flats)}')
         if notes:                                    # частичная выгрузка хуже честной ошибки: не подсовываем 21 лот вместо 75

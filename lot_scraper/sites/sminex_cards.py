@@ -1,0 +1,116 @@
+"""Проверка известных ссылок на офисы Sminex по публичным карточкам застройщика."""
+import json
+import re
+from collections import Counter
+from concurrent.futures import ThreadPoolExecutor
+from urllib.parse import urlparse
+
+import openpyxl
+from bs4 import BeautifulSoup
+
+from build_39 import svod_path
+from core import Result, get, normalize_sub_id, num
+from finishes import finish_fields
+
+
+def _card_key(url):
+    parsed = urlparse(url)
+    if parsed.scheme == 'https' and parsed.netloc in {'sminex.com', 'www.sminex.com'}:
+        path = parsed.path.rstrip('/')
+        if re.fullmatch(r'/podbor-nedvizhimosti/[^/]+-ofis-[^/]+', path):
+            return path
+    return None
+
+
+def _q3_card_urls(target):
+    workbook = openpyxl.load_workbook(svod_path(), read_only=True, data_only=True)
+    try:
+        rows = workbook['Продажа Q3 NEW'].values
+        header = next(rows)
+        p, b, u = (header.index(name) for name in ('ID проекта', 'SubID корпуса', 'Ссылка'))
+        return list(dict.fromkeys(row[u].strip() for row in rows
+                                  if row[p] == target['project_id'] and normalize_sub_id(row[b]) == target['sub_id']
+                                  and isinstance(row[u], str) and _card_key(row[u].strip())))
+    finally:
+        workbook.close()
+
+
+def parse_card(html, url, project):
+    soup = BeautifulSoup(html, 'lxml')
+    title = soup.select_one('h1[class*="header-card_title__"]')
+    heading = title.get_text(' ', strip=True) if title else ''
+    number = re.fullmatch(r'Офис\s+(?:№\s*)?(.+)', heading, re.I)
+    label = soup.select_one('[class*="header-card_uptitle__"]')
+    if not number or not label or label.get_text(' ', strip=True) != project:
+        raise ValueError('Не найдена карточка офиса проекта')
+
+    fields = {}
+    flags = []
+    for block in soup.select('[class*="header-card_infoBlock__"]'):
+        name = block.select_one('[class*="header-card_infoTitle__"]')
+        value = block.select_one('[class*="header-card_infoValue__"]')
+        if name and value:
+            fields[name.get_text(' ', strip=True)] = value.get_text(' ', strip=True)
+        for condition in block.select('[class*="header-card_installmentSubheader__"]'):
+            flags.append(condition.get_text(' ', strip=True))
+    if fields.get('Стоимость', '').casefold() in {'забронирован', 'забронировано', 'продан', 'продано'}:
+        return None
+
+    offers = []
+    for tag in soup.select('script[type="application/ld+json"]'):
+        try:
+            data = json.loads(tag.get_text())
+        except ValueError:
+            continue
+        if isinstance(data, dict) and data.get('@type') == 'Offer' and _card_key(data.get('url') or '') == _card_key(url):
+            offers.append(data)
+    if len(offers) != 1:
+        raise ValueError('Не найдена публикация этого лота')
+    offer = offers[0]
+    availability = str(offer.get('availability', '')).rstrip('/').rsplit('/', 1)[-1]
+    if availability in {'OutOfStock', 'SoldOut', 'Discontinued'}:
+        return None
+    if availability != 'InStock':
+        raise ValueError('Наличие лота требует сверки')
+
+    area = re.match(r'^([\d\s]+(?:[.,]\d+)?)\s*м', fields.get('Площадь', ''))
+    floor_link = soup.select_one('a[class*="detail-card-header_returnButton__"]')
+    floor = re.fullmatch(r'(\d+)-й этаж', floor_link.get_text(' ', strip=True)) if floor_link else None
+    price = offer.get('price')
+    if not area or not num(area[1]) or not floor or not isinstance(price, (int, float)) or price <= 0:
+        raise ValueError('В карточке отсутствуют точная площадь, этаж или цена')
+    return dict(lot_id=number[1], lot_name='Офис', area=num(area[1]), floor=int(floor[1]),
+                price_total=price, status='В продаже', url=url, flags='; '.join(dict.fromkeys(flags)) or None,
+                **(finish_fields(fields['Отделка'], url) if fields.get('Отделка') else {}))
+
+
+def run(target):
+    result = Result(target)
+    urls = _q3_card_urls(target)
+    if not urls:
+        result.error = 'В Q3 нет ссылок на карточки проекта Sminex'
+        return result
+
+    def fetch(url):
+        try:
+            page = get(url, timeout=12, retries=2, status_codes=(200, 404, 410))
+            if page.status_code != 200:
+                return None, f'HTTP {page.status_code}'
+            if _card_key(page.url) != _card_key(url):
+                return None, 'перенаправление с карточки'
+            lot = parse_card(page.content, url, target['sminex_project'])
+            return lot, 'в продаже' if lot else 'бронь или закрытая карточка'
+        except (RuntimeError, ValueError) as exc:
+            return None, str(exc)
+
+    counts = Counter()
+    with ThreadPoolExecutor(max_workers=4) as pool:
+        for lot, status in pool.map(fetch, urls):
+            counts[status] += 1
+            if lot:
+                result.add(**lot)
+    result.notes.append(f'Проверены {len(urls)} ссылок из Q3. Новые лоты вне этого списка требуют отдельной проверки')
+    result.notes.extend(f'{status}: {count}' for status, count in counts.items())
+    if not result.lots:
+        result.error = 'По известным ссылкам не подтверждено ни одного свободного офиса'
+    return result

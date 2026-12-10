@@ -1,15 +1,23 @@
 """Что выгружаем: корпус -> сайт/парсер. ID проекта и SubID из свода Q3 2026."""
 T = []
+RESEARCH_TARGETS = []
 
 
-def add(site, pid, sub, project, corpus, url, **kw):
-    T.append(dict(site=site, project_id=pid, sub_id=sub, project=project, corpus=corpus, url=url, **kw))
+def add(site, pid, sub, project, corpus, url, *, research_only=False, **kw):
+    targets = RESEARCH_TARGETS if research_only else T
+    targets.append(dict(site=site, project_id=pid, sub_id=sub, project=project, corpus=corpus, url=url, **kw))
 
 
 add('avium', 115, '02', 'Avium', 'Корпус 2', 'https://avium.ru/parametric-choose/?type=office', avium_building=2)
 
-add('hydra', 165, '01', 'Opus', 'Opus', 'https://opus-bc.ru/api/hydra/data', page='https://opus-bc.ru/plans')
+add('hydra', 165, '01', 'Opus', 'Opus', 'https://opus-bc.ru/api/hydra/data', page='https://opus-bc.ru/plans',
+    terrace_plans={'8a760564-7bd4-ed11-bbae-005056bfae62': (
+        '/hydra/commerce/vector/lots/b1-s1-f13-p2.svg',
+        '86770b14d673f394d27dd5547d77856710ec593ecf1f2ef2025a314c83cfa384',
+    )})
 add('hydra', 136, '01', 'K-city', 'Корпус 1', 'https://kobzon.city/api/hydra/data', page='https://kobzon.city/search')
+
+add('euler', 250, '01', 'Эйлер', 'Эйлер', 'https://euler.moscow/', developer='Сумма Элементов')
 
 add('coldy', 158, '01', 'Солид', 'Солид', 'https://coldy.city/offices', coldy_project='Солид')
 add('coldy', 201, '01', 'Taller', 'Корпус Восток', 'https://coldy.city/offices', coldy_project='Таллер', coldy_corpus='Корпус Восток')
@@ -20,6 +28,8 @@ add('peredelkino_offices', 297, '01', 'Родина Переделкино', 'К
 add('air', 112, '01', 'Air', 'Корпус 1', 'https://air.pro/offices', air_corpus='Корпус 1')
 add('air', 112, '02', 'Air', 'Корпус 2', 'https://air.pro/offices', air_corpus='Корпус 2')
 add('geolog', 128, '01', 'Geolog 2', 'GEOLOG 2', 'https://geolog2.moscow/')
+add('fili_centre', 122, '01', 'Fili Centre', 'Fili Centre', 'https://fili-centr.ru/')
+add('krekshino', 296, '01', 'МФК Крёкшино', 'МФК Крёкшино', 'https://xn----jtbjfbbwikdr3f.xn--p1ai/')
 
 add('donstroy', 252, '01', 'Бизнес-парк Раменки', 'Корпус 1', 'https://donstroy.moscow/offices/?projects%5B%5D=2820&view_type=offices', donstroy_project=2820)
 
@@ -40,6 +50,10 @@ add('a101', 226, '01', 'БЦ на ул. Эдварда Грига', 'Корп. 1
 add('tsetlin', 249, '01', 'Цетлин', 'Цетлин', 'https://tsetlin.moscow/')
 
 add('granelle', 97, '01', 'Звенигородская от Гранель', 'БЦ «Звенигородская от Гранель»', 'https://granelle.ru/offices/?project=zvenigorodskaya', granelle_name='Звенигородская от Гранель')
+# Существующий проект №290. Мини-офисы — часть проекта, дата старта не установлена.
+add('granelle', 290, '01', 'БЦ Павелецкая от Гранель', 'Мини-офисы (название на сайте)',
+    'https://granelle.ru/offices/?project=mini-bc-paveleckaya-ot-granelle',
+    granelle_name='Павелецкая от Гранель мини-офисы', developer='Гранель')
 
 # --- STONE: JSON-API stone.ru/api/lots; корпус = поле housing (адреса страниц взяты из реестра Q3)
 def _stone(pid, sub, project, corpus, page, projects, housing, **kw):
@@ -49,6 +63,8 @@ def _stone(pid, sub, project, corpus, page, projects, housing, **kw):
 _stone(177, '01', 'STONE Дмитровская', 'Офисная башня', 'catalog/offices/dmitrovskaya', '4', 'Офисная башня')
 _stone(180, '01', 'STONE Калужская', 'Башня К1', 'catalog/offices/kaluzhskaya', '9,581', 'Башня К1')
 _stone(180, '02', 'STONE Калужская', 'Башня К2', 'catalog/offices/kaluzhskaya', '9,581', 'Башня К2')
+_stone(181, '01', 'STONE Курская', 'К11', 'catalog/offices/kurskaya/stone-kurskaia', '27', 'К11',
+       stone_whole='STONE_Курская')
 _stone(185, '01', 'STONE Мневники I', 'Башня M1', 'catalog/offices/mnyovniki-1-2', '617', 'Башня M1')
 _stone(188, '01', 'STONE Мневники II', 'Башня M2.1', 'catalog/offices/mnyovniki-1-2', '617', 'Башня M2.1')
 _stone(189, '01', 'STONE Мневники III', 'Башня M3.1', 'catalog/offices/mnyovniki-3', '616', 'Башня M3.1')
@@ -59,6 +75,8 @@ _stone(197, '01', 'STONE Ходынка II', 'Башня G1', 'catalog/offices/k
 _stone(197, '03', 'STONE Ходынка II', 'Башня G3', 'catalog/offices/khodyinka-2', '7,583', 'Башня G3')
 _stone(258, '01', 'STONE SKY Ходынка IV', 'Небоскреб F1', 'catalog/offices/sky-khodyinka', '7210', 'Небоскреб F1')
 _stone(258, '02', 'STONE SKY Ходынка IV', 'Камерная башня F2', 'catalog/offices/sky-khodyinka', '7210', 'Камерная башня F2')
+_stone(562, '01', 'STONE Towers. Tower D', 'Tower D', 'commercial/tower-d', '36,7106,7066', 'Tower D',
+       stone_direction='1,4,3', stone_offices_only=True)
 _stone(283, '01', 'STONE Tower E', 'Tower E', 'commercial/tower-e', '7139', 'Tower E', stone_direction='1,4,3')
 _stone(289, '01', 'STONE Савеловская 2', 'Башня C1', 'catalog/offices/savelovskaya2', '7177,7216', 'Башня C1')
 
@@ -83,12 +101,13 @@ add('forma', 153, '01', 'Mount', 'Маунт', _FM + '2178', forma_project=2178)
 add('forma', 214, '01', 'Минто (бывший — Workplace Волоколамское)', 'Корпус 1', _FM + '2079', forma_project=2079)
 add('forma', 247, '01', 'Технопарк Густав', 'Корпус 1', _FM + '2120', forma_project=2120)
 add('forma', 861, '01', 'Сплит', 'Корпус 1', _FM + '2144', forma_project=2144)
-# новые проекты старта Q4 2026 (нет в реестре Q3, id присвоены здесь с 863)
-add('forma', 863, '01', 'Изофабрика (Forma Workplace)', 'Корпус 2', _FM + '2526', forma_project=2526)
-add('manual_csv', 864, '01', 'Риплейс (Страна.Офисы, Рижская)', 'Башня А', 'https://strana.com/msk/offices/premium/', manual_file='strana/riplace.csv', manual_expected=29,
+# Источники Q4 2026 (локальные ID с 863). Реставрация «Изофабрики» оставлена для сверки.
+add('forma', 863, '01', 'Изофабрика (Forma Workplace)', 'Корпус 2', _FM + '2526',
+    forma_project=2526, developer='Forma', research_only=True)
+add('manual_csv', 864, '01', 'Риплейс (Страна.Офисы, Рижская)', 'Башня А', 'https://strana.com/msk/offices/premium/', manual_file='strana/riplace.csv', manual_expected=29, developer='Страна Девелопмент',
     manual_note='внесено вручную со снимка каталога 10.11.2026 (strana.com закрыт для скриптов): сверить')
-add('sminex_manual', 865, '01', 'Лужнецкий (Sminex)', 'Лужнецкий', 'https://www.sminex.com/podbor-nedvizhimosti?type=commercial&profiles=office', sminex_project='Лужнецкий')
-add('sminex_manual', 270, '01', 'Мануфактура XIX', 'Мануфактура XIX', 'https://www.sminex.com/podbor-nedvizhimosti?type=commercial&profiles=office', sminex_project='Мануфактура XIX')
+add('sminex_manual', 865, '01', 'Лужнецкий (Sminex)', 'Лужнецкий', 'https://www.sminex.com/podbor-nedvizhimosti?type=commercial&profiles=office', sminex_project='Лужнецкий', developer='Sminex')
+add('sminex_cards', 270, '01', 'Мануфактура XIX', 'Мануфактура XIX', 'https://www.sminex.com/manufaktura/office', sminex_project='Мануфактура XIX')
 
 # --- Krost (krost.ru)
 add('krost', 155, '01', 'Nevsky Plaza', 'Башня Север', 'https://krost.ru/commercial/objects/988', krost_building=52)
@@ -113,11 +132,17 @@ _stone(194, '02', 'STONE Савеловская', 'Башня 2', 'catalog/offic
 add('upside_yamskaya', 208, '01', 'Upside Ямская', 'Корпус 1', 'https://upside-yamskaya.ru/vizualnyj-vybor',
     ay_complex='3c8fc3b8-ea20-4162-913f-9a704692f66f', ay_building=1)
 
+for sub, house in (('01', 'Альфа'), ('02', 'Бета')):
+    add('upside_tech', 254, sub, 'Upside Tech Сколково', f'Корпус {house}',
+        'https://upside.ru/podbor-nedvizhimosti/tekhnoparki/?projects=upside-tech',
+        upside_tech_building=f'Корпус {house}', developer='Upside Development')
+
 # --- платформа Monique/Ida: KORP, РЕ:ПОРТ (карточки отрисовывает скрипт; догрузка кнопкой «Показать ещё»)
 add('monique', 251, '01', 'KORP. Молодежная', 'Корпус 1', 'https://korp-akvilon.ru/commercial')
 add('monique', 288, '01', 'БЦ «РЕ:ПОРТ»', 'РЕ:ПОРТ', 'https://plus.dev/commercial')
 add('monique', 269, '01', 'DIUS', 'Корпус 0', 'https://dius-mfk.ru/commercial')
-add('monique', 280, '01', 'Поле', 'Поле', 'https://pole-office.moscow/commercial')
+add('monique', 280, '01', 'Поле', 'Поле', 'https://pole-office.moscow/commercial',
+    monique_office_gallery='https://pole-office.moscow/')
 
 # --- Корпуса без лотов в продаже (ручная отметка с датой проверки, см. sites/sold_out.py)
 add('sold_out', 170, '01', 'Plaza Botanica', 'Корпус 1', 'https://pioneer.ru/commercial-offices?projectsType=offices&project=botanica',
@@ -127,7 +152,7 @@ add('sold_out', 170, '01', 'Plaza Botanica', 'Корпус 1', 'https://pioneer.
 # ОПУС собирается отдельно (hydra, opus-bc.ru); Норд Гейта на карте Q3 нет, номер 866 присвоен здесь
 _PI = 'https://pioneer.ru/commercial-offices?projectsType=offices'
 add('pioneer', 274, '05', 'Останкино (К6)', 'К6', _PI, pioneer_project='Ostankino business park', pioneer_corpus=6)
-add('pioneer', 866, '01', 'Норд Гейт', 'Корпус 1', _PI, pioneer_project='НОРД ГЕЙТ', pioneer_corpus=1)
+add('pioneer', 866, '01', 'Норд Гейт', 'Корпус 1', _PI, pioneer_project='НОРД ГЕЙТ', pioneer_corpus=1, developer='Пионер')
 
 add('sold_out', 293, '01', 'Мнёвники от Гранель', 'Офисное здание', 'https://granelle.ru/offices/',
     sold_out_note='нет в продаже: страница проекта на granelle.ru отдаёт 404, в списке офисов Гранели только Звенигородская и Павелецкая (проверено 11.11.2026, пользователем не подтверждено)')
@@ -157,3 +182,42 @@ add('glincom', 175, '01', 'Solo', 'Корпус 1', 'https://glincom.com/solo-of
 
 # --- AFI2B Сиреневый парк (ajax-фрагмент по этажам)
 add('afi2b', 108, '01', 'AFI2B Tagilskaya', 'Бизнес-центр «Сиреневый парк» (АФИ2B Тагильская)', 'https://bc-sirenevyj-park.ru/')
+# Руновский 14: сайт ziggurat.group недоступен без VPN, лоты внесены вручную по скриншоту (13.11.2026). Вернуть на парсер, когда будет VPN.
+add('manual_lots', 265, '01', 'Руновский 14', 'Руновский 14', 'https://www.ziggurat.group/projects/gorod/runovsky14/', manual_file='runovsky14.json')
+
+# Проверено 02.12.2026 по официальным каталогам и сообщениям о старте продаж.
+# 867–869 — локальные ID парсера до включения проектов в общий кодификатор.
+_stone(867, '01', 'STONE Парк Победы', 'Башня N1', 'commercial/park-pobedy', '7213', 'Башня N1', developer='STONE')
+_stone(867, '02', 'STONE Парк Победы', 'Башня N2', 'commercial/park-pobedy', '7213', 'Башня N2', developer='STONE')
+_stone(868, '01', 'STONE Кунцевская', 'Башня MD1', 'commercial/kuntsevskaya', '7217', 'Башня MD1', developer='STONE')
+_stone(868, '02', 'STONE Кунцевская', 'Башня MD2', 'commercial/kuntsevskaya', '7217', 'Башня MD2', developer='STONE')
+add('eon', 765, '01', 'Прайм Лайф Варшавская (ЭОН)', 'Корпус 1', 'https://eon-bc.ru/catalog/', eon_building='1', developer='Прайм Лайф')
+add('eon', 765, '02', 'Прайм Лайф Варшавская (ЭОН)', 'Корпус 2', 'https://eon-bc.ru/catalog/', eon_building='2', developer='Прайм Лайф')
+add('mr_price_pdf', 869, '01', 'Башня Слава', 'Башня Слава', 'https://t.me/mrgroupoffice/1878',
+    mr_public_folder='https://disk.yandex.ru/d/0G_R7KBIBRT47w', developer='MR Group')
+
+add('ssk', 236, '01', 'Сити Строгино', 'МФК Сити Строгино',
+    'https://sskuban.ru/msk/lots?projects=%D0%A1%D0%B8%D1%82%D0%B8%20%D0%A1%D1%82%D1%80%D0%BE%D0%B3%D0%B8%D0%BD%D0%BE',
+    developer='ССК', ssk_city=22, ssk_project='Сити Строгино', ssk_project_id=128)
+add('forma_building', 141, '02', 'Lavin', 'Лавин² — вторая очередь',
+    'https://workplace.forma.ru/projects/lavin%C2%B2', developer='Forma', forma_slug='lavin²')
+add('forma_building', 273, '01', 'Плэйн', 'Здание целиком',
+    'https://workplace.forma.ru/projects/plane', developer='Forma', forma_slug='plane')
+
+# Проекты редевелопмента TPI вне исходного свода. 870–872 — локальные ID для сверки.
+add('tpi', 870, '01', 'МФК ГАЛО', 'Алтуфьевское шоссе, 35к1', 'https://mfc-halo.ru/',
+    developer='TPI Company', tpi_project=173, research_only=True)
+add('tpi', 871, '01', 'БЦ SMOLA', 'Смольная, 2', 'https://bc-smola.ru/',
+    developer='TPI Company', tpi_project=172, research_only=True)
+add('tpi', 872, '01', 'МФК СОЮЗ', 'Переведеновский переулок, 13с18', 'https://mfc-souz.ru/',
+    developer='TPI Company', tpi_project=134, research_only=True)
+
+# Один проект, две башни и общий стилобат. SubID 02 и 03 — локальные.
+for sub, section, tower in (('01', 'Башня А', 'А'), ('02', 'Башня Б', 'Б'), ('03', 'Общий стилобат', 'СТ')):
+    add('enthusiast', 264, sub, 'Энтузиаст', section, 'https://bc-enthusiast.ru/',
+        enthusiast_tower=tower, shared_section=tower == 'СТ', developer='СЗ «Объект Гарант»')
+
+# Новый офисный корпус в составе проекта «Тишинский бульвар»; ID локальный, корпус не отдельный проект.
+add('sminex_manual', 873, '01', 'Тишинский бульвар', 'Офисный особняк К5С2',
+    'https://sminex.com/tishinskiy-b/office-mansion/podbor-nedvizhimosti-visual',
+    sminex_project='Тишинский бульвар', sminex_live=True, sminex_expected_lots=13, developer='Sminex')

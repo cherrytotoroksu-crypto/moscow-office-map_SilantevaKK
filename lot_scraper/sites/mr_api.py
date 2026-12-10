@@ -6,6 +6,7 @@
 import json
 from pathlib import Path
 from core import Result
+from finishes import from_fields
 
 DIR = Path(__file__).resolve().parent.parent / 'manual' / 'mr-group'
 _cache = {}
@@ -53,6 +54,7 @@ def run(t):
             flags.append('срок сдачи: ' + deadline)
         area = x.get('area')
         r.add(lot_id=x.get('number') or x['id'], lot_name='Офис', area=area, floor=x.get('floor'), status='В продаже',
+              **from_fields(x, t['url']),
               price_total=price, price_m2=round(price / area) if price and area else x.get('meter_price'),
               url=t['url'], flags='; '.join(flags))
     if files == 1 and raw != len(by_id):

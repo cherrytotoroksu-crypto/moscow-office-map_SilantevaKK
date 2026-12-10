@@ -186,16 +186,14 @@
 <div id="hoverPopup"></div>
 
 <footer>
-  Собрано по итогам сквозного аудита batch1–26 (даты старта продаж офисов, 2026-08-27) и сверки полноты
-  переноса из предыдущего классификатора (279 записей → 710 записей unified-реестра; 5 объектов дозаполнены
-  2026-08-27: River Park Коломенское, Прайм Тайм, Королёв (Рассвет), Top Tower, Плэйн). Коворкинги учитываются
-  отдельной сущностью и не входят в этот реестр офисных проектов.
+  Единица учёта — уникальный ID проекта. Корпуса одного проекта сведены в одну строку и раскрываются в столбце «Корпуса».
+  Коворкинги учитываются отдельной сущностью и не входят в этот реестр офисных проектов.
 </footer>
 
 <script>
 const DATA_URL = "data/unified_classifier_audited_2026-08-27.json";
 let RAW = [];
-let sortKey = "canonical_no", sortDir = 1;
+let sortKey = "project_id", sortDir = 1;
 
 function esc(s) {
   if (s === null || s === undefined) return "";
@@ -212,6 +210,13 @@ function fmtNum(v) {
 function commissionLabel(r) {
   if (!r.commission_year) return "";
   return r.commission_quarter ? `Q${r.commission_quarter} ${r.commission_year}` : String(r.commission_year);
+}
+function projectIdLabel(r) {
+  const explicit = r.project_no ?? r.canonical_no;
+  if (explicit != null && explicit !== "") return String(explicit);
+  const id = String(r.canonical_project_id || "");
+  const match = id.match(/^(?:proj-|OBJ-)?0*(\d+)$/);
+  return match ? String(Number(match[1])) : "—";
 }
 function coordsLabel(r) {
   if (r.latitude == null || r.longitude == null) return "";
@@ -251,6 +256,7 @@ function salesColor(r) {
 
 function noteHtml(r) {
   const parts = [];
+  if (r.canonical_project_id) parts.push(`<b>Canonical ID проекта</b>${esc(r.canonical_project_id)}`);
   if (r.verification_status) parts.push(`<b>Verification status</b>${linkify(r.verification_status)}`);
   if (r.classification_note) parts.push(`<b>Заметка</b>${linkify(r.classification_note)}`);
   if (r.review_reason) parts.push(`<b>Причина проверки</b>${linkify(r.review_reason)}`);
@@ -263,8 +269,10 @@ function noteHtml(r) {
 }
 
 const COLS = [
-  { key:"canonical_no", label:"№" },
+  { key:"project_id", label:"ID проекта" },
   { key:"name", label:"Проект" },
+  { key:"subids", label:"SubID корпусов" },
+  { key:"corpora", label:"Корпуса" },
   { key:"address", label:"Адрес" },
   { key:"developer", label:"Девелопер" },
   { key:"cls", label:"Класс" },
@@ -283,10 +291,16 @@ const COLS = [
 
 function rowValue(r, key) {
   switch (key) {
+    case "project_id": {
+      const id = projectIdLabel(r);
+      return /^\d+$/.test(id) ? Number(id) : id;
+    }
+    case "subids": return [...new Set((r.corpora || []).map(c => c.subid).filter(Boolean))].sort().join(", ");
     case "commission": return commissionLabel(r);
     case "coords": return coordsLabel(r);
     case "needs_review": return r.needs_review ? 1 : 0;
     case "sources": return (r.source_links||[]).length;
+    case "corpora": return (r.corpora || []).map(c => [c.subid, c.tower_label || c.canonical_name || c.name].filter(Boolean).join(" — ")).join("; ");
     case "channel": return (r.market_channel||[]).join(",");
     default: return r[key];
   }
@@ -305,6 +319,12 @@ function colDisplayValues(r, key) {
   if (key === "commission") return [commissionLabel(r) || "—"];
   if (key === "coords") return [coordsLabel(r) || "—"];
   if (key === "sources") return [(r.source_links||[]).length ? "Есть" : "Нет"];
+  if (key === "project_id") return [projectIdLabel(r)];
+  if (key === "subids") {
+    const ids = [...new Set((r.corpora || []).map(c => c.subid).filter(Boolean))];
+    return ids.length ? ids : ["—"];
+  }
+  if (key === "corpora") return [`${(r.corpora || []).length} корп.`];
   const v = r[key];
   return [v === null || v === undefined || v === "" ? "—" : String(v)];
 }
@@ -444,7 +464,8 @@ function initFilters() {
 function passesFilters(r) {
   const q = document.getElementById("filterText").value.trim().toLowerCase();
   if (q) {
-    const hay = [r.name, r.address, r.developer].filter(Boolean).join(" ").toLowerCase();
+    const corpusNames = (r.corpora || []).flatMap(c => [c.subid, c.tower_label, c.name, c.canonical_name, c.address]);
+    const hay = [r.name, r.address, r.developer, ...corpusNames].filter(Boolean).join(" ").toLowerCase();
     if (!hay.includes(q)) return false;
   }
   for (const key in colFilters) {
@@ -459,8 +480,14 @@ function cellHtml(r, col, idx) {
   const hasNote = !!noteHtml(r);
   const noteAttr = hasNote ? ` class-note` : "";
   switch (col.key) {
-    case "canonical_no": return `<td class="num">${r.canonical_no}</td>`;
+    case "project_id": return `<td class="num">${esc(projectIdLabel(r))}</td>`;
     case "name": return `<td class="wrap-cell${hasNote?" has-note":""}">${esc(r.name)}</td>`;
+    case "subids": return `<td>${esc([...new Set((r.corpora || []).map(c => c.subid).filter(Boolean))].sort().join(", "))}</td>`;
+    case "corpora": {
+      const corpora = r.corpora || [];
+      const details = corpora.map(c => `<div style="padding:3px 0;border-bottom:1px solid var(--line)"><b>${esc([c.subid, c.tower_label || c.canonical_name || c.name].filter(Boolean).join(" — ") || "Корпус")}</b><br>${esc(c.address || "Адрес не указан")} · ${esc(coordsLabel(c) || "координаты не указаны")}</div>`).join("");
+      return `<td><details><summary style="cursor:pointer">${corpora.length} корп.</summary><div style="min-width:220px;max-width:320px;white-space:normal">${details}</div></details></td>`;
+    }
     case "address": return `<td class="wrap-cell">${esc(r.address)}</td>`;
     case "developer": return `<td>${esc(r.developer) || '<span class="muted">—</span>'}</td>`;
     case "cls": return `<td class="${confColor(r.confidence)||''}">${esc(r.cls) || '<span class="muted">—</span>'}</td>`;
@@ -500,7 +527,7 @@ function render() {
     html += "<tr data-ridx=\"" + RAW.indexOf(r) + "\">" + COLS.map(c => cellHtml(r, c, i)).join("") + "</tr>";
   });
   tbody.innerHTML = html;
-  document.getElementById("rowcount").textContent = rows.length + " / " + RAW.length;
+  document.getElementById("rowcount").textContent = rows.length + " / " + RAW.length + " проектов";
   syncFilterButtonStates();
 
   const gN = rows.filter(r=>confColor(r.confidence)==="cell-green").length;
@@ -545,7 +572,47 @@ document.getElementById("tbody").innerHTML = `<tr><td colspan="${COLS.length}" s
 fetch(DATA_URL, { cache: "no-cache" })
   .then(r => { if (!r.ok) throw new Error(`HTTP ${r.status}`); return r.json(); })
   .then(d => {
-    RAW = d.records || [];
+    const records = d.records || [];
+    const groups = new Map();
+    records.forEach((r, i) => {
+      const key = r.canonical_project_id != null && r.canonical_project_id !== ""
+        ? `project|${r.canonical_project_id}` : `record|${r.unified_id || i}`;
+      if (!groups.has(key)) groups.set(key, []);
+      groups.get(key).push(r);
+    });
+    const confidenceRank = { low: 0, medium: 1, high: 2 };
+    RAW = [...groups.values()].map(members => {
+      const first = members[0];
+      const unique = key => [...new Set(members.map(r => r[key]).filter(v => v != null && v !== ""))];
+      const corpora = members.map(r => ({
+        subid: r.subid, tower_label: r.tower_label, name: r.name,
+        canonical_name: r.canonical_name, address: r.address,
+        latitude: r.latitude, longitude: r.longitude,
+      }));
+      if (members.length === 1) return { ...first, corpora };
+      const confidence = unique("confidence").sort((a, b) => (confidenceRank[String(a).toLowerCase()] ?? -1) - (confidenceRank[String(b).toLowerCase()] ?? -1))[0];
+      const links = [...new Set(members.flatMap(r => r.source_links || []))];
+      const legacy = [...new Set(members.flatMap(r => r.legacy_ids || []))];
+      const numericMax = key => {
+        const values = members.map(r => r[key] == null || r[key] === "" ? NaN : Number(r[key])).filter(Number.isFinite);
+        return values.length ? Math.max(...values) : null;
+      };
+      const coordinateMean = key => {
+        const values = members.map(r => r[key] == null || r[key] === "" ? NaN : Number(r[key])).filter(Number.isFinite);
+        return values.length ? values.reduce((s, v) => s + v, 0) / values.length : null;
+      };
+      return {
+        ...first,
+        project_no: members.find(r => r.project_no != null)?.project_no ?? first.project_no,
+        canonical_no: members.find(r => r.canonical_no != null)?.canonical_no ?? first.canonical_no,
+        name: first.project_name || first.name,
+        address: unique("address").length > 1 ? "Адреса указаны по корпусам" : first.address,
+        gba: numericMax("gba"), gla: numericMax("gla"),
+        latitude: coordinateMean("latitude"), longitude: coordinateMean("longitude"),
+        confidence, needs_review: members.some(r => r.needs_review),
+        source_links: links, legacy_ids: legacy, corpora,
+      };
+    });
     renderHead();
     initFilters();
     render();

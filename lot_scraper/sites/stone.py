@@ -1,7 +1,12 @@
 """stone.ru: GET /api/lots (JSON, без куки). Один запрос на набор проектов, корпус выбирается по полю housing.
 status=1 в фильтре = свободно. Цена selling_price уже со скидкой застройщика; цена до скидки идёт в пометку."""
+import re
+
+from bs4 import BeautifulSoup
+
 from core import get, num, terr, Result
 from targets import T
+from finishes import from_fields
 
 _cache = {}
 PAGE = 12                      # сайт сам ходит по 12; per_page=100 даёт HTTP 422
@@ -10,23 +15,67 @@ PAGE = 12                      # сайт сам ходит по 12; per_page=10
 def _load(projects, direction):
     key = (projects, direction)
     if key not in _cache:
-        lots, offset = [], 0
+        lots, seen, page = [], set(), 1
         while True:
             url = (f'https://stone.ru/api/lots?filter[direction]={direction}&filter[status]=1&sort=lots.selling_price'
-                   f'&filter[projects]={projects}' + (f'&from={offset}' if offset else '') + f'&per_page={PAGE}')
+                   f'&filter[projects]={projects}&page={page}&per_page={PAGE}')
             d = get(url, timeout=40, headers={'Accept': 'application/json', 'Referer': 'https://stone.ru/'}).json()
-            lots += d.get('data', [])
+            batch = d.get('data', [])
+            if any(x.get('id') is None for x in batch):
+                raise RuntimeError('STONE: у лота отсутствует идентификатор')
+            new = [x for lid, x in {x['id']: x for x in batch}.items() if lid not in seen]
+            seen.update(x.get('id') for x in new)
+            lots += new
             total = (d.get('meta') or {}).get('total', len(lots))
-            offset += PAGE
-            if offset >= total or not d.get('data'):
+            if len(lots) >= total:
                 break
+            if not new or page >= 500:
+                raise RuntimeError(f'STONE: получено {len(lots)} уникальных лотов из {total}; страница {page} пустая или повторяется')
+            page += 1
         _cache[key] = (lots, total)
     return _cache[key]
+
+
+def _whole_offer(page, target):
+    soup = BeautifulSoup(page, 'lxml')
+    heading = soup.select_one('h1')
+    lot = re.fullmatch(r'Здание\s+([\d\s.,]+)\s+м²,\s*№\s*(.+),\s*0 этаж',
+                       heading.get_text(' ', strip=True) if heading else '')
+    if not lot or lot[2] != target['stone_whole']:
+        raise ValueError('STONE: не найдена ожидаемая карточка офисного здания')
+    features = soup.select_one('[class*="BInfo"][class$="__featuresList"]')
+    if not features or 'В продаже' not in features.stripped_strings:
+        raise ValueError('STONE: в карточке здания отсутствует подтверждение продажи')
+    price = soup.select_one('[data-testid="lot_card_actual_price"]')
+    price_text = price.get_text(' ', strip=True) if price else ''
+    value = num(price_text) if re.fullmatch(r'[\d\s.,]+\s*(?:₽|руб\.?)', price_text) else None
+    return dict(lot_id=lot[2], lot_name='Офисное здание', area=num(lot[1]), price_total=value,
+                status='В продаже', record_type='Здание', url=target['url'],
+                flags='цена по запросу' if price_text.casefold() == 'цена по запросу' else None)
+
+
+def _terrace_fields(lot):
+    terrace = terr(lot.get('terrace'))
+    summer_area = terr(num(lot.get('area_summer_premises')))
+    if not terrace:
+        evidence = 'Площадь летних помещений без подтверждения террасы' if summer_area else None
+        return {'terrace': None, 'terrace_evidence': evidence}
+    if isinstance(terrace, (int, float)):
+        return {'terrace': terrace, 'terrace_evidence': 'Площадь из поля terrace карточки STONE'}
+    mixed = any(terr(lot.get(kind)) for kind in ('balcony', 'loggia'))
+    if summer_area and not mixed:
+        return {'terrace': summer_area,
+                'terrace_evidence': 'Терраса указана в поле terrace. Площадь — из летних помещений лота'}
+    evidence = 'Терраса указана в поле terrace. Отдельная площадь террасы не опубликована'
+    return {'terrace': 'да', 'terrace_evidence': evidence}
 
 
 def run(t):
     r = Result(t)
     try:
+        if t.get('stone_whole'):
+            r.add(**_whole_offer(get(t['url']).content, t))
+            return r
         lots, total = _load(t['stone_projects'], t.get('stone_direction', '1,4'))
     except Exception as e:                           # noqa: BLE001
         r.error = str(e)
@@ -38,6 +87,8 @@ def run(t):
             if x.get('housing') not in covered:        # корпуса без строки в реестре Q3: показываем, чтобы не потерять новое
                 other[x.get('housing')] = other.get(x.get('housing'), 0) + 1
             continue
+        if t.get('stone_offices_only') and not (x.get('type_name') or '').casefold().startswith('офис'):
+            continue
         flags = []
         before, disc = x.get('selling_price_before_discount'), x.get('discount')
         if before and x.get('selling_price') and before != x['selling_price']:
@@ -45,11 +96,14 @@ def run(t):
         if not x.get('show_price_flg', True):
             flags.append('сайт скрывает цену')
         r.add(lot_id=x.get('number'), lot_name=x.get('sub_type_name') or x.get('type_name'), area=num(x.get('area')),
+              **from_fields(x, t['url']),
               floor=num(x.get('floor')), status='В продаже', price_total=num(x.get('selling_price')),
               price_m2=num(x.get('selling_price_per_meter')), url=t['url'], flags='; '.join(flags) or None,
-              terrace=terr(num(x.get('area_summer_premises'))) or terr(x.get('terrace')))
+              **_terrace_fields(x))
     if other:
         r.notes.append('на сайте есть корпуса вне реестра Q3: ' + ', '.join(f'{k}: {v}' for k, v in sorted(other.items(), key=lambda i: str(i[0]))))
     if total != len(lots):
         r.notes.append(f'сайт заявил {total}, получено {len(lots)}')
+    if t.get('stone_offices_only') and not r.lots:
+        r.notes.append('В официальном каталоге нет опубликованных свободных офисов этого корпуса')
     return r

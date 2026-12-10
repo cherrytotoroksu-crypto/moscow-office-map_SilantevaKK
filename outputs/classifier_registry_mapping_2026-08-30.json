@@ -7876,66 +7876,6 @@
     "coord_corroborated": true
   },
   {
-    "unified_id": "UC-OBJ-ADD-352",
-    "canonical_no": null,
-    "name": "Сплит",
-    "address": "1-й Варшавский проезд, вл. 1а",
-    "status": "new_record",
-    "matched_project_id": null,
-    "match_basis": "manual web verification (user-requested classifier addition, 2026-09-17)",
-    "coord_corroborated": false
-  },
-  {
-    "unified_id": "UC-OBJ-ADD-353",
-    "canonical_no": null,
-    "name": "Прайм Лайф Варшавская",
-    "address": "г. Москва, Варшавское шоссе, 36",
-    "status": "new_record",
-    "matched_project_id": null,
-    "match_basis": "manual web verification (user-requested classifier addition, 2026-09-17)",
-    "coord_corroborated": false
-  },
-  {
-    "unified_id": "UC-OBJ-ADD-354",
-    "canonical_no": null,
-    "name": "МФК Крёкшино",
-    "address": "г. Москва, ул. Медовая Долина, 6",
-    "status": "new_record",
-    "matched_project_id": null,
-    "match_basis": "manual web verification (user-requested classifier addition, 2026-09-17)",
-    "coord_corroborated": false
-  },
-  {
-    "unified_id": "UC-OBJ-ADD-355",
-    "canonical_no": null,
-    "name": "GRANARD Олимпийский",
-    "address": "Олимпийский пр-т, 1",
-    "status": "new_record",
-    "matched_project_id": null,
-    "match_basis": "CRM export 2026-09-25 + web verification (user-requested addition)",
-    "coord_corroborated": false
-  },
-  {
-    "unified_id": "UC-OBJ-ADD-356",
-    "canonical_no": null,
-    "name": "Можайский Вал, вл. 7",
-    "address": "Можайский Вал ул., вл. 7",
-    "status": "new_record",
-    "matched_project_id": null,
-    "match_basis": "CRM export 2026-09-25 + web verification (user-requested addition)",
-    "coord_corroborated": false
-  },
-  {
-    "unified_id": "UC-OBJ-ADD-357",
-    "canonical_no": null,
-    "name": "Лужнецкая наб. (Sminex)",
-    "address": "Лужнецкая наб., вл. 10А",
-    "status": "new_record",
-    "matched_project_id": null,
-    "match_basis": "CRM export 2026-09-25 + web verification (user-requested addition)",
-    "coord_corroborated": false
-  },
-  {
     "unified_id": "UC-OBJ-ADD-358",
     "canonical_no": null,
     "name": "Бизнес-парк Переделкино (Корпус 1)",
@@ -8143,6 +8083,66 @@
     "status": "exact_match",
     "matched_project_id": "proj-278",
     "match_basis": "башня/корпус проекта 278, SubID 03; решение пользователя 2026-10-05 («унифицируй»)",
+    "coord_corroborated": false
+  },
+  {
+    "unified_id": "UC-OBJ-ADD-352",
+    "canonical_no": 861,
+    "name": "Сплит",
+    "address": "1-й Варшавский проезд, вл. 1а",
+    "status": "new_record",
+    "matched_project_id": null,
+    "match_basis": "manual web verification (user-requested classifier addition, 2026-09-17)",
+    "coord_corroborated": false
+  },
+  {
+    "unified_id": "UC-OBJ-ADD-353",
+    "canonical_no": 765,
+    "name": "Прайм Лайф Варшавская",
+    "address": "г. Москва, Варшавское шоссе, 36",
+    "status": "new_record",
+    "matched_project_id": null,
+    "match_basis": "manual web verification (user-requested classifier addition, 2026-09-17)",
+    "coord_corroborated": false
+  },
+  {
+    "unified_id": "UC-OBJ-ADD-354",
+    "canonical_no": 296,
+    "name": "МФК Крёкшино",
+    "address": "г. Москва, ул. Медовая Долина, 6",
+    "status": "new_record",
+    "matched_project_id": null,
+    "match_basis": "manual web verification (user-requested classifier addition, 2026-09-17)",
+    "coord_corroborated": false
+  },
+  {
+    "unified_id": "UC-OBJ-ADD-355",
+    "canonical_no": 874,
+    "name": "GRANARD Олимпийский",
+    "address": "Олимпийский пр-т, 1",
+    "status": "new_record",
+    "matched_project_id": null,
+    "match_basis": "CRM export 2026-09-25 + web verification (user-requested addition)",
+    "coord_corroborated": false
+  },
+  {
+    "unified_id": "UC-OBJ-ADD-356",
+    "canonical_no": 875,
+    "name": "Можайский Вал, вл. 7",
+    "address": "Можайский Вал ул., вл. 7",
+    "status": "new_record",
+    "matched_project_id": null,
+    "match_basis": "CRM export 2026-09-25 + web verification (user-requested addition)",
+    "coord_corroborated": false
+  },
+  {
+    "unified_id": "UC-OBJ-ADD-357",
+    "canonical_no": 876,
+    "name": "Лужнецкая наб. (Sminex)",
+    "address": "Лужнецкая наб., вл. 10А",
+    "status": "new_record",
+    "matched_project_id": null,
+    "match_basis": "CRM export 2026-09-25 + web verification (user-requested addition)",
     "coord_corroborated": false
   }
 ]

@@ -14,10 +14,13 @@ AUDITED = ROOT / "data" / "unified_classifier_audited_2026-08-27.json"
 LAYER = ROOT / "data" / "all_projects_layer.json"
 MAPPING = ROOT / "outputs" / "classifier_registry_mapping_2026-08-30.json"
 DATE = "2026-09-25"
+# Последние принятые номера проектов в Q4-каталоге — 873; резервируем
+# следующие три номера отдельно от даты добавления и сохраняем slug-ID как ключ связи.
 
 OBJECTS = [
     {
         "unified_id": "UC-OBJ-ADD-355",
+        "project_no": 874,
         "source_id": "manual-20260925-granard-olimpiyskiy",
         "canonical_project_id": "proj-add-granard-olimpiyskiy-20260925",
         "name": "GRANARD Олимпийский",
@@ -48,6 +51,7 @@ OBJECTS = [
     },
     {
         "unified_id": "UC-OBJ-ADD-356",
+        "project_no": 875,
         "source_id": "manual-20260925-mozhayskiy-val-7",
         "canonical_project_id": "proj-add-mozhayskiy-val-7-20260925",
         "name": "Можайский Вал, вл. 7",
@@ -81,6 +85,7 @@ OBJECTS = [
     },
     {
         "unified_id": "UC-OBJ-ADD-357",
+        "project_no": 876,
         "source_id": "manual-20260925-luzhnetskaya-sminex",
         "canonical_project_id": "proj-add-luzhnetskaya-sminex-20260925",
         "name": "Лужнецкая наб. (Sminex)",
@@ -156,10 +161,11 @@ def classifier_records():
             "classification_note": o["classification_note"],
             "needs_review": True,
             "review_reason": o["review_reason"],
-            "canonical_no": None,
+            "canonical_no": o["project_no"],
+            "project_no": o["project_no"],
             "subid": "01",
-            "tower_label": "",
             "canonical_project_id": o["canonical_project_id"],
+            "tower_label": o["name"],
             "geo_ao": o["geo_ao"],
             "geo_raion": o["geo_raion"],
             "geo_zone": o["geo_zone"],
@@ -175,7 +181,10 @@ def layer_records():
     for o in OBJECTS:
         rows.append({
             "canonical_project_id": o["canonical_project_id"],
+            "project_no": str(o["project_no"]),
             "canonical_building_id": None,
+            "subid": "01",
+            "tower_label": o["name"],
             "entity_grain": "project",
             "raw_name": o["name"],
             "canonical_name": o["name"],
@@ -245,7 +254,7 @@ def main() -> None:
     for o in OBJECTS:
         mapping.append({
             "unified_id": o["unified_id"],
-            "canonical_no": None,
+            "canonical_no": o["project_no"],
             "name": o["name"],
             "address": o["address"],
             "status": "new_record",

@@ -1,14 +1,22 @@
 """Общее ядро выгрузки лотов: схема, загрузка с повторами, разбор чисел, отчёт."""
 import re, time, datetime, requests
+from finishes import normalize_finish
 
 UA = 'Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:151.0) Gecko/20100101 Firefox/151.0'
 HEAD = {'User-Agent': UA, 'Accept-Language': 'ru'}
 FIELDS = ['project_id', 'sub_id', 'project', 'corpus', 'lot_id', 'lot_name', 'area', 'floor',
-          'finish', 'status', 'price_total', 'price_m2', 'url', 'source', 'collected', 'flags', 'terrace']
+          'finish', 'status', 'price_total', 'price_m2', 'url', 'source', 'collected', 'flags', 'terrace',
+          'finish_evidence', 'finish_source', 'finish_scope', 'record_type', 'object_metadata',
+          'terrace_evidence', 'terrace_source']
+
+
+def normalize_sub_id(value):
+    sub_id = str(value).strip() if value is not None else ''
+    return (sub_id or '01').zfill(2)
 
 
 def terr(v):
-    """Признак террасы из поля сайта: число > 0 -> площадь террасы, м²; True / непустой текст -> 'да'; иначе None."""
+    """Значение специализированного поля террасы: площадь либо явный признак."""
     if v is None or v is False or v == '' or v == 0:
         return None
     if isinstance(v, bool):
@@ -16,11 +24,14 @@ def terr(v):
     if isinstance(v, (int, float)):
         return float(v) if v > 0 else None
     if isinstance(v, str):
-        n = num(v)
-        if n is not None and re.fullmatch(r'[\d\s.,]+(м.*)?', v.strip()):
-            return n if n > 0 else None
-        return 'да' if v.strip().lower() not in ('нет', 'false', '0', 'no', 'n') else None
-    return 'да'
+        value = v.strip().casefold()
+        area = re.fullmatch(r'([\d\s.,]+)(?:м(?:²|2)|кв\.?\s*м\.?)?', value)
+        if area:
+            n = num(area[1])
+            return n if n and n > 0 else None
+        if value in ('да', 'есть', 'true', 'yes', 'терраса', 'с террасой', 'собственная терраса', 'приватная терраса'):
+            return 'да'
+    return None
 
 
 def num(s):
@@ -37,12 +48,12 @@ def num(s):
         return None
 
 
-def get(url, retries=3, timeout=25, headers=None, **kw):
+def get(url, retries=3, timeout=25, headers=None, status_codes=(200,), **kw):
     last = None
     for i in range(retries):
         try:
             r = requests.get(url, headers={**HEAD, **(headers or {})}, timeout=timeout, **kw)
-            if r.status_code == 200:
+            if r.status_code in status_codes:
                 return r
             last = f'HTTP {r.status_code}'
         except Exception as e:
@@ -68,6 +79,17 @@ class Result:
                    collected=datetime.date.today().isoformat())
         row.update(kw)
         flags = []
+        original_finish = row['finish']
+        row['finish'] = normalize_finish(original_finish)
+        if original_finish is not None and not row['finish_evidence']:
+            import json
+            row['finish_evidence'] = (json.dumps(original_finish, ensure_ascii=False)
+                                      if isinstance(original_finish, (dict, list)) else str(original_finish))
+        if row['finish_evidence']:
+            row['finish_source'] = row['finish_source'] or row['url'] or row['source']
+            row['finish_scope'] = row['finish_scope'] or 'lot'
+            if not row['finish']:
+                flags.append('отделка не распознана или противоречива: см. проверку отделки')
         if not row['area']:
             flags.append('нет площади')
         if not row['price_total']:

@@ -88,7 +88,7 @@
 
   <div class="modes" role="radiogroup" aria-label="Режим выгрузки">
     <label class="mode on" id="modeAll"><input type="radio" name="mode" value="all" checked>
-      <div><b>Скачать всё</b><span id="allHint">все корпуса, для которых есть парсер</span></div></label>
+      <div><b>Скачать всё</b><span id="allHint">все доступные источники</span></div></label>
     <label class="mode" id="modeSel"><input type="radio" name="mode" value="selected">
       <div><b>Скачать выборочно</b><span>выбрать девелоперов и здания</span></div></label>
   </div>
@@ -107,7 +107,7 @@
           <span class="chip grey" id="selCount">выбрано: 0</span>
         </div>
         <div class="tablewrap"><table>
-          <thead><tr><th style="width:28px"></th><th>Девелопер / проект</th><th>Корпус</th><th>Сайт</th><th>Лотов в Q3</th><th>Парсер</th><th>Выгрузка</th></tr></thead>
+          <thead><tr><th style="width:28px"></th><th>Девелопер / проект</th><th>Корпус или секция</th><th>Сайт</th><th>Лотов в Q3</th><th>Парсер</th><th>Выгрузка</th></tr></thead>
           <tbody id="rows"></tbody></table></div>
       </div>
     </div>
@@ -135,8 +135,13 @@
   function load() {
     fetch('/api/catalog').then(function (r) { if (!r.ok) throw 0; return r.json(); }).then(function (d) {
       catalog = d.items;
-      var withP = catalog.filter(function (x) { return x.has_parser; }).length;
-      $('allHint').textContent = 'все ' + withP + ' корпусов, для которых есть парсер (из ' + catalog.length + ' в реестре Q3)';
+      var withParser = catalog.filter(function (x) { return x.has_parser; });
+      var projects = new Set(catalog.map(function (x) { return x.project_id; }));
+      var projectsWithParser = new Set(withParser.map(function (x) { return x.project_id; }));
+      var buildings = catalog.filter(function (x) { return !x.shared_section; });
+      var buildingsWithParser = buildings.filter(function (x) { return x.has_parser; }).length;
+      $('allHint').textContent = 'Парсер есть у ' + projectsWithParser.size + ' из ' + projects.size +
+        ' проектов и у ' + buildingsWithParser + ' из ' + buildings.length + ' корпусов в каталоге';
       renderDevs(); renderRows(); updateRun();
       poll();
     }).catch(function () {
@@ -248,8 +253,9 @@
       (old ? ', <span style="color:var(--amber-ink)"><b>устаревшие данные ' + old + '</b> (сайт не ответил, взято из прошлой выгрузки, помечено в таблице)</span>' : '') +
       '. Лотов: ' + fmt(sm.lots) + '.';
     if (sm.no_price || sm.no_area) h += ' <span style="color:var(--red-ink)"><b>Без цены: ' + (sm.no_price || 0) + ', без площади: ' + (sm.no_area || 0) + '</b> — в расчёты такие строки брать нельзя (подсвечены в таблице).</span>';
-    h += '<div class="sub" style="margin:6px 0">Сверка с Q3 по лотам: без изменений ' + (c['сопоставлен'] || 0) + ', цена изменилась ' + (c['цена изменилась'] || 0) +
-      ', новых ' + (c['новый'] || 0) + ', ушло из продажи ' + (c['ушёл из продажи'] || 0) + '. Подробности — на листах «Отчёт по корпусам» и «Пометки по лотам».</div>';
+    h += '<div class="sub" style="margin:6px 0">Сверка с Q3: пар по ID ' + (c['Сопоставлен'] || 0) + ', из них с изменением цены ' + (c['цена изменилась'] || 0) +
+      ', только в Q4 ' + (c['Есть только в данных Q4'] || 0) + ', не найдено при проверке ' + (c['Не найден в проверенной выгрузке'] || 0) +
+      ', строк для сверки ' + (c['Требует сверки'] || 0) + ', не проверено в Q4 ' + (c['Не проверен в Q4'] || 0) + '. Подробности на листе «Сопоставление с Q3».</div>';
     if (sm.prev_run) h += '<div class="sub" style="margin:6px 0">Сверка с прошлым запуском от ' + esc(sm.prev_run.date) + ': новых ' + sm.prev_run['новый'] + ', цена изменилась ' + sm.prev_run['цена изменилась'] + ', ушло ' + sm.prev_run['ушёл из продажи'] + '. Лист «Сравнение с …».</div>';
     h += '<a class="dl" href="/api/file?name=' + encodeURIComponent(s.files.table) + '">Таблица 39 колонок (xlsx)</a>' +
          '<a class="dl sec" href="/api/file?name=' + encodeURIComponent(s.files.raw) + '">Сырые данные (xlsx)</a>';
