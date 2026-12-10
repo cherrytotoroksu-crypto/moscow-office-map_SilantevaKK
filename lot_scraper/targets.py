@@ -63,15 +63,18 @@ def _stone(pid, sub, project, corpus, page, projects, housing, **kw):
 _stone(177, '01', 'STONE Дмитровская', 'Офисная башня', 'catalog/offices/dmitrovskaya', '4', 'Офисная башня')
 _stone(180, '01', 'STONE Калужская', 'Башня К1', 'catalog/offices/kaluzhskaya', '9,581', 'Башня К1')
 _stone(180, '02', 'STONE Калужская', 'Башня К2', 'catalog/offices/kaluzhskaya', '9,581', 'Башня К2')
+_stone(180, '03', 'STONE Калужская', 'Башня K3', 'commercial/kaluzhskaya3', '9,581', 'K3')
 _stone(181, '01', 'STONE Курская', 'К11', 'catalog/offices/kurskaya/stone-kurskaia', '27', 'К11',
        stone_whole='STONE_Курская')
 _stone(185, '01', 'STONE Мневники I', 'Башня M1', 'catalog/offices/mnyovniki-1-2', '617', 'Башня M1')
 _stone(188, '01', 'STONE Мневники II', 'Башня M2.1', 'catalog/offices/mnyovniki-1-2', '617', 'Башня M2.1')
+_stone(188, '02', 'STONE Мневники II', 'Башня M2.2', 'catalog/offices/mnyovniki-1-2', '617', 'M2.2')
 _stone(189, '01', 'STONE Мневники III', 'Башня M3.1', 'catalog/offices/mnyovniki-3', '616', 'Башня M3.1')
 _stone(189, '02', 'STONE Мневники III', 'Башня M3.2', 'catalog/offices/mnyovniki-3', '616', 'Башня M3.2')
 _stone(192, '01', 'STONE Римская', 'Башня R1', 'catalog/offices/rimskaya', '13', 'Башня R1')
 _stone(192, '02', 'STONE Римская', 'Башня R2', 'catalog/offices/rimskaya', '13', 'Башня R2')
 _stone(197, '01', 'STONE Ходынка II', 'Башня G1', 'catalog/offices/khodyinka-2', '7,583', 'Башня G1')
+_stone(197, '02', 'STONE Ходынка II', 'Башня G2', 'catalog/offices/khodyinka-2', '7,583', 'G2')
 _stone(197, '03', 'STONE Ходынка II', 'Башня G3', 'catalog/offices/khodyinka-2', '7,583', 'Башня G3')
 _stone(258, '01', 'STONE SKY Ходынка IV', 'Небоскреб F1', 'catalog/offices/sky-khodyinka', '7210', 'Небоскреб F1')
 _stone(258, '02', 'STONE SKY Ходынка IV', 'Камерная башня F2', 'catalog/offices/sky-khodyinka', '7210', 'Камерная башня F2')
@@ -79,6 +82,12 @@ _stone(562, '01', 'STONE Towers. Tower D', 'Tower D', 'commercial/tower-d', '36,
        stone_direction='1,4,3', stone_offices_only=True)
 _stone(283, '01', 'STONE Tower E', 'Tower E', 'commercial/tower-e', '7139', 'Tower E', stone_direction='1,4,3')
 _stone(289, '01', 'STONE Савеловская 2', 'Башня C1', 'catalog/offices/savelovskaya2', '7177,7216', 'Башня C1')
+_stone(289, '02', 'STONE Савеловская 2', 'Башня C2', 'commercial/savelovskaya2c2', '7216', 'C2')
+_stone(194, '01', 'STONE Савеловская', 'Башня 1', 'catalog/offices/savelovskaya', '1,7065', 'Башня 1')
+_stone(200, '01', 'STONE Ходынка 3', 'Офисное здание J (целиком)', 'catalog/offices/hodinka3/j',
+       '7211', 'J', stone_whole='J', stone_offices_only=True)
+_stone(877, '01', 'STONE Белорусская 2', 'Здание целиком', 'commercial/belorusskaya2', '7215', '',
+       stone_project_scan=True, stone_offices_only=True, developer='STONE')
 
 # --- Upside Останкино: Hydra commerce
 _UO = 'https://upside-ostankino.ru'

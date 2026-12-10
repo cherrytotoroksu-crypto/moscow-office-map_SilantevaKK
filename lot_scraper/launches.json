@@ -160,5 +160,18 @@
     "evidence_url": "https://www.sminex.com/tishinskiy-b/novosti/edinstvennoe-kamernoe-predlozhenie-na-tishinke-sminex-vyvel-v-prodazhu-13-ofisov-v-klubnom-osobniake",
     "checked": "2026-12-10",
     "note": "13 офисов; площадь офисной части 2 142 м². Общая площадь особняка 2 880 м² включает иные функции, её нельзя считать офисной. Локальный ID 873; особняк — корпус проекта, не отдельный проект."
+  },
+  {
+    "project_id": 877,
+    "sub_id": "01",
+    "project": "STONE Белорусская 2",
+    "corpus": "Здание целиком",
+    "developer": "STONE",
+    "status": "Старт продаж / здание целиком",
+    "launch_date": null,
+    "url": "https://stone.ru/commercial/belorusskaya2",
+    "evidence_url": "https://t.me/stone_developer/9408",
+    "checked": "2026-12-10",
+    "note": "В API STONE snapshot 02.12.2026 нет опубликованных карточек лотов; официальная страница описывает продажу отдельно стоящего здания целиком, цена по запросу. Не включать 11 490 м² в подтвержденный объём предложения без отдельной карточки/подтверждения на дату среза. Класс Prime не присвоен по правилу пользователя."
   }
 ]

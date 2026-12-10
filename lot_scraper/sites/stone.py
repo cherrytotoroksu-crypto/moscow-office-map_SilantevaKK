@@ -12,6 +12,15 @@ _cache = {}
 PAGE = 12                      # сайт сам ходит по 12; per_page=100 даёт HTTP 422
 
 
+def _housing_key(value):
+    value = str(value or '').casefold().strip()
+    value = re.sub(r'^(?:башня|tower|корпус)\s*', '', value)
+    value = value.translate(str.maketrans({'k': 'к', 'c': 'с', 'h': 'н', 'm': 'м', 'p': 'р',
+                                         'b': 'в', 't': 'т', 'a': 'а', 'e': 'е', 'o': 'о',
+                                         'y': 'у', 'x': 'х'}))
+    return re.sub(r'[\s\-‐‑–—]+', '', value)
+
+
 def _load(projects, direction):
     key = (projects, direction)
     if key not in _cache:
@@ -39,19 +48,23 @@ def _load(projects, direction):
 def _whole_offer(page, target):
     soup = BeautifulSoup(page, 'lxml')
     heading = soup.select_one('h1')
-    lot = re.fullmatch(r'Здание\s+([\d\s.,]+)\s+м²,\s*№\s*(.+),\s*0 этаж',
+    lot = re.fullmatch(r'Здание\s+([\d\s.,]+)\s+м²,\s*№\s*(.+),\s*[01] этаж',
                        heading.get_text(' ', strip=True) if heading else '')
     if not lot or lot[2] != target['stone_whole']:
         raise ValueError('STONE: не найдена ожидаемая карточка офисного здания')
     features = soup.select_one('[class*="BInfo"][class$="__featuresList"]')
-    if not features or 'В продаже' not in features.stripped_strings:
+    title = soup.title.get_text(' ', strip=True) if soup.title else ''
+    page_text = soup.get_text(' ', strip=True)
+    sale_confirmed = (features and 'В продаже' in features.stripped_strings) or re.search(r'\b(?:купить|продажа)\b', title, re.I)
+    if not sale_confirmed:
         raise ValueError('STONE: в карточке здания отсутствует подтверждение продажи')
     price = soup.select_one('[data-testid="lot_card_actual_price"]')
     price_text = price.get_text(' ', strip=True) if price else ''
     value = num(price_text) if re.fullmatch(r'[\d\s.,]+\s*(?:₽|руб\.?)', price_text) else None
+    by_request = 'цена по запросу' in page_text.casefold()
     return dict(lot_id=lot[2], lot_name='Офисное здание', area=num(lot[1]), price_total=value,
                 status='В продаже', record_type='Здание', url=target['url'],
-                flags='цена по запросу' if price_text.casefold() == 'цена по запросу' else None)
+                flags='цена по запросу' if by_request or price_text.casefold() == 'цена по запросу' else None)
 
 
 def _terrace_fields(lot):
@@ -80,11 +93,11 @@ def run(t):
     except Exception as e:                           # noqa: BLE001
         r.error = str(e)
         return r
-    covered = {x.get('stone_housing') for x in T if x['site'] == 'stone'}
+    covered = {_housing_key(x.get('stone_housing')) for x in T if x['site'] == 'stone'}
     other = {}
     for x in lots:
-        if x.get('housing') != t['stone_housing']:
-            if x.get('housing') not in covered:        # корпуса без строки в реестре Q3: показываем, чтобы не потерять новое
+        if not t.get('stone_project_scan') and _housing_key(x.get('housing')) != _housing_key(t['stone_housing']):
+            if _housing_key(x.get('housing')) not in covered:  # корпус без строки в реестре: не теряем в диагностике
                 other[x.get('housing')] = other.get(x.get('housing'), 0) + 1
             continue
         if t.get('stone_offices_only') and not (x.get('type_name') or '').casefold().startswith('офис'):
@@ -105,5 +118,8 @@ def run(t):
     if total != len(lots):
         r.notes.append(f'сайт заявил {total}, получено {len(lots)}')
     if t.get('stone_offices_only') and not r.lots:
-        r.notes.append('В официальном каталоге нет опубликованных свободных офисов этого корпуса')
+        if t.get('stone_project_scan'):
+            r.notes.append('В API STONE нет опубликованных карточек офисных лотов; страница проекта проверена отдельно')
+        else:
+            r.notes.append('В официальном каталоге нет опубликованных свободных офисов этого корпуса')
     return r
