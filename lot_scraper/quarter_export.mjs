@@ -13,7 +13,7 @@ const [input, output, preview] = process.argv.slice(2);
 const data = JSON.parse(await fs.readFile(input, "utf8"));
 const asOf = data.as_of.split("-").reverse().join(".");
 const workbook = Workbook.create();
-const buildings = data.buildings ? workbook.worksheets.add("ЗДАНИЯ Q4") : null;
+const buildings = data.buildings ? workbook.worksheets.add("Проекты Q4") : null;
 let summary = buildings ? null : workbook.worksheets.add("Срез Q4");
 const sale = workbook.worksheets.add("Продажа Q4");
 const built = buildings ? workbook.worksheets.add("Предложение в построенных") : null;
@@ -62,26 +62,46 @@ if (buildings) lotFormats[43] = area;
 table(sale, data.q4_headers, data.q4, lotWidths.slice(0, data.q4_headers.length), lotFormats, "OfficeLotsQ4");
 
 if (buildings) {
-  const widths = [10, 11, 24, 31, 24, 9, 31, 16, 14, 39, 18, 17, 17, 23, 16, 19, 16, 15, 17, 20,
-    19, 19, 16, 18, 23, 23, 23, 16, 16, 13, 15, 21, 48, 65, 53];
-  const formats = { 1: "@", 7: date, 11: area, 12: area, 18: area, 19: number, 20: area, 21: number, 23: area };
-  table(buildings, data.building_headers, data.buildings, widths, { ...formats, 27: area, 28: area }, "AllBuildingsQ4");
-  buildings.getRange("A1:AI1").format.rowHeight = 46;
-  buildings.getRange(`D2:E${data.buildings.length + 1}`).format.wrapText = true;
-  const checkColumn = buildings.getRange(`G2:G${data.buildings.length + 1}`);
+  const q3Widths = { "ID проекта": 10, "Девелопер": 22, "Название проекта": 34, "Класс": 8, "Адрес": 36,
+    "Введен / не введен": 12, "Общая площадь корпусов, м²": 13, "Площадь офисов корпусов, м²": 13,
+    "Субрынок": 22, "Статус продажи Q3": 13, "Продажа целиком / блоками": 18, "Схема продажи": 11,
+    "Лотов с ценой Q3, шт.": 13, "Площадь блоков Q3, м²": 12, "Средневзвешенная цена блоков Q3, ₽/м²": 15,
+    "Здание целиком: площадь, м²": 13, "Здание целиком: цена, ₽/м²": 15, "Лотов без цены Q3, шт.": 10,
+    "Площадь лотов без цены Q3, м²": 14, "В расчётах Q3": 10, "Ссылка Q3": 40, "Комментарий Q3": 50,
+    "Административный округ": 16, "Субрынок по слою (ввод)": 13, "Сформированный деловой район": 20,
+    "Формирующийся деловой район": 22 };
+  const widths = data.building_headers.map((header) => q3Widths[header] ?? (header.includes("Комментарий") ? 50
+    : header.includes("Цена") ? 18 : header.includes("Площадь") ? 16 : header.includes("район") ? 22 : 18));
+  const formats = {};
+  table(buildings, data.building_headers, data.buildings, widths, { 0: "@" }, "AllProjectsQ4");
+  buildings.getRangeByIndexes(0, 0, 1, data.building_headers.length).format.fill = "#CC0000";
+  buildings.getRangeByIndexes(0, 0, 1, data.building_headers.length).format.font =
+    { name: "Calibri", size: 11, bold: true, color: "#FFFFFF" };
+  buildings.getRangeByIndexes(0, 0, 1, data.building_headers.length).format.rowHeight = 46;
+  buildings.getRangeByIndexes(1, 0, data.buildings.length, data.building_headers.length).format.wrapText = true;
+  buildings.getRangeByIndexes(1, 0, data.buildings.length, data.building_headers.length).format.rowHeight = 34;
+  buildings.getRangeByIndexes(1, 0, data.buildings.length, data.building_headers.length).format.fill = "#FFFFFF";
+  buildings.getRangeByIndexes(1, 0, data.buildings.length, data.building_headers.length).format.font =
+    { name: "Calibri", size: 11, color: "#000000" };
+  const statusIndex = data.building_headers.indexOf("Актуализация Q4");
+  const checkColumn = buildings.getRangeByIndexes(1, statusIndex, data.buildings.length, 1);
   checkColumn.format.wrapText = true;
   checkColumn.format.rowHeight = 28;
   for (const [i, row] of data.buildings.entries()) {
-    const palette = row[6] === "Нет выгрузки Q4" ? ["#FBE6DB", "#8B3920"]
-      : row[6] === "Подтверждённый ноль офисов" ? ["#E7EDF2", "#314B61"]
-      : row[6] === "Частичная проверка" || row[6] === "Только сохранённые данные Q4" ? ["#FFF0D0", "#744708"]
-      : ["#E6F3E9", "#1F5A39"];
-    const status = buildings.getCell(i + 1, 6);
-    status.format.fill = palette[0];
-    status.format.font = { name: "Calibri", bold: true, color: palette[1] };
+    const status = row[statusIndex];
+    const rowRange = buildings.getRangeByIndexes(i + 1, 0, 1, data.building_headers.length);
+    if (status === "Не удалось выгрузить/актуализировать") {
+      rowRange.format.fill = "#F4CCCC";
+      rowRange.format.font = { name: "Calibri", color: "#990000" };
+    } else if (status === "Подтверждённый ноль офисов") {
+      buildings.getCell(i + 1, statusIndex).format.fill = "#E7EDF2";
+    } else {
+      buildings.getCell(i + 1, statusIndex).format.fill = "#E6F3E9";
+    }
   }
   table(built, data.building_headers.slice(0, 24), data.built, widths.slice(0, 24), formats, "ExistingOfficeQ4");
-  table(unpriced, data.q4_headers, data.q4.filter((row) => row[39] === "Без цены"), lotWidths, lotFormats, "NoPriceQ4");
+  const priceIndex = data.q4_headers.indexOf("Стоимость лота с НДС");
+  table(unpriced, data.q4_headers, data.q4.filter((row) => !row[priceIndex]), lotWidths, lotFormats, "NoPriceQ4");
   const marketHeaders = ["Проектов", "Корпусов", "Лотов", "Площадь, м²", "Лотов с ценой", "Площадь лотов с ценой, м²",
     "Средневзв. опубликованная цена, ₽/м²", "Лотов без цены"];
   const marketWidths = [38, 13, 13, 13, 18, 15, 22, 25, 17];
@@ -124,11 +144,10 @@ const counts = data.comparison_counts;
 const mini = [
   ["Показатель", "Количество", "Как читать"],
   ...(buildings ? [
-    ["Записей в реестре зданий и корпусов", data.buildings.length, `Основа — ${data.q3_buildings} записей Q3. Добавлены ключи из текущего реестра.`],
-    ["Уникальных проектов в реестре", data.project_count, "Подсчёт по ID проекта."],
-    ["Уникальных проектов с лотами Q4", data.sale_project_count, "Включены офисные лоты в стилобатах."],
-    ["Корпусов и секций с лотами Q4", data.covered_buildings, "В первом листе можно отфильтровать по числу лотов."],
-    ["Записей реестра без выгрузки Q4", data.no_data, "Остаются на первом листе. Подтверждённый ноль имеет свой статус."],
+    ["Проектов в реестре", data.project_count, "Корпуса объединены по ID проекта; строки итоговой статистики из листа Q3 исключены."],
+    ["Проектов с лотами Q4", data.sale_project_count, "Считается проект, не корпус; в числе есть сохранённые данные прошлых выгрузок."],
+    ["Корпусов с лотами Q4", data.covered_buildings, "Число записей по корпусам, а не проектов."],
+    ["Проектов, требующих актуализации Q4", data.no_data, "Красные строки на первом листе. Включает проекты без строки проверки."],
   ] : []),
   ["Уникальные строки Q4", data.q4.length, "Все карточки, включая без цены. Лист «Лоты без цен» показывает подмножество."],
   ["Карточки, проверенные в дату среза", fresh, "Наличие и условия относятся к опубликованным данным."],
@@ -160,7 +179,7 @@ footer.format.rowHeight = 31;
 const xlsx = await SpreadsheetFile.exportXlsx(workbook);
 await xlsx.save(output);
 if (preview) {
-  const png = await workbook.render({ sheetName: buildings ? "ЗДАНИЯ Q4" : "Срез Q4",
-    range: buildings ? "A1:I14" : "A1:D18", scale: 0.78, format: "png" });
+  const png = await workbook.render({ sheetName: buildings ? "Проекты Q4" : "Срез Q4",
+    range: buildings ? "A1:J14" : "A1:D18", scale: 0.78, format: "png" });
   await fs.writeFile(preview, new Uint8Array(await png.arrayBuffer()));
 }

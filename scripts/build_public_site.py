@@ -19,6 +19,8 @@ import json
 import os
 import re
 import shutil
+import subprocess
+import sys
 
 REPO_ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 OUT_DIR = os.path.join(REPO_ROOT, "_site")
@@ -35,6 +37,8 @@ BUILDING_DATES_PUBLIC_FIELDS = {
 # LAYER_CFG, fetchJSON('data/building_dates.json'), <img src="data/nf_group_logo.png">)
 # плюс data/all_projects_layer.json — читает codifier.html (см. ниже).
 DATA_ALLOW_PATTERNS = [
+    re.compile(r"^site_unified_classifier\.json$"),
+    re.compile(r"^project_review_202612\.json$"),
     re.compile(r"^buildings_\d{6}\.json$"),
     re.compile(r"^lots_\d{6}\.json$"),
     re.compile(r"^rent_lots_\d{6}\.json$"),
@@ -67,6 +71,7 @@ DATA_ALLOW_PATTERNS = [
 # только локально) — не содержит внутренних QA-заметок, безопасно публиковать
 # как есть, без строк/трансформаций (в отличие от building_dates.json ниже).
 ROOT_ALLOW_PATTERNS = [
+    re.compile(r"^lot-history\.html$"),
     re.compile(r"^classifier\.html$"),
     re.compile(r"^classifier_legacy.*\.html$"),
     re.compile(r"^codifier\.html$"),
@@ -131,6 +136,19 @@ def build_data_dir():
             shutil.copy2(os.path.join(src_data, name), os.path.join(out_data, name))
             copied += 1
     print(f"  data/: скопировано {copied} файлов (geojson + квартальные json + логотип)")
+    # Only the sanitized exports are published. Raw SQLite and logs stay on the runner.
+    history = os.path.join(src_data, "lot_history")
+    if os.path.isdir(history):
+        for folder, pattern in (("", r"^(index|state)\.json$"), ("events", r"^\d{4}-\d{2}\.json$"),
+                                ("runs", r"^\d{4}-\d{2}\.json$")):
+            src = os.path.join(history, folder)
+            if not os.path.isdir(src):
+                continue
+            dest = os.path.join(out_data, "lot_history", folder)
+            os.makedirs(dest, exist_ok=True)
+            for name in os.listdir(src):
+                if re.fullmatch(pattern, name) and os.path.isfile(os.path.join(src, name)):
+                    shutil.copy2(os.path.join(src, name), os.path.join(dest, name))
 
     # data/qa/ — контрольные цифры (Golden File reference), которые читает
     # вкладка "Golden File" в codifier.html. Не внутренние QA-заметки про
@@ -205,6 +223,9 @@ def build_robots_txt():
 
 
 def main():
+    # Rebuild the shared identity data before copying the public site.
+    for script in ("build_project_identity_crosswalk.py", "build_site_classifier.py"):
+        subprocess.run([sys.executable, os.path.join(REPO_ROOT, "scripts", script)], check=True)
     clean_dir(OUT_DIR)
     build_index_html()
     build_data_dir()

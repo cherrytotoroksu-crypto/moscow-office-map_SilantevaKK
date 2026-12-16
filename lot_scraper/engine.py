@@ -1,10 +1,10 @@
-"""Движок выгрузки лотов: каталог корпусов, запуск парсеров, сырой xlsx, таблица в 39 колонок.
+"""Движок выгрузки лотов: каталог корпусов, запуск парсеров, сырой xlsx, таблица в 41 колонку.
 Используется веб-интерфейсом (server.py + scraper.html) и командной строкой:
     python engine.py --all            выгрузить всё, что есть парсер
     python engine.py 216|04 279|02    только перечисленные корпуса (project_id|sub_id)
     python engine.py --terraces       выгрузить всё и сохранить только лоты с террасами (out/Террасы_*.xlsx)
 """
-import re, sys, csv, json, collections, time, socket, statistics, datetime, importlib, threading, concurrent.futures as cf
+import re, sys, csv, json, io, collections, time, socket, statistics, datetime, importlib, threading, concurrent.futures as cf
 from pathlib import Path
 from urllib.parse import urlparse
 
@@ -20,6 +20,10 @@ from targets import T                     # noqa: E402
 WORKERS = 6
 
 
+class NetworkPreflightError(RuntimeError):
+    """Сетевая среда Python не может подключиться к большинству целевых доменов."""
+
+
 # в реестре Q3 один девелопер записан по-разному (латиница/кириллица, бренд/группа) — для интерфейса сводим
 DEV_ALIAS = {'A101': 'А101', 'AFI Девелопмент': 'AFI Development', 'ГК Пионер': 'Пионер', 'PIONEER': 'Пионер',
              'Группа Родина': 'Родина'}
@@ -31,16 +35,45 @@ def key_of(pid, sub):
 
 def ensure_registry():
     if not (HERE / 'registry_q3.csv').exists():
-        import make_registry
-        make_registry.build()
+        try:
+            import make_registry
+            make_registry.build()
+        except FileNotFoundError:
+            return False
+    return True
+
+
+def public_registry_reader():
+    """Build a catalog in memory from the public Q3 snapshot when no workbook exists."""
+    snapshot = HERE.parent / 'data' / 'buildings_202609.json'
+    rows = json.loads(snapshot.read_text(encoding='utf-8-sig'))
+    stream = io.StringIO(newline='')
+    fields = ['project_id', 'sub_id', 'developer', 'project', 'corpus', 'q3_lots', 'q3_area', 'domain', 'url']
+    writer = csv.DictWriter(stream, fieldnames=fields, delimiter=';')
+    writer.writeheader()
+    for row in rows:
+        pid, sub = row.get('canonical_project_id'), row.get('subid')
+        if not str(pid or '').isdigit() or not sub:
+            continue
+        writer.writerow(dict(project_id=pid, sub_id=sub, developer=row.get('developer') or '',
+                             project=row.get('name_orig') or row.get('name'), corpus=row.get('name'),
+                             q3_lots=row.get('lots') or 0, q3_area=row.get('volume') or 0,
+                             domain='', url=''))
+    stream.seek(0)
+    return stream
+
+
+def open_registry():
+    if ensure_registry():
+        return open(HERE / 'registry_q3.csv', encoding='utf-8-sig', newline='')
+    return public_registry_reader()
 
 
 def catalog():
     """Все корпуса из реестра Q3 + признак, есть ли парсер."""
-    ensure_registry()
     parsers = {key_of(t['project_id'], t['sub_id']): t for t in T}
     rows = []
-    with open(HERE / 'registry_q3.csv', encoding='utf-8-sig') as f:
+    with open_registry() as f:
         for r in csv.DictReader(f, delimiter=';'):
             k = key_of(r['project_id'], r['sub_id'])
             t = parsers.get(k)
@@ -131,6 +164,20 @@ def stale_fallback(r):
     for lot in r.lots:
         lot['collected'] = lot.get('collected') or last['date']
         lot['flags'] = ((lot.get('flags') or '') + '; ' if lot.get('flags') else '') + f'УСТАРЕВШИЕ ДАННЫЕ от {_fmt_date(last["date"])}'
+    # Старые снимки иногда содержат буквальные повторы лота. Убираем только
+    # полностью идентичные записи с ID; разные карточки с одним номером сохраняем для проверки.
+    unique, seen = [], set()
+    for lot in r.lots:
+        signature = tuple((name, repr(value)) for name, value in sorted(lot.items()))
+        if lot.get('lot_id') not in (None, '') and signature in seen:
+            continue
+        if lot.get('lot_id') not in (None, ''):
+            seen.add(signature)
+        unique.append(lot)
+    removed = len(r.lots) - len(unique)
+    r.lots = unique
+    if removed:
+        r.notes.append(f'Удалено точных дублей из сохранённого снимка: {removed}')
     r.notes.append(f'УСТАРЕЛО: сайт не ответил ({r.error}); показаны данные последней удачной выгрузки от {_fmt_date(last["date"])}')
     r.stale = last['date']
     r.error = None
@@ -148,6 +195,27 @@ def check_anomalies(r, prev=None):
     if n == 0:
         r.notes.append('0 лотов: вёрстка могла измениться или лотов нет, проверить вручную')
         return
+    ids = {}
+    missing_ids = []
+    whole_offer = re.compile(r'здание целиком|мфк целиком|whole building', re.I)
+    for lot in r.lots:
+        lot_id = str(lot.get('lot_id') or '').strip()
+        lot_name = str(lot.get('lot_name') or '')
+        if not lot_id:
+            if re.search(r'офис', lot_name, re.I) and not whole_offer.search(lot_name):
+                missing_ids.append(lot)
+            continue
+        ids.setdefault(lot_id.casefold(), []).append(lot)
+    duplicate_groups = {lot_id: group for lot_id, group in ids.items() if len(group) > 1}
+    for lot_id, group in duplicate_groups.items():
+        for lot in group:
+            lot['flags'] = ((lot.get('flags') + '; ') if lot.get('flags') else '') + f'повтор ID лота в корпусе: {lot_id}'
+    for lot in missing_ids:
+        lot['flags'] = ((lot.get('flags') + '; ') if lot.get('flags') else '') + 'ID лота не найден в источнике'
+    if duplicate_groups:
+        r.notes.append(f'повтор ID внутри корпуса: {len(duplicate_groups)} значений; проверить карточки')
+    if missing_ids:
+        r.notes.append(f'ID лота отсутствует у офисных карточек: {len(missing_ids)}')
     bad = 0
     for lot in r.lots:
         m2 = lot.get('price_m2')
@@ -168,7 +236,7 @@ def check_anomalies(r, prev=None):
                 r.notes.append(f'медианный ₽/м² изменился на {round((mb - ma) / ma * 100)}% с прошлой выгрузки ({round(ma):,} -> {round(mb):,})'.replace(',', ' '))
 
 
-def _run_one(t, dead=False):
+def _run_one(t, dead=False, attempts=2):
     # Do not call a parser when its host failed the TCP preflight. Several adapters
     # retry internally with long timeouts, so the former "one attempt" still took
     # minutes before the engine could fall back to the last snapshot.
@@ -176,8 +244,8 @@ def _run_one(t, dead=False):
         r = Result(t)
         r.error = 'домен не отвечает (проверка связи)'
         return r
-    # сети нестабильны: при ошибке повторяем парсер до 3 раз
-    for attempt in range(3):
+    # Most adapters retry their own requests; keep the outer retry budget small.
+    for attempt in range(attempts):
         try:
             r = importlib.import_module(t['site']).run(t)
         except Exception as e:                      # noqa: BLE001 - парсер не должен ронять весь запуск
@@ -195,6 +263,16 @@ def run_targets(targets, on_update=None):
     если сайт не ответил, берётся последняя удачная выгрузка с пометкой «устарело»."""
     emit = on_update or (lambda *a: None)
     alive = preflight(targets)
+    # Сбой сети, прокси или DNS среды запуска может сделать недоступными сразу все сайты.
+    # Не превращаем такой общий сбой в сотню ошибок проектов и строк со старыми данными.
+    checked_hosts = len(alive)
+    failed_hosts = sum(not ok for ok in alive.values())
+    if checked_hosts >= 10 and failed_hosts / checked_hosts >= 0.9:
+        raise NetworkPreflightError(
+            f'Сетевая проверка Python не прошла для {failed_hosts} из {checked_hosts} доменов. '
+            'Похоже на ограничение сети среды запуска; парсеры не запускались, '
+            'устаревшие снимки не подставлялись. Запустите из среды с доступом к сайтам.'
+        )
     dead = lambda t: not alive.get(urlparse(t['url']).hostname, True)     # noqa: E731
     results = {}
     prevs = {key_of(t['project_id'], t['sub_id']): load_last(t) for t in targets}
@@ -227,10 +305,10 @@ def run_targets(targets, on_update=None):
     for t in targets:
         k = key_of(t['project_id'], t['sub_id'])
         if results[k].error:
-            if not dead(t):
+            if not getattr(results[k], 'no_retry', False) and not dead(t):
                 emit(k, 'retry', None)
                 time.sleep(8)
-                r2 = _run_one(t)
+                r2 = _run_one(t, attempts=1)
                 if not r2.error:
                     r2.notes.append('получено со второго прохода')
                     results[k] = r2
@@ -327,13 +405,13 @@ def write_raw(results, path):
 
 
 def export(results, label=''):
-    """Результаты -> (сырой xlsx, таблица 39 колонок). Возвращает имена файлов в out/ и сводку."""
+    """Результаты -> (сырой xlsx, таблица 41 колонка). Возвращает имена файлов в out/ и сводку."""
     import build_39
     OUT.mkdir(exist_ok=True)
     stamp = datetime.datetime.now().strftime('%d.%m.%Y_%H%M')
     raw = OUT / f'lots_raw_{stamp}{label}.xlsx'
     write_raw(results, raw)
-    table, st = build_39.build(str(raw), OUT / f'Лоты_39_колонок_{stamp}{label}.xlsx')
+    table, st = build_39.build(str(raw), OUT / f'Лоты_41_колонка_{stamp}{label}.xlsx')
     rows, pdate = compare_runs(results)
     if pdate:
         add_compare_sheet(table, rows, pdate)
@@ -456,15 +534,23 @@ AUTO_SKIP = ('mr-group.ru', 'cian.ru')
 
 
 def add_auto_targets():
-    ensure_registry()
     have = {key_of(t['project_id'], t['sub_id']) for t in T}
-    with open(HERE / 'registry_q3.csv', encoding='utf-8-sig') as f:
+    with open_registry() as f:
         for r in csv.DictReader(f, delimiter=';'):
             m = re.match(r'https?://\S+', (r['url'] or '').strip())
             if not m or not r['domain'] or any(d in r['domain'] for d in AUTO_SKIP) or key_of(r['project_id'], r['sub_id']) in have:
                 continue
             T.append(dict(site='auto', auto=True, project_id=int(r['project_id']), sub_id=normalize_sub_id(r['sub_id']), project=r['project'],
                           corpus=r['corpus'], url=m.group(0)))
+            have.add(key_of(r['project_id'], r['sub_id']))
+    # Public URLs let cloud runners discover the same review-only targets without a private workbook.
+    public_targets = HERE / 'public_auto_targets.json'
+    if public_targets.exists():
+        for t in json.loads(public_targets.read_text(encoding='utf-8')):
+            k = key_of(t['project_id'], t['sub_id'])
+            if k not in have:
+                T.append(dict(t, site='auto', auto=True))
+                have.add(k)
 
 
 add_auto_targets()
@@ -480,7 +566,10 @@ if __name__ == '__main__':
     chosen = T if args == ['--all'] else [t for t in T if key_of(t['project_id'], t['sub_id']) in args]
     if not chosen:
         sys.exit('Нет парсеров для указанных корпусов')
-    res = run_targets(chosen, lambda k, s, r: print(k, s, (len(r.lots) if r else '')))
+    try:
+        res = run_targets(chosen, lambda k, s, r: print(k, s, (len(r.lots) if r else '')))
+    except NetworkPreflightError as e:
+        sys.exit(str(e))
     if terr_only:
         name, n = export_terraces(res)
         print(summary(res))

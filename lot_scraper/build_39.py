@@ -1,9 +1,10 @@
-"""Сырая выгрузка (out/lots_raw_*.xlsx) -> таблица в 39 колонок по памятке office-lot-workbooks + сверка с Q3.
+"""Сырая выгрузка (out/lots_raw_*.xlsx) -> таблица в 41 колонку по памятке office-lot-workbooks + сверка с Q3.
 Метаданные корпуса (ID, девелопер, класс, адрес, площади, гео) берутся из свода Q3 2026 (последняя версия).
 Фаза и схема берутся из подтверждённых данных источника. НДС-колонки считаются формулой от схемы.
 Запуск: python build_39.py [сырой_файл.xlsx]"""
 import sys, glob, os, json, datetime, collections, csv, re
 from pathlib import Path
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 import openpyxl
 from openpyxl.comments import Comment
 from openpyxl.styles import Font, PatternFill, Alignment
@@ -32,8 +33,9 @@ COLS = ['ID проекта', 'SubID корпуса', 'ID лота', 'Девел�
         'Общая площадь проекта', 'Площадь офисов проекта', 'Общая площадь корпуса', 'Площадь офисов корпуса',
         'Статус', 'Площадь лота', 'Этаж', 'Отделка', 'Схема продажи', 'Цена лота без НДС',
         'Цена лота руб./кв.м безНДС', 'Вес', 'Стоимость лота с НДС', 'НДС', 'Округ', 'Район', 'Зона', 'Субрынок',
+        'Деловой район (сформированный)', 'Деловой район (формирующийся)',
         'Широта', 'Долгота', 'Дата', 'Ссылка1', 'Ссылка 2', 'Ссылка 3', 'Ссылка 4', 'Ссылка']
-assert len(COLS) == 39
+assert len(COLS) == 41
 IDX = {c: i + 1 for i, c in enumerate(COLS)}
 
 
@@ -59,7 +61,7 @@ def collected_date(value):
 
 
 def build(src, out_path=None, *, report_all=True):
-    """Сырой xlsx -> таблица в 39 колонок. Возвращает (путь, статистика сопоставления)."""
+    """Сырой xlsx -> таблица в 41 колонку. Возвращает (путь, статистика сопоставления)."""
     rwb = openpyxl.load_workbook(src, data_only=True)
     raw = list(rwb['Лоты (сырые)'].iter_rows(values_only=True))
     rh, rows = raw[0], raw[1:]
@@ -90,13 +92,15 @@ def build(src, out_path=None, *, report_all=True):
     targets = {(int(t['project_id']), normalize_sub_id(t['sub_id'])): t for t in T}
     research_targets = {(int(t['project_id']), normalize_sub_id(t['sub_id'])): t for t in RESEARCH_TARGETS}
     now_by_key = collections.defaultdict(list)
+    geo_by_key = {}
+    from scripts.recompute_geo import compute_geo
     for r in rows:
         if r[0] is None:
             continue
         k = (int(r[R['project_id']]), normalize_sub_id(r[R['sub_id']]))
         m = meta.get(k)
         target = targets.get(k) or research_targets.get(k, {})
-        row = [None] * 39
+        row = [None] * len(COLS)
         put = lambda name, v: row.__setitem__(IDX[name] - 1, v)
         extra = lambda name: r[R[name]] if name in R else None
         put('ID проекта', k[0]); put('SubID корпуса', k[1]); put('ID лота', r[R['lot_id']])
@@ -115,6 +119,16 @@ def build(src, out_path=None, *, report_all=True):
                      'Год ввода', 'Введен / не введен', 'Фаза проекта', 'Схема продажи'):
             if object_metadata.get(name) is not None:
                 put(name, object_metadata[name])
+        # Обогащаем каждую строку лота названиями районов через границы слоёв карты.
+        lat, lng = g(m, 'Широта') if m else None, g(m, 'Долгота') if m else None
+        if k not in geo_by_key:
+            try:
+                geo_by_key[k] = compute_geo(float(lat), float(lng)) if lat is not None and lng is not None else {}
+            except (TypeError, ValueError):
+                geo_by_key[k] = {}
+        geo = geo_by_key[k]
+        put('Деловой район (сформированный)', geo.get('bizFormed') or None)
+        put('Деловой район (формирующийся)', geo.get('bizForming') or None)
         record_type = extra('record_type') or 'Блок'
         put('Здание/блок', record_type)
         flags = extra('flags') or ''
@@ -170,7 +184,7 @@ def build(src, out_path=None, *, report_all=True):
         for c in ws[get_column_letter(IDX[name])][1:]:
             c.number_format = f
     for i, w in enumerate([9, 8, 16, 22, 26, 22, 10, 7, 30, 9, 8, 11, 14, 11, 11, 11, 11, 11, 10, 7, 14, 10, 14,
-                           14, 6, 15, 7, 14, 14, 12, 16, 10, 10, 11, 8, 8, 8, 8, 40], 1):
+                           14, 6, 15, 7, 14, 14, 12, 16, 24, 24, 10, 10, 11, 8, 8, 8, 8, 40], 1):
         ws.column_dimensions[get_column_letter(i)].width = w
 
     # --- сопоставление лотов Q3 с текущей выгрузкой
@@ -293,7 +307,7 @@ def build(src, out_path=None, *, report_all=True):
     for c in chk[1]:
         c.font = Font(bold=True)
 
-    out = str(out_path) if out_path else str(HERE / 'out' / f'Лоты_39_колонок_{today.strftime("%d.%m.%Y")}.xlsx')
+    out = str(out_path) if out_path else str(HERE / 'out' / f'Лоты_41_колонка_{datetime.date.today().strftime("%d.%m.%Y")}.xlsx')
     wb.save(out)
     tot = collections.Counter()
     for st in stats.values():

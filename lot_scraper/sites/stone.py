@@ -2,6 +2,8 @@
 status=1 в фильтре = свободно. Цена selling_price уже со скидкой застройщика; цена до скидки идёт в пометку."""
 import json
 import re
+import threading
+from concurrent.futures import Future
 
 from bs4 import BeautifulSoup
 
@@ -10,6 +12,9 @@ from targets import T
 from finishes import from_fields
 
 _cache = {}
+_inflight = {}
+_inflight_guard = threading.Lock()
+_api_semaphore = threading.Semaphore(2)
 PAGE = 12                      # сайт сам ходит по 12; per_page=100 даёт HTTP 422
 
 
@@ -22,14 +27,18 @@ def _housing_key(value):
     return re.sub(r'[\s\-‐‑–—]+', '', value)
 
 
-def _load(projects, direction):
+def _load_uncached(projects, direction):
     key = (projects, direction)
     if key not in _cache:
         lots, seen, page = [], set(), 1
         while True:
             url = (f'https://stone.ru/api/lots?filter[direction]={direction}&filter[status]=1&sort=lots.selling_price'
                    f'&filter[projects]={projects}&page={page}&per_page={PAGE}')
-            d = get(url, timeout=40, headers={'Accept': 'application/json', 'Referer': 'https://stone.ru/'}).json()
+            # STONE иногда сбрасывает чтение при нескольких одновременных запросах.
+            # Ограничиваем нагрузку на общий API и даём ему второй шанс на длинном ответе.
+            with _api_semaphore:
+                d = get(url, retries=2, timeout=25,
+                        headers={'Accept': 'application/json', 'Referer': 'https://stone.ru/'}).json()
             batch = d.get('data', [])
             if any(x.get('id') is None for x in batch):
                 raise RuntimeError('STONE: у лота отсутствует идентификатор')
@@ -44,6 +53,31 @@ def _load(projects, direction):
             page += 1
         _cache[key] = (lots, total)
     return _cache[key]
+
+
+def _load(projects, direction):
+    key = (projects, direction)
+    with _inflight_guard:
+        if key in _cache:
+            return _cache[key]
+        future = _inflight.get(key)
+        owner = future is None
+        if owner:
+            future = Future()
+            _inflight[key] = future
+    if not owner:
+        return future.result()
+    try:
+        value = _load_uncached(projects, direction)
+    except Exception as exc:
+        future.set_exception(exc)
+        with _inflight_guard:
+            _inflight.pop(key, None)
+        raise
+    future.set_result(value)
+    with _inflight_guard:
+        _inflight.pop(key, None)
+    return value
 
 
 def _whole_offer(page, target):
@@ -108,6 +142,10 @@ def run(t):
         lots, total = _load(t['stone_projects'], t.get('stone_direction', '1,4'))
     except Exception as e:                           # noqa: BLE001
         r.error = str(e)
+        # A confirmed STONE transport timeout is already handled by the shared
+        # stale fallback. Avoid repeating the same slow API wait in every retry pass.
+        if any(marker in r.error.casefold() for marker in ('timeout', 'connectionerror', 'connection refused', 'name resolution')):
+            r.no_retry = True
         return r
     covered = {_housing_key(x.get('stone_housing')) for x in T if x['site'] == 'stone'}
     other = {}

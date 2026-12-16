@@ -6,6 +6,7 @@ from xml.etree import ElementTree
 
 from bs4 import BeautifulSoup
 
+from browser import render
 from core import Result, get, num
 
 
@@ -26,6 +27,13 @@ PRICE_POSITION = re.compile(r'translate\(-?\d+(?:\.\d+)?[ ,]+(-?\d+(?:\.\d+)?)\)
 
 def _links(page, pattern):
     return list(dict.fromkeys(a['href'] for a in page.select('a[href]') if pattern.fullmatch(a['href'])))
+
+
+def _page_html(url):
+    try:
+        return get(url, timeout=8, retries=1).content
+    except RuntimeError:
+        return render(url, 'a[href]', scroll=False, timeout=20000, wait_ms=0)
 
 
 def _price(drawing):
@@ -70,19 +78,22 @@ def _read_lot(url, path):
 def run(target):
     result = Result(target)
     try:
-        home = BeautifulSoup(get(target['url'], timeout=15, retries=2).content, 'lxml')
-        floors = _links(home, FLOOR_LINK)
+        home = BeautifulSoup(_page_html(target['url']), 'lxml')
+        # 1-й этаж — торговая галерея, в офисную выгрузку он не входит.
+        floors = [floor for floor in _links(home, FLOOR_LINK) if floor != '/1_floor']
         if not floors:
             raise ValueError('В выборе помещений не найдены страницы этажей')
-    except (RuntimeError, ValueError) as exc:
+    except Exception as exc:
         result.error = str(exc)
         return result
 
+    incomplete = []
     for floor in floors:
         try:
-            page = BeautifulSoup(get(urljoin(target['url'], floor), timeout=12, retries=2).content, 'lxml')
-        except RuntimeError as exc:
+            page = BeautifulSoup(_page_html(urljoin(target['url'], floor)), 'lxml')
+        except Exception as exc:
             result.notes.append(str(exc))
+            incomplete.append(floor)
             continue
         paths = [path for path in _links(page, LOT_LINK) if path.startswith(floor + '_')]
         if not paths:
@@ -90,11 +101,15 @@ def run(target):
         for path in paths:
             if path not in CARDS:
                 result.notes.append(f'{path}: требуется сверка назначения и параметров')
+                incomplete.append(path)
                 continue
             try:
                 result.add(**_read_lot(urljoin(target['url'], path), path))
             except (RuntimeError, ValueError, ElementTree.ParseError) as exc:
                 result.notes.append(f'{path}: {exc}')
-    if not result.lots:
+                incomplete.append(path)
+    if incomplete:
+        result.error = 'Эйлер: выгрузка неполная; не удалось проверить: ' + ', '.join(incomplete)
+    elif not result.lots:
         result.error = 'Не удалось подтвердить офисы в публичных карточках «Эйлера»'
     return result

@@ -1,0 +1,38 @@
+import json
+import unittest
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+
+
+class SiteSourceReviewTests(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.rows = json.loads((ROOT / "data/site_unified_classifier.json").read_text(encoding="utf-8"))["records"]
+        cls.by_id = {r["canonical_building_id"]: r for r in cls.rows if r.get("canonical_building_id")}
+
+    def test_prime_requires_approval(self):
+        for key in ("181:01", "180:03"):
+            self.assertIn("Prime", self.by_id[key]["class_review_status"])
+            self.assertNotEqual(self.by_id[key].get("cls"), "Prime")
+
+    def test_city_towers_have_distinct_areas(self):
+        self.assertEqual(self.by_id["245:01"]["gba"], 58800)
+        self.assertEqual(self.by_id["245:02"]["gba"], 26200)
+        self.assertEqual(self.by_id["245:01"]["gla"], 52034)
+        self.assertEqual(self.by_id["245:02"]["gla"], 21273)
+
+    def test_project_areas_are_not_building_gla(self):
+        row = self.by_id["147:01"]
+        self.assertEqual(row["project_total_area"], 174000)
+        self.assertIsNone(row["gla"])
+        self.assertNotIn("project_gba", row.get("reviewed_fields", []))
+
+    def test_reviewed_fields_have_sources(self):
+        for row in self.rows:
+            if row.get("reviewed_fields"):
+                self.assertTrue(row.get("review_sources"), row.get("name"))
+
+
+if __name__ == "__main__":
+    unittest.main()

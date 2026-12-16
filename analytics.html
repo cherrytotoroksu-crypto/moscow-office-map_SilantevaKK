@@ -180,6 +180,7 @@
 //  Общие утилиты (порт из index.html — тот же список кварталов и helpers)
 // ============================================================
 const QUARTERS = [
+  { id: '202612', label: 'Q4 2026 (снимок продажи)', file: 'data/buildings_202612.json' },
   { id: '202609', label: 'Q3 2026', file: 'data/buildings_202609.json' },
   { id: '202606', label: 'Q2 2026', file: 'data/buildings_202606.json', rent: 'data/rent_lots_202606.json', coworking: 'data/coworking_202606.json' },
   { id: '202603', label: 'Q1 2026', file: 'data/buildings_202603.json', rent: 'data/rent_lots_202603.json', coworking: 'data/coworking_202603.json' },
@@ -373,6 +374,9 @@ let allBuildings = {}, allRentLots = {}, allCoworking = {};
 let dataLoaded = false;
 async function loadAllQuarters() {
   if (dataLoaded) return;
+  const unified = await fetchJSON('data/site_unified_classifier.json', { records: [] });
+  const reviews = new Map((unified.records || []).filter(r => r.canonical_building_id && r.reviewed_fields)
+    .map(r => [r.canonical_building_id, r]));
   const [fetched] = await Promise.all([
     Promise.all(QUARTERS.map(async q => {
       const [blds, rent, coworking] = await Promise.all([
@@ -385,6 +389,14 @@ async function loadAllQuarters() {
     loadMoGeojson(),
   ]);
   for (const { q, blds, rent, coworking } of fetched) {
+    if (q.id === '202612') {
+      for (const b of blds) {
+        if (b.identity_review) continue;
+        const key = `${b.canonical_project_id}:${String(b.subid ?? '').padStart(2, '0')}`;
+        const review = reviews.get(key);
+        if (review) for (const field of review.reviewed_fields) b[field] = review[field];
+      }
+    }
     assignAdminDivision(blds, 'lat', 'lng');
     assignAdminDivision(coworking, 'lat', 'lng');
     allBuildings[q.id] = blds;
@@ -519,6 +531,18 @@ async function onAnaDomainChange() {
       if (!analyticsProjectsData) {
         await loadMoGeojson();
         analyticsProjectsData = await fetchJSON('data/all_projects_layer.json', []);
+        const unified = await fetchJSON('data/site_unified_classifier.json', { records: [], layer_links: [] });
+        const reviewed = new Map((unified.records || []).filter(r => r.canonical_building_id && r.reviewed_fields)
+          .map(r => [r.canonical_building_id, r]));
+        const links = new Map((unified.layer_links || []).map(l => [
+          JSON.stringify([l.layer_project_id, l.layer_building_id, l.layer_subid]),
+          `${l.canonical_project_id}:${String(l.subid).padStart(2, '0')}`
+        ]));
+        for (const r of analyticsProjectsData) {
+          const key = JSON.stringify([r.canonical_project_id ?? null, r.canonical_building_id ?? null, r.subid ?? null]);
+          const review = reviewed.get(links.get(key));
+          if (review) for (const field of review.reviewed_fields) r[field] = review[field];
+        }
         assignAdminDivision(analyticsProjectsData, 'latitude', 'longitude');
       }
     }

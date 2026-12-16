@@ -5,12 +5,15 @@ import datetime as dt
 import json
 import re
 from pathlib import Path
+import sys
 
 import openpyxl
 
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from build_39 import COLS, collected_date, svod_path
 from core import num
 from engine import HISTORY, T, catalog, key_of
+from scripts.recompute_geo import compute_geo
 from lot_matching import (COMPARISON_HEADERS, COMPARISON_WIDTHS, MATCHED, NOT_CHECKED, NOT_FOUND,
                           ONLY_Q4, REVIEW, comparison_rows, normalized_floor, text_id)
 
@@ -21,7 +24,7 @@ MANUAL = {'manual_csv', 'manual_lots', 'mr_api', 'mr_manual', 'sminex_manual', '
 NON_OFFICE = re.compile(r'ритейл|торгов|ресторан|машино.место|паркинг|свободного назначения|склад', re.I)
 DATE_DMY = re.compile(r'\b(\d{2})\.(\d{2})\.(\d{4})\b')
 EPOCH = dt.date(1899, 12, 30)
-META = COLS[3:6] + COLS[7:12] + COLS[13:17] + COLS[27:33]
+META = COLS[3:6] + COLS[7:12] + COLS[13:17] + COLS[27:31] + COLS[33:35]
 
 
 def spreadsheet_date(date):
@@ -210,6 +213,13 @@ def assemble(as_of, latest=None):
             meta = json.loads(meta) if isinstance(meta, str) else meta
             data = {k: q3.get(k) for k in META}
             data.update({k: v for k, v in meta.items() if v is not None})
+            try:
+                geo = compute_geo(float(data['Широта']), float(data['Долгота'])) \
+                    if data.get('Широта') is not None and data.get('Долгота') is not None else {}
+            except (TypeError, ValueError):
+                geo = {}
+            data['Деловой район (сформированный)'] = geo.get('bizFormed') or None
+            data['Деловой район (формирующийся)'] = geo.get('bizForming') or None
             target = targets.get(key, {})
             status = row.get('status') if row['slice_source'] == 'Проверено в дату среза' else row['slice_source']
             data.update({'ID проекта': int(pid), 'SubID корпуса': sub, 'ID лота': row.get('lot_id'),

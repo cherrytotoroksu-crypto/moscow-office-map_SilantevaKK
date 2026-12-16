@@ -702,6 +702,7 @@
   <button class="upload-btn" id="exportGeo" style="margin-top:5px; display:flex; align-items:center; justify-content:center; gap:6px;"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M12 3v12m0 0l-5-5m5 5l5-5M4 21h16" stroke="#ffffff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Выгрузить GeoJSON</button>
   <button class="upload-btn" id="exportXlsx" style="margin-top:4px; background:#C9525E; display:flex; align-items:center; justify-content:center; gap:6px;"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M12 3v12m0 0l-5-5m5 5l5-5M4 21h16" stroke="#ffffff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Выгрузить Excel</button>
   <button class="upload-btn" id="openDrawnDynamics" style="margin-top:4px; background:var(--nf-navy); display:flex; align-items:center; justify-content:center; gap:6px;"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M4 20V10M12 20V4M20 20v-7" stroke="#ffffff" stroke-width="2" stroke-linecap="round"/></svg>Сравнить область по кварталам</button>
+  <a class="upload-btn" href="lot-history.html" target="_blank" rel="noopener" style="margin-top:4px; background:var(--nf-navy); text-decoration:none;">История цен и лотов</a>
   <a class="upload-btn" href="classifier.html" target="_blank" rel="noopener" style="margin-top:4px; background:var(--nf-navy); display:flex; align-items:center; justify-content:center; gap:6px; text-decoration:none;"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><rect x="3" y="4" width="18" height="16" rx="1.5" stroke="#ffffff" stroke-width="2"/><line x1="3" y1="9" x2="21" y2="9" stroke="#ffffff" stroke-width="2"/><line x1="9" y1="9" x2="9" y2="20" stroke="#ffffff" stroke-width="2"/></svg>Классификатор зданий</a>
   <a class="upload-btn" href="codifier.html" target="_blank" rel="noopener" style="margin-top:4px; background:#2E4066; display:flex; align-items:center; justify-content:center; gap:6px; text-decoration:none;"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><rect x="3" y="4" width="7" height="16" rx="1" stroke="#ffffff" stroke-width="2"/><rect x="14" y="4" width="7" height="7" rx="1" stroke="#ffffff" stroke-width="2"/><rect x="14" y="14" width="7" height="6" rx="1" stroke="#ffffff" stroke-width="2"/></svg>Онлайн-таблицы</a>
   <a class="upload-btn" href="analytics.html" target="_blank" rel="noopener" style="margin-top:4px; background:var(--nf-red); display:flex; align-items:center; justify-content:center; gap:6px; text-decoration:none;"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M4 20V10M12 20V4M20 20v-7" stroke="#ffffff" stroke-width="2" stroke-linecap="round"/></svg>Конструктор аналитики</a>
@@ -722,6 +723,8 @@
   <label class="radio-row"><input type="radio" name="basemap" value="maptiler"> MapTiler (светлая)</label>
   <label class="radio-row"><input type="radio" name="basemap" value="osm"> OSM</label>
   <label class="radio-row"><input type="radio" name="basemap" value="satellite"> Спутник</label>
+  <div id="basemapStatus" role="status" aria-live="polite" style="font-size:12px;color:#666;margin-top:6px"></div>
+  <button type="button" id="retryBasemap" class="btn" hidden>Повторить загрузку подложки</button>
 </div>
 
 <!-- Модальное окно лотов -->
@@ -937,6 +940,7 @@ function ensureDraw() {
 //  и допиши строку в начало этого списка (новые сверху).
 // ============================================================
 const QUARTERS = [
+  { id: '202612', label: 'Q4 2026', file: 'data/buildings_202612.json', lots: 'data/lots_202612.json' },
   { id: '202609', label: 'Q3 2026', file: 'data/buildings_202609.json', lots: 'data/lots_202609.json', rent: 'data/rent_lots_202609.json', finish: 'data/sale_finish_202609.json' },
   { id: '202606', label: 'Q2 2026', file: 'data/buildings_202606.json', lots: 'data/lots_202606.json', rent: 'data/rent_lots_202606.json', coworking: 'data/coworking_202606.json' },
   { id: '202603', label: 'Q1 2026', file: 'data/buildings_202603.json', lots: 'data/lots_202603.json', rent: 'data/rent_lots_202603.json', coworking: 'data/coworking_202603.json' },
@@ -1159,15 +1163,74 @@ map.getPane('externalBcPane').style.zIndex = 350;
 
 const basemaps = {
   carto: L.tileLayer('https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png',
-    { attribution: '&copy; CARTO', subdomains: 'abcd', maxZoom: 19 }),
+    { attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> &copy; <a href="https://carto.com/attributions">CARTO</a>', subdomains: 'abcd', maxZoom: 19 }),
   osm: L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',
-    { attribution: '&copy; OpenStreetMap', maxZoom: 19 }),
+    { attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>', maxZoom: 19 }),
   satellite: L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}',
     { attribution: 'Tiles &copy; Esri', maxZoom: 19 }),
   maptiler: L.tileLayer('https://api.maptiler.com/maps/streets-v2/{z}/{x}/{y}.png?key=9QNNh0Z3LZcI0sY7H9fB',
     { attribution: '&copy; MapTiler &copy; OpenStreetMap contributors', maxZoom: 20 })
 };
-basemaps.carto.addTo(map);
+// All providers use Leaflet's default EPSG:3857 XYZ tile grid. Geographic
+// overlays remain in latitude/longitude and are projected by Leaflet.
+let activeBasemap = 'carto';
+let requestedBasemap = 'carto';
+let tileHealth = { loaded: 0, failed: 0 };
+let tileHealthTimer;
+const basemapStatus = document.getElementById('basemapStatus');
+const retryBasemap = document.getElementById('retryBasemap');
+function selectBasemap(key, fallback = false) {
+  if (!Object.hasOwn(basemaps, key)) return;
+  clearTimeout(tileHealthTimer);
+  if (!fallback) requestedBasemap = key;
+  activeBasemap = key;
+  tileHealth = { loaded: 0, failed: 0 };
+  Object.values(basemaps).forEach(layer => map.removeLayer(layer));
+  const radio = document.querySelector('input[name="basemap"][value="' + key + '"]');
+  if (radio) radio.checked = true;
+  basemapStatus.textContent = fallback
+    ? 'Выбранная подложка недоступна. Показана резервная.'
+    : '';
+  retryBasemap.hidden = !fallback;
+  basemaps[key].addTo(map);
+}
+for (const [key, layer] of Object.entries(basemaps)) {
+  layer.on('loading', () => {
+    if (key === activeBasemap) tileHealth = { loaded: 0, failed: 0 };
+  });
+  layer.on('tileload', () => { if (key === activeBasemap) tileHealth.loaded++; });
+  layer.on('tileerror', () => { if (key === activeBasemap) tileHealth.failed++; });
+  layer.on('load', () => {
+    if (key !== activeBasemap) return;
+    clearTimeout(tileHealthTimer);
+    tileHealthTimer = setTimeout(() => {
+      if (key !== activeBasemap) return;
+      const { loaded, failed } = tileHealth;
+      if (failed >= 3 && failed > loaded) {
+        const order = ['carto', 'osm', 'maptiler'];
+        const tried = new Set([requestedBasemap, key]);
+        const next = order.find(k => !tried.has(k) && !basemapFallbackTried.has(k));
+        if (next) {
+          basemapFallbackTried.add(key);
+          selectBasemap(next, true);
+        } else {
+          basemapStatus.textContent = 'Тайлы недоступны. Проверьте подключение и повторите загрузку.';
+          retryBasemap.hidden = false;
+        }
+      } else if (failed) {
+        basemapStatus.textContent = 'Часть тайлов не загрузилась.';
+        retryBasemap.hidden = false;
+      }
+    }, 500);
+  });
+}
+const basemapFallbackTried = new Set();
+function chooseBasemap(key) {
+  basemapFallbackTried.clear();
+  selectBasemap(key);
+}
+retryBasemap.addEventListener('click', () => chooseBasemap(requestedBasemap));
+chooseBasemap('carto');
 
 // ============================================================
 //  ЦВЕТА
@@ -2127,7 +2190,7 @@ const ICON_CHECK = '<svg width="12" height="12" viewBox="0 0 24 24" fill="none" 
 // Координаты здания — с кнопкой копирования (формат "lat, lng", годится для вставки
 // в Яндекс/Google Карты). Общая функция для попапа здания и карточки здания.
 function coordsCell(b) {
-  if (!isFinite(b.lat) || !isFinite(b.lng)) return '—';
+  if (!Number.isFinite(b.lat) || !Number.isFinite(b.lng)) return '—';
   const lat = b.lat.toFixed(6), lng = b.lng.toFixed(6);
   return `<span class="coord-val">${lat}, ${lng}</span><button class="coord-copy-btn" type="button" onclick="copyBuildingCoords(this, '${lat}, ${lng}')" title="Скопировать координаты" aria-label="Скопировать координаты">${ICON_COPY}</button>`;
 }
@@ -2451,13 +2514,25 @@ function fetchJSONRequired(url) {
 async function loadBuildings() {
   const status = document.getElementById('fileStatus');
   try {
-    const [data, lots, rent, finishMap] = await Promise.all([
+    const [data, lots, rent, finishMap, , unified] = await Promise.all([
       fetchJSONRequired(currentQuarter.file),
       currentQuarter.lots ? fetchJSON(currentQuarter.lots, {}) : Promise.resolve({}),
       currentQuarter.rent ? fetchJSON(currentQuarter.rent, {}) : Promise.resolve({}),
       currentQuarter.finish ? fetchJSON(currentQuarter.finish, {}) : Promise.resolve({}),
       loadCoworking(), // сама пишет в coworkingData + обновляет статус коворкингов
+      currentQuarter.id === '202612' ? fetchJSON('data/site_unified_classifier.json', {}) : Promise.resolve({}),
     ]);
+    const reviews = new Map((unified?.records || []).filter(r => r.canonical_building_id && r.reviewed_fields)
+      .map(r => [r.canonical_building_id, r]));
+    for (const b of data) {
+      if (b.identity_review) continue;
+      const key = `${b.canonical_project_id}:${String(b.subid ?? '').padStart(2, '0')}`;
+      const review = reviews.get(key);
+      if (review) {
+        for (const field of review.reviewed_fields) b[field] = review[field];
+        b.class_review_status = review.class_review_status;
+      }
+    }
     buildingsData = data;
     applyBuildingDates(buildingsData, currentQuarter.id);
     lotsData = lots;
@@ -2474,7 +2549,9 @@ async function loadBuildings() {
     if (elModeRent) elModeRent.title = '';
     applySaleLotFilters();
     dataLoaded = true;
-    status.textContent = `✓ ${currentQuarter.label}: ${data.length} зданий`;
+    status.textContent = currentQuarter.id === '202612'
+      ? `${currentQuarter.label}: ${data.length} корпусов, без координат: ${data.filter(b => b.lat == null || b.lng == null).length}. Снимок продажи включает ранее сохранённые предложения. Аренда и коворкинги не обновлены.`
+      : `✓ ${currentQuarter.label}: ${data.length} зданий`;
     status.style.color = '#16a34a';
     updateGlobalStats(getStatsPoints(getFilteredBuildings()));
     updateFilterStats();
@@ -2503,7 +2580,7 @@ function assignGeoToRows(rows) {
     for (const [prop, key, field] of cfgs) {
       b[prop] = '';
       const fc = geojsonCache[key];
-      if (!fc || !isFinite(b.lat) || !isFinite(b.lng)) continue;
+      if (!fc || b.lat == null || b.lng == null || !isFinite(b.lat) || !isFinite(b.lng)) continue;
       for (const f of fc.features) {
         if (pointInFeature(b.lng, b.lat, f)) { b[prop] = f.properties[field] || ''; break; }
       }
@@ -2635,10 +2712,7 @@ function applyStateFromURL() {
   }
   const basemap = p.get('basemap');
   if (basemap && basemaps[basemap]) {
-    const r = document.querySelector(`input[name="basemap"][value="${basemap}"]`);
-    if (r) r.checked = true;
-    Object.values(basemaps).forEach(l => map.removeLayer(l));
-    basemaps[basemap].addTo(map);
+    chooseBasemap(basemap);
   }
   if (p.has('cluster')) document.getElementById('ovCluster').checked = p.get('cluster') === '1';
   if (p.has('bld')) document.getElementById('ovBuildings').checked = p.get('bld') === '1';
@@ -2904,13 +2978,14 @@ window.openLotsModal = function(idx) {
   document.getElementById('lotsModalSub').textContent =
     `${currentQuarter.label} · лотов: ${lots.length}` + (b.address ? ` · ${b.address}` : '');
   const lotTotal = l => (l.total != null ? l.total : (l.area!=null && l.price!=null ? l.area*l.price : null));
-  const head = `<tr><th>Блок</th><th>Этаж</th><th>Площадь, кв.м</th><th>Цена, руб/кв.м</th><th>Стоимость, руб</th><th>Схема</th><th>Отделка</th><th>Размер</th></tr>`;
+  const head = `<tr><th>Блок</th><th>Этаж</th><th>Площадь, кв.м</th><th>Цена, руб/кв.м</th><th>Стоимость, руб</th><th>Схема</th><th>Отделка</th><th>Размер</th><th>Деловой район (сформированный)</th><th>Деловой район (формирующийся)</th></tr>`;
   const body = lots.map(l => `<tr>
     <td>${l.block || '—'}</td><td>${l.floor || '—'}</td>
     <td>${l.area != null ? fmt(l.area) : '—'}</td>
     <td>${l.price != null ? fmt(Math.round(l.price)) : '—'}</td>
     <td>${lotTotal(l) != null ? fmt(Math.round(lotTotal(l))) : '—'}</td>
-    <td>${l.scheme || '—'}</td><td>${l.finish || '—'}</td><td>${l.size || '—'}</td></tr>`).join('');
+    <td>${l.scheme || '—'}</td><td>${l.finish || '—'}</td><td>${l.size || '—'}</td>
+    <td>${escapeHtml(b.geoBizFormed) || '—'}</td><td>${escapeHtml(b.geoBizForming) || '—'}</td></tr>`).join('');
   document.getElementById('lotsModalBody').innerHTML =
     `<table class="lots-table"><thead>${head}</thead><tbody>${body}</tbody></table>`;
   lotsModalIsRent = false;
@@ -2989,9 +3064,9 @@ window.openRentLotsModal = function(idx) {
 // поэтому матчим по координатам). Координаты-заглушки (центр Москвы) не матчим.
 const CW_PLACEHOLDER = [55.755819, 37.617644];
 function coworkingsInBuilding(b, cwList) {
-  if (!b || !isFinite(b.lat) || !isFinite(b.lng)) return [];
+  if (!b || b.lat == null || b.lng == null || !isFinite(b.lat) || !isFinite(b.lng)) return [];
   return (cwList || coworkingData).filter(c => {
-    if (!isFinite(c.lat) || !isFinite(c.lng)) return false;
+    if (c.lat == null || c.lng == null || !isFinite(c.lat) || !isFinite(c.lng)) return false;
     if (Math.abs(c.lat - CW_PLACEHOLDER[0]) < 1e-6 && Math.abs(c.lng - CW_PLACEHOLDER[1]) < 1e-6) return false;
     const dy = (c.lat - b.lat) * 111320;
     const dx = (c.lng - b.lng) * 111320 * Math.cos(b.lat * Math.PI / 180);
@@ -3001,11 +3076,11 @@ function coworkingsInBuilding(b, cwList) {
 // Обратный поиск: ближайшее (в пределах тех же 80 м) здание для точки коворкинга —
 // чтобы из попапа коворкинга можно было открыть полную карточку здания.
 function buildingIndexForCoworking(c) {
-  if (!isFinite(c.lat) || !isFinite(c.lng)) return -1;
+  if (c.lat == null || c.lng == null || !isFinite(c.lat) || !isFinite(c.lng)) return -1;
   if (Math.abs(c.lat - CW_PLACEHOLDER[0]) < 1e-6 && Math.abs(c.lng - CW_PLACEHOLDER[1]) < 1e-6) return -1;
   let best = -1, bestDist = 80;
   buildingsData.forEach((b, idx) => {
-    if (!isFinite(b.lat) || !isFinite(b.lng)) return;
+    if (b.lat == null || b.lng == null || !isFinite(b.lat) || !isFinite(b.lng)) return;
     const dy = (c.lat - b.lat) * 111320;
     const dx = (c.lng - b.lng) * 111320 * Math.cos(b.lat * Math.PI / 180);
     const d = Math.hypot(dx, dy);
@@ -3255,22 +3330,30 @@ const APL_STATUS_MAP = {
 const APL_CONFIDENCE_MAP = { high: 'Высокий', medium: 'Средний', low: 'Низкий' };
 const MARKET_CHANNEL_LABEL = { sale: 'Продажа', rent: 'Аренда', coworking: 'Коворкинг' };
 
-function mapAllProjectsLayerRecord(r) {
+function layerIdentityKey(project, building, subid) {
+  return JSON.stringify([project ?? null, building ?? null, subid ?? null]);
+}
+function mapAllProjectsLayerRecord(r, links) {
+  const identity = links.get(layerIdentityKey(r.canonical_project_id, r.canonical_building_id, r.subid));
+  const review = identity?.review;
+  const value = field => review?.reviewed_fields?.includes(field) ? review[field] : r[field];
   return {
-    id: r.canonical_project_id,
-    canonical_building_id: r.canonical_building_id,
-    project_no: r.project_no,
+    id: identity ? identity.canonical_project_id : 'unresolved-' + layerIdentityKey(r.canonical_project_id, r.canonical_building_id, r.subid),
+    canonical_building_id: identity ? identity.canonical_building_id : null,
+    project_no: identity ? identity.canonical_project_id : null,
+    identity_unresolved: !identity,
+    layer_project_id: r.canonical_project_id,
     project_name: r.project_name,
-    subid: r.subid,
+    subid: identity ? identity.subid : null,
     tower_label: r.tower_label,
     name: r.raw_name,
     canonical_name: r.canonical_name,
     address: r.address,
     developer: r.developer,
-    gba: r.gba,
-    gla: r.gla != null ? r.gla : r.office_area,
+    gba: value('gba'),
+    gla: value('gla'),
     area_scope: r.area_scope,
-    cls: r.cls,
+    cls: value('cls'),
     commission_quarter: r.input_quarter,
     commission_year: r.input_year,
     status: APL_STATUS_MAP[r.project_status] || 'Не определён',
@@ -3283,7 +3366,7 @@ function mapAllProjectsLayerRecord(r) {
     merged_rows: r.source_count,
     source_sheets: r.source,
     geometry_quality: r.geometry_quality,
-    needs_review: r.qa_status !== 'ok',
+    needs_review: !identity || r.qa_status !== 'ok',
     review_notes: r.qa_notes,
     market_channel: r.market_channel || [],
     offer_status: r.offer_status,
@@ -3341,14 +3424,25 @@ async function loadFutureProjects() {
   if (futureLoaded) return;
   const st = document.getElementById('fpStatus');
   try {
-    const layer = await fetch('data/all_projects_layer.json', { cache: 'no-cache' }).then(r => {
+    const [layer, unified] = await Promise.all([fetch('data/all_projects_layer.json', { cache: 'no-cache' }).then(r => {
       if (!r.ok) throw new Error(`HTTP ${r.status}`);
       return r.json();
-    });
+    }), fetch('data/site_unified_classifier.json', { cache: 'no-cache' }).then(r => {
+      if (!r.ok) throw new Error(`HTTP ${r.status}`);
+      return r.json();
+    })]);
+    const buildings = new Map((unified.records || []).map(r => [
+      JSON.stringify([r.canonical_project_id, r.subid]), r
+    ]));
+    const links = new Map((unified.layer_links || []).map(l => {
+      const review = buildings.get(JSON.stringify([l.canonical_project_id, l.subid]));
+      return [layerIdentityKey(l.layer_project_id, l.layer_building_id, l.layer_subid),
+        { ...l, canonical_building_id: review?.canonical_building_id ?? null, review }];
+    }));
     // duplicate_of отмечает записи, уже представленные другой канонической
     // строкой того же проекта — на карте не дублируем.
     const live = layer.filter(r => !r.duplicate_of);
-    const registryRows = groupClassifierProjects(live.map(mapAllProjectsLayerRecord));
+    const registryRows = groupClassifierProjects(live.map(r => mapAllProjectsLayerRecord(r, links)));
     const registryProjects = registryRows.filter(r => r.lat != null && r.lng != null);
     const registryNoCoords = registryRows.filter(r => r.lat == null || r.lng == null);
 
@@ -3762,10 +3856,11 @@ function fpPopupHtml(p) {
     ? `<div style="margin:4px 0 6px;padding:3px 6px;background:#f0fdf4;border-left:3px solid #16a34a;font-size:10px;color:#14532d;">✓ Дополнено из текущего свода (${escapeHtml(p.enriched_from)}): ${(p.enriched_fields || []).map(escapeHtml).join(', ')}</div>`
     : '';
   const rows = [
-    ['ID проекта', p.project_no],
+    ['ID проекта', p.project_no || (p.identity_unresolved ? 'Не сопоставлен' : null)],
     ['Название проекта', p.project_name],
     ['Корпусов в проекте', p.corpora?.length || 1],
-    ['ID записи реестра', p.id],
+    ['ID записи реестра', p.layer_project_id || (p.identity_unresolved ? null : p.id)],
+    ['Сопоставление ID', p.identity_unresolved ? 'Не сопоставлен' : null],
     ['Каноническое название', p.canonical_name],
     ['Адрес', p.address],
     ['Координаты', coordsCell(p)],
@@ -4339,7 +4434,7 @@ document.getElementById('ovDraw').addEventListener('change', async function() {
 function buildingsInDrawn() {
   const layers = drawnItems.getLayers();
   if (!layers.length) return null;
-  return buildingsData.filter(b => isFinite(b.lat) && isFinite(b.lng) && layersContainPoint(layers, b.lat, b.lng));
+  return buildingsData.filter(b => b.lat != null && b.lng != null && isFinite(b.lat) && isFinite(b.lng) && layersContainPoint(layers, b.lat, b.lng));
 }
 // коворкинги внутри нарисованных полигонов/кругов
 function coworkingInDrawn() {
@@ -4435,7 +4530,7 @@ document.getElementById('exportXlsx').addEventListener('click', async function()
     ];
     // паспорт объекта — те же поля, что в карточке на карте (fpPopupHtml), плюс координаты
     const rows = inside.map(p => ({
-      'ID проекта': p.project_no, 'Название проекта': p.project_name || p.name,
+      'ID проекта': p.project_no || '', 'Название проекта': p.project_name || p.name,
       'Корпуса': (p.corpora || []).map(c => [c.subid, c.tower_label || c.canonical_name || c.name].filter(Boolean).join(' — ')).join('; '),
       'Здание': p.name, 'Каноническое название': p.canonical_name,
       'Адрес': p.address, 'Девелопер': p.developer,
@@ -4451,7 +4546,7 @@ document.getElementById('exportXlsx').addEventListener('click', async function()
       'Широта': p.lat, 'Долгота': p.lng,
     }));
     const corpusRows = inside.flatMap(p => (p.corpora || [p]).map(c => ({
-      'ID проекта': p.project_no || p.id, 'Проект': p.project_name || p.name,
+      'ID проекта': c.project_no || '', 'Проект': p.project_name || p.name,
       'SubID корпуса': c.subid, 'Название корпуса': c.tower_label || c.canonical_name || c.name,
       'Адрес': c.address, 'Широта': c.lat, 'Долгота': c.lng,
       'GBA, кв.м': c.gba, 'GLA, кв.м': c.gla,
@@ -4581,7 +4676,9 @@ document.getElementById('exportXlsx').addEventListener('click', async function()
       'Здание': b.name, 'Блок': l.block, 'Этаж': l.floor,
       'Площадь, кв.м': l.area, 'Цена, руб/кв.м с НДС': l.price,
       'Стоимость, руб': l.total != null ? l.total : (l.area!=null && l.price!=null ? Math.round(l.area*l.price) : null),
-      'Схема продажи': l.scheme, 'Размер блока': l.size
+      'Схема продажи': l.scheme, 'Размер блока': l.size,
+      'Деловой район (сформированный)': b.geoBizFormed || null,
+      'Деловой район (формирующийся)': b.geoBizForming || null
     }));
   });
 
@@ -5134,8 +5231,7 @@ document.getElementById('cmpDownload').addEventListener('click', async ()=>{
 // Подложка
 document.querySelectorAll('input[name="basemap"]').forEach(r => {
   r.addEventListener('change', function() {
-    Object.values(basemaps).forEach(l => map.removeLayer(l));
-    basemaps[this.value].addTo(map);
+    chooseBasemap(this.value);
     syncURL();
   });
 });

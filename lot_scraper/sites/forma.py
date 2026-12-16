@@ -19,9 +19,9 @@ def _post(project, page):
     hdr = {**HEAD, 'Accept': 'application/json', 'Origin': 'https://workplace.forma.ru',
            'Referer': f'https://workplace.forma.ru/list?projects={project}'}
     last = None
-    for i in range(3):
+    for i in range(2):
         try:
-            r = requests.post(API, json=body, headers=hdr, timeout=40)
+            r = requests.post(API, json=body, headers=hdr, timeout=15)
             if r.status_code in (200, 201):
                 return r.json()
             last = f'HTTP {r.status_code}'
@@ -64,6 +64,8 @@ def run(t):
         flats, total, notes = _load(t['forma_project'])
     except Exception as e:                           # noqa: BLE001
         r.error = str(e)
+        if any(marker in r.error.casefold() for marker in ('timeout', 'connectionerror', 'connection refused', 'name resolution')):
+            r.no_retry = True
         return r
     r.notes += notes
     for x in flats:

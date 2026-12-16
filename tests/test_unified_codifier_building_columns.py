@@ -21,11 +21,9 @@ class UnifiedCodifierBuildingColumnsTests(unittest.TestCase):
             self.assertIn(f"key:'{key}'", self.html)
 
     def test_quarter_joins_carry_the_same_building_id(self):
-        # canonical_building_id не затирается на null при отсутствии живого
-        # совпадения — сохраняет уже materialized значение (см. комментарий
-        # у applyRegistryMatch в codifier.html), в отличие от полей reg_*,
-        # которые честно null без совпадения.
-        self.assertIn("row.canonical_building_id = match ? match.canonical_building_id : row.canonical_building_id", self.html)
+        # ID строится из единой пары проекта и корпуса, а не из сырого ID реестра.
+        self.assertIn("row.canonical_building_id = row.canonical_project_id && row.subid", self.html)
+        self.assertIn("String(row.subid).padStart(2, '0')", self.html)
         self.assertIn("row.reg_observed_market_channels = match ? match.observed_market_channels : null", self.html)
 
 

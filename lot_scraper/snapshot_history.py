@@ -1,0 +1,458 @@
+"""Local office-lot snapshots and change history. Run with `python snapshot_history.py collect`.
+
+Each adapter is isolated in a timed child process. Raw responses are retained locally.
+Only reliable, uniquely identified observations drive change events.
+"""
+import argparse
+import concurrent.futures as futures
+from contextlib import contextmanager
+import csv
+import datetime as dt
+import importlib
+import json
+import math
+import os
+from pathlib import Path
+import re
+import sqlite3
+import subprocess
+import sys
+import tempfile
+import time
+
+HERE = Path(__file__).resolve().parent
+STORE = Path(os.environ.get('OFFICE_SNAPSHOT_STORE', str(HERE / 'snapshots')))
+DB = STORE / 'lots.sqlite3'
+MANUAL = {'manual_csv', 'manual_lots', 'sold_out', 'mr_api', 'mr_manual'}
+
+
+def now():
+    return dt.datetime.now(dt.timezone.utc).isoformat(timespec='seconds')
+
+
+def targets():
+    import engine
+    import targets as registry
+    return [(t, False) for t in engine.T] + [(t, True) for t in registry.RESEARCH_TARGETS]
+
+
+def key(t):
+    return f"{t['project_id']}|{t['sub_id']}"
+
+
+def group_worker(indices, folder):
+    # Share the adapters' in-process caches across corpora of the same source.
+    import core
+    original_get = core.get
+    failures = {}
+    host_failures = {}
+    def bounded_get(url, *args, **kwargs):
+        from urllib.parse import urlparse
+        host = urlparse(url).hostname
+        if url in failures:
+            raise RuntimeError(failures[url])
+        if host_failures.get(host, 0) >= 3:
+            raise RuntimeError(f'{host}: три сетевых таймаута подряд, дальнейшие запросы пропущены')
+        limit = 30 if os.environ.get('OFFICE_SNAPSHOT_RETRY') else 20
+        kwargs['timeout'] = min(kwargs.get('timeout', 25), limit)
+        kwargs['retries'] = 1
+        try:
+            response = original_get(url, *args, **kwargs)
+            host_failures.pop(host, None)
+            return response
+        except Exception as exc:
+            failures[url] = str(exc)
+            if any(word in str(exc).casefold() for word in ('timeout', 'connectionerror', 'name resolution')):
+                host_failures[host] = host_failures.get(host, 0) + 1
+            raise
+    core.get = bounded_get
+    entries = targets()
+    folder = Path(folder)
+    for index in indices:
+        (folder / 'active').write_text(str(index), encoding='ascii')
+        t, _ = entries[index]
+        try:
+            r = importlib.import_module(t['site']).run(t)
+            result = dict(lots=r.lots, error=r.error, stale=r.stale, notes=r.notes,
+                          complete_empty=getattr(r, 'complete_empty', False))
+        except Exception as exc:
+            result = dict(lots=[], error=f'{type(exc).__name__}: {exc}', notes=[])
+        tmp = folder / f'{index}.tmp'
+        tmp.write_text(json.dumps(result, ensure_ascii=False, default=str), encoding='utf-8')
+        tmp.replace(folder / f'{index}.json')
+
+
+def run_group(indices, folder, timeout, retry=False):
+    folder = Path(folder)
+    folder.mkdir()
+    results = {}
+    remaining = list(indices)
+    while remaining:
+        active = folder / 'active'
+        if active.exists():
+            active.unlink()
+        cmd = [sys.executable, str(Path(__file__).resolve()), '_group', json.dumps(remaining), str(folder)]
+        env = os.environ.copy()
+        if retry:
+            env['OFFICE_SNAPSHOT_RETRY'] = '1'
+        p = subprocess.Popen(cmd, cwd=HERE, env=env, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL,
+                             creationflags=getattr(subprocess, 'CREATE_NEW_PROCESS_GROUP', 0))
+        current, since = None, time.monotonic()
+        while p.poll() is None:
+            try:
+                value = active.read_text(encoding='ascii')
+                index = int(value) if value else None
+            except (FileNotFoundError, ValueError, PermissionError):
+                index = None
+            if index != current or (index is not None and (folder / f'{index}.json').exists()):
+                current, since = index, time.monotonic()
+            if time.monotonic() - since > timeout:
+                if os.name == 'nt':
+                    subprocess.run(['taskkill', '/F', '/T', '/PID', str(p.pid)], capture_output=True, timeout=15)
+                else:
+                    p.kill()
+                p.wait(timeout=15)
+                break
+            time.sleep(.25)
+        for index in remaining:
+            output = folder / f'{index}.json'
+            if output.exists():
+                results[index] = json.loads(output.read_text(encoding='utf-8'))
+        remaining = [i for i in remaining if i not in results]
+        if remaining and current in remaining:
+            results[current] = dict(lots=[], error=f'Процесс остановлен или таймаут {timeout} с', notes=[])
+            remaining.remove(current)
+        elif remaining:
+            results[remaining.pop(0)] = dict(lots=[], error=f'Ошибка процесса {p.returncode}', notes=[])
+    return results
+
+
+def connect(path=DB):
+    path.parent.mkdir(parents=True, exist_ok=True)
+    db = sqlite3.connect(path, timeout=30)
+    db.executescript('''
+    PRAGMA journal_mode=WAL;
+    PRAGMA foreign_keys=ON;
+    CREATE TABLE IF NOT EXISTS runs(id INTEGER PRIMARY KEY, started TEXT NOT NULL, finished TEXT);
+    CREATE TABLE IF NOT EXISTS attempts(
+      run_id INTEGER REFERENCES runs(id), target TEXT, project TEXT, corpus TEXT, site TEXT,
+      status TEXT, count INTEGER, detail TEXT, raw_json TEXT, PRIMARY KEY(run_id,target));
+    CREATE TABLE IF NOT EXISTS observations(
+      run_id INTEGER REFERENCES runs(id), target TEXT, lot_id TEXT, price REAL, price_m2 REAL,
+      area REAL, payload TEXT, PRIMARY KEY(run_id,target,lot_id));
+    CREATE TABLE IF NOT EXISTS lot_state(
+      target TEXT, lot_id TEXT, price REAL, price_m2 REAL, last_run INTEGER,
+      missing INTEGER DEFAULT 0, absent INTEGER DEFAULT 0, PRIMARY KEY(target,lot_id));
+    CREATE TABLE IF NOT EXISTS events(
+      id INTEGER PRIMARY KEY, run_id INTEGER REFERENCES runs(id), target TEXT, lot_id TEXT,
+      kind TEXT, old_price REAL, new_price REAL, old_m2 REAL, new_m2 REAL);
+    CREATE TABLE IF NOT EXISTS retry_audit(
+      id INTEGER PRIMARY KEY, run_id INTEGER, target TEXT, retried TEXT, previous TEXT);
+    CREATE TABLE IF NOT EXISTS target_state(
+      target TEXT PRIMARY KEY, last_run INTEGER NOT NULL);
+    INSERT OR IGNORE INTO target_state
+      SELECT target,MAX(run_id) FROM attempts WHERE status IN ('ok','ok_empty') GROUP BY target;
+    ''')
+    # Older snapshots may have treated saved MR catalog files or autodetection as live.
+    # Keep the raw attempts, but remove their derived observations and events.
+    with db:
+        rows = db.execute("SELECT run_id,target,site FROM attempts WHERE site IN ('mr_api','mr_manual','auto') AND status NOT IN ('manual','auto_review','error')").fetchall()
+        for run_id, target, site in rows:
+            db.execute('DELETE FROM observations WHERE run_id=? AND target=?', (run_id, target))
+            db.execute('DELETE FROM events WHERE run_id=? AND target=?', (run_id, target))
+            db.execute('DELETE FROM lot_state WHERE target=?', (target,))
+            db.execute('UPDATE attempts SET status=? WHERE run_id=? AND target=?',
+                       ('auto_review' if site == 'auto' else 'manual', run_id, target))
+    return db
+
+
+def number(v):
+    if isinstance(v, (int, float)) and not isinstance(v, bool) and math.isfinite(v) and v > 0:
+        return float(v)
+    return None
+
+
+def public_lot_id(value):
+    """Reject URLs, control characters and unusually long identifiers from exports."""
+    return bool(re.fullmatch(r'[\w.@ /-]{1,120}', value or ''))
+
+
+def record(db, run_id, t, research, result):
+    k = key(t)
+    lots = result.get('lots') or []
+    eligible = [r for r in lots if str(r.get('status') or '').strip().casefold() == 'в продаже']
+    ids = [str(r.get('lot_id') or '').strip().casefold() for r in eligible]
+    # These adapters explicitly identify a single whole-building offer per target.
+    if (len(eligible) == 1 and not ids[0] and eligible[0].get('record_type') == 'Здание'
+            and (t['site'] in ('forma_building', 'fili_centre') or t.get('stone_whole'))):
+        ids[0] = '@building'
+    detail = list(result.get('notes') or [])
+    if result.get('error'):
+        status = 'error'
+        detail.append(str(result['error']))
+    elif research or t['site'] in MANUAL or result.get('stale'):
+        status = 'manual'
+    elif t['site'] == 'auto':
+        status = 'auto_review'
+    elif not eligible and result.get('complete_empty'):
+        status = 'ok_empty'
+    elif not eligible:
+        status = 'empty_unverified'
+    elif any(not public_lot_id(identity) for identity in ids) or len(ids) != len(set(ids)):
+        status = 'identity_review'
+    elif any('выгрузка неполная' in str(n).casefold() or 'сайт заявил' in str(n).casefold()
+             for n in detail):
+        status = 'partial_review'
+    else:
+        status = 'ok'
+    prev = db.execute('SELECT COUNT(*) FROM lot_state WHERE target=? AND absent=0', (k,)).fetchone()[0]
+    if status == 'ok' and prev >= 5 and len(ids) < prev * .5:
+        status = 'partial_review'
+        detail.append(f'Резкое падение числа лотов {prev} → {len(ids)}')
+    db.execute('INSERT INTO attempts VALUES(?,?,?,?,?,?,?,?,?)',
+               (run_id, k, t['project'], t['corpus'], t['site'], status, len(lots),
+                json.dumps(detail, ensure_ascii=False, default=str), json.dumps(result, ensure_ascii=False, default=str)))
+    if status not in ('ok', 'ok_empty'):
+        return status
+    was_observed = db.execute('SELECT 1 FROM target_state WHERE target=?', (k,)).fetchone() is not None
+    db.execute('INSERT OR REPLACE INTO target_state VALUES(?,?)', (k, run_id))
+    old = {row[0]: row[1:] for row in db.execute(
+        'SELECT lot_id,price,price_m2,missing,absent FROM lot_state WHERE target=?', (k,))}
+    def event(identity, kind, before, price, ppm):
+        db.execute('INSERT INTO events(run_id,target,lot_id,kind,old_price,new_price,old_m2,new_m2) VALUES(?,?,?,?,?,?,?,?)',
+                   (run_id, k, identity, kind, before[0] if before else None, price,
+                    before[1] if before else None, ppm))
+    for identity, lot in zip(ids, eligible):
+        price, ppm = number(lot.get('price_total')), number(lot.get('price_m2'))
+        db.execute('INSERT INTO observations VALUES(?,?,?,?,?,?,?)',
+                   (run_id, k, identity, price, ppm, number(lot.get('area')), json.dumps(lot, ensure_ascii=False, default=str)))
+        before = old.get(identity)
+        if not before:
+            event(identity, 'new' if old or was_observed else 'baseline', None, price, ppm)
+        elif before[3]:
+            event(identity, 'reappeared', before, price, ppm)
+        if before and ((price is not None and before[0] is not None and price != before[0]) or
+                       (ppm is not None and before[1] is not None and ppm != before[1])):
+            event(identity, 'price_changed', before, price, ppm)
+        db.execute('''INSERT INTO lot_state VALUES(?,?,?,?,?,0,0)
+          ON CONFLICT(target,lot_id) DO UPDATE SET price=COALESCE(excluded.price,lot_state.price),
+          price_m2=COALESCE(excluded.price_m2,lot_state.price_m2),
+          last_run=excluded.last_run,missing=0,absent=0''', (k, identity, price, ppm, run_id))
+    seen = set(ids)
+    for identity, before in old.items():
+        if identity in seen or before[3]:
+            continue
+        missing = before[2] + 1
+        absent = int(missing >= 2)
+        db.execute('UPDATE lot_state SET missing=?,absent=? WHERE target=? AND lot_id=?', (missing, absent, k, identity))
+        if absent:
+            event(identity, 'not_seen_twice', before, None, None)
+    return status
+
+
+@contextmanager
+def collection_lock():
+    STORE.mkdir(parents=True, exist_ok=True)
+    with (STORE / 'collect.lock').open('a+b') as handle:
+        handle.seek(0)
+        if os.name == 'nt':
+            import msvcrt
+            msvcrt.locking(handle.fileno(), msvcrt.LK_NBLCK, 1)
+        else:
+            import fcntl
+            fcntl.flock(handle, fcntl.LOCK_EX | fcntl.LOCK_NB)
+        try:
+            yield
+        finally:
+            handle.seek(0)
+            if os.name == 'nt':
+                msvcrt.locking(handle.fileno(), msvcrt.LK_UNLCK, 1)
+            else:
+                fcntl.flock(handle, fcntl.LOCK_UN)
+
+
+def collect(args):
+    with collection_lock():
+        collect_locked(args)
+
+
+def collect_locked(args):
+    from collections import Counter, defaultdict
+    entries = targets()
+    db = connect()
+    run_id = db.execute('INSERT INTO runs(started) VALUES(?)', (now(),)).lastrowid
+    db.commit()
+    counts = Counter()
+    groups = defaultdict(list)
+    for i, (target, _) in enumerate(entries):
+        groups[target['site']].append(i)
+    with tempfile.TemporaryDirectory(prefix='office-snap-', dir=STORE) as temp:
+        with futures.ThreadPoolExecutor(max_workers=args.workers) as pool:
+            jobs = {pool.submit(run_group, indices, Path(temp) / str(n), args.timeout): indices
+                    for n, indices in enumerate(groups.values())}
+            for job in futures.as_completed(jobs):
+                try:
+                    results = job.result()
+                except Exception as exc:
+                    results = {i: dict(lots=[], error=f'{type(exc).__name__}: {exc}', notes=[]) for i in jobs[job]}
+                for i in jobs[job]:
+                    t, research = entries[i]
+                    result = results[i]
+                    status = record(db, run_id, t, research, result)
+                    db.commit()
+                    counts[status] += 1
+                    print(key(t), t['project'], status, len(result.get('lots') or []), flush=True)
+    db.execute('UPDATE runs SET finished=? WHERE id=?', (now(), run_id))
+    db.commit()
+    db.close()
+    print('Run', run_id, dict(counts))
+
+
+def report():
+    db = connect()
+    run = db.execute('SELECT id,started,finished FROM runs ORDER BY id DESC LIMIT 1').fetchone()
+    if not run:
+        print('Снимков пока нет')
+        return
+    print('Последний запуск', run)
+    for row in db.execute('SELECT status,COUNT(*),SUM(count) FROM attempts WHERE run_id=? GROUP BY status', (run[0],)):
+        print(*row)
+    path = STORE / 'latest_attempts.csv'
+    labels = {'ok': 'Свежая выгрузка', 'ok_empty': 'Подтверждённое отсутствие',
+              'error': 'Ошибка', 'manual': 'Ручной или сохранённый источник',
+              'empty_unverified': 'Пусто, требуется проверка', 'identity_review': 'Проверить ID лотов',
+              'partial_review': 'Проверить полноту', 'auto_review': 'Проверить автоопределение'}
+    with path.open('w', encoding='utf-8-sig', newline='') as f:
+        w = csv.writer(f, delimiter=';')
+        w.writerow(['ID проекта', 'SubID корпуса', 'Проект', 'Корпус', 'Парсер', 'Статус', 'Лотов', 'Подробности'])
+        for target, project, corpus, site, status, count, detail in db.execute(
+                'SELECT target,project,corpus,site,status,count,detail FROM attempts WHERE run_id=? ORDER BY status,project', (run[0],)):
+            project_id, sub_id = target.split('|', 1)
+            w.writerow([project_id, sub_id, project, corpus, site, labels.get(status, status), count, detail])
+    print('Отчёт', path)
+    db.close()
+
+
+def reconcile_cached(db, run_id, entries):
+    indices = {key(t): i for i, (t, _) in enumerate(entries)}
+    rows = db.execute("""SELECT target,raw_json,site,status FROM attempts WHERE run_id=?
+                         AND site IN ('forma_building','fili_centre') AND status IN ('identity_review','error')""", (run_id,)).fetchall()
+    for target, raw, site, status in rows:
+        if target not in indices:
+            continue
+        if status == 'error':
+            prior = db.execute('SELECT previous FROM retry_audit WHERE run_id=? AND target=? ORDER BY id DESC LIMIT 1',
+                               (run_id, target)).fetchone()
+            if not prior:
+                continue
+            old_raw, old_status = json.loads(prior[0])
+            if old_status != 'identity_review':
+                continue
+            raw = old_raw
+        result = json.loads(raw)
+        if len(result.get('lots') or []) != 1 or result['lots'][0].get('record_type') != 'Здание' or result.get('error'):
+            continue
+        t, research = entries[indices[target]]
+        with db:
+            db.execute('DELETE FROM attempts WHERE run_id=? AND target=?', (run_id, target))
+            record(db, run_id, t, research, result)
+
+
+def retry_failed(args):
+    from collections import defaultdict
+    with collection_lock():
+        db = connect()
+        run = db.execute('SELECT id,finished FROM runs ORDER BY id DESC LIMIT 1').fetchone()
+        if not run or not run[1]:
+            raise RuntimeError('Нет завершённого прогона для повторной проверки')
+        entries = targets()
+        indices = {key(t): i for i, (t, _) in enumerate(entries)}
+        reconcile_cached(db, run[0], entries)
+        failed = db.execute("SELECT target,raw_json,status FROM attempts WHERE run_id=? AND status IN ('error','identity_review')", (run[0],)).fetchall()
+        groups = defaultdict(list)
+        previous = {}
+        for target, raw, status in failed:
+            if target not in indices:
+                continue
+            i = indices[target]
+            if args.site and entries[i][0]['site'] not in args.site:
+                continue
+            groups[entries[i][0]['site']].append(i)
+            previous[i] = (raw, status)
+        with tempfile.TemporaryDirectory(prefix='office-retry-', dir=STORE) as temp:
+            with futures.ThreadPoolExecutor(max_workers=args.workers) as pool:
+                jobs = {pool.submit(run_group, group, Path(temp) / str(n), args.timeout, True): group
+                        for n, group in enumerate(groups.values())}
+                for job in futures.as_completed(jobs):
+                    try:
+                        results = job.result()
+                    except Exception as exc:
+                        results = {i: dict(lots=[], error=str(exc), notes=[]) for i in jobs[job]}
+                    for i in jobs[job]:
+                        t, research = entries[i]
+                        k = key(t)
+                        with db:
+                            db.execute('INSERT INTO retry_audit(run_id,target,retried,previous) VALUES(?,?,?,?)',
+                                       (run[0], k, now(), json.dumps(previous[i], ensure_ascii=False)))
+                            if previous[i][1] == 'identity_review' and results[i].get('error'):
+                                continue
+                            db.execute('DELETE FROM attempts WHERE run_id=? AND target=?', (run[0], k))
+                            status = record(db, run[0], t, research, results[i])
+                        print(k, t['project'], status, flush=True)
+        db.close()
+    report()
+
+
+def export_history():
+    db = connect()
+    exports = {
+        'lot_events.csv': (
+            ['Время UTC', 'Проект', 'Корпус', 'ID корпуса', 'ID лота', 'Событие', 'Старая цена', 'Новая цена', 'Старая цена м²', 'Новая цена м²'],
+            '''SELECT r.started,a.project,a.corpus,e.target,e.lot_id,e.kind,e.old_price,e.new_price,e.old_m2,e.new_m2
+               FROM events e JOIN runs r ON r.id=e.run_id JOIN attempts a ON a.run_id=e.run_id AND a.target=e.target
+               ORDER BY e.id'''),
+        'lot_prices.csv': (
+            ['Время UTC', 'Проект', 'Корпус', 'ID корпуса', 'ID лота', 'Цена', 'Цена м²', 'Площадь'],
+            '''SELECT r.started,a.project,a.corpus,o.target,o.lot_id,o.price,o.price_m2,o.area
+               FROM observations o JOIN runs r ON r.id=o.run_id
+               JOIN attempts a ON a.run_id=o.run_id AND a.target=o.target ORDER BY o.run_id,o.target,o.lot_id'''),
+    }
+    for filename, (header, query) in exports.items():
+        path = STORE / filename
+        with path.open('w', encoding='utf-8-sig', newline='') as f:
+            writer = csv.writer(f, delimiter=';')
+            writer.writerow(header)
+            writer.writerows(db.execute(query))
+        print('Экспорт', path)
+    db.close()
+
+
+if __name__ == '__main__':
+    if len(sys.argv) > 1 and sys.argv[1] == '_group':
+        group_worker(json.loads(sys.argv[2]), sys.argv[3])
+    else:
+        parser = argparse.ArgumentParser()
+        parser.add_argument('action', choices=['collect', 'retry', 'reconcile', 'report', 'export'])
+        parser.add_argument('--workers', type=int, default=6)
+        parser.add_argument('--timeout', type=int, default=90)
+        parser.add_argument('--site', action='append', help='Ограничить повторную проверку указанным парсером')
+        args = parser.parse_args()
+        if args.workers < 1 or args.timeout < 1:
+            parser.error('workers и timeout должны быть положительными')
+        if args.action == 'collect':
+            collect(args)
+            report()
+        elif args.action == 'retry':
+            retry_failed(args)
+        elif args.action == 'reconcile':
+            with collection_lock():
+                db = connect()
+                row = db.execute('SELECT id FROM runs WHERE finished IS NOT NULL ORDER BY id DESC LIMIT 1').fetchone()
+                if row:
+                    reconcile_cached(db, row[0], targets())
+                db.close()
+            report()
+        elif args.action == 'export':
+            export_history()
+        else:
+            report()

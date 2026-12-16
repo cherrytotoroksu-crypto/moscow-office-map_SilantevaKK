@@ -191,7 +191,7 @@
 </footer>
 
 <script>
-const DATA_URL = "data/unified_classifier_audited_2026-08-27.json";
+const DATA_URL = "data/site_unified_classifier.json";
 let RAW = [];
 let sortKey = "project_id", sortDir = 1;
 
@@ -212,11 +212,7 @@ function commissionLabel(r) {
   return r.commission_quarter ? `Q${r.commission_quarter} ${r.commission_year}` : String(r.commission_year);
 }
 function projectIdLabel(r) {
-  const explicit = r.project_no ?? r.canonical_no;
-  if (explicit != null && explicit !== "") return String(explicit);
-  const id = String(r.canonical_project_id || "");
-  const match = id.match(/^(?:proj-|OBJ-)?0*(\d+)$/);
-  return match ? String(Number(match[1])) : "—";
+  return r.canonical_project_id == null || r.canonical_project_id === "" ? "—" : String(r.canonical_project_id);
 }
 function coordsLabel(r) {
   if (r.latitude == null || r.longitude == null) return "";
@@ -260,6 +256,10 @@ function noteHtml(r) {
   if (r.verification_status) parts.push(`<b>Verification status</b>${linkify(r.verification_status)}`);
   if (r.classification_note) parts.push(`<b>Заметка</b>${linkify(r.classification_note)}`);
   if (r.review_reason) parts.push(`<b>Причина проверки</b>${linkify(r.review_reason)}`);
+  if (r.previous_source_values) {
+    const prev = r.previous_source_values;
+    parts.push(`<b>Прежние значения</b>Класс ${esc(prev.cls ?? '—')} · GBA ${esc(prev.gba ?? '—')} · GLA ${esc(prev.gla ?? '—')}`);
+  }
   if (r.layer_qa_notes) parts.push(`<b>QA-заметка слоя</b>${linkify(r.layer_qa_notes)}`);
   if (r.sales_start_source) parts.push(`<b>Источник даты старта продаж</b>${linkify(r.sales_start_source)}`);
   if ((r.source_links||[]).length) parts.push(`<b>Источники</b>` + r.source_links.map(u=>`<div>${linkify(u)}</div>`).join(""));
@@ -276,15 +276,25 @@ const COLS = [
   { key:"address", label:"Адрес" },
   { key:"developer", label:"Девелопер" },
   { key:"cls", label:"Класс" },
+  { key:"class_review_status", label:"Проверка класса" },
   { key:"gba", label:"GBA, м²", numeric:true },
   { key:"gla", label:"GLA, м²", numeric:true },
+  { key:"office_area", label:"Площадь офисов, м²", numeric:true },
+  { key:"aboveground_area", label:"Наземная площадь, м²", numeric:true },
+  { key:"project_total_area", label:"Общая площадь проекта, м²", numeric:true },
+  { key:"project_aboveground_area", label:"Наземная площадь проекта, м²", numeric:true },
+  { key:"project_office_area", label:"Офисная площадь проекта, м²", numeric:true },
   { key:"status", label:"Статус" },
   { key:"commission", label:"Ввод" },
   { key:"coords", label:"Координаты" },
+  { key:"geo_bizFormed", label:"Деловой район (сформированный)" },
+  { key:"geo_bizForming", label:"Деловой район (формирующийся)" },
   { key:"channel", label:"Канал реализации" },
   { key:"sales_start_date", label:"Старт продаж" },
   { key:"sales_start_confidence", label:"Увер. старта" },
   { key:"confidence", label:"Надёжность записи" },
+  { key:"data_source", label:"Источник среза" },
+  { key:"data_as_of", label:"Дата среза" },
   { key:"needs_review", label:"needs_review" },
   { key:"sources", label:"Источники" },
 ];
@@ -485,7 +495,7 @@ function cellHtml(r, col, idx) {
     case "subids": return `<td>${esc([...new Set((r.corpora || []).map(c => c.subid).filter(Boolean))].sort().join(", "))}</td>`;
     case "corpora": {
       const corpora = r.corpora || [];
-      const details = corpora.map(c => `<div style="padding:3px 0;border-bottom:1px solid var(--line)"><b>${esc([c.subid, c.tower_label || c.canonical_name || c.name].filter(Boolean).join(" — ") || "Корпус")}</b><br>${esc(c.address || "Адрес не указан")} · ${esc(coordsLabel(c) || "координаты не указаны")}</div>`).join("");
+      const details = corpora.map(c => `<div style="padding:3px 0;border-bottom:1px solid var(--line)"><b>${esc([c.subid, c.tower_label || c.canonical_name || c.name].filter(Boolean).join(" — ") || "Корпус")}</b><br>${esc(c.canonical_building_id || "ID требует проверки")}<br>${esc(c.address || "Адрес не указан")} · ${esc(coordsLabel(c) || "координаты не указаны")}</div>`).join("");
       return `<td><details><summary style="cursor:pointer">${corpora.length} корп.</summary><div style="min-width:220px;max-width:320px;white-space:normal">${details}</div></details></td>`;
     }
     case "address": return `<td class="wrap-cell">${esc(r.address)}</td>`;
@@ -505,7 +515,7 @@ function cellHtml(r, col, idx) {
       const n = (r.source_links||[]).length;
       return `<td>${n ? `<span class="src-count has-note">${n} ссылок</span>` : '<span class="muted">нет</span>'}</td>`;
     }
-    default: return `<td></td>`;
+    default: return `<td>${esc(r[col.key]) || '<span class="muted">—</span>'}</td>`;
   }
 }
 
@@ -585,11 +595,11 @@ fetch(DATA_URL, { cache: "no-cache" })
       const first = members[0];
       const unique = key => [...new Set(members.map(r => r[key]).filter(v => v != null && v !== ""))];
       const corpora = members.map(r => ({
-        subid: r.subid, tower_label: r.tower_label, name: r.name,
+        subid: r.subid, canonical_building_id: r.canonical_building_id, tower_label: r.tower_label, name: r.name,
         canonical_name: r.canonical_name, address: r.address,
         latitude: r.latitude, longitude: r.longitude,
       }));
-      if (members.length === 1) return { ...first, corpora };
+      if (members.length === 1) return { ...first, name: first.project_name || first.name, corpora };
       const confidence = unique("confidence").sort((a, b) => (confidenceRank[String(a).toLowerCase()] ?? -1) - (confidenceRank[String(b).toLowerCase()] ?? -1))[0];
       const links = [...new Set(members.flatMap(r => r.source_links || []))];
       const legacy = [...new Set(members.flatMap(r => r.legacy_ids || []))];
@@ -611,6 +621,8 @@ fetch(DATA_URL, { cache: "no-cache" })
         latitude: coordinateMean("latitude"), longitude: coordinateMean("longitude"),
         confidence, needs_review: members.some(r => r.needs_review),
         source_links: links, legacy_ids: legacy, corpora,
+        data_source: unique("data_source").join(", "),
+        data_as_of: unique("data_as_of").sort().join(", "),
       };
     });
     renderHead();

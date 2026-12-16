@@ -1,0 +1,57 @@
+name: Office lot collection
+
+on:
+  schedule:
+    - cron: '0 6 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: office-lot-collection
+  cancel-in-progress: false
+
+jobs:
+  collect:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 330
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install parser dependencies
+        run: |
+          python -m pip install -r lot_scraper/requirements.txt
+          python -m playwright install --with-deps chromium
+      - name: Set isolated snapshot storage
+        run: echo "OFFICE_SNAPSHOT_STORE=$RUNNER_TEMP/office-snapshots" >> "$GITHUB_ENV"
+      - name: Verify history transfer
+        run: |
+          python -m unittest discover -s tests -p test_git_snapshot.py
+          python -m unittest discover -s tests -p test_public_parser_registry.py
+      - name: Restore trusted state and collect
+        run: |
+          python lot_scraper/git_snapshot.py seed
+          python -u lot_scraper/snapshot_history.py collect --workers 4 --timeout 90
+      - name: Export public history
+        run: python lot_scraper/git_snapshot.py publish --run-key "$GITHUB_RUN_ID"
+      - name: Commit and push history
+        run: |
+          set -euo pipefail
+          git config user.name "office-lot-collector[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -- data/lot_history
+          if git diff --cached --quiet; then exit 0; fi
+          git commit -m "Update office lot history (run $GITHUB_RUN_ID)"
+          git fetch origin main
+          if [ "$(git rev-parse HEAD^)" != "$(git rev-parse FETCH_HEAD)" ]; then
+            echo "main changed during collection. Rerun to avoid overwriting history."
+            exit 1
+          fi
+          git push origin HEAD:main

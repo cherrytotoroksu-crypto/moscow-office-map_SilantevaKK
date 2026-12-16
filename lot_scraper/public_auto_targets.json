@@ -1,0 +1,79 @@
+[
+  {
+    "project_id": 106,
+    "sub_id": "01",
+    "project": "AFI Парк Воронцовский",
+    "corpus": "Офисный корпус",
+    "url": "https://afi-development.com/commerce"
+  },
+  {
+    "project_id": 159,
+    "sub_id": "01",
+    "project": "NOON",
+    "corpus": "НУН",
+    "url": "https://d-a.ru/projects/offices/noon/choose/"
+  },
+  {
+    "project_id": 262,
+    "sub_id": "01",
+    "project": "Emotion",
+    "corpus": "Корпус 3",
+    "url": "https://gk-osnova.ru/emotion/office-premises"
+  },
+  {
+    "project_id": 241,
+    "sub_id": "01",
+    "project": "Родина Парк",
+    "corpus": "Корпус 6",
+    "url": "https://park-offices.ru/commerce"
+  },
+  {
+    "project_id": 221,
+    "sub_id": "03",
+    "project": "Бизнес-парк Переделкино",
+    "corpus": "Корпус 3",
+    "url": "https://peredelkino-park.ru/vybor-po-parametram/"
+  },
+  {
+    "project_id": 221,
+    "sub_id": "02",
+    "project": "Бизнес-парк Переделкино",
+    "corpus": "Корпус 2",
+    "url": "https://peredelkino-park.ru/vybor-po-parametram/"
+  },
+  {
+    "project_id": 221,
+    "sub_id": "01",
+    "project": "Бизнес-парк Переделкино",
+    "corpus": "Корпус 1",
+    "url": "https://peredelkino-park.ru/vybor-po-parametram/"
+  },
+  {
+    "project_id": 173,
+    "sub_id": "01",
+    "project": "Rail.A",
+    "corpus": "Корпус 1",
+    "url": "https://raila.ru/params"
+  },
+  {
+    "project_id": 220,
+    "sub_id": "01",
+    "project": "Башня Рябов",
+    "corpus": "Корпус 1",
+    "url": "https://sales.tovarishestvo.com/"
+  },
+  {
+    "project_id": 209,
+    "sub_id": "01",
+    "project": "Valtri",
+    "corpus": "Корпус 1",
+    "url": "https://valtri.moscow/offices"
+  },
+  {
+    "project_id": 224,
+    "sub_id": "01",
+    "project": "БЦ Варшавская",
+    "corpus": "БЦ Варшавская",
+    "url": "https://varshavskaya.amo.ru/685816000"
+  }
+]

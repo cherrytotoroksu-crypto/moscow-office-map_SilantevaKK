@@ -132,6 +132,7 @@ def run(t):
                 count = len(lots)
                 if expected and count == expected:
                     source_label = 'сохранённые HTML Sminex'
+                    r.stale = True
                 else:
                     r.error = (f'не удалось загрузить список Sminex: {exc}; {static_note}; '
                                f'в локальных HTML найдено {count} из {expected or "неизвестно"} карточек')
@@ -146,6 +147,7 @@ def run(t):
         if not seen_files:
             seen_files = 1
     else:
+        r.stale = True
         files = sorted(glob.glob(str(BASE / '*.html')))
         if not files:
             r.error = 'нет сохранённых страниц в manual/sminex/'

@@ -1,0 +1,119 @@
+"""Transfer only trusted, public lot history between ephemeral GitHub runners."""
+import argparse
+import collections
+import json
+import math
+import os
+from pathlib import Path
+
+import snapshot_history as history
+
+ROOT = Path(__file__).resolve().parents[1]
+PUBLIC = ROOT / 'data' / 'lot_history'
+STATE_FIELDS = ('target', 'lot_id', 'price', 'price_m2', 'missing', 'absent')
+
+
+def read(path, default):
+    return json.loads(path.read_text(encoding='utf-8')) if path.exists() else default
+
+
+def write(path, value):
+    path.parent.mkdir(parents=True, exist_ok=True)
+    tmp = path.with_suffix(path.suffix + '.tmp')
+    tmp.write_text(json.dumps(value, ensure_ascii=False, separators=(',', ':'), allow_nan=False) + '\n',
+                   encoding='utf-8')
+    os.replace(tmp, path)
+
+
+def seed(public=PUBLIC):
+    state = read(public / 'state.json', {'version': 1, 'lots': []})
+    if state.get('version') != 1:
+        raise ValueError('Unsupported history version')
+    db = history.connect()
+    try:
+        if any(db.execute('SELECT COUNT(*) FROM ' + table).fetchone()[0]
+               for table in ('runs', 'lot_state', 'target_state')):
+            raise ValueError('Snapshot database must be empty before seeding')
+        with db:
+            db.executemany('INSERT INTO lot_state(target,lot_id,price,price_m2,last_run,missing,absent) '
+                           'VALUES(?,?,?,?,0,?,?)',
+                           [tuple(lot.get(k) for k in STATE_FIELDS) for lot in state['lots']])
+            targets = state.get('successful_targets', sorted({r['target'] for r in state['lots']}))
+            db.executemany('INSERT OR IGNORE INTO target_state VALUES(?,0)', [(t,) for t in targets])
+    finally:
+        db.close()
+
+
+def publish(run_key, public=PUBLIC):
+    if not run_key:
+        raise ValueError('A unique run key is required')
+    manifest = read(public / 'index.json', {'version': 1, 'months': [], 'last_run': None})
+    if manifest.get('version') != 1:
+        raise ValueError('Unsupported history version')
+    if manifest.get('last_run', {}) and manifest['last_run']['key'] == run_key:
+        raise ValueError('This run has already been published')
+    db = history.connect()
+    try:
+        run = db.execute('SELECT id,started,finished FROM runs ORDER BY id DESC LIMIT 1').fetchone()
+        if not run or not run[2]:
+            raise ValueError('A completed collection is required')
+        run_id, started, finished = run
+        attempts = [dict(target=t, project=p, corpus=c, site=s, status=status, count=n)
+                    for t, p, c, s, status, n in db.execute(
+                        'SELECT target,project,corpus,site,status,count FROM attempts WHERE run_id=? ORDER BY target',
+                        (run_id,))]
+        counts = dict(collections.Counter(a['status'] for a in attempts))
+        reliable = sum(counts.get(s, 0) for s in ('ok', 'ok_empty'))
+        previous_counts = (manifest.get('last_run') or {}).get('counts', {})
+        previous_reliable = sum(previous_counts.get(s, 0) for s in ('ok', 'ok_empty'))
+        minimum = max(min(3, len(attempts)), math.ceil(len(attempts) * .2), math.ceil(previous_reliable * .5))
+        if not attempts or reliable < minimum:
+            raise ValueError(f'Insufficient reliable coverage: {reliable}/{len(attempts)}, required {minimum}')
+        previous = read(public / 'state.json', {'lots': []})
+        old = {(r['target'], r['lot_id']): r for r in previous['lots']}
+        observed = {(t, lot): (area, started) for t, lot, area in db.execute(
+            'SELECT target,lot_id,area FROM observations WHERE run_id=?', (run_id,))}
+        lots = []
+        for target, lot, price, ppm, missing, absent in db.execute(
+                'SELECT target,lot_id,price,price_m2,missing,absent FROM lot_state ORDER BY target,lot_id'):
+            if not history.public_lot_id(lot):
+                raise ValueError('Unsafe lot identifier in state')
+            prior = old.get((target, lot), {})
+            area, seen = observed.get((target, lot), (prior.get('area'), prior.get('last_seen')))
+            lots.append(dict(target=target, lot_id=lot, price=price, price_m2=ppm, missing=missing,
+                             absent=absent, area=area, last_seen=seen))
+        events = [dict(run=run_key, time=started, target=t, lot_id=l, kind=k,
+                       old_price=op, new_price=np, old_m2=om, new_m2=nm)
+                  for t, l, k, op, np, om, nm in db.execute(
+                      'SELECT target,lot_id,kind,old_price,new_price,old_m2,new_m2 '
+                      'FROM events WHERE run_id=? ORDER BY id', (run_id,))]
+        if any(not history.public_lot_id(e['lot_id']) for e in events):
+            raise ValueError('Unsafe lot identifier in events')
+        successful_targets = [r[0] for r in db.execute('SELECT target FROM target_state ORDER BY target')]
+        month = started[:7]
+        event_path, run_path = public / 'events' / (month + '.json'), public / 'runs' / (month + '.json')
+        month_events, month_runs = read(event_path, []), read(run_path, [])
+        if any(r['key'] == run_key for r in month_runs):
+            raise ValueError('This run has already been published')
+        summary = dict(key=run_key, started=started, finished=finished, counts=counts,
+                       coverage=dict(reliable=reliable, total=len(attempts)), attempts=attempts)
+        manifest['last_run'] = {k: v for k, v in summary.items() if k != 'attempts'}
+        manifest['months'] = sorted(set(manifest['months']) | {month}, reverse=True)
+        write(event_path, month_events + events)
+        write(run_path, month_runs + [summary])
+        write(public / 'state.json', {'version': 1, 'lots': lots, 'successful_targets': successful_targets})
+        write(public / 'index.json', manifest)
+        print('Published', run_key, 'targets', counts, 'lots', len(lots), 'events', len(events))
+    finally:
+        db.close()
+
+
+if __name__ == '__main__':
+    parser = argparse.ArgumentParser()
+    parser.add_argument('action', choices=['seed', 'publish'])
+    parser.add_argument('--run-key')
+    args = parser.parse_args()
+    if args.action == 'seed':
+        seed()
+    else:
+        publish(args.run_key)

@@ -1,0 +1,1166 @@
+{
+  "181:01": {
+    "cls": null,
+    "gba": null,
+    "project_total_area": 17152.8,
+    "gla": null,
+    "source_reported_class": "Prime",
+    "class_review_status": "Согласовать Prime",
+    "review_reason": "STONE предлагает здание целиком для монорезидента. Требуется согласование класса. GLA не подтверждена.",
+    "review_sources": [
+      "https://stone.ru/catalog/offices/kurskaya/stone-kurskaia",
+      "https://stone.ru/presscenter/cre-ofisnoe-zdanie-stone-kurskaya-voshlo-v-klass-prime"
+    ]
+  },
+  "117:01": {
+    "cls": "A",
+    "gla": null,
+    "source_reported_class": "Prime",
+    "class_review_status": "A, предварительно",
+    "review_reason": "Есть предложения отдельных офисов. GLA из прежней базы не подтверждена официальным источником.",
+    "review_sources": [
+      "https://office-investment.mr-group.ru/",
+      "https://archi.ru/projects/russia/20241/biznes-centr-bell"
+    ]
+  },
+  "204:01": {
+    "cls": "A",
+    "gba": 155000,
+    "gla": null,
+    "office_area": 97500,
+    "source_reported_class": "Prime",
+    "class_review_status": "A, предварительно",
+    "review_reason": "MR предлагает нарезку офисов и консолидацию под HQ. Площадь офисов указана в презентации, её обозначение как GLA не подтверждено.",
+    "review_sources": [
+      "https://city.mr-group.ru/",
+      "https://city.mr-group.ru/files/top-tower-present.pdf"
+    ]
+  },
+  "249:01": {
+    "cls": "A",
+    "gba": null,
+    "gla": null,
+    "source_reported_class": "Prime",
+    "class_review_status": "A",
+    "review_reason": "На сайте проекта указан класс A, в продаже отдельные офисы. Прежние GBA и GLA требуют сверки.",
+    "review_sources": [
+      "https://tsetlin.moscow/"
+    ]
+  },
+  "286:01": {
+    "cls": "A",
+    "gba": 77315,
+    "gla": 56676,
+    "office_area": 54005,
+    "source_reported_class": "Prime",
+    "class_review_status": "A, предварительно",
+    "review_reason": "Девелопер заявляет Prime, предлагает аренду по этажам. Единый собственник не подтверждён. GLA включает ритейл.",
+    "review_sources": [
+      "https://hals-development.ru/realty/object/sever",
+      "https://hals-development.ru/upload/pres/sever.pdf"
+    ]
+  },
+  "827:01": {
+    "cls": "A",
+    "gba": 105748,
+    "gla": null,
+    "gia": 68975,
+    "source_reported_class": "Prime",
+    "class_review_status": "A, предварительно",
+    "review_reason": "ГАЛС использовал A и Prime. Подтверждена аренда несколькими резидентами. В презентации указана GIA, не GLA.",
+    "review_sources": [
+      "https://hals-development.ru/realty/object/dubininskaya",
+      "https://hals-development.ru/upload/pres/Dubinin_Sky.pdf",
+      "https://hals-development.ru/presscenter/news/1368317"
+    ]
+  },
+  "147:01": {
+    "gba": 39050,
+    "gla": null,
+    "office_area": 24200,
+    "project_office_area": 115800,
+    "class_review_status": "A",
+    "review_reason": "115 800 м² относятся ко всем четырём корпусам. Показатели первого корпуса приведены генподрядчиком.",
+    "review_sources": [
+      "https://lightcity.space/",
+      "https://www.constructorgroup.ru/proekty/light-city/"
+    ],
+    "project_total_area": 174000
+  },
+  "23:01": {
+    "gba": null,
+    "gla": null,
+    "review_reason": "Прежние площади противоречат друг другу. Разбивка на комплексы и корпуса не позволяет подтвердить площадь фазы I.",
+    "review_sources": [
+      "https://aurora-group.com/portfolio/zil/"
+    ]
+  },
+  "388:01": {
+    "gba": null,
+    "gla": null,
+    "review_reason": "Адрес и офисная функция не подтверждены. По похожему адресу документирован гостиничный проект.",
+    "review_sources": [
+      "https://www.mos.ru/upload/documents/files/6516/30122021.pdf"
+    ]
+  },
+  "595:01": {
+    "gba": null,
+    "gla": 13414.22,
+    "review_reason": "Сайт комплекса указывает 13 414,22 м² арендуемой площади здания 6. GBA отдельно не подтверждена.",
+    "review_sources": [
+      "https://skolkovoforbusiness.ru/offices/"
+    ]
+  },
+  "132:01": {
+    "cls": "A",
+    "gba": 60368,
+    "gla": null,
+    "office_area": 42707,
+    "aboveground_area": 54645,
+    "review_reason": "Общая и офисная площади по данным FORMA. GLA отдельно не названа.",
+    "review_sources": [
+      "https://workplace.forma.ru/projects/jenga"
+    ]
+  },
+  "129:02": {
+    "gba": 89416,
+    "gla": null,
+    "project_total_area": 230000,
+    "project_office_area": 136000,
+    "review_reason": "89 416 м² — общая площадь Space Tower. 136 000 м² офисов относятся к обеим башням.",
+    "review_sources": [
+      "https://city.mr-group.ru/files/icity-present.pdf#page=4"
+    ]
+  },
+  "139:01": {
+    "cls": "A",
+    "gba": null,
+    "gla": null,
+    "project_total_area": 37700,
+    "office_area": 23000,
+    "review_reason": "Показатели архитектурной концепции FORMA. В поздних публикациях указаны 36 300 / 23 100 м². GLA не названа.",
+    "review_sources": [
+      "https://forma.ru/new/forma-predstavila-arhitekturnuyu-koncepciyu-delovogo-prostranstva-lakes-2-v-ochakovo-matveevskom",
+      "https://www.kommersant.ru/doc/8480822"
+    ]
+  },
+  "project:141": {
+    "gba": null,
+    "gla": null,
+    "project_total_area": 69339,
+    "project_office_area": 29869,
+    "review_reason": "Площади проекта Лавин по FORMA. Разбивка на корпуса требует подтверждения.",
+    "review_sources": [
+      "https://workplace.forma.ru/projects/lavin"
+    ]
+  },
+  "144:01": {
+    "cls": "A",
+    "gba": 45770,
+    "gla": null,
+    "office_area": 26650,
+    "review_reason": "В презентации Level 26 650 м² названы общей площадью офисов (GBA). GLA отдельно не указана.",
+    "review_sources": [
+      "https://cdn.level.ru/media/files/f7cdafa612fe8f0d1b037c3bf8d56723d6165a6b.pdf"
+    ]
+  },
+  "153:01": {
+    "cls": "A",
+    "gba": 39161,
+    "gla": null,
+    "aboveground_area": 33978,
+    "office_area": 26050,
+    "review_reason": "Актуальная карточка FORMA. Офисная площадь указана без обозначения GLA.",
+    "review_sources": [
+      "https://workplace.forma.ru/projects/mount"
+    ]
+  },
+  "152:01": {
+    "cls": "A",
+    "gba": 33289,
+    "gla": null,
+    "office_area": 25692,
+    "review_reason": "Карточка MIND указывает общую и офисную площади. A+ в позиционировании не повышает класс.",
+    "review_sources": [
+      "https://mind.vsngroup.ru/"
+    ]
+  },
+  "171:01": {
+    "cls": "A",
+    "gba": null,
+    "gla": null,
+    "project_total_area": 21450,
+    "review_reason": "Общая площадь проекта из двух корпусов. GLA корпуса не подтверждена.",
+    "review_sources": [
+      "https://d-a.ru/projects/offices/qoob/news/qoob-priznan-premeroy-goda-premii-arendator-awards/"
+    ]
+  },
+  "173:01": {
+    "cls": "A",
+    "gba": 11590,
+    "gla": null,
+    "review_reason": "Класс подтверждён сайтом проекта. 11 590 м² указаны брокером как общая площадь, GLA не подтверждена.",
+    "review_sources": [
+      "https://rail-a.ru/",
+      "https://www.apex-realty.ru/bc/rail-a/"
+    ]
+  },
+  "175:01": {
+    "cls": "A",
+    "gba": 12900,
+    "gla": null,
+    "review_reason": "Сайт Solo указывает 7 200 м² полезной площади. GLA отдельно не указана. Проверить статус исторического здания.",
+    "review_sources": [
+      "https://solo.pvt.ru/"
+    ]
+  },
+  "158:01": {
+    "cls": "A",
+    "gba": null,
+    "gla": null,
+    "review_reason": "Класс A подтверждён COLDY. Общая и офисная площади прежней базы не подтверждены карточкой проекта.",
+    "review_sources": [
+      "https://coldy.info/projects/solid"
+    ]
+  },
+  "164:01": {
+    "cls": "A",
+    "gba": null,
+    "gla": null,
+    "project_total_area": 294000,
+    "office_area": 72000,
+    "review_reason": "MR указывает общую площадь проекта и офисную площадь. Возможны продажи отдельных офисов.",
+    "review_sources": [
+      "https://city.mr-group.ru/"
+    ]
+  },
+  "project:180": {
+    "gba": null,
+    "gla": null,
+    "project_aboveground_area": 83900,
+    "review_reason": "Наземная площадь относится к трём башням. GLA по корпусам не подтверждена.",
+    "review_sources": [
+      "https://stone.ru/commercial/kaluzhskaya"
+    ]
+  },
+  "180:03": {
+    "cls": "A",
+    "gba": null,
+    "gla": null,
+    "aboveground_area": 24426,
+    "office_area": 19511,
+    "class_review_status": "Согласовать Prime",
+    "review_reason": "STONE предлагает К3 целиком под штаб-квартиру, заявляет A. Кандидат на Prime требует согласования.",
+    "review_sources": [
+      "https://stone.ru/commercial/kaluzhskaya3"
+    ]
+  },
+  "214:01": {
+    "cls": "A",
+    "gba": 61696,
+    "gla": null,
+    "aboveground_area": 54240,
+    "office_area": 42637,
+    "review_reason": "Текущая карточка FORMA. Офисная площадь не обозначена как GLA.",
+    "review_sources": [
+      "https://workplace.forma.ru/projects/minto"
+    ]
+  },
+  "220:01": {
+    "cls": "A",
+    "gba": 21000,
+    "gla": null,
+    "review_reason": "Девелопер сообщал общую площадь с паркингом. На сайте арендная площадь указана как «до 16 000 м²».",
+    "review_sources": [
+      "https://ryabov.business/",
+      "https://companies.rbc.ru/news/h09SozpjJ7/developer-ozvuchil-perspektivyi-tovarischestva-ryabovskoj-manufakturyi/"
+    ]
+  },
+  "209:01": {
+    "cls": "A",
+    "gba": 35187,
+    "gla": null,
+    "aboveground_area": 29991,
+    "review_reason": "На сайте Valtri 29 991 м² — наземная площадь. Премиальное позиционирование не подтверждает Prime.",
+    "review_sources": [
+      "https://bcvaltri.ru/"
+    ]
+  },
+  "208:01": {
+    "cls": "A",
+    "gba": null,
+    "gla": null,
+    "project_total_area": 33080,
+    "review_reason": "Общая площадь проекта включает медицинский центр. Офисная площадь отдельно не подтверждена.",
+    "review_sources": [
+      "https://upside.ru/ofisy/yamskaya/"
+    ]
+  },
+  "project:201": {
+    "cls": "A",
+    "gba": null,
+    "gla": null,
+    "review_reason": "COLDY указывает A+ и два корпуса. По принятому правилу класс A. Площади корпусов требуют сверки.",
+    "review_sources": [
+      "https://coldy.info/projects/taller"
+    ]
+  },
+  "136:01": {
+    "cls": "A",
+    "gba": null,
+    "gla": null,
+    "review_reason": "Кобзон City — другой проект, чем JENGA. Площадь всего МФК и первой очереди имеют разные границы учёта.",
+    "review_sources": [
+      "https://kobzon.city/?part=about"
+    ]
+  },
+  "177:01": {
+    "cls": "A",
+    "gba": null,
+    "gla": null,
+    "project_aboveground_area": 41300,
+    "office_area": 30400,
+    "review_reason": "Наземная и офисная площади по STONE. GLA отдельно не указана.",
+    "review_sources": [
+      "https://stone.ru/commercial/dmitrovskaya"
+    ]
+  },
+  "project:194": {
+    "gba": null,
+    "gla": null,
+    "project_aboveground_area": 92500,
+    "project_office_area": 68300,
+    "review_reason": "Площади относятся к двум башням STONE Савеловская без индекса 2.",
+    "review_sources": [
+      "https://stone.ru/commercial/savelovskaya"
+    ]
+  },
+  "project:197": {
+    "gba": null,
+    "gla": null,
+    "project_aboveground_area": 87000,
+    "review_reason": "Наземная площадь относится к трём башням проекта. GLA по корпусам не подтверждена.",
+    "review_sources": [
+      "https://stone.ru/commercial/hodinka2"
+    ]
+  },
+  "project:280": {
+    "cls": "A",
+    "gba": null,
+    "gla": null,
+    "project_total_area": 209647.78,
+    "project_office_area": 119078,
+    "review_reason": "Общая площадь проекта из двух башен. Сайт проекта указывает офисы и коммерческие площади стилобата. GLA отдельно не названа.",
+    "review_sources": [
+      "https://pole.moscow/",
+      "https://archi.ru/projects/russia/20694/biznes-centr-pole"
+    ]
+  },
+  "project:192": {
+    "gba": null,
+    "gla": null,
+    "project_aboveground_area": 72100,
+    "project_office_area": 49500,
+    "review_reason": "Площади указаны для двух башен вместе. Отдельная GLA корпусов не подтверждена.",
+    "review_sources": [
+      "https://stone.ru/commercial/rimskaya",
+      "https://stone-s3.storage.yandexcloud.net/STONE_Office_ot_etazha_do_bashni_czelikom_94fc5478cc.pdf#page=20"
+    ]
+  },
+  "project:196": {
+    "gba": null,
+    "gla": null,
+    "project_aboveground_area": 86800,
+    "project_office_area": 65100,
+    "review_reason": "Площадь офисов относится к трём башням. GLA каждой башни не подтверждена.",
+    "review_sources": [
+      "https://stone.ru/commercial/hodinka1",
+      "https://stone-s3.storage.yandexcloud.net/Ritejl_na_vyhode_iz_metro_ot_STONE_1_314e6cd008.pdf#page=29"
+    ]
+  },
+  "project:189": {
+    "gba": null,
+    "gla": null,
+    "project_aboveground_area": 76400,
+    "project_office_area": 62300,
+    "review_reason": "Площади указаны для двух башен вместе. GLA каждой башни не подтверждена.",
+    "review_sources": [
+      "https://stone.ru/commercial/mnevniki3"
+    ]
+  },
+  "project:258": {
+    "gba": null,
+    "gla": null,
+    "project_aboveground_area": 136000,
+    "project_office_area": 94000,
+    "review_reason": "Площади указаны для двух башен вместе. GLA каждой башни не подтверждена.",
+    "review_sources": [
+      "https://stone.ru/commercial/sky-hodinka"
+    ]
+  },
+  "project:221": {
+    "gba": null,
+    "gla": null,
+    "review_reason": "Прежние площади повторялись у трёх корпусов. Подтверждена площадь корпуса 1.",
+    "review_sources": [
+      "https://peredelkino-park.ru/vizualnyj-vybor/building-1"
+    ]
+  },
+  "221:01": {
+    "gba": 12886,
+    "gla": null,
+    "review_reason": "Общая площадь корпуса 1 по сайту проекта. GLA не подтверждена.",
+    "review_sources": [
+      "https://peredelkino-park.ru/vizualnyj-vybor/building-1"
+    ]
+  },
+  "project:253": {
+    "gba": null,
+    "gla": null,
+    "project_total_area": 42874,
+    "review_reason": "Площадь относится к двум корпусам. Разбивка и GLA корпусов не подтверждены.",
+    "cls": "A",
+    "review_sources": [
+      "https://upside.ru/ofisy/ostankino/",
+      "https://upside.ru/projects/upside-ostankino/"
+    ]
+  },
+  "project:244": {
+    "gba": null,
+    "gla": null,
+    "project_total_area": 105355,
+    "project_office_area": 62000,
+    "review_reason": "Общая и офисная площади относятся к двум башням. Разбивка требует проверки.",
+    "review_sources": [
+      "https://www.rb-park.ru/"
+    ]
+  },
+  "245:01": {
+    "cls": "A",
+    "gba": 58800,
+    "gla": 52034,
+    "source_reported_class": "Prime",
+    "class_review_status": "A",
+    "review_reason": "Сезар указывает GBA и продаваемую GLA корпуса А. GLA включает торговые площади. По лотной реализации класс A.",
+    "review_sources": [
+      "https://sezar-group.ru/news/mnogofunkcionalnyj-ofisnyj-kompleks-prime-klassa-s"
+    ]
+  },
+  "245:02": {
+    "cls": "A",
+    "gba": 26200,
+    "gla": 21273,
+    "source_reported_class": "Prime",
+    "class_review_status": "A",
+    "review_reason": "Сезар указывает GBA и продаваемую GLA корпуса Б. GLA включает торговые площади. По лотной реализации класс A.",
+    "review_sources": [
+      "https://sezar-group.ru/news/mnogofunkcionalnyj-ofisnyj-kompleks-prime-klassa-s"
+    ]
+  },
+  "project:261": {
+    "gba": null,
+    "gla": null,
+    "project_total_area": 130873,
+    "project_office_area": 75000,
+    "review_reason": "Площади относятся к двум башням. GLA по корпусам не подтверждена.",
+    "review_sources": [
+      "https://set-veer.mr-group.ru/"
+    ]
+  },
+  "97:01": {
+    "project_total_area": 107236,
+    "cls": "A",
+    "class_review_status": "A",
+    "review_reason": "Общая площадь проекта по материалам архитектора. Продажа отдельных офисов. GLA не подтверждена.",
+    "review_sources": [
+      "https://granelle.ru/business-centers/zvenigorodskaya/",
+      "https://abd-architects.ru/architecture/biznes-centr-my-priority-presnya",
+      "https://cre.ru/news/101199"
+    ],
+    "project_office_area": 70500,
+    "gla": null,
+    "gba": null
+  },
+  "108:01": {
+    "project_total_area": 60700,
+    "cls": "A",
+    "class_review_status": "A",
+    "review_reason": "Общая площадь включает торговлю и паркинг. GLA не подтверждена.",
+    "review_sources": [
+      "https://afi-development.com/project/afi2b-tagilskaya/"
+    ],
+    "gla": null,
+    "gba": null
+  },
+  "115:02": {
+    "cls": "A",
+    "class_review_status": "A",
+    "review_reason": "Продаются отдельные офисы. GLA корпуса требует подтверждения.",
+    "review_sources": [
+      "https://avium.moscow/"
+    ],
+    "gla": null,
+    "gba": null
+  },
+  "122:01": {
+    "gba": 25749,
+    "cls": "A",
+    "class_review_status": "A",
+    "review_reason": "Общая площадь здания. Офисы предлагаются отдельными лотами.",
+    "review_sources": [
+      "https://filicentr.ru/"
+    ],
+    "gla": null
+  },
+  "128:01": {
+    "gla": 17718,
+    "cls": "A",
+    "class_review_status": "A",
+    "review_reason": "Арендуемая офисная площадь по презентации.",
+    "review_sources": [
+      "https://hutton.ru/storage/app/offices/pJO2pf4X28aj6wyipOnvvZmLCp3hiPoXohb1n4ka.pdf",
+      "https://geolog-2.ru/",
+      "https://hutton.ru/news/kak-hutton-dal-start-razvitiu-kaluzhskomu-rayonu"
+    ],
+    "gba": 29500
+  },
+  "project:138": {
+    "project_total_area": 36280,
+    "cls": "A",
+    "class_review_status": "A",
+    "review_reason": "Общая площадь двух корпусов по сайту девелопера. GLA по корпусам не подтверждена.",
+    "review_sources": [
+      "https://upside.ru/ofisy/kuntsevo/"
+    ]
+  },
+  "159:01": {
+    "cls": "B",
+    "class_review_status": "B",
+    "review_reason": "Архитектор указывает класс B и общую площадь около 16 000 м². GLA не подтверждена.",
+    "review_sources": [
+      "https://d-a.ru/projects/offices/noon/news/na-ploshchadke-bts-noon-zalit-pervyy-kub-betona-/"
+    ],
+    "gla": null,
+    "gba": null
+  },
+  "165:01": {
+    "cls": "A",
+    "class_review_status": "A",
+    "review_reason": "По сайту 112 офисов. Площадь всего центра нельзя считать GLA без уточнения.",
+    "review_sources": [
+      "https://opus-bc.ru/news/poluchen-zos-na-baiznes-tsentr-opus"
+    ],
+    "gla": null,
+    "gba": null
+  },
+  "155:01": {
+    "gba": 42120,
+    "cls": "B+",
+    "class_review_status": "B+ по брокеру",
+    "review_reason": "Общая площадь и класс по отраслевому сообщению. Официальная GLA не подтверждена.",
+    "review_sources": [
+      "https://www.cmwp.ru/news/cmwp-podpisala-eksklyuzivnyy-dogovor-s-kontsernom-krost/"
+    ],
+    "gla": null
+  },
+  "146:01": {
+    "cls": "A",
+    "class_review_status": "A",
+    "review_reason": "Официальная продажа отдельных офисов.",
+    "review_sources": [
+      "https://business.level.ru/southport/office/13-N9/"
+    ],
+    "gla": null,
+    "gba": null
+  },
+  "112:01": {
+    "cls": "A",
+    "class_review_status": "A",
+    "review_reason": "Три корпуса. 81 826 м² офисов по брокерской презентации на весь проект. GLA корпуса не подтверждена.",
+    "review_sources": [
+      "https://tekta.ru/news/tekta-group-pristupaet-k-stroitel-stvu-premial-nogo-biznes-centra-air-na-hodynskom-pole",
+      "https://bc-air.ru/",
+      "https://cmwp-industrial.ru/upload/iblock/c96/40h22xnfaibxy2ehyx40s1xsaflfd908.pdf#page=17"
+    ],
+    "gla": null,
+    "gba": null
+  },
+  "112:02": {
+    "cls": "A",
+    "class_review_status": "A",
+    "review_reason": "Три корпуса. 81 826 м² офисов по брокерской презентации на весь проект. GLA корпуса не подтверждена.",
+    "review_sources": [
+      "https://tekta.ru/news/tekta-group-pristupaet-k-stroitel-stvu-premial-nogo-biznes-centra-air-na-hodynskom-pole",
+      "https://bc-air.ru/",
+      "https://cmwp-industrial.ru/upload/iblock/c96/40h22xnfaibxy2ehyx40s1xsaflfd908.pdf#page=17"
+    ],
+    "gla": null,
+    "gba": null
+  },
+  "project:112": {
+    "project_office_area": 81826,
+    "review_reason": "Офисная площадь трёх корпусов по CMWP.",
+    "review_sources": [
+      "https://cmwp-industrial.ru/upload/iblock/c96/40h22xnfaibxy2ehyx40s1xsaflfd908.pdf#page=17"
+    ]
+  },
+  "134:02": {
+    "cls": "A",
+    "class_review_status": "A",
+    "review_reason": "22 000 м² относятся к CREDO, не к MAST. Площадь корпуса MAST и продажа целиком не подтверждены.",
+    "review_sources": [
+      "https://jois.business/"
+    ],
+    "gla": null,
+    "gba": null
+  },
+  "185:01": {
+    "cls": "A",
+    "class_review_status": "A",
+    "review_reason": "Продаются отдельные офисы. Показатели проекта не относятся к одному корпусу.",
+    "review_sources": [
+      "https://stone.ru/commercial/mnevniki2"
+    ],
+    "gla": null,
+    "gba": null
+  },
+  "188:01": {
+    "cls": "A",
+    "class_review_status": "A",
+    "review_reason": "Продаются отдельные офисы. Показатели проекта не относятся к одному корпусу.",
+    "review_sources": [
+      "https://stone.ru/commercial/mnevniki2"
+    ],
+    "gla": null,
+    "gba": null
+  },
+  "205:01": {
+    "cls": "A",
+    "class_review_status": "A",
+    "review_reason": "Продаются отдельные офисы. Критерий Prime не выполнен.",
+    "review_sources": [
+      "https://twist-office.ru/"
+    ],
+    "gla": null,
+    "gba": null
+  },
+  "230:01": {
+    "cls": "B+",
+    "class_review_status": "B/B+ требуют проверки",
+    "review_reason": "Бывшая фабрика. Брокеры расходятся между B и B+. Официальная GLA не найдена.",
+    "review_sources": [
+      "https://office.moscow/bc/varst/"
+    ],
+    "gla": null,
+    "gba": null
+  },
+  "109:01": {
+    "cls": "A",
+    "class_review_status": "A по брокеру",
+    "review_reason": "Класс A по брокеру. Официальная GLA не найдена.",
+    "review_sources": [
+      "https://ipg-estate.ru/msk/ofisnaia-nedvizhimost/biznes-centr-ahead"
+    ],
+    "gla": null,
+    "gba": null
+  },
+  "106:01": {
+    "cls": "A",
+    "class_review_status": "A",
+    "review_reason": "Продажа отдельных офисов. Не путать с соседним Level Work.",
+    "review_sources": [
+      "https://afi-development.com/project/bts-afi-park"
+    ],
+    "gla": null,
+    "gba": null
+  },
+  "226:01": {
+    "class_review_status": "A по брокеру",
+    "review_reason": "Площади у брокеров расходятся. Официальные данные не найдены.",
+    "review_sources": [
+      "https://www.kovorkingi.ru/business-centers/edvarda-griga/9171",
+      "https://freedome-realty.ru/nedvizhimost/bc/ofisnyy-tsentr/"
+    ],
+    "cls": "A",
+    "gla": null,
+    "gba": null
+  },
+  "project:252": {
+    "cls": "A",
+    "class_review_status": "A",
+    "review_reason": "Девелопер указывает класс A. GLA не найдена.",
+    "review_sources": [
+      "https://donstroy.moscow/press/news/donstroy-postroit-biznes-park-klassa-a-v-ramenkakh/"
+    ]
+  },
+  "247:01": {
+    "cls": "B+",
+    "class_review_status": "B+ по обзору STONE",
+    "review_reason": "В обзоре STONE класс B+, у ряда брокеров A. Продаются отдельные офисы.",
+    "review_sources": [
+      "https://stone-s3.storage.yandexcloud.net/STONE_Dmitrovskaya_Analitika_08e9a73668.pdf#page=8",
+      "https://workplace.forma.ru/flat/969656"
+    ],
+    "gla": null,
+    "gba": null
+  },
+  "267:01": {
+    "cls": "A",
+    "class_review_status": "A",
+    "review_reason": "Девелопер предлагает отдельные офисы. Prime не подтверждён.",
+    "review_sources": [
+      "https://work-nizhegorodskaya.level.ru/"
+    ],
+    "gla": null,
+    "gba": null
+  },
+  "270:01": {
+    "class_review_status": "B требует проверки",
+    "review_reason": "Историческая реставрация. Класс B официально не подтверждён. Площадь всего МФК не является GLA офисов.",
+    "review_sources": [
+      "https://www.sminex.com/manufaktura/office/novosti/mural-protiazhennostiu-176-metrov-poiavitsia-na-territorii-delovogo-tsentra-manufaktura-xix"
+    ],
+    "cls": "B",
+    "gla": null,
+    "gba": null
+  },
+  "274:05": {
+    "cls": "A",
+    "class_review_status": "A по базе",
+    "review_reason": "Ключи передаются разным собственникам. Оснований для Prime нет.",
+    "review_sources": [
+      "https://ostankino-bp.ru/news/nachalas-peredacha-klyuchey-sobstvennikam-korpusa-6-ostankino-business-park"
+    ],
+    "gla": null,
+    "gba": null
+  },
+  "project:264": {
+    "project_total_area": 43800,
+    "review_reason": "Более 43 800 м² на две башни, 445 офисов. GLA по башням не подтверждена.",
+    "review_sources": [
+      "https://rnrf.ru/news/30444-hod-stroitelstva-ofisnogo-kompleksa-entuziast-v-lefortovo/"
+    ]
+  },
+  "273:01": {
+    "cls": "A",
+    "class_review_status": "Согласовать Prime",
+    "gba": 17049,
+    "office_area": 12144,
+    "review_reason": "FORMA предлагает здание целиком под штаб-квартиру. Кандидат Prime требует согласования.",
+    "review_sources": [
+      "https://workplace.forma.ru/projects/plane",
+      "https://planeworkplace.com/"
+    ],
+    "gla": null
+  },
+  "250:01": {
+    "cls": "A",
+    "class_review_status": "A",
+    "gba": 18845,
+    "office_area": 7299,
+    "review_reason": "Общая и офисная площади по брокеру. Продаются отдельные офисы.",
+    "review_sources": [
+      "https://euler.moscow/",
+      "https://www.praedium.ru/print/?id=223236#page=1"
+    ],
+    "gla": null
+  },
+  "251:01": {
+    "cls": "A",
+    "class_review_status": "A по отраслевому источнику",
+    "review_reason": "Продаются мультиофисы. GLA не подтверждена.",
+    "review_sources": [
+      "https://korp-akvilon.ru/",
+      "https://rnrf.ru/news/6194-start-prodazh-biznes-centra-korp-molodezhnaya-v-moskve/"
+    ],
+    "gla": null,
+    "gba": null
+  },
+  "269:01": {
+    "cls": "A",
+    "class_review_status": "A по заявлению девелопера",
+    "review_reason": "12 500 м² офисного центра в составе МФК. Вид площади требует уточнения.",
+    "review_sources": [
+      "https://cre.ru/news/100401"
+    ],
+    "gla": null,
+    "gba": null
+  },
+  "262:01": {
+    "cls": "A",
+    "class_review_status": "A по отраслевому источнику",
+    "office_area": 9800,
+    "project_total_area": 77700,
+    "review_reason": "9 800 м² офисов и 77 700 м² всего МФК. Продаются отдельные офисы.",
+    "review_sources": [
+      "https://stroygaz.ru/news/construction/na-severo-zapade-moskvy-poyavitsya-mfk-biznes-klassa/",
+      "https://cre.ru/news/99152"
+    ],
+    "gla": null,
+    "gba": null
+  },
+  "284:01": {
+    "class_review_status": "Бизнес-класс по девелоперу",
+    "review_reason": "Пять отдельных помещений в первом корпусе. GLA не указана.",
+    "review_sources": [
+      "https://gk-osnova.ru/mirapolis/novosti/ofisnie-pomeshcheniya-dlya-biznesa-i-investitsii"
+    ],
+    "cls": "B+",
+    "gla": null,
+    "gba": null
+  },
+  "265:01": {
+    "cls": "A",
+    "class_review_status": "A",
+    "review_reason": "Продаются офисы 27–445 м². Маркетинговое название делюкс не означает Prime.",
+    "review_sources": [
+      "https://runovsky14.ru/"
+    ],
+    "gla": null,
+    "gba": null
+  },
+  "288:01": {
+    "cls": "A",
+    "class_review_status": "A по отраслевому источнику",
+    "gba": 48000,
+    "review_reason": "Общая площадь около 48 000 м² по девелоперу. GLA не подтверждена.",
+    "review_sources": [
+      "https://plus.dev/press/biznes-tsentr-report-polucheno-razreshenie-na-stroitelstvo"
+    ],
+    "office_area": 23000,
+    "gla": null
+  },
+  "567:01": {
+    "cls": "A",
+    "class_review_status": "A",
+    "gba": 27500,
+    "review_reason": "Общая площадь офисного центра по сайту проекта. Продаются блоки.",
+    "review_sources": [
+      "https://rodina-peredelkino.ru/office/"
+    ],
+    "gla": null
+  },
+  "634:01": {
+    "cls": "A",
+    "class_review_status": "A",
+    "gba": 20800,
+    "review_reason": "Общая площадь около 20 800 м² по отраслевому источнику. Офисы продаются отдельно.",
+    "review_sources": [
+      "https://granelle.ru/business-centers/bc-paveleckaya-ot-granel/",
+      "https://kgbmk.ru/news/granel-postroit-biznes-centr-u-paveleckogo-vokzala-v-moskve"
+    ],
+    "gla": null
+  },
+  "765:01": {
+    "cls": "A",
+    "class_review_status": "A по брокеру",
+    "review_reason": "Продаются отдельные офисы. 121 000 м² в объявлении относится к комплексу, разбивка по корпусам не подтверждена.",
+    "review_sources": [
+      "https://www.cian.ru/kupit-ofis-moskva-varshavskoe-shosse-02366/"
+    ],
+    "gla": null,
+    "gba": null
+  },
+  "765:02": {
+    "cls": "A",
+    "class_review_status": "A по брокеру",
+    "review_reason": "Продаются отдельные офисы. 121 000 м² в объявлении относится к комплексу, разбивка по корпусам не подтверждена.",
+    "review_sources": [
+      "https://www.cian.ru/kupit-ofis-moskva-varshavskoe-shosse-02366/"
+    ],
+    "gla": null,
+    "gba": null
+  },
+  "861:01": {
+    "cls": "A",
+    "class_review_status": "A",
+    "office_area": 25000,
+    "gba": 50000,
+    "review_reason": "Площади приблизительные по FORMA. Продаются отдельные офисы.",
+    "review_sources": [
+      "https://workplace.forma.ru/new/forma-poluchila-agr-dlya-delovogo-prostranstva-split"
+    ],
+    "gla": null
+  },
+  "864:01": {
+    "cls": "A",
+    "class_review_status": "A по брокеру",
+    "review_reason": "Площади 167 и 208 тыс. м² офисов в источниках расходятся. До проектной документации не подтверждены.",
+    "review_sources": [
+      "https://office.moscow/bc/riplace/"
+    ],
+    "gla": null,
+    "gba": null
+  },
+  "865:01": {
+    "cls": "A",
+    "class_review_status": "A",
+    "gba": 59550,
+    "aboveground_area": 46073,
+    "review_reason": "Общая и наземная площади по Sminex. Продаются отдельные офисы. GLA не указана.",
+    "review_sources": [
+      "https://www.sminex.com/luzhnetskiy-dc"
+    ],
+    "gla": null
+  },
+  "866:01": {
+    "cls": "A",
+    "class_review_status": "A по источнику о проекте",
+    "project_office_area": 97085,
+    "review_reason": "Площадь офисов двух башен по сайту проекта. Продаются отдельные помещения.",
+    "review_sources": [
+      "https://nordgate.business/",
+      "https://only.digital/projects/nord-gate",
+      "https://pioneer.ru/project/nord-gate"
+    ],
+    "gla": null,
+    "gba": null
+  },
+  "867:01": {
+    "cls": "A",
+    "class_review_status": "A по базе",
+    "review_reason": "По STONE наземная площадь 48 655 м² и офисная 39 200 м² относятся к проекту. Продаются отдельные офисы.",
+    "review_sources": [
+      "https://stone.ru/commercial/park-pobedy"
+    ],
+    "gla": null,
+    "gba": null
+  },
+  "867:02": {
+    "cls": "A",
+    "class_review_status": "A по базе",
+    "review_reason": "По STONE наземная площадь 48 655 м² и офисная 39 200 м² относятся к проекту. Продаются отдельные офисы.",
+    "review_sources": [
+      "https://stone.ru/commercial/park-pobedy"
+    ],
+    "gla": null,
+    "gba": null
+  },
+  "868:01": {
+    "cls": "A",
+    "class_review_status": "A",
+    "review_reason": "STONE указывает 68 600 м² наземной площади и 51 900 м² общей. Показатели противоречат друг другу, GBA не подтверждена. Продаются отдельные офисы.",
+    "review_sources": [
+      "https://stone.ru/media/smi-o-nas/rbk-perspektiva-na-zapade-chem-interesen-biznes-czentr-stone-kunczevskaya",
+      "https://stone.ru/commercial/kuntsevskaya"
+    ],
+    "gla": null,
+    "gba": null
+  },
+  "868:02": {
+    "cls": "A",
+    "class_review_status": "A",
+    "review_reason": "STONE указывает 68 600 м² наземной площади и 51 900 м² общей. Показатели противоречат друг другу, GBA не подтверждена. Продаются отдельные офисы.",
+    "review_sources": [
+      "https://stone.ru/media/smi-o-nas/rbk-perspektiva-na-zapade-chem-interesen-biznes-czentr-stone-kunczevskaya",
+      "https://stone.ru/commercial/kuntsevskaya"
+    ],
+    "gla": null,
+    "gba": null
+  },
+  "869:01": {
+    "class_review_status": "Класс не подтверждён",
+    "project_total_area": 125000,
+    "project_office_area": 69500,
+    "review_reason": "По заявлению MR Office, площадь офисов 69 500 м². Продаются отдельные офисы.",
+    "review_sources": [
+      "https://dvizhenie.ru/media/10137/v-tverskom-raione-startovali-prodazhi-ofisov-v-novoi-bashne-slava"
+    ],
+    "gla": null,
+    "gba": null
+  },
+  "216:02": {
+    "cls": "A",
+    "class_review_status": "A по проекту",
+    "review_reason": "По третьей очереди опубликованы площади, соответствие корпусам 2.1 и 3.1 не установлено. Есть продажи отдельных офисов.",
+    "review_sources": [
+      "https://a101.ru/mass-media/a101-nachala-prodavat-ofisy-v-tretej-ocheredi-prok/",
+      "https://a101.ru/company/media/news/nastoiashchii-ekskliuziv-3-iu-bashniu-biznes-kvartala-prokshino-mozhno-kupit-tselikom"
+    ],
+    "gla": null,
+    "gba": null
+  },
+  "216:04": {
+    "cls": "A",
+    "class_review_status": "A по проекту",
+    "review_reason": "По третьей очереди опубликованы площади, соответствие корпусам 2.1 и 3.1 не установлено. Есть продажи отдельных офисов.",
+    "review_sources": [
+      "https://a101.ru/mass-media/a101-nachala-prodavat-ofisy-v-tretej-ocheredi-prok/",
+      "https://a101.ru/company/media/news/nastoiashchii-ekskliuziv-3-iu-bashniu-biznes-kvartala-prokshino-mozhno-kupit-tselikom"
+    ],
+    "gla": null,
+    "gba": null
+  },
+  "project:867": {
+    "project_aboveground_area": 48655,
+    "project_office_area": 39200,
+    "review_reason": "Площади относятся к двум башням.",
+    "review_sources": [
+      "https://stone.ru/commercial/park-pobedy"
+    ]
+  },
+  "project:868": {
+    "project_aboveground_area": 68600,
+    "review_reason": "Наземная площадь на проект по STONE, общая площадь противоречива.",
+    "review_sources": [
+      "https://stone.ru/commercial/kuntsevskaya"
+    ]
+  },
+  "236:01": {
+    "cls": "A",
+    "class_review_status": "A по архитектору",
+    "project_total_area": 40000,
+    "review_reason": "МФК включает гостиницу и медцентр. Класс A относится к БЦ. 9 053 м² офисов по проектной презентации, GLA не подтверждена.",
+    "review_sources": [
+      "https://www.hlarch.ru/mnogofunkcionalnyj-kompleks-v-strogino/",
+      "https://ppt-online.org/1574991"
+    ],
+    "gla": null,
+    "gba": null
+  },
+  "241:01": {
+    "cls": "A",
+    "class_review_status": "A",
+    "gba": 24000,
+    "review_reason": "Общая площадь офисной башни по сайту девелопера. Продаются отдельные офисы.",
+    "review_sources": [
+      "https://office.rodinagroup.com/project/rodina-park/"
+    ],
+    "gla": null
+  },
+  "263:02": {
+    "cls": "A",
+    "class_review_status": "A по брокеру",
+    "office_area": 44167,
+    "project_total_area": 120572,
+    "project_office_area": 69139,
+    "review_reason": "Площади по брокеру, офисная площадь башни Б не равна GLA. Продаются отдельные офисы.",
+    "review_sources": [
+      "https://office.moscow/bc/cityzen/"
+    ],
+    "gla": null,
+    "gba": null
+  },
+  "272:01": {
+    "cls": "A",
+    "class_review_status": "A по базе",
+    "review_reason": "Сайт позиционирует бутик-офисы. Маркетинговое описание не подтверждает Prime или GLA.",
+    "review_sources": [
+      "https://chalet40.moscow/about/"
+    ],
+    "gla": null,
+    "gba": null
+  },
+  "272:02": {
+    "cls": "A",
+    "class_review_status": "A по базе",
+    "review_reason": "Сайт позиционирует бутик-офисы. Маркетинговое описание не подтверждает Prime или GLA.",
+    "review_sources": [
+      "https://chalet40.moscow/about/"
+    ],
+    "gla": null,
+    "gba": null
+  },
+  "279:02": {
+    "cls": null,
+    "class_review_status": "Класс здания требует проверки",
+    "review_reason": "Корпус 7 содержит ФОК, корпуса 12 и 14 названы офисно-деловыми. Класс жилого квартала нельзя переносить на офисы.",
+    "review_sources": [
+      "https://aeondevelopment.ru/news/finalnye-korpusa-river-parka-kolomenskoe-poluchili-razresheniya-na-vvod-v-ekspluatatsiyu/",
+      "https://river-park.ru/info/docs/"
+    ],
+    "gla": null,
+    "gba": null
+  },
+  "279:03": {
+    "cls": null,
+    "class_review_status": "Класс здания требует проверки",
+    "review_reason": "Корпус 7 содержит ФОК, корпуса 12 и 14 названы офисно-деловыми. Класс жилого квартала нельзя переносить на офисы.",
+    "review_sources": [
+      "https://aeondevelopment.ru/news/finalnye-korpusa-river-parka-kolomenskoe-poluchili-razresheniya-na-vvod-v-ekspluatatsiyu/",
+      "https://river-park.ru/info/docs/"
+    ],
+    "gla": null,
+    "gba": null
+  },
+  "279:04": {
+    "cls": null,
+    "class_review_status": "Класс здания требует проверки",
+    "review_reason": "Корпус 7 содержит ФОК, корпуса 12 и 14 названы офисно-деловыми. Класс жилого квартала нельзя переносить на офисы.",
+    "review_sources": [
+      "https://aeondevelopment.ru/news/finalnye-korpusa-river-parka-kolomenskoe-poluchili-razresheniya-na-vvod-v-ekspluatatsiyu/",
+      "https://river-park.ru/info/docs/"
+    ],
+    "gla": null,
+    "gba": null
+  },
+  "283:01": {
+    "cls": "A",
+    "class_review_status": "A по брокеру",
+    "review_reason": "STONE продаёт отдельные офисы. Общая площадь около 7 тыс. м² по сообщению девелопера в отраслевом издании, GLA не указана.",
+    "review_sources": [
+      "https://stone.ru/commercial/tower-e",
+      "https://cre.ru/news/105945",
+      "https://brightrich.moscow/biznes-centry/stone-tower-e/"
+    ],
+    "gla": null,
+    "gba": null
+  },
+  "296:01": {
+    "cls": null,
+    "class_review_status": "Офисная функция требует проверки",
+    "review_reason": "IBC приводит 20 500 м² общей и 16 400 м² арендопригодной площади МФК. Офисная доля не установлена.",
+    "review_sources": [
+      "https://ibcrealestate.ru/upload/iblock/538/w8avcajmo31uro2d9vb2hb303gniwihq/IBC_Real_Estate_MPT_i_torgovaya_i_gostinichnaya_nedvizhimost.pdf#page=10"
+    ],
+    "gla": null,
+    "gba": null
+  },
+  "252:01": {
+    "cls": "A",
+    "gba": null,
+    "gla": null,
+    "class_review_status": "A",
+    "review_reason": "Класс A по Донстрой. GLA корпуса не найдена.",
+    "review_sources": [
+      "https://donstroy.moscow/press/news/donstroy-postroit-biznes-park-klassa-a-v-ramenkakh/"
+    ]
+  },
+  "138:02": {
+    "cls": "A",
+    "gba": null,
+    "gla": null,
+    "class_review_status": "A",
+    "review_reason": "36 280 м² относятся к двум корпусам.",
+    "review_sources": [
+      "https://upside.ru/ofisy/kuntsevo/"
+    ]
+  },
+  "264:01": {
+    "gba": null,
+    "gla": null,
+    "class_review_status": "B+ требует проверки",
+    "review_reason": "Площади проекта не распределены между башнями и стилобатом. 445 офисов по отраслевой публикации.",
+    "review_sources": [
+      "https://rnrf.ru/news/30444-hod-stroitelstva-ofisnogo-kompleksa-entuziast-v-lefortovo/"
+    ]
+  },
+  "264:02": {
+    "gba": null,
+    "gla": null,
+    "class_review_status": "B+ требует проверки",
+    "review_reason": "Площади проекта не распределены между башнями и стилобатом. 445 офисов по отраслевой публикации.",
+    "review_sources": [
+      "https://rnrf.ru/news/30444-hod-stroitelstva-ofisnogo-kompleksa-entuziast-v-lefortovo/"
+    ]
+  },
+  "264:03": {
+    "gba": null,
+    "gla": null,
+    "class_review_status": "B+ требует проверки",
+    "review_reason": "Площади проекта не распределены между башнями и стилобатом. 445 офисов по отраслевой публикации.",
+    "review_sources": [
+      "https://rnrf.ru/news/30444-hod-stroitelstva-ofisnogo-kompleksa-entuziast-v-lefortovo/"
+    ]
+  }
+}

@@ -16,9 +16,12 @@ def run(t):
         return r
     for row in BeautifulSoup(html, 'lxml').select(SEL):
         txt = row.get_text(' | ', strip=True).replace('\xa0', ' ')
-        m_n = re.search(r'№\s*([\d.]+)', txt)
+        # Номер может быть составным (например, 17.1+17.4+17.5 или 17.1-17.5).
+        # Захватываем всё до разделителя полей, иначе разные лоты получают один ID.
+        m_n = re.search(r'№\s*([^|]+)', txt)
         m_f = re.search(r'(\d+)\s*этаж', txt)
-        m_a = re.search(r'([\d,.]+)\s*м²', txt)
+        # Допускаем пробелы-разделители тысяч: иначе 1 122,2 м² разбирается как 122,2.
+        m_a = re.search(r'([\d\s,.]+)\s*м²', txt)
         prices = [num(x) for x in re.findall(r'([\d ]{6,})\s*₽', txt)]
         flags = None
         total = ppm = None
@@ -27,7 +30,7 @@ def run(t):
             flags = f'вторая цена на сайте {int(prices[2]):,}'.replace(',', ' ')
         elif prices:
             total = prices[0]
-        r.add(lot_id=m_n.group(1) if m_n else None, lot_name=txt[:40], area=num(m_a.group(1)) if m_a else None,
+        r.add(lot_id=m_n.group(1).strip() if m_n else None, lot_name=txt[:40], area=num(m_a.group(1)) if m_a else None,
               floor=int(m_f.group(1)) if m_f else None, status='В продаже', price_total=total, price_m2=ppm,
               url=t['url'], flags=flags)
     return r

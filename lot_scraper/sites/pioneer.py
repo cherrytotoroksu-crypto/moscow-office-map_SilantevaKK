@@ -9,7 +9,7 @@ from core import num, Result
 URL = 'https://pioneer.ru/commercial-offices?projectsType=offices'
 _cache = {}
 
-JS_READ = """() => [...document.querySelectorAll('.ParamsCard-visible')].map(c => ({
+JS_READ = """() => [...document.querySelectorAll('.ParamsCard[data-id]')].map(c => ({
     id: c.dataset.id,
     project: (c.querySelector('.ParamsCard_col_pn .main') || {}).textContent || '',
     corpus: (c.querySelector('.ParamsCard_col.b') || {}).textContent || '',
