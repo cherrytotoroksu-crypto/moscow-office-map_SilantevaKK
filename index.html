@@ -937,6 +937,7 @@ function ensureDraw() {
 //  и допиши строку в начало этого списка (новые сверху).
 // ============================================================
 const QUARTERS = [
+  { id: '202612', label: 'Q4 2026', file: 'data/buildings_202612.json', lots: 'data/lots_202612.json' },
   { id: '202609', label: 'Q3 2026', file: 'data/buildings_202609.json', lots: 'data/lots_202609.json', rent: 'data/rent_lots_202609.json', finish: 'data/sale_finish_202609.json' },
   { id: '202606', label: 'Q2 2026', file: 'data/buildings_202606.json', lots: 'data/lots_202606.json', rent: 'data/rent_lots_202606.json', coworking: 'data/coworking_202606.json' },
   { id: '202603', label: 'Q1 2026', file: 'data/buildings_202603.json', lots: 'data/lots_202603.json', rent: 'data/rent_lots_202603.json', coworking: 'data/coworking_202603.json' },
@@ -2127,7 +2128,7 @@ const ICON_CHECK = '<svg width="12" height="12" viewBox="0 0 24 24" fill="none" 
 // Координаты здания — с кнопкой копирования (формат "lat, lng", годится для вставки
 // в Яндекс/Google Карты). Общая функция для попапа здания и карточки здания.
 function coordsCell(b) {
-  if (!isFinite(b.lat) || !isFinite(b.lng)) return '—';
+  if (!Number.isFinite(b.lat) || !Number.isFinite(b.lng)) return '—';
   const lat = b.lat.toFixed(6), lng = b.lng.toFixed(6);
   return `<span class="coord-val">${lat}, ${lng}</span><button class="coord-copy-btn" type="button" onclick="copyBuildingCoords(this, '${lat}, ${lng}')" title="Скопировать координаты" aria-label="Скопировать координаты">${ICON_COPY}</button>`;
 }
@@ -2474,7 +2475,9 @@ async function loadBuildings() {
     if (elModeRent) elModeRent.title = '';
     applySaleLotFilters();
     dataLoaded = true;
-    status.textContent = `✓ ${currentQuarter.label}: ${data.length} зданий`;
+    status.textContent = currentQuarter.id === '202612'
+      ? `${currentQuarter.label}: ${data.length} корпусов, без координат: ${data.filter(b => b.lat == null || b.lng == null).length}. Снимок продажи включает ранее сохранённые предложения. Аренда и коворкинги не обновлены.`
+      : `✓ ${currentQuarter.label}: ${data.length} зданий`;
     status.style.color = '#16a34a';
     updateGlobalStats(getStatsPoints(getFilteredBuildings()));
     updateFilterStats();
@@ -2503,7 +2506,7 @@ function assignGeoToRows(rows) {
     for (const [prop, key, field] of cfgs) {
       b[prop] = '';
       const fc = geojsonCache[key];
-      if (!fc || !isFinite(b.lat) || !isFinite(b.lng)) continue;
+      if (!fc || b.lat == null || b.lng == null || !isFinite(b.lat) || !isFinite(b.lng)) continue;
       for (const f of fc.features) {
         if (pointInFeature(b.lng, b.lat, f)) { b[prop] = f.properties[field] || ''; break; }
       }
@@ -2989,9 +2992,9 @@ window.openRentLotsModal = function(idx) {
 // поэтому матчим по координатам). Координаты-заглушки (центр Москвы) не матчим.
 const CW_PLACEHOLDER = [55.755819, 37.617644];
 function coworkingsInBuilding(b, cwList) {
-  if (!b || !isFinite(b.lat) || !isFinite(b.lng)) return [];
+  if (!b || b.lat == null || b.lng == null || !isFinite(b.lat) || !isFinite(b.lng)) return [];
   return (cwList || coworkingData).filter(c => {
-    if (!isFinite(c.lat) || !isFinite(c.lng)) return false;
+    if (c.lat == null || c.lng == null || !isFinite(c.lat) || !isFinite(c.lng)) return false;
     if (Math.abs(c.lat - CW_PLACEHOLDER[0]) < 1e-6 && Math.abs(c.lng - CW_PLACEHOLDER[1]) < 1e-6) return false;
     const dy = (c.lat - b.lat) * 111320;
     const dx = (c.lng - b.lng) * 111320 * Math.cos(b.lat * Math.PI / 180);
@@ -3001,11 +3004,11 @@ function coworkingsInBuilding(b, cwList) {
 // Обратный поиск: ближайшее (в пределах тех же 80 м) здание для точки коворкинга —
 // чтобы из попапа коворкинга можно было открыть полную карточку здания.
 function buildingIndexForCoworking(c) {
-  if (!isFinite(c.lat) || !isFinite(c.lng)) return -1;
+  if (c.lat == null || c.lng == null || !isFinite(c.lat) || !isFinite(c.lng)) return -1;
   if (Math.abs(c.lat - CW_PLACEHOLDER[0]) < 1e-6 && Math.abs(c.lng - CW_PLACEHOLDER[1]) < 1e-6) return -1;
   let best = -1, bestDist = 80;
   buildingsData.forEach((b, idx) => {
-    if (!isFinite(b.lat) || !isFinite(b.lng)) return;
+    if (b.lat == null || b.lng == null || !isFinite(b.lat) || !isFinite(b.lng)) return;
     const dy = (c.lat - b.lat) * 111320;
     const dx = (c.lng - b.lng) * 111320 * Math.cos(b.lat * Math.PI / 180);
     const d = Math.hypot(dx, dy);
@@ -4339,7 +4342,7 @@ document.getElementById('ovDraw').addEventListener('change', async function() {
 function buildingsInDrawn() {
   const layers = drawnItems.getLayers();
   if (!layers.length) return null;
-  return buildingsData.filter(b => isFinite(b.lat) && isFinite(b.lng) && layersContainPoint(layers, b.lat, b.lng));
+  return buildingsData.filter(b => b.lat != null && b.lng != null && isFinite(b.lat) && isFinite(b.lng) && layersContainPoint(layers, b.lat, b.lng));
 }
 // коворкинги внутри нарисованных полигонов/кругов
 function coworkingInDrawn() {

@@ -224,6 +224,7 @@
 //  КВАРТАЛЫ
 // ============================================================
 const QUARTERS = [
+  {id:'202612', label:'Q4 2026'},
   {id:'202609', label:'Q3 2026'}, {id:'202606', label:'Q2 2026'}, {id:'202603', label:'Q1 2026'},
   {id:'202512', label:'Q4 2025'}, {id:'202509', label:'Q3 2025'},
   {id:'202506', label:'Q2 2025'}, {id:'202503', label:'Q1 2025'},
@@ -389,7 +390,7 @@ const CODIFIER_COLUMNS = [
   // отдельного сбора данных по каждому зданию (сайты застройщиков/ЕИСЖС),
   // не выводится ни из чего уже имеющегося. НЕ гадать/не заполнять наугад.
   {key:'project_phase_todo', label:'Фаза проекта', type:'text', visible:true},
-  {key:'sale_scheme_todo', label:'Схема продажи', type:'text', visible:true},
+  {key:'sale_scheme_todo', label:'Схема продажи проекта (Q4)', type:'text', visible:true},
   // --- площади корпус/проект (join по названию к реестру, см. loadCodifier) ---
   // "Корпус" = сама эта строка кодификатора (здание/башня); "проект" = сумма
   // по всем строкам реестра с тем же canonical_project_id. У однокорпусных
@@ -490,6 +491,7 @@ const SALE_BUILDINGS_COLUMNS = [
   {key:'reg_bizFormed', label:'Дел. район (сформ., реестр)', type:'text', visible:false},
   {key:'reg_bizForming', label:'Дел. район (форм., реестр)', type:'text', visible:false},
   {key:'on_sale', label:'В продаже', type:'text', visible:true},
+  {key:'snapshot_status', label:'Статус данных Q4', type:'text', visible:true},
   {key:'reg_market_channel', label:'Сегменты рынка проекта (справочно)', type:'list', visible:false, displayMap: MARKET_CHANNEL_DISPLAY},
   {key:'reg_source', label:'Источник (реестр)', type:'text', visible:true},
   {key:'reg_confidence', label:'Доверие (реестр)', type:'text', visible:true},
@@ -506,6 +508,9 @@ const SALE_DEVELOPERS_COLUMNS = [
   {key:'classes', label:'Классы', type:'text', visible:true},
 ];
 const SALE_LOTS_COLUMNS = [
+  {key:'lot_id', label:'ID лота', type:'text', visible:true},
+  {key:'status', label:'Статус данных', type:'text', visible:true},
+  {key:'finish', label:'Отделка', type:'text', visible:true},
   {key:'canonical_project_id', label:'ID проекта', type:'text', visible:true, format: PROJECT_ID_NUMBER},
   {key:'subid', label:'SubID корпуса', type:'text', visible:true},
   {key:'project_name', label:'Название проекта', type:'text', visible:true},
@@ -517,7 +522,7 @@ const SALE_LOTS_COLUMNS = [
   {key:'size', label:'Размер', type:'number', visible:false},
   {key:'price', label:'Цена, руб/кв.м', type:'number', visible:true},
   {key:'total', label:'Итого, руб', type:'number', visible:true},
-  {key:'scheme', label:'Планировка', type:'text', visible:true},
+  {key:'scheme', label:'Схема продажи', type:'text', visible:true},
   {key:'block', label:'Корпус (сырое поле лота)', type:'text', visible:false},
   {key:'reg_source', label:'Источник (реестр)', type:'text', visible:false},
 ];
@@ -950,10 +955,12 @@ function projectAreaAggregates(layer) {
 }
 
 async function loadCodifier() {
-  const [registryRows, classifierData] = await Promise.all([
+  const [registryRows, classifierData, q4Reviews] = await Promise.all([
     fetchJSON('data/all_projects_layer.json'),
     fetchJSON('data/unified_classifier_audited_2026-08-27.json'),
+    fetchJSON('data/project_review_202612.json').catch(() => []),
   ]);
+  const reviewsById = new Map(q4Reviews.map(r => [String(r.canonical_project_id), r]));
   allProjectsLayer = registryRows;
   await buildProjectIdCrosswalk();
   const projectAreas = projectAreaAggregates(allProjectsLayer);
@@ -1010,6 +1017,10 @@ async function loadCodifier() {
   // "Общая площадь проекта" доступна только там, где есть join по имени к
   // data/all_projects_layer.json (чистый реестр без такого дублирования).
   for (const r of rows) {
+    const review = reviewsById.get(String(r.canonical_project_id));
+    if (review && [r.project_name, r.name].some(n => normNameKey(n) === normNameKey(review.project_name))) {
+      r.sale_scheme_todo = review.sale_scheme;
+    }
     r.commission_label = r.commission_year
       ? (r.commission_quarter ? `Q${r.commission_quarter} ${r.commission_year}` : String(r.commission_year))
       : null;
@@ -1113,6 +1124,11 @@ function registryByFlexSiteLabelMap() {
   return byLabel;
 }
 function applyRegistryMatch(row, match) {
+  const snapshotId = row.snapshot_as_of ? row.canonical_project_id : null;
+  const snapshotName = row.snapshot_as_of ? row.project_name : null;
+  if (snapshotId != null && match && String(unifiedProjectId(match.canonical_project_id)) !== String(snapshotId)) {
+    match = null;
+  }
   // Живое совпадение по имени (all_projects_layer) имеет приоритет, но если
   // его нет — не затираем canonical_project_id, уже materialized в самом
   // файле данных (см. data/buildings_202606.json: subid/tower_label/
@@ -1124,7 +1140,7 @@ function applyRegistryMatch(row, match) {
   // (тот же ID, что в data/buildings_{quarter}.json и в общем кодификаторе) —
   // через unifiedProjectId(), не сырой proj-N.
   row.reg_link_id = match ? match.canonical_project_id : row.reg_link_id;
-  row.canonical_project_id = match ? unifiedProjectId(match.canonical_project_id) : row.canonical_project_id;
+  row.canonical_project_id = snapshotId ?? (match ? unifiedProjectId(match.canonical_project_id) : row.canonical_project_id);
   row.canonical_building_id = match ? match.canonical_building_id : row.canonical_building_id;
   row.reg_project_status = match ? match.project_status : null;
   row.reg_offer_status = match ? match.offer_status : null;
@@ -1151,7 +1167,7 @@ function applyRegistryMatch(row, match) {
   row.reg_qa_status = match ? match.qa_status : null;
   // Название проекта — то же для всех таблиц (Продажа/Аренда/Гибкие офисы),
   // не собственное поле каждой вкладки (см. projectNameById выше).
-  row.project_name = lookupProjectName(row.canonical_project_id);
+  row.project_name = lookupProjectName(row.canonical_project_id) || snapshotName;
   return match;
 }
 function joinRegistryFields(row, byName, nameKey, nameOrigKey) {
@@ -1306,6 +1322,7 @@ async function loadSaleLots(quarterId) {
   const buildingInfo = await buildingInfoByName(quarterId);
   for (const row of rows) {
     row.market_channel = SEGMENT_LABEL.sale; // явное, константное поле — вся вкладка = один сегмент рынка
+    if (row.snapshot_as_of) row.project_name = buildingInfo.get(row.building)?.project_name ?? null;
     joinRegistryFields(row, byName, 'building', null);
     fillProjectFromName(row, 'building');
     row.tower_label = buildingInfo.get(row.building)?.tower_label ?? null;
@@ -1326,6 +1343,7 @@ async function loadSaleLots(quarterId) {
 
 // --- Аренда офисов ---
 async function fetchRentLotsRaw(quarterId) {
+  if (quarterId === '202612') return {};
   try { return await fetchJSON(`data/rent_lots_${quarterId}.json`); }
   catch (e) { return {}; }
 }
@@ -1432,6 +1450,7 @@ async function loadRentLots(quarterId) {
 
 // --- Гибкие офисы ---
 async function fetchFlexRowsRaw(quarterId) {
+  if (quarterId === '202612') return [];
   const rows = [];
   for (const [flexType, filePrefix] of Object.entries(FLEX_FILE_BY_TYPE)) {
     let raw;
@@ -1493,6 +1512,7 @@ async function loadFlexLots(quarterId) {
 // quarantine_lots_202606.json). Сырые лоты в таблице не меняются.
 const goldenReferenceCache = {};
 async function loadGoldenReference(quarterId) {
+  if (quarterId === '202612') return null;
   if (quarterId in goldenReferenceCache) return goldenReferenceCache[quarterId];
   let ref = null;
   try { ref = await fetchJSON(`data/qa/golden_reference_${quarterId}.json`); } catch (e) { ref = null; }
@@ -1507,12 +1527,16 @@ async function computeSegmentKPIs(quarterId) {
   let saleRaw = {};
   try { saleRaw = await fetchJSON(`data/lots_${quarterId}.json`); } catch (e) {}
   let saleObjects = 0, saleLots = 0, saleArea = 0, saleTotal = 0;
+  let pricedSaleArea = 0;
+  const saleProjectIds = new Set();
   for (const lotRows of Object.values(saleRaw)) {
     saleObjects += 1;
     for (const lot of lotRows) {
       saleLots += 1;
       if (lot.area != null) saleArea += Number(lot.area);
       if (lot.total != null) saleTotal += Number(lot.total);
+      if (lot.total != null && lot.area != null) pricedSaleArea += Number(lot.area);
+      if (lot.canonical_project_id != null) saleProjectIds.add(lot.canonical_project_id);
     }
   }
 
@@ -1543,7 +1567,10 @@ async function computeSegmentKPIs(quarterId) {
        rateLabel: 'Цена (ср.взв.), руб/м² (Golden File)', rate: saleGolden.weighted_price_rub_per_sqm,
        updated: label, sourceNote: goldenNoteFor(golden.source_sheet)}
     : {segment: SEGMENT_LABEL.sale, objects: saleObjects, volumeLabel:'Площадь лотов в продаже, м²', volume: saleArea || null,
-       lotsCount: saleLots, rateLabel:'Цена (ср.взв.), руб/м²', rate: saleArea ? Math.round(saleTotal / saleArea) : null, updated: label};
+       lotsCount: saleLots, rateLabel:'Цена (ср.взв.), руб/м²',
+       rate: (quarterId === '202612' ? pricedSaleArea : saleArea) ? Math.round(saleTotal / (quarterId === '202612' ? pricedSaleArea : saleArea)) : null,
+       updated: label, ...(quarterId === '202612' ? {objects: saleProjectIds.size,
+         sourceNote:'Снимок Q4 включает ранее сохранённые предложения. Число объектов — уникальные проекты.'} : {})};
 
   const rentGolden = golden && golden.rent;
   const rent = rentGolden
@@ -2909,10 +2936,12 @@ async function renderSegmentCards() {
   wrap.innerHTML = cards.map(({k, gotoView}) => `
     <div class="seg-card">
       <h3>${escapeHtml(k.segment)}</h3>
-      <div class="seg-row">Объектов: <b>${fmtNum(k.objects)}</b></div>
+      ${quarterId === '202612' && gotoView !== 'sale_buildings'
+        ? '<div class="seg-row">Данные Q4 не собраны</div>' : `
+      <div class="seg-row">${quarterId === '202612' ? 'Проектов' : 'Объектов'}: <b>${fmtNum(k.objects)}</b></div>
       <div class="seg-row">${escapeHtml(k.volumeLabel)}: <b>${fmtNum(k.volume)}</b></div>
       <div class="seg-row">Срез: <b>${escapeHtml(k.updated)}</b></div>
-      ${k.sourceNote ? `<div class="seg-row" style="color:#888;font-size:11px;">${escapeHtml(k.sourceNote)}</div>` : ''}
+      ${k.sourceNote ? `<div class="seg-row" style="color:#888;font-size:11px;">${escapeHtml(k.sourceNote)}</div>` : ''}`}
       <button type="button" class="btn" data-goto-view="${gotoView}">Перейти в раздел →</button>
     </div>`).join('');
   wrap.querySelectorAll('[data-goto-view]').forEach(btn => {

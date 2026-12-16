@@ -207,8 +207,7 @@ add('forma_building', 273, '01', 'Плэйн', 'Здание целиком',
 # Проекты редевелопмента TPI вне исходного свода. 870–872 — локальные ID для сверки.
 add('tpi', 870, '01', 'МФК ГАЛО', 'Алтуфьевское шоссе, 35к1', 'https://mfc-halo.ru/',
     developer='TPI Company', tpi_project=173, research_only=True)
-add('tpi', 871, '01', 'БЦ SMOLA', 'Смольная, 2', 'https://bc-smola.ru/',
-    developer='TPI Company', tpi_project=172, research_only=True)
+# БЦ «Смола», Смольная, 2 — вторичная продажа, исключена.
 add('tpi', 872, '01', 'МФК СОЮЗ', 'Переведеновский переулок, 13с18', 'https://mfc-souz.ru/',
     developer='TPI Company', tpi_project=134, research_only=True)
 
