@@ -66,7 +66,8 @@ def publish(run_key, public=PUBLIC):
         reliable = sum(counts.get(s, 0) for s in ('ok', 'ok_empty'))
         previous_counts = (manifest.get('last_run') or {}).get('counts', {})
         previous_reliable = sum(previous_counts.get(s, 0) for s in ('ok', 'ok_empty'))
-        minimum = max(min(3, len(attempts)), math.ceil(len(attempts) * .2), math.ceil(previous_reliable * .5))
+        automatic = len(attempts) - counts.get('manual', 0)
+        minimum = max(min(3, automatic), math.ceil(automatic * .8), math.ceil(previous_reliable * .8))
         if not attempts or reliable < minimum:
             raise ValueError(f'Insufficient reliable coverage: {reliable}/{len(attempts)}, required {minimum}')
         previous = read(public / 'state.json', {'lots': []})

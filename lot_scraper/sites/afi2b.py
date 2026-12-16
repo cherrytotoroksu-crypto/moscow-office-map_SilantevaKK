@@ -38,8 +38,12 @@ def _post(index):
         try:
             r = requests.post(URL, data={'AJAX': 'Y', 'TYPE': 'floor-plan', 'INDEX': index, 'PRE_FILTER': 'offices'}, headers=hdr, timeout=60)
             if r.status_code == 200:
+                if r.history or '/ajax/getSelection.php' not in r.url:
+                    raise ValueError(f'AFI: запрос подбора перенаправлен на {r.url}; каталог требует проверки')
                 return r.text
             last = f'HTTP {r.status_code}'
+        except ValueError:
+            raise
         except Exception as e:                       # noqa: BLE001
             last = type(e).__name__
         time.sleep(2 * (i + 1))

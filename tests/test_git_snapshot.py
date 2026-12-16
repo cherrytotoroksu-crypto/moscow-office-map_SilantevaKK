@@ -79,6 +79,19 @@ class GitSnapshotTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             export.publish('partial', self.public)
 
+    def test_twenty_percent_coverage_is_rejected(self):
+        export.seed(self.public)
+        self.collect(100)
+        db = history.connect()
+        run = db.execute('SELECT MAX(id) FROM runs').fetchone()[0]
+        for i in range(2, 6):
+            db.execute('INSERT INTO attempts VALUES(?,?,?,?,?,?,?,?,?)',
+                       (run, f'{i}|01', 'P', 'C', 'test', 'error', 0, '[]', '{}'))
+        db.commit()
+        db.close()
+        with self.assertRaises(ValueError):
+            export.publish('partial', self.public)
+
     def test_empty_target_then_new_after_restore(self):
         export.seed(self.public)
         db = history.connect()

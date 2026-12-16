@@ -308,6 +308,17 @@ def collect_locked(args):
     print('Run', run_id, dict(counts))
 
 
+def failure_reason(detail):
+    text = (detail or '').casefold()
+    if any(s in text for s in ('timeout', 'timed out', 'timed_out', 'таймаут')):
+        return 'timeout'
+    if any(s in text for s in ('connectionerror', 'name resolution', 'connection refused', 'net::err_')):
+        return 'connection'
+    if re.search(r'\bhttp\s*[45]\d\d\b', text):
+        return 'http'
+    return 'other'
+
+
 def report():
     db = connect()
     run = db.execute('SELECT id,started,finished FROM runs ORDER BY id DESC LIMIT 1').fetchone()
@@ -317,6 +328,10 @@ def report():
     print('Последний запуск', run)
     for row in db.execute('SELECT status,COUNT(*),SUM(count) FROM attempts WHERE run_id=? GROUP BY status', (run[0],)):
         print(*row)
+    from collections import Counter
+    reasons = Counter(failure_reason(detail) for (detail,) in db.execute(
+        "SELECT detail FROM attempts WHERE run_id=? AND status='error'", (run[0],)))
+    print('Причины ошибок', dict(reasons))
     path = STORE / 'latest_attempts.csv'
     labels = {'ok': 'Свежая выгрузка', 'ok_empty': 'Подтверждённое отсутствие',
               'error': 'Ошибка', 'manual': 'Ручной или сохранённый источник',
