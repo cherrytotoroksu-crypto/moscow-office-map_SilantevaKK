@@ -3336,29 +3336,31 @@ function layerIdentityKey(project, building, subid) {
 function mapAllProjectsLayerRecord(r, links) {
   const identity = links.get(layerIdentityKey(r.canonical_project_id, r.canonical_building_id, r.subid));
   const review = identity?.review;
-  const value = field => review?.reviewed_fields?.includes(field) ? review[field] : r[field];
+  const value = field => review && Object.prototype.hasOwnProperty.call(review, field) ? review[field] : r[field];
   return {
     id: identity ? identity.canonical_project_id : 'unresolved-' + layerIdentityKey(r.canonical_project_id, r.canonical_building_id, r.subid),
     canonical_building_id: identity ? identity.canonical_building_id : null,
     project_no: identity ? identity.canonical_project_id : null,
-    identity_unresolved: !identity,
+    identity_unresolved: !identity || (r.entity_grain === 'building' && !identity.subid),
     layer_project_id: r.canonical_project_id,
-    project_name: r.project_name,
+    project_name: review?.project_name || identity?.project_name || r.project_name,
     subid: identity ? identity.subid : null,
     tower_label: r.tower_label,
     name: r.raw_name,
     canonical_name: r.canonical_name,
-    address: r.address,
-    developer: r.developer,
+    address: review ? value('address') : (identity?.project_address || r.address),
+    developer: value('developer'),
     gba: value('gba'),
-    gla: value('gla'),
+    gla: !review && r.entity_grain === 'project' ? (identity?.project_gla ?? r.gla) : value('gla'),
+    project_gla: identity?.project_gla ?? null,
+    project_gba: identity?.project_gba ?? null,
     area_scope: r.area_scope,
     cls: value('cls'),
     commission_quarter: r.input_quarter,
     commission_year: r.input_year,
     status: APL_STATUS_MAP[r.project_status] || 'Не определён',
-    lat: r.latitude,
-    lng: r.longitude,
+    lat: value('latitude'),
+    lng: value('longitude'),
     verification_status: r.verification_status,
     confidence: APL_CONFIDENCE_MAP[r.confidence] || 'Низкий',
     sources: [],
@@ -3366,7 +3368,7 @@ function mapAllProjectsLayerRecord(r, links) {
     merged_rows: r.source_count,
     source_sheets: r.source,
     geometry_quality: r.geometry_quality,
-    needs_review: !identity || r.qa_status !== 'ok',
+    needs_review: !identity || (r.entity_grain === 'building' && !identity.subid) || r.qa_status !== 'ok',
     review_notes: r.qa_notes,
     market_channel: r.market_channel || [],
     offer_status: r.offer_status,
@@ -3385,11 +3387,12 @@ function groupClassifierProjects(rows) {
     if (members.length === 1) return { ...members[0], corpora: members };
     const first = members[0];
     const uniqueValues = field => [...new Set(members.map(p => p[field]).filter(v => v != null && v !== ''))];
-    const coords = members.filter(p => p.lat != null && p.lng != null && Number.isFinite(+p.lat) && Number.isFinite(+p.lng));
-    const projectAreas = field => {
-      const values = members.map(p => p[field] == null || p[field] === '' ? NaN : Number(p[field])).filter(Number.isFinite);
-      if (!values.length) return null;
-      return members.every(p => p.area_scope === 'building') ? values.reduce((a, b) => a + b, 0) : Math.max(...values);
+    const buildings = members.filter(p => p.entity_grain === 'building');
+    const details = buildings.length ? buildings : members;
+    const coords = details.filter(p => p.lat != null && p.lng != null && Number.isFinite(+p.lat) && Number.isFinite(+p.lng));
+    const projectArea = field => {
+      const values = uniqueValues(field);
+      return values.length === 1 ? values[0] : null;
     };
     return {
       ...first,
@@ -3397,11 +3400,11 @@ function groupClassifierProjects(rows) {
       address: uniqueValues('address').length > 1 ? 'Адреса указаны по корпусам' : first.address,
       lat: coords.length ? coords.reduce((s, p) => s + +p.lat, 0) / coords.length : null,
       lng: coords.length ? coords.reduce((s, p) => s + +p.lng, 0) / coords.length : null,
-      gba: projectAreas('gba'),
-      gla: projectAreas('gla'),
+      gba: projectArea('project_gba'),
+      gla: projectArea('project_gla'),
       market_channel: [...new Set(members.flatMap(p => p.market_channel || []))],
       needs_review: members.some(p => p.needs_review),
-      corpora: members,
+      corpora: details,
     };
   });
 }
@@ -3434,10 +3437,26 @@ async function loadFutureProjects() {
     const buildings = new Map((unified.records || []).map(r => [
       JSON.stringify([r.canonical_project_id, r.subid]), r
     ]));
+    const projectRows = new Map();
+    for (const r of unified.records || []) {
+      if (!r.canonical_project_id) continue;
+      const key = String(r.canonical_project_id);
+      if (!projectRows.has(key)) projectRows.set(key, []);
+      projectRows.get(key).push(r);
+    }
+    const projectValue = (pid, field) => {
+      const values = [...new Set((projectRows.get(String(pid)) || []).map(r => r[field])
+        .filter(v => v != null && v !== ''))];
+      return values.length === 1 ? values[0] : null;
+    };
     const links = new Map((unified.layer_links || []).map(l => {
       const review = buildings.get(JSON.stringify([l.canonical_project_id, l.subid]));
       return [layerIdentityKey(l.layer_project_id, l.layer_building_id, l.layer_subid),
-        { ...l, canonical_building_id: review?.canonical_building_id ?? null, review }];
+        { ...l, canonical_building_id: review?.canonical_building_id ?? null, review,
+          project_name: projectValue(l.canonical_project_id, 'project_name'),
+          project_address: projectValue(l.canonical_project_id, 'address'),
+          project_gba: projectValue(l.canonical_project_id, 'project_gba'),
+          project_gla: projectValue(l.canonical_project_id, 'project_gla') }];
     }));
     // duplicate_of отмечает записи, уже представленные другой канонической
     // строкой того же проекта — на карте не дублируем.

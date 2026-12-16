@@ -1,0 +1,307 @@
+{
+  "layer": {
+    "records": 429,
+    "counts": {
+      "sales_missing_year": 362,
+      "sales_missing_quarter": 362,
+      "construction_missing_year": 387,
+      "construction_missing_quarter": 389,
+      "commission_unknown_kind": 243,
+      "commission_year_present": 190,
+      "commission_missing_year": 239,
+      "commission_missing_quarter": 302,
+      "sales_year_present": 67,
+      "construction_year_present": 42
+    },
+    "issues": []
+  },
+  "site_classifier": {
+    "records": 924,
+    "counts": {
+      "sales_not_exported": 924,
+      "construction_not_exported": 924,
+      "commission_year_present": 362,
+      "commission_missing_quarter": 736,
+      "commission_missing_year": 562
+    },
+    "issues": []
+  },
+  "q4_differences": [
+    {
+      "key": [
+        "147",
+        "01"
+      ],
+      "field": "year",
+      "q4": 2027,
+      "layer": 2028
+    },
+    {
+      "key": [
+        "216",
+        "02"
+      ],
+      "field": "year",
+      "q4": 2026,
+      "layer": 2024
+    }
+  ],
+  "source_reviewed_events": [
+    {
+      "project_id": "171",
+      "subid": null,
+      "kind": "sales_start",
+      "year": 2023,
+      "quarter": 4,
+      "label": "Старт открытых продаж",
+      "qualifier": "Объявление 05.10.2023, закрытые продажи шли ранее",
+      "source": "https://d-a.ru/projects/offices/qoob/news/startovali-prodazhi-biznes-tsentra-qoob-na-zapade-moskvy/"
+    },
+    {
+      "project_id": "171",
+      "subid": null,
+      "kind": "construction_milestone",
+      "year": 2024,
+      "quarter": 1,
+      "label": "Первый бетон",
+      "qualifier": "21.02.2024, этап строительства",
+      "source": "https://d-a.ru/projects/offices/qoob/news/zalit-pervyy-kub-betona-na-stroyploshchadke-qoob/"
+    },
+    {
+      "project_id": "171",
+      "subid": null,
+      "kind": "commission_actual",
+      "year": 2026,
+      "quarter": 4,
+      "label": "Ввод QOOB",
+      "qualifier": "Объявлено 19.10.2026",
+      "source": "https://d-a.ru/projects/offices/qoob/news/na-zapade-moskvy-vveden-v-ekspluatatsiyu-biznes-tsentr-kub-/"
+    },
+    {
+      "project_id": "216",
+      "subid": "03",
+      "kind": "commission_actual",
+      "year": 2026,
+      "quarter": 2,
+      "label": "Ввод 2-й очереди",
+      "qualifier": "Разрешение объявлено 22.06.2026",
+      "source": "https://a101.ru/company/media/news/2-ya-ochered-biznes-kvartala-prokshino-gotova-polucheno-razreshenie-na-vvod-v-ekspluataciyu/"
+    },
+    {
+      "project_id": "216",
+      "subid": "04",
+      "kind": "sales_start",
+      "year": 2024,
+      "quarter": 3,
+      "label": "Старт продаж 3-й очереди",
+      "qualifier": "Объявлено 22.07.2024",
+      "source": "https://a101.ru/company/media/news/nastoiashchii-ekskliuziv-3-iu-bashniu-biznes-kvartala-prokshino-mozhno-kupit-tselikom/"
+    },
+    {
+      "project_id": "216",
+      "subid": "04",
+      "kind": "commission_planned",
+      "year": 2027,
+      "quarter": 2,
+      "label": "Плановый ввод 3-й очереди",
+      "qualifier": "План подтверждён 03.12.2026",
+      "source": "https://a101.ru/company/media/news/novyj-pul-ofisov-vyveden-v-prodazhu-v-biznes-kvartale-prokshino/"
+    },
+    {
+      "project_id": "258",
+      "subid": null,
+      "kind": "commission_planned",
+      "year": 2032,
+      "quarter": null,
+      "label": "Плановый ввод STONE SKY Ходынка",
+      "qualifier": "Год по сайту STONE",
+      "source": "https://stone.ru/commercial/hodinka"
+    },
+    {
+      "project_id": "258",
+      "subid": null,
+      "kind": "construction_start",
+      "year": 2026,
+      "quarter": 3,
+      "label": "Начало строительства STONE SKY Ходынка",
+      "qualifier": "Квартал по премии, требует сверки с девелопером",
+      "source": "https://aawards.ru/nominees/1226"
+    },
+    {
+      "project_id": "289",
+      "subid": null,
+      "kind": "sales_start",
+      "year": 2026,
+      "quarter": 3,
+      "label": "Старт продаж STONE Савеловская 2",
+      "qualifier": "Объявление 02.09.2026",
+      "source": "https://stone.ru/media/smi-o-nas/kommersant-v-stone-savelovskaya-2-startovali-prodazhi"
+    },
+    {
+      "project_id": "289",
+      "subid": null,
+      "kind": "commission_planned",
+      "year": 2030,
+      "quarter": null,
+      "label": "Плановый ввод STONE Савеловская 2",
+      "qualifier": "Квартал не указан",
+      "source": "https://stone.ru/commercial/savelovskaya2"
+    },
+    {
+      "project_id": "177",
+      "subid": null,
+      "kind": "construction_milestone",
+      "year": 2024,
+      "quarter": 2,
+      "label": "Земляные работы STONE Дмитровская",
+      "qualifier": "Уже шли в июне 2024",
+      "source": "https://stone.ru/presscenter/dnevnik-stroitelstva-biznes-czentrov-stone-za-iyun-2024"
+    },
+    {
+      "project_id": "177",
+      "subid": null,
+      "kind": "commission_planned",
+      "year": 2027,
+      "quarter": null,
+      "label": "Плановый ввод STONE Дмитровская",
+      "qualifier": "Квартал не указан",
+      "source": "https://stone.ru/catalog/offices/dmitrovskaya"
+    },
+    {
+      "project_id": "192",
+      "subid": null,
+      "kind": "sales_start",
+      "year": 2024,
+      "quarter": 3,
+      "label": "Старт продаж STONE Римская",
+      "qualifier": "Объявление 15.07.2024, весь проект",
+      "source": "https://stone.ru/presscenter/start-prodazh-ofisov-dlya-biznesa-i-investiczij-1"
+    },
+    {
+      "project_id": "192",
+      "subid": null,
+      "kind": "commission_planned",
+      "year": 2028,
+      "quarter": null,
+      "label": "Плановый ввод STONE Римская",
+      "qualifier": "Квартал не указан, весь проект",
+      "source": "https://stone.ru/media/smi-o-nas/kommersant-biznes-czentr-stone-rimskaya-vozveden-v-polnuyu-vysotu"
+    },
+    {
+      "project_id": "188",
+      "subid": null,
+      "kind": "sales_start",
+      "year": 2024,
+      "quarter": 4,
+      "label": "Старт продаж второй очереди STONE Мневники",
+      "qualifier": "Объявление 25.11.2024",
+      "source": "https://stone.ru/media/smi-o-nas/kommersant-stone-otkryl-prodazhi-vo-vtoroj-ocheredi-biznes-czentra-stone-mnyovniki"
+    },
+    {
+      "project_id": "204",
+      "subid": null,
+      "kind": "sales_start",
+      "year": 2025,
+      "quarter": 4,
+      "label": "Старт продаж TOP TOWER",
+      "qualifier": "Объявление 31.10.2025",
+      "source": "https://www.vsngroup.ru/news/start_prodazh_ofisov_top_tower.html"
+    },
+    {
+      "project_id": "204",
+      "subid": null,
+      "kind": "construction_milestone",
+      "year": 2026,
+      "quarter": 3,
+      "label": "Начало монолитных работ TOP TOWER",
+      "qualifier": "24.09.2026, начало этапа",
+      "source": "https://www.missrealtor.ru/news/136109/"
+    },
+    {
+      "project_id": "204",
+      "subid": null,
+      "kind": "commission_planned",
+      "year": 2029,
+      "quarter": 4,
+      "label": "Плановый ввод TOP TOWER",
+      "qualifier": "Квартал по данным брокера",
+      "source": "https://posh-group.ru/kommercheskaya/top-tower/"
+    },
+    {
+      "project_id": "117",
+      "subid": "01",
+      "kind": "construction_start",
+      "year": 2026,
+      "quarter": 1,
+      "label": "Начало строительства BELL",
+      "qualifier": "СМР начались к 15.01.2026",
+      "source": "https://cre.ru/news/100848"
+    },
+    {
+      "project_id": "117",
+      "subid": "01",
+      "kind": "commission_planned",
+      "year": 2029,
+      "quarter": 2,
+      "label": "Плановый ввод BELL",
+      "qualifier": "По сайту проекта",
+      "source": "https://bell-offices.com/"
+    },
+    {
+      "project_id": "164",
+      "subid": "01",
+      "kind": "sales_start",
+      "year": 2025,
+      "quarter": 3,
+      "label": "Старт продаж офисов ONE",
+      "qualifier": "Объявление 25.08.2025",
+      "source": "https://cre.ru/news/99398"
+    },
+    {
+      "project_id": "164",
+      "subid": "01",
+      "kind": "commission_planned",
+      "year": 2030,
+      "quarter": 2,
+      "label": "Плановый ввод ONE",
+      "qualifier": "По сайту MR",
+      "source": "https://city.mr-group.ru/"
+    },
+    {
+      "project_id": "263",
+      "subid": null,
+      "kind": "sales_start",
+      "year": 2026,
+      "quarter": 2,
+      "label": "Старт продаж офисов CITYZEN",
+      "qualifier": "Объявление по комплексу 15.04.2026",
+      "source": "https://realty.rbc.ru/news/69e23ee09a79472a33ae8d67"
+    },
+    {
+      "project_id": "134",
+      "subid": "02",
+      "kind": "construction_milestone",
+      "year": 2025,
+      "quarter": 2,
+      "label": "Разрешение на строительство JOIS",
+      "qualifier": "Выдано в мае 2025, начало работ не подтверждено",
+      "source": "https://cre.ru/news/98654"
+    },
+    {
+      "project_id": "134",
+      "subid": "02",
+      "kind": "commission_planned",
+      "year": 2028,
+      "quarter": 4,
+      "label": "Плановый ввод JOIS MAST",
+      "qualifier": "По инвестиционной презентации",
+      "source": "https://jois.moscow/images/investments/zpif.pdf"
+    }
+  ],
+  "notes": [
+    "Layer input dates may have unknown meaning when input_date_kind is unknown.",
+    "Site classifier exposes source-reviewed events separately. Registry start fields are joined in the codifier.",
+    "Offer snapshot dates do not establish sales launch dates.",
+    "External source reviews are limited to the listed events; the script does not verify sources online."
+  ]
+}

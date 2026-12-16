@@ -473,6 +473,10 @@ def main():
         records.append(convert_row(row, colormap, quarter_presence, warnings))
 
     apply_duplicate_groups(records)
+    from classifier_timeline import apply_layer_date_reviews
+    apply_layer_date_reviews(records)
+    from normalize_registry_metadata import normalize_registry_metadata
+    normalize_registry_metadata(records)
 
     with open(OUT_PATH, "w", encoding="utf-8") as f:
         json.dump(records, f, ensure_ascii=False, indent=2)

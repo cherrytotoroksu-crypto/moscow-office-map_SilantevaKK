@@ -57223,7 +57223,7 @@
   "Каминский": [
     {
       "lot_id": "А15",
-      "canonical_project_id": "862",
+      "canonical_project_id": "368",
       "subid": "01",
       "snapshot_as_of": "2026-12-13",
       "block": "Блок",
@@ -57238,7 +57238,7 @@
     },
     {
       "lot_id": "Б7",
-      "canonical_project_id": "862",
+      "canonical_project_id": "368",
       "subid": "01",
       "snapshot_as_of": "2026-12-13",
       "block": "Блок",
@@ -57253,7 +57253,7 @@
     },
     {
       "lot_id": "Б10",
-      "canonical_project_id": "862",
+      "canonical_project_id": "368",
       "subid": "01",
       "snapshot_as_of": "2026-12-13",
       "block": "Блок",
@@ -57268,7 +57268,7 @@
     },
     {
       "lot_id": "Б12",
-      "canonical_project_id": "862",
+      "canonical_project_id": "368",
       "subid": "01",
       "snapshot_as_of": "2026-12-13",
       "block": "Блок",
@@ -57283,7 +57283,7 @@
     },
     {
       "lot_id": "Б11",
-      "canonical_project_id": "862",
+      "canonical_project_id": "368",
       "subid": "01",
       "snapshot_as_of": "2026-12-13",
       "block": "Блок",
@@ -57298,7 +57298,7 @@
     },
     {
       "lot_id": "А19",
-      "canonical_project_id": "862",
+      "canonical_project_id": "368",
       "subid": "01",
       "snapshot_as_of": "2026-12-13",
       "block": "Блок",
@@ -57313,7 +57313,7 @@
     },
     {
       "lot_id": "Б13",
-      "canonical_project_id": "862",
+      "canonical_project_id": "368",
       "subid": "01",
       "snapshot_as_of": "2026-12-13",
       "block": "Блок",
@@ -57328,7 +57328,7 @@
     },
     {
       "lot_id": "Б14",
-      "canonical_project_id": "862",
+      "canonical_project_id": "368",
       "subid": "01",
       "snapshot_as_of": "2026-12-13",
       "block": "Блок",
@@ -57343,7 +57343,7 @@
     },
     {
       "lot_id": "Б15",
-      "canonical_project_id": "862",
+      "canonical_project_id": "368",
       "subid": "01",
       "snapshot_as_of": "2026-12-13",
       "block": "Блок",
@@ -57358,7 +57358,7 @@
     },
     {
       "lot_id": "Офисный пентхаус",
-      "canonical_project_id": "862",
+      "canonical_project_id": "368",
       "subid": "01",
       "snapshot_as_of": "2026-12-13",
       "block": "Блок",
@@ -57373,7 +57373,7 @@
     },
     {
       "lot_id": "А17",
-      "canonical_project_id": "862",
+      "canonical_project_id": "368",
       "subid": "01",
       "snapshot_as_of": "2026-12-13",
       "block": "Блок",

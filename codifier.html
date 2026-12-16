@@ -481,6 +481,7 @@ const SALE_BUILDINGS_COLUMNS = [
   {key:'construction_start_quarter', label:'Начало стр-ва, квартал', type:'number', visible:true},
   {key:'sales_start_year', label:'Старт продаж, год', type:'number', visible:true},
   {key:'sales_start_quarter', label:'Старт продаж, квартал', type:'number', visible:true},
+  {key:'timeline_label', label:'Даты по источникам', type:'text', visible:true},
   {key:'reg_input_quarter', label:'Квартал ввода (реестр)', type:'number', visible:false},
   {key:'gla', label:'GLA здания, м²', type:'number', visible:true},
   {key:'gba', label:'GBA здания, м² (справочно)', type:'number', visible:false},
@@ -897,6 +898,7 @@ function lookupProjectName(canonicalProjectId) {
 // а Общий кодификатор и SUBID-реестр — свою числовую схему: одно и то же
 // здание в разных разделах получало разные ID. Строится один раз лениво.
 let projectIdCrosswalk = new Map();
+let registryBySiteBuilding = new Map();
 function installProjectIdentityLinks(links) {
   const composite = (pid, bid, sub) => JSON.stringify([pid ?? null, bid ?? null, sub ?? null]);
   const byRecord = new Map(), byProject = new Map();
@@ -908,11 +910,19 @@ function installProjectIdentityLinks(links) {
   }
   projectIdCrosswalk = new Map([...byProject].filter(([, ids]) => ids.size === 1)
     .map(([id, ids]) => [id, [...ids][0]]));
+  const buildingCandidates = new Map();
   for (const r of allProjectsLayer) {
     const link = byRecord.get(composite(r.canonical_project_id, r.canonical_building_id, r.subid));
     r.site_project_id = link?.canonical_project_id ?? null;
     r.site_subid = link?.subid ?? null;
+    if (r.entity_grain === 'building' && r.site_project_id && r.site_subid) {
+      const key = `${r.site_project_id}:${String(r.site_subid).padStart(2, '0')}`;
+      if (!buildingCandidates.has(key)) buildingCandidates.set(key, []);
+      buildingCandidates.get(key).push(r);
+    }
   }
+  registryBySiteBuilding = new Map([...buildingCandidates]
+    .filter(([, rows]) => rows.length === 1).map(([key, rows]) => [key, rows[0]]));
 }
 // Раньше при промахе кроссвока возвращался СЫРОЙ id реестра ("proj-13") как
 // есть — PROJECT_ID_NUMBER() потом отрезал префикс при отображении, и "13"
@@ -959,26 +969,6 @@ function isColumnShown(col) {
 // "площадь проекта" для новых колонок кодификатора. Null-safe: если ни одна
 // строка группы не заполнена, сумма тоже null (не 0 — это не "нулевая
 // площадь", а "не посчитана"), не гадаем среднее/оценку по недостающим.
-function projectAreaAggregates(layer) {
-  const byProject = new Map();
-  for (const r of layer) {
-    const pid = r.canonical_project_id;
-    if (!pid) continue;
-    if (!byProject.has(pid)) byProject.set(pid, {gbaSum: 0, gbaN: 0, officeSum: 0, officeN: 0});
-    const acc = byProject.get(pid);
-    if (r.gba != null && isFinite(r.gba)) { acc.gbaSum += Number(r.gba); acc.gbaN += 1; }
-    if (r.office_area != null && isFinite(r.office_area)) { acc.officeSum += Number(r.office_area); acc.officeN += 1; }
-  }
-  const result = new Map();
-  for (const [pid, acc] of byProject) {
-    result.set(pid, {
-      gba: acc.gbaN ? acc.gbaSum : null,
-      officeArea: acc.officeN ? acc.officeSum : null,
-    });
-  }
-  return result;
-}
-
 async function loadCodifier() {
   const [registryRows, classifierData, q4Reviews] = await Promise.all([
     fetchJSON('data/all_projects_layer.json'),
@@ -988,12 +978,18 @@ async function loadCodifier() {
   const reviewsById = new Map(q4Reviews.map(r => [String(r.canonical_project_id), r]));
   allProjectsLayer = registryRows;
   installProjectIdentityLinks(classifierData.layer_links);
-  const projectAreas = projectAreaAggregates(allProjectsLayer);
 
   const rows = classifierData.records || [];
+  const registryByBuilding = new Map();
+  for (const r of allProjectsLayer) {
+    if (!r.site_project_id || !r.site_subid || r.entity_grain !== 'building') continue;
+    const key = `${r.site_project_id}:${String(r.site_subid).padStart(2, '0')}`;
+    if (!registryByBuilding.has(key)) registryByBuilding.set(key, []);
+    registryByBuilding.get(key).push(r);
+  }
   sourceReviewedBuildings = new Map(rows.filter(r => r.canonical_building_id && r.reviewed_fields)
     .map(r => [r.canonical_building_id, r]));
-  identityReviewPairs = new Set(rows.filter(r => r.source_project_id && r.source_subid)
+  identityReviewPairs = new Set(rows.filter(r => r.data_source === 'Q4 2026' && r.source_project_id && r.source_subid)
     .map(r => `${r.source_project_id}|${String(r.source_subid).padStart(2, '0')}`));
   projectNameById = new Map();
   projectIdByProjectName = new Map();
@@ -1019,7 +1015,6 @@ async function loadCodifier() {
       projectNameById.set(String(r.canonical_project_id), r.project_name);
     }
   }
-  const byName = registryByNameMap();
   // Кроссвок реестр -> единый ID дополняем самим кодификатором: a) старый
   // id реестра, сохранённый при унификации нумерации (registry_project_id),
   // b) совпадение названия строки кодификатора с записью реестра. Без этого
@@ -1047,9 +1042,8 @@ async function loadCodifier() {
       ? `${r.latitude.toFixed(5)}, ${r.longitude.toFixed(5)}` : null;
     r.sources_count = (r.source_links || []).length;
 
-    const candidate = byName.get(r.name);
-    const reg = candidate && r.canonical_project_id != null &&
-      String(candidate.site_project_id) === String(r.canonical_project_id) ? candidate : null;
+    const candidates = registryByBuilding.get(r.canonical_building_id) || [];
+    const reg = candidates.length === 1 ? candidates[0] : null;
     r.reg_matched = !!reg;
     r.reg_link_id = reg ? reg.canonical_project_id : null;
     r.reg_submarket = reg ? reg.submarket : null;
@@ -1062,7 +1056,11 @@ async function loadCodifier() {
     r.reg_qa_status = reg ? reg.qa_status : null;
     r.reg_geometry_quality = reg ? reg.geometry_quality : null;
     r.construction_start_year = reg ? reg.construction_start_year : null;
+    r.construction_start_quarter = reg ? reg.construction_start_quarter : null;
     r.sales_start_year = reg ? reg.sales_start_year : null;
+    r.sales_start_quarter = reg ? reg.sales_start_quarter : null;
+    r.timeline_label = (r.reviewed_timeline || []).map(e =>
+      `${e.label} · ${e.quarter ? 'Q' + e.quarter + ' ' : ''}${e.year} · ${e.qualifier}`).join(' / ');
     r.input_year = reg ? reg.input_year : null;
     r.observed_market_channels = reg ? reg.observed_market_channels : null;
 
@@ -1074,9 +1072,8 @@ async function loadCodifier() {
     // всегда, office_area — поле только реестра, фолбэка для него нет.
     r.reg_corpus_gba = r.reviewed_fields ? r.gba : (reg ? reg.gba : r.gba);
     r.reg_corpus_office_area = r.reviewed_fields ? (r.office_area ?? null) : (r.office_area ?? (reg ? reg.office_area : null));
-    const projArea = reg ? projectAreas.get(reg.canonical_project_id) : null;
-    r.reg_project_gba = r.reviewed_fields ? null : (projArea ? projArea.gba : null);
-    r.reg_project_office_area = r.reviewed_fields ? (r.project_office_area ?? null) : (projArea ? projArea.officeArea : null);
+    r.reg_project_gba = r.project_total_area ?? null;
+    r.reg_project_office_area = r.project_office_area ?? null;
 
     // "Название проекта" (project_name) теперь ЗАПЕЧЕНО в самом файле
     // data/unified_classifier_audited_2026-08-27.json (scripts/bake_project_names.py,
@@ -1154,7 +1151,11 @@ function registryByFlexSiteLabelMap() {
 function applyRegistryMatch(row, match) {
   const snapshotId = row.canonical_project_id ?? null;
   const snapshotName = row.project_name ?? null;
-  if (row.identity_review || (match && (!match.site_project_id || (snapshotId != null && String(match.site_project_id) !== String(snapshotId))))) {
+  const wrongProject = match && (!match.site_project_id ||
+    (snapshotId != null && String(match.site_project_id) !== String(snapshotId)));
+  const wrongBuilding = match && row.subid && (!match.site_subid ||
+    String(row.subid).padStart(2, '0') !== String(match.site_subid).padStart(2, '0'));
+  if (row.identity_review || wrongProject || wrongBuilding) {
     match = null;
   }
   // Живое совпадение по имени (all_projects_layer) имеет приоритет, но если
@@ -1169,6 +1170,7 @@ function applyRegistryMatch(row, match) {
   // через unifiedProjectId(), не сырой proj-N.
   row.reg_link_id = match ? match.canonical_project_id : row.reg_link_id;
   row.canonical_project_id = snapshotId ?? match?.site_project_id ?? null;
+  if (!row.subid && match?.site_subid && !row.identity_review) row.subid = match.site_subid;
   row.canonical_building_id = row.canonical_project_id && row.subid
     ? `${row.canonical_project_id}:${String(row.subid).padStart(2, '0')}`
     : (match?.site_subid ? `${match.site_project_id}:${String(match.site_subid).padStart(2, '0')}` : null);
@@ -1201,7 +1203,10 @@ function applyRegistryMatch(row, match) {
   return match;
 }
 function joinRegistryFields(row, byName, nameKey, nameOrigKey) {
-  const match = byName.get(row[nameKey]) || (nameOrigKey ? byName.get(row[nameOrigKey]) : null);
+  const key = row.canonical_project_id && row.subid
+    ? `${row.canonical_project_id}:${String(row.subid).padStart(2, '0')}` : null;
+  const match = (key ? registryBySiteBuilding.get(key) : null) ||
+    byName.get(row[nameKey]) || (nameOrigKey ? byName.get(row[nameOrigKey]) : null);
   return applyRegistryMatch(row, match);
 }
 // Гибкие офисы: имя строки (row.name) у сетевых операторов — это бренд, не
@@ -1362,7 +1367,7 @@ async function loadSaleLots(quarterId) {
     fillProjectFromName(row, 'building');
     if (buildingInfo.get(row.building)?.reviewed_fields?.includes('cls')) row.cls = buildingInfo.get(row.building).cls;
     row.tower_label = buildingInfo.get(row.building)?.tower_label ?? null;
-    row.subid = buildingInfo.get(row.building)?.subid ?? null;
+    if (!row.identity_review && !row.subid) row.subid = buildingInfo.get(row.building)?.subid ?? null;
     // Подозрение (не подтверждено по каждой строке): единичный "лот" такого
     // размера обычно на практике — остаток продаж по зданию/блоку целиком,
     // выложенный застройщиком одной строкой, а не индивидуальный лот (см.
@@ -1475,7 +1480,7 @@ async function loadRentLots(quarterId) {
     fillProjectFromName(row, 'building');
     if (buildingInfo.get(row.building)?.reviewed_fields?.includes('cls')) row.cls = buildingInfo.get(row.building).cls;
     row.tower_label = buildingInfo.get(row.building)?.tower_label ?? null;
-    row.subid = buildingInfo.get(row.building)?.subid ?? null;
+    if (!row.identity_review && !row.subid) row.subid = buildingInfo.get(row.building)?.subid ?? null;
   }
   await loadGoldenReference(quarterId);
   state.rent_lots.rows = rows;

@@ -35,9 +35,34 @@ class ProjectIdentityCrosswalkTests(unittest.TestCase):
             row, = [r for r in buildings if r['name'] == name]
             self.assertEqual(row['canonical_project_id'], pid)
             self.assertTrue(all(r['canonical_project_id'] == pid and r['subid'] == row['subid'] for r in lots[name]))
-        review = {r['name'] for r in buildings if r.get('identity_review')}
-        self.assertIn('Каминский', review)
-        self.assertIn('STONE Савеловская 2', review)
+        for name, pid in [('Каминский', '368'), ('STONE Савеловская 2', '289')]:
+            row, = [r for r in buildings if r['name'] == name]
+            self.assertEqual(row['canonical_project_id'], pid)
+            self.assertFalse(row.get('identity_review'))
+            self.assertTrue(row['identity_resolution']['source'])
+            self.assertTrue(all(r['canonical_project_id'] == pid and r['subid'] == row['subid']
+                                for r in lots[name]))
+
+    def test_buildings_do_not_share_a_target(self):
+        layer = load('all_projects_layer')
+        targets = {}
+        for link in load('project_identity_crosswalk'):
+            row = layer[link['layer_index']]
+            if row['entity_grain'] != 'building' or not link['subid']:
+                continue
+            key = link['canonical_project_id'], link['subid']
+            self.assertNotIn(key, targets, (key, row['canonical_name']))
+            targets[key] = row['canonical_name']
+
+    def test_tower_codes_are_preserved(self):
+        layer = load('all_projects_layer')
+        links = load('project_identity_crosswalk')
+        targets = {layer[x['layer_index']]['canonical_name']: (x['canonical_project_id'], x['subid'])
+                   for x in links if layer[x['layer_index']]['entity_grain'] == 'building'}
+        self.assertEqual(targets['iCITY (Time)'], ('129', '01'))
+        self.assertEqual(targets['iCITY (Space)'], ('129', '02'))
+        self.assertEqual(targets['Upside Tech Сколково (Alpha)'], ('254', '01'))
+        self.assertEqual(targets['Upside Tech Сколково (Beta)'], ('254', '02'))
 
 
 if __name__ == '__main__':

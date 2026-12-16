@@ -7,6 +7,7 @@ import argparse
 import json
 from collections import defaultdict
 from pathlib import Path
+from classifier_identity_resolutions import apply_resolutions
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -63,6 +64,7 @@ def export(source, destination):
     destination.mkdir(parents=True, exist_ok=True)
     reviews = [dict(canonical_project_id=str(r[0]), project_name=r[2], sale_scheme=r[11])
                for r in data['buildings'] if not is_excluded_project(r[2], r[4])]
+    apply_resolutions(buildings, lots, reviews)
     for name, value in [('buildings_202612.json', buildings), ('lots_202612.json', lots),
                         ('project_review_202612.json', reviews)]:
         (destination / name).write_text(json.dumps(value, ensure_ascii=False, separators=(',', ':')), encoding='utf-8')

@@ -1,0 +1,13 @@
+[
+  {
+    "layer_project_id": "proj-293",
+    "canonical_name": "Мнёвники от Гранель",
+    "values": {
+      "input_year": 2029,
+      "input_quarter": 2,
+      "input_date_kind": "planned"
+    },
+    "source": "https://granelle.ru/business-centers/bc-mnevniki/",
+    "note": "Плановый ввод БЦ по сайту девелопера. Жилой комплекс имеет отдельные сроки."
+  }
+]

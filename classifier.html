@@ -211,6 +211,24 @@ function commissionLabel(r) {
   if (!r.commission_year) return "";
   return r.commission_quarter ? `Q${r.commission_quarter} ${r.commission_year}` : String(r.commission_year);
 }
+function timelineLabel(r) {
+  const period = (year, quarter) => year ? (quarter ? 'Q' + quarter + ' ' : '') + year : '';
+  const values = (r.reviewed_timeline || []).map(e =>
+    [e.label, period(e.year, e.quarter), e.qualifier].filter(Boolean).join(' · '));
+  for (const t of r.registry_timeline || []) {
+    const scope = t.scope === 'building' ? 'Корпус' : 'Проект';
+    const items = [
+      ['Продажи', t.sales_start_year, t.sales_start_quarter],
+      ['Стройка', t.construction_start_year, t.construction_start_quarter],
+      [t.input_date_kind === 'planned' ? 'Плановый ввод' : 'Ввод по реестру',
+       t.input_date_kind === 'unknown' ? null : t.input_year, t.input_quarter]
+    ];
+    for (const [label, year, quarter] of items) {
+      if (year) values.push(scope + ' · ' + label + ' · ' + period(year, quarter) + ' · реестр');
+    }
+  }
+  return [...new Set(values)].join(' / ');
+}
 function projectIdLabel(r) {
   return r.canonical_project_id == null || r.canonical_project_id === "" ? "—" : String(r.canonical_project_id);
 }
@@ -256,6 +274,8 @@ function noteHtml(r) {
   if (r.verification_status) parts.push(`<b>Verification status</b>${linkify(r.verification_status)}`);
   if (r.classification_note) parts.push(`<b>Заметка</b>${linkify(r.classification_note)}`);
   if (r.review_reason) parts.push(`<b>Причина проверки</b>${linkify(r.review_reason)}`);
+  if (r.geo_review_status) parts.push(`<b>География</b>${esc(r.geo_review_status)} · ${esc(r.geo_source || '')}`);
+  if (r.source_field_conflicts) parts.push(`<b>Конфликт исходных полей</b>${esc(JSON.stringify(r.source_field_conflicts))}`);
   if (r.previous_source_values) {
     const prev = r.previous_source_values;
     parts.push(`<b>Прежние значения</b>Класс ${esc(prev.cls ?? '—')} · GBA ${esc(prev.gba ?? '—')} · GLA ${esc(prev.gla ?? '—')}`);
@@ -279,6 +299,7 @@ const COLS = [
   { key:"class_review_status", label:"Проверка класса" },
   { key:"gba", label:"GBA, м²", numeric:true },
   { key:"gla", label:"GLA, м²", numeric:true },
+  { key:"project_gla", label:"GLA проекта, м²", numeric:true },
   { key:"office_area", label:"Площадь офисов, м²", numeric:true },
   { key:"aboveground_area", label:"Наземная площадь, м²", numeric:true },
   { key:"project_total_area", label:"Общая площадь проекта, м²", numeric:true },
@@ -286,6 +307,7 @@ const COLS = [
   { key:"project_office_area", label:"Офисная площадь проекта, м²", numeric:true },
   { key:"status", label:"Статус" },
   { key:"commission", label:"Ввод" },
+  { key:"timeline", label:"Старт продаж, стройка и ввод" },
   { key:"coords", label:"Координаты" },
   { key:"geo_bizFormed", label:"Деловой район (сформированный)" },
   { key:"geo_bizForming", label:"Деловой район (формирующийся)" },
@@ -307,6 +329,7 @@ function rowValue(r, key) {
     }
     case "subids": return [...new Set((r.corpora || []).map(c => c.subid).filter(Boolean))].sort().join(", ");
     case "commission": return commissionLabel(r);
+    case "timeline": return timelineLabel(r);
     case "coords": return coordsLabel(r);
     case "needs_review": return r.needs_review ? 1 : 0;
     case "sources": return (r.source_links||[]).length;
@@ -495,7 +518,7 @@ function cellHtml(r, col, idx) {
     case "subids": return `<td>${esc([...new Set((r.corpora || []).map(c => c.subid).filter(Boolean))].sort().join(", "))}</td>`;
     case "corpora": {
       const corpora = r.corpora || [];
-      const details = corpora.map(c => `<div style="padding:3px 0;border-bottom:1px solid var(--line)"><b>${esc([c.subid, c.tower_label || c.canonical_name || c.name].filter(Boolean).join(" — ") || "Корпус")}</b><br>${esc(c.canonical_building_id || "ID требует проверки")}<br>${esc(c.address || "Адрес не указан")} · ${esc(coordsLabel(c) || "координаты не указаны")}</div>`).join("");
+      const details = corpora.map(c => `<div style="padding:3px 0;border-bottom:1px solid var(--line)"><b>${esc([c.subid, c.tower_label || c.canonical_name || c.name].filter(Boolean).join(" — ") || "Корпус")}</b><br>${esc(c.canonical_building_id || "ID требует проверки")}<br>${esc(c.address || "Адрес не указан")} · ${esc(coordsLabel(c) || "координаты не указаны")}<br>GBA ${fmtNum(c.gba)} · GLA ${fmtNum(c.gla)} · Офисы ${fmtNum(c.office_area)} м²</div>`).join("");
       return `<td><details><summary style="cursor:pointer">${corpora.length} корп.</summary><div style="min-width:220px;max-width:320px;white-space:normal">${details}</div></details></td>`;
     }
     case "address": return `<td class="wrap-cell">${esc(r.address)}</td>`;
@@ -505,6 +528,7 @@ function cellHtml(r, col, idx) {
     case "gla": return `<td class="num ${confColor(r.confidence)||''}">${fmtNum(r.gla)}</td>`;
     case "status": return `<td>${esc(r.status) || '<span class="muted">—</span>'}</td>`;
     case "commission": return `<td>${esc(commissionLabel(r)) || '<span class="muted">—</span>'}</td>`;
+    case "timeline": return `<td>${esc(timelineLabel(r)) || '<span class="muted">—</span>'}</td>`;
     case "coords": return `<td class="${coordColor(r.coordinates_status)}">${esc(coordsLabel(r)) || '<span class="muted">нет</span>'}</td>`;
     case "channel": return `<td>${channelTags(r)}</td>`;
     case "sales_start_date": return `<td class="${salesColor(r)||'cell-grey'}${hasNote?" has-note":""}">${esc(r.sales_start_date) || '<span class="muted">нет</span>'}</td>`;
@@ -597,15 +621,15 @@ fetch(DATA_URL, { cache: "no-cache" })
       const corpora = members.map(r => ({
         subid: r.subid, canonical_building_id: r.canonical_building_id, tower_label: r.tower_label, name: r.name,
         canonical_name: r.canonical_name, address: r.address,
-        latitude: r.latitude, longitude: r.longitude,
+        latitude: r.latitude, longitude: r.longitude, gba: r.gba, gla: r.gla, office_area: r.office_area,
       }));
       if (members.length === 1) return { ...first, name: first.project_name || first.name, corpora };
       const confidence = unique("confidence").sort((a, b) => (confidenceRank[String(a).toLowerCase()] ?? -1) - (confidenceRank[String(b).toLowerCase()] ?? -1))[0];
       const links = [...new Set(members.flatMap(r => r.source_links || []))];
       const legacy = [...new Set(members.flatMap(r => r.legacy_ids || []))];
-      const numericMax = key => {
-        const values = members.map(r => r[key] == null || r[key] === "" ? NaN : Number(r[key])).filter(Number.isFinite);
-        return values.length ? Math.max(...values) : null;
+      const sharedValue = key => {
+        const values = unique(key);
+        return values.length === 1 ? values[0] : null;
       };
       const coordinateMean = key => {
         const values = members.map(r => r[key] == null || r[key] === "" ? NaN : Number(r[key])).filter(Number.isFinite);
@@ -617,10 +641,16 @@ fetch(DATA_URL, { cache: "no-cache" })
         canonical_no: members.find(r => r.canonical_no != null)?.canonical_no ?? first.canonical_no,
         name: first.project_name || first.name,
         address: unique("address").length > 1 ? "Адреса указаны по корпусам" : first.address,
-        gba: numericMax("gba"), gla: numericMax("gla"),
+        gba: null, gla: null, office_area: null, aboveground_area: null, useful_area: null,
+        project_gla: sharedValue("project_gla"),
+        project_total_area: sharedValue("project_total_area"),
+        project_aboveground_area: sharedValue("project_aboveground_area"),
+        project_office_area: sharedValue("project_office_area"),
         latitude: coordinateMean("latitude"), longitude: coordinateMean("longitude"),
         confidence, needs_review: members.some(r => r.needs_review),
         source_links: links, legacy_ids: legacy, corpora,
+        reviewed_timeline: members.flatMap(r => r.reviewed_timeline || []),
+        registry_timeline: members.flatMap(r => r.registry_timeline || []),
         data_source: unique("data_source").join(", "),
         data_as_of: unique("data_as_of").sort().join(", "),
       };

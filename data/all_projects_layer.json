@@ -19154,7 +19154,7 @@
       "202609"
     ],
     "quarter_offer_exists": true,
-    "qa_status": "needs_review",
+    "qa_status": "missing_required",
     "qa_notes": "date_research_fix 2026-08-22: stone.ru/commercial/hodinka4 (живая страница, \"Готовность 2032 г.\"), stonebrokers.ru, anwin.ru — согласуются на 2032, квартал не уточнён ни одним источником. entity_role=office_project assigned 2026-08-22; source: user decision to keep coworking_site and host_building as distinct public entities. Lifecycle dates synchronized 2026-08-22 from data/building_dates.json key='stone ходынка iv'; underlying source and its check date remain in that record (2026-08-22). Class rechecked 2026-08-22: STONE official page and STONE Brokers describe the project as premium; CREMAP and Yandex Realty classify it as A. Mapped to canonical class Prime per STONE terminology; previous A retained as non-canonical market label. 2026-09-14: подтверждено веб-поиском — «STONE Ходынка IV» переименован в «STONE SKY Ходынка» (stone.ru/commercial/sky-hodinka; ранее hodinka4, редирект/ребренд; kommersant.ru: STONE открыл направление офисных небоскрёбов STONE SKY, флагман — именно этот проект, 255м). Разбит на 2 записи по башням F1 (52 эт., по официальной странице; ранее встречалось 55 в СМИ, беру число с сайта застройщика)/F2 (16 эт.) — разделено ПРОПОРЦИОНАЛЬНО этажности (52:16 из 68), т.к. отдельных GBA/GLA по башне нет ни на сайте, ни в классификаторе. ВНИМАНИЕ: официальная страница STONE называет ДРУГИЕ агрегатные площади — общая надземная 136000 кв.м, офисы 94000 кв.м — против чисел в реестре (GBA=160000, GLA=129536), расхождение существенное (15-27%), похоже на реальный редизайн проекта после переименования, а не погрешность округления. итоговая площадь не пересчитана — сохранены прежние числа реестра (сохраняя непрерывность quarter_offer_refs) и фиксирую конфликт для решения пользователем; при обновлении данных застройщика эту пару чисел нужно будет сверить и, возможно, заменить на 136000/94000. aliases сохраняют старое имя для обратной совместимости. 2026-09-14: при дополнительной проверке веб-источников по вопросу реальных площадей по башне (не только по этажности) — не нашёл нигде: kommersant.ru, stone.ru/commercial/sky-hodinka (полный текст страницы проверен построчно на все числа с площадью), smarent.com дают только суммарные проектные цифры (136000/94000/16000) и площади отдельных ЛОТОВ, но не башен целиком. Уточнена этажность F1: 55 (не 52, как в первой версии) — подтверждено независимо kommersant.ru и smarent.com. Пропорция по этажности (55:16) — это оценка за неимением лучшего источника, остаётся confidence=low, честно помечено как таковое; в отличие от STONE Калужская/Link, где по тому же запросу нашлись реальные подтверждённые цифры по каждой башне. 2026-09-15: этажность F1 ИСПРАВЛЕНА обратно на 52 — подтверждено официальным API stone.ru (api/lots?filter[projects]=7210: floors_number_max=52, housing='Небоскреб F1'/'Камерная башня F2'), это авторитетнее вторичных СМИ-источников (kommersant.ru/smarent.com давали 55), на которые опиралась предыдущая правка 2026-09-14. Пропорция площади пересчитана на 52:16 (возврат к изначальным числам до ошибочной правки). Через API собраны 265 текущих лотов в продаже: F1 207 лотов/53255 кв.м, F2 58 лотов/11505 кв.м (соотношение 82:18% — ближе к соотношению лотов 207:58, чем к пропорции этажности 52:16=76.5:23.5%, но это опять текущее предложение, не полная площадь корпуса — не использовано для GBA/GLA по той же причине, что и для Air/Set: отражает стратегию выпуска лотов, не размер здания). 2026-12-10: класс Prime снят до независимой классификации согласно правилу пользователя; официального обозначения девелопера недостаточно.",
     "public_visibility": "public",
     "first_seen_at": "202603",
@@ -19220,7 +19220,7 @@
       "202609"
     ],
     "quarter_offer_exists": true,
-    "qa_status": "needs_review",
+    "qa_status": "missing_required",
     "qa_notes": "date_research_fix 2026-08-22: stone.ru/commercial/hodinka4 (живая страница, \"Готовность 2032 г.\"), stonebrokers.ru, anwin.ru — согласуются на 2032, квартал не уточнён ни одним источником. entity_role=office_project assigned 2026-08-22; source: user decision to keep coworking_site and host_building as distinct public entities. Lifecycle dates synchronized 2026-08-22 from data/building_dates.json key='stone ходынка iv'; underlying source and its check date remain in that record (2026-08-22). Class rechecked 2026-08-22: STONE official page and STONE Brokers describe the project as premium; CREMAP and Yandex Realty classify it as A. Mapped to canonical class Prime per STONE terminology; previous A retained as non-canonical market label. 2026-09-14: подтверждено веб-поиском — «STONE Ходынка IV» переименован в «STONE SKY Ходынка» (stone.ru/commercial/sky-hodinka; ранее hodinka4, редирект/ребренд; kommersant.ru: STONE открыл направление офисных небоскрёбов STONE SKY, флагман — именно этот проект, 255м). Разбит на 2 записи по башням F1 (52 эт., по официальной странице; ранее встречалось 55 в СМИ, беру число с сайта застройщика)/F2 (16 эт.) — разделено ПРОПОРЦИОНАЛЬНО этажности (52:16 из 68), т.к. отдельных GBA/GLA по башне нет ни на сайте, ни в классификаторе. ВНИМАНИЕ: официальная страница STONE называет ДРУГИЕ агрегатные площади — общая надземная 136000 кв.м, офисы 94000 кв.м — против чисел в реестре (GBA=160000, GLA=129536), расхождение существенное (15-27%), похоже на реальный редизайн проекта после переименования, а не погрешность округления. итоговая площадь не пересчитана — сохранены прежние числа реестра (сохраняя непрерывность quarter_offer_refs) и фиксирую конфликт для решения пользователем; при обновлении данных застройщика эту пару чисел нужно будет сверить и, возможно, заменить на 136000/94000. aliases сохраняют старое имя для обратной совместимости. 2026-09-14: при дополнительной проверке веб-источников по вопросу реальных площадей по башне (не только по этажности) — не нашёл нигде: kommersant.ru, stone.ru/commercial/sky-hodinka (полный текст страницы проверен построчно на все числа с площадью), smarent.com дают только суммарные проектные цифры (136000/94000/16000) и площади отдельных ЛОТОВ, но не башен целиком. Уточнена этажность F1: 55 (не 52, как в первой версии) — подтверждено независимо kommersant.ru и smarent.com. Пропорция по этажности (55:16) — это оценка за неимением лучшего источника, остаётся confidence=low, честно помечено как таковое; в отличие от STONE Калужская/Link, где по тому же запросу нашлись реальные подтверждённые цифры по каждой башне. 2026-09-15: этажность F1 ИСПРАВЛЕНА обратно на 52 — подтверждено официальным API stone.ru (api/lots?filter[projects]=7210: floors_number_max=52, housing='Небоскреб F1'/'Камерная башня F2'), это авторитетнее вторичных СМИ-источников (kommersant.ru/smarent.com давали 55), на которые опиралась предыдущая правка 2026-09-14. Пропорция площади пересчитана на 52:16 (возврат к изначальным числам до ошибочной правки). Через API собраны 265 текущих лотов в продаже: F1 207 лотов/53255 кв.м, F2 58 лотов/11505 кв.м (соотношение 82:18% — ближе к соотношению лотов 207:58, чем к пропорции этажности 52:16=76.5:23.5%, но это опять текущее предложение, не полная площадь корпуса — не использовано для GBA/GLA по той же причине, что и для Air/Set: отражает стратегию выпуска лотов, не размер здания). 2026-12-10: класс Prime снят до независимой классификации согласно правилу пользователя; официального обозначения девелопера недостаточно.",
     "public_visibility": "public",
     "first_seen_at": "202603",
@@ -27537,8 +27537,8 @@
     "project_status": "Строится",
     "offer_status": "В продаже",
     "offer_not_started_reason": null,
-    "input_year": 2028,
-    "input_quarter": 4,
+    "input_year": 2029,
+    "input_quarter": 2,
     "input_date_kind": "planned",
     "cls": "A",
     "gba": 6420,
@@ -27582,7 +27582,14 @@
     "project_no": "293",
     "project_name": "Мнёвники от Гранель",
     "subid": "01",
-    "tower_label": null
+    "tower_label": null,
+    "previous_input_date": {
+      "input_year": 2028,
+      "input_quarter": 4,
+      "input_date_kind": "planned"
+    },
+    "date_review_source": "https://granelle.ru/business-centers/bc-mnevniki/",
+    "date_review_note": "Плановый ввод БЦ по сайту девелопера. Жилой комплекс имеет отдельные сроки."
   },
   {
     "canonical_project_id": "proj-297",
@@ -28062,7 +28069,7 @@
     "entity_grain": "building",
     "raw_name": "STONE Мневники II (M2.2)",
     "canonical_name": "STONE Мневники II (M2.2)",
-    "flex_site_label": "M2.2",
+    "flex_site_label": null,
     "aliases": [
       "M2.2"
     ],
@@ -28091,12 +28098,12 @@
     ],
     "source": "stone.ru official catalog API",
     "source_date": "2026-12-10",
-    "verification_status": "needs_review",
+    "verification_status": "under_review",
     "confidence": "low",
     "external_only": false,
     "quarter_offer_refs": [],
     "quarter_offer_exists": false,
-    "qa_status": "needs_review",
+    "qa_status": "missing_required",
     "qa_notes": "Корпус M2.2 обнаружен в официальном API STONE; в сохранённой проверке 02.12.2026 было 17 офисных лотов. Ранее не попадал в выгрузку из-за отсутствия target/subID; размеры корпуса отдельно не подтверждены.",
     "public_visibility": "public",
     "first_seen_at": "202503",
@@ -28123,7 +28130,7 @@
     "entity_grain": "building",
     "raw_name": "STONE Савеловская 2 (Башня C2)",
     "canonical_name": "STONE Савеловская 2 (Башня C2)",
-    "flex_site_label": "C2",
+    "flex_site_label": null,
     "aliases": [
       "C2"
     ],
@@ -28192,9 +28199,9 @@
     "address": "Бумажный проезд, земельный участок 2/2/3",
     "latitude": null,
     "longitude": null,
-    "geometry_quality": "not_geocoded",
-    "project_status": "Проектирование",
-    "offer_status": "Здание целиком; цена по запросу",
+    "geometry_quality": "unknown",
+    "project_status": "Проектируется",
+    "offer_status": "В продаже",
     "offer_not_started_reason": null,
     "input_year": 2029,
     "input_quarter": null,
@@ -28218,7 +28225,7 @@
     "external_only": false,
     "quarter_offer_refs": [],
     "quarter_offer_exists": false,
-    "qa_status": "needs_review",
+    "qa_status": "missing_required",
     "qa_notes": "Отдельно стоящее офисное здание; 11 490 м² общая площадь, 7 798 м² общая полезная площадь (это не подтверждённая офисная GLA), 10 этажей, готовность 2029. Официальная страница предлагает купить здание целиком; карточек лотов в сохранённом снимке API 02.12.2026 не было. Класс не назначен: официальное обозначение Prime не принято без независимой классификации. Адрес/участок: Бумажный пр., з/у 2/2/3. Источники: https://stone.ru/commercial/belorusskaya2; https://t.me/stone_developer/9408",
     "public_visibility": "public",
     "first_seen_at": "202611",

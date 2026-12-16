@@ -3,6 +3,8 @@ import json
 import re
 from collections import Counter, defaultdict
 from pathlib import Path
+from recompute_geo import compute_geo
+from classifier_timeline import attach_timeline
 
 ROOT = Path(__file__).resolve().parents[1]
 DATA = ROOT / "data"
@@ -22,6 +24,7 @@ def build():
     audited = load("unified_classifier_audited_2026-08-27.json")["records"]
     q4 = load("buildings_202612.json")
     by_pair = {}
+    source_groups = defaultdict(list)
     names = defaultdict(Counter)
     pending = []
     for row in audited:
@@ -35,6 +38,7 @@ def build():
             continue
         names[pid][row.get("project_name") or row.get("name")] += 1
         pair = pid, sub
+        source_groups[pair].append(row)
         if pair not in by_pair:
             by_pair[pair] = dict(row, building_parts=[], data_as_of=None, data_source="Аудированный классификатор")
         entry = by_pair[pair]
@@ -42,6 +46,21 @@ def build():
             entry["building_parts"].append(row["name"])
         if row.get("needs_review"):
             entry["needs_review"] = True
+
+    for pair, group in source_groups.items():
+        if len(group) < 2:
+            continue
+        entry = by_pair[pair]
+        conflicts = {}
+        for field in ("gba", "gla", "cls", "address", "latitude", "longitude", "commission_year"):
+            values = list(dict.fromkeys(r[field] for r in group if r.get(field) not in (None, "")))
+            if len(values) > 1:
+                conflicts[field] = values
+                entry[field] = None
+        if conflicts:
+            entry["source_field_conflicts"] = conflicts
+            entry["needs_review"] = True
+            entry["review_reason"] = "Повторный ID корпуса с разными значениями. Требуется проверка."
 
     q4_names = defaultdict(Counter)
     for row in q4:
@@ -76,21 +95,39 @@ def build():
         entry = by_pair.setdefault(pair, {"building_parts": [], "needs_review": True,
                                            "review_reason": "Добавлено из Q4, требуется независимая проверка"})
         old_year = entry.get("commission_year")
+        # A snapshot may use the project name for a specific tower. Keep the
+        # classifier's building label and retain the snapshot label separately.
+        generic_name = (str(row.get("name") or "").casefold().strip() ==
+                        str(pname or "").casefold().strip())
+        keep_building_name = generic_name and bool(entry.get("tower_label"))
+        if keep_building_name:
+            entry["snapshot_name"] = row.get("name")
+            entry["snapshot_tower_label"] = row.get("tower_label")
         for field in ("name", "project_name", "tower_label", "address", "developer", "cls",
                       "gba", "gla", "status", "zone", "submarket"):
+            if keep_building_name and field in ("name", "tower_label"):
+                continue
             if row.get(field) not in (None, ""):
                 entry[field] = row[field]
         if row.get("year"):
             entry["commission_year"] = row["year"]
             if old_year != row["year"]:
                 entry["commission_quarter"] = None
-        for src, dst in (("lat", "latitude"), ("lng", "longitude"),
-                         ("biz_formed", "geo_bizFormed"), ("biz_forming", "geo_bizForming")):
+        for src, dst in (("lat", "latitude"), ("lng", "longitude")):
             if row.get(src) is not None:
+                if entry.get(dst) != row[src]:
+                    entry["coordinates_status"] = "unverified"
+                entry[dst] = row[src].replace("_", " ") if isinstance(row[src], str) else row[src]
+        # A null district in the current snapshot must clear the old district.
+        for src, dst in (("biz_formed", "geo_bizFormed"), ("biz_forming", "geo_bizForming"),
+                         ("zone", "geo_zone"), ("submarket", "geo_submarket")):
+            if src in row:
                 entry[dst] = row[src].replace("_", " ") if isinstance(row[src], str) else row[src]
         entry.update(canonical_project_id=pid, subid=sub, data_as_of=row.get("snapshot_as_of"),
                      data_source="Q4 2026", snapshot_status=row.get("snapshot_status"),
                      sale_scheme_todo=row.get("sale_scheme"))
+        if row.get("identity_resolution"):
+            entry["identity_resolution"] = row["identity_resolution"]
         if not entry["building_parts"]:
             entry["building_parts"] = [row.get("name")]
         if pid not in names:
@@ -106,6 +143,30 @@ def build():
             row["project_name"] = names[pid].most_common(1)[0][0]
         records.append(row)
     records.extend(pending)
+    attach_timeline(records)
+    for row in records:
+        lat, lng = row.get("latitude"), row.get("longitude")
+        if not (isinstance(lat, (int, float)) and isinstance(lng, (int, float))
+                and 55.3 <= lat <= 56.2 and 36.8 <= lng <= 38.2):
+            continue
+        geo = compute_geo(lat, lng)
+        fields = {"ao": "geo_ao", "raion": "geo_raion", "zone": "geo_zone",
+                  "submarket": "geo_submarket", "bizFormed": "geo_bizFormed",
+                  "bizForming": "geo_bizForming"}
+        previous = {}
+        for src, dst in fields.items():
+            value = geo[src] or None
+            old = row.get(dst)
+            comparable = lambda v: str(v or "").casefold().replace("ё", "е").replace("–", "-")
+            if comparable(old) != comparable(value):
+                previous[dst] = old
+                row[dst] = value
+        if previous:
+            row["previous_geo_fields"] = previous
+        row["geo_source"] = "Координаты и границы карты"
+        row["geo_review_status"] = ("По точным координатам" if row.get("coordinates_status") in
+                                    {"exact", "verified", "geocoded_exact", "geocoded_yandex_house"}
+                                    else "Координаты требуют проверки")
     reviews = load("site_source_reviews.json")
     for row in records:
         project_review = reviews.get("project:" + str(row.get("canonical_project_id"))) or {}
@@ -130,8 +191,8 @@ def build():
         if review:
             row["previous_source_values"] = {k: row.get(k) for k in ("cls", "gba", "gla")}
             row.update(review)
-            row["reviewed_fields"] = [k for k in ("cls", "gba", "gla", "office_area", "gia", "aboveground_area",
-                "project_total_area", "project_aboveground_area", "project_office_area") if k in review]
+            row["reviewed_fields"] = [k for k in ("cls", "gba", "gla", "office_area", "gia", "aboveground_area", "useful_area",
+                "project_total_area", "project_aboveground_area", "project_office_area", "project_gla") if k in review]
             row["needs_review"] = True
             row["source_links"] = list(dict.fromkeys((review.get("review_sources") or []) +
                                                     (row.get("source_links") or [])))
@@ -150,6 +211,10 @@ def build():
     layer = load("all_projects_layer.json")
     crosswalk = load("project_identity_crosswalk.json")
     links = []
+    records_by_project = defaultdict(list)
+    for row in records:
+        if row.get("canonical_project_id"):
+            records_by_project[str(row["canonical_project_id"])].append(row)
     for link in crosswalk:
         i = link["layer_index"]
         if not 0 <= i < len(layer):
@@ -162,6 +227,21 @@ def build():
             continue
         links.append({k: link.get(k) for k in ("layer_project_id", "layer_building_id", "layer_subid",
                                                 "canonical_project_id", "subid")})
+        if link.get("status") != "matched":
+            continue
+        scope = source.get("entity_grain")
+        timeline = {k: source.get(k) for k in ("sales_start_year", "sales_start_quarter",
+                    "construction_start_year", "construction_start_quarter", "input_year",
+                    "input_quarter", "input_date_kind")}
+        if not any(timeline.get(k) for k in ("sales_start_year", "construction_start_year", "input_year")):
+            continue
+        timeline.update(scope=scope, layer_project_id=link.get("layer_project_id"),
+                        layer_building_id=link.get("layer_building_id"),
+                        source=source.get("date_review_source") or source.get("source"))
+        for row in records_by_project[str(link["canonical_project_id"])]:
+            if scope == "building" and (not link.get("subid") or str(row.get("subid")) != str(link["subid"])):
+                continue
+            row.setdefault("registry_timeline", []).append(timeline)
     return {"schema_version": 1, "review_count": len(pending), "records": records, "layer_links": links}
 
 

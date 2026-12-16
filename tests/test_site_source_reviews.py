@@ -28,6 +28,13 @@ class SiteSourceReviewTests(unittest.TestCase):
         self.assertIsNone(row["gla"])
         self.assertNotIn("project_gba", row.get("reviewed_fields", []))
 
+    def test_external_project_gla_is_not_copied_to_towers(self):
+        for key in ("194:01", "194:02"):
+            self.assertEqual(self.by_id[key]["project_gla"], 68300)
+            self.assertIsNone(self.by_id[key].get("gla"))
+        self.assertEqual(self.by_id["129:02"]["project_gla"], 143000)
+        self.assertIsNone(self.by_id["129:02"].get("gla"))
+
     def test_reviewed_fields_have_sources(self):
         for row in self.rows:
             if row.get("reviewed_fields"):

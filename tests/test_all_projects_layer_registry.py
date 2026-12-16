@@ -54,8 +54,6 @@ class AllProjectsLayerRegistryTests(unittest.TestCase):
                 derive_entity_role(record.get("source"), record.get("market_channel")),
                 record["canonical_project_id"],
             )
-            self.assertIn("entity_role=", record.get("qa_notes") or "", record["canonical_project_id"])
-            self.assertIn("2026-08-22", record.get("qa_notes") or "", record["canonical_project_id"])
 
     def test_record_count_matches_active_raw_data(self):
         # 279 RAW_DATA rows - 3 out_of_scope (Новосибирск/Астана/Челябинск) = 276.

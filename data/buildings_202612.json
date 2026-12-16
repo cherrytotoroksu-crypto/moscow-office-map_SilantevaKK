@@ -2908,8 +2908,12 @@
     "snapshot_status": "Ранее в Q4",
     "sale_scheme": "ДКПБВ",
     "snapshot_as_of": "2026-12-13",
-    "identity_review": true,
-    "identity_review_reason": "Конфликт с audited: subid 01 относится к Митьково, STONE Савеловская 2 C2 указан как 02; проверить C1."
+    "identity_review": false,
+    "identity_resolution": {
+      "previous_project_id": "289",
+      "reason": "Официальный сайт подтверждает башни C1 и C2. C2 имеет SubID 02, C1 закреплена за 01 после отделения ошибочной записи Митьково.",
+      "source": "https://stone.ru/commercial/savelovskaya2"
+    }
   },
   {
     "name": "БЦ Павелецкая от Гранель",
@@ -3096,7 +3100,7 @@
     "name_orig": "Каминский",
     "tower_label": "Каминский",
     "subid": "01",
-    "canonical_project_id": "862",
+    "canonical_project_id": "368",
     "project_name": "Каминский",
     "developer": "West Wind Group",
     "address": "Москва, Большой Кисельный переулок, 17/15",
@@ -3120,8 +3124,12 @@
     "snapshot_status": "Ранее в Q4",
     "sale_scheme": "Не подтверждена в источниках Q3/Q4",
     "snapshot_as_of": "2026-12-13",
-    "identity_review": true,
-    "identity_review_reason": "Одноимённый Каминский в audited ID 368 имеет другой адрес (Большой Кисельный 5с1); требуется подтверждение."
+    "identity_review": false,
+    "identity_resolution": {
+      "previous_project_id": "862",
+      "reason": "Совпадают название и девелопер с записью 368. Девелопер указывает Большой Кисельный переулок, 17/15, стр. 1. Исторический редевелопмент.",
+      "source": "https://wwgroup.ru/projects"
+    }
   },
   {
     "name": "Риплейс (Страна.Офисы, Рижская)",

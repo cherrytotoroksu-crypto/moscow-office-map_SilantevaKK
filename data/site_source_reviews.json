@@ -1,4 +1,27 @@
 {
+  "project:289": {
+    "cls": "A",
+    "gla": null,
+    "gba": null,
+    "project_aboveground_area": 59300,
+    "project_office_area": 45000,
+    "review_reason": "STONE указывает 59 300 м² наземной площади и 45 000 м² офисов на две башни. GLA проекта не обозначена.",
+    "review_sources": [
+      "https://stone.ru/commercial/savelovskaya2"
+    ]
+  },
+  "289:02": {
+    "cls": "A",
+    "gba": null,
+    "gla": null,
+    "aboveground_area": 17730,
+    "useful_area": 15135,
+    "office_area": 14735,
+    "review_reason": "STONE отдельно указывает наземную, полезную и офисную площади башни C2. GLA не обозначена.",
+    "review_sources": [
+      "https://stone.ru/commercial/savelovskaya2c2"
+    ]
+  },
   "181:01": {
     "cls": null,
     "gba": null,
@@ -261,9 +284,10 @@
     "gla": null,
     "aboveground_area": 54240,
     "office_area": 42637,
-    "review_reason": "Текущая карточка FORMA. Офисная площадь не обозначена как GLA.",
+    "review_reason": "На странице FORMA офисная площадь 42 637 м², в презентации 43 533 м². Сохранено значение страницы, расхождение требует уточнения. GLA не обозначена.",
     "review_sources": [
-      "https://workplace.forma.ru/projects/minto"
+      "https://workplace.forma.ru/projects/minto",
+      "https://forma.ru/public/presentation_files/699da1ec792acf418d0ac879/c634cd28df32ca03a1eec0e22efd7a49.pdf"
     ]
   },
   "220:01": {
@@ -332,8 +356,10 @@
     "project_office_area": 68300,
     "review_reason": "Площади относятся к двум башням STONE Савеловская без индекса 2.",
     "review_sources": [
-      "https://stone.ru/commercial/savelovskaya"
-    ]
+      "https://stone.ru/commercial/savelovskaya",
+      "https://marketing.rbc.ru/research/issue/82970/full_free_download/#page=45"
+    ],
+    "project_gla": 68300
   },
   "project:197": {
     "gba": null,
@@ -1162,5 +1188,42 @@
     "review_sources": [
       "https://rnrf.ru/news/30444-hod-stroitelstva-ofisnogo-kompleksa-entuziast-v-lefortovo/"
     ]
+  },
+  "project:129": {
+    "project_gla": 143000,
+    "project_total_area": 230000,
+    "project_office_area": 136000,
+    "review_reason": "РБК указывает GLA 143 000 м² для iCITY целиком. MR указывает 136 000 м² офисов и 230 000 м² общей площади двух башен. Разница определений не устранена.",
+    "review_sources": [
+      "https://marketing.rbc.ru/research/issue/82970/full_free_download/#page=43",
+      "https://city.mr-group.ru/"
+    ]
+  },
+  "40:01": {
+    "gla": 18278,
+    "review_reason": "РБК указывает офисную GLA 18 278 м². FORMA указывает 25 623 м² офисов, 57 434 м² общей площади. Причина расхождения требует проверки.",
+    "review_sources": [
+      "https://marketing.rbc.ru/research/issue/82970/full_free_download/#page=45",
+      "https://workplace.forma.ru/projects/lakes"
+    ]
+  },
+  "289:01": {
+    "cls": "A",
+    "gla": null,
+    "gba": null,
+    "review_reason": "Официальный сайт подтверждает башни C1 и C2. C2 имеет SubID 02, C1 закреплена за 01 после отделения ошибочной записи Митьково.",
+    "review_sources": [
+      "https://stone.ru/commercial/savelovskaya2"
+    ]
+  },
+  "368:01": {
+    "cls": "A",
+    "gla": null,
+    "gba": null,
+    "review_reason": "Совпадают название и девелопер с записью 368. Девелопер указывает Большой Кисельный переулок, 17/15, стр. 1. Исторический редевелопмент.",
+    "review_sources": [
+      "https://wwgroup.ru/projects"
+    ],
+    "address": "Москва, Большой Кисельный переулок, 17/15"
   }
 }

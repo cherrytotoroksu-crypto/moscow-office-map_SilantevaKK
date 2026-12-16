@@ -1,0 +1,18 @@
+[
+  {
+    "previous_project_id": "289",
+    "project_id": "289",
+    "subid": "01",
+    "name": "STONE Савеловская 2",
+    "reason": "Официальный сайт подтверждает башни C1 и C2. C2 имеет SubID 02, C1 закреплена за 01 после отделения ошибочной записи Митьково.",
+    "source": "https://stone.ru/commercial/savelovskaya2"
+  },
+  {
+    "previous_project_id": "862",
+    "project_id": "368",
+    "subid": "01",
+    "name": "Каминский",
+    "reason": "Совпадают название и девелопер с записью 368. Девелопер указывает Большой Кисельный переулок, 17/15, стр. 1. Исторический редевелопмент.",
+    "source": "https://wwgroup.ru/projects"
+  }
+]

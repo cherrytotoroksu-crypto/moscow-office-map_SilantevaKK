@@ -1,0 +1,1230 @@
+{
+  "records": 924,
+  "links": 429,
+  "link_statuses": {
+    "matched": 424,
+    "unresolved": 4,
+    "project_only": 1
+  },
+  "field_reviews": {
+    "cls": {
+      "populated": 526,
+      "reviewed_with_sources": 87,
+      "without_field_review": 439
+    },
+    "gba": {
+      "populated": 583,
+      "reviewed_with_sources": 28,
+      "without_field_review": 555
+    },
+    "gla": {
+      "populated": 491,
+      "reviewed_with_sources": 6,
+      "without_field_review": 485
+    },
+    "office_area": {
+      "populated": 19,
+      "reviewed_with_sources": 19,
+      "without_field_review": 0
+    },
+    "project_total_area": {
+      "populated": 29,
+      "reviewed_with_sources": 29,
+      "without_field_review": 0
+    },
+    "project_office_area": {
+      "populated": 32,
+      "reviewed_with_sources": 32,
+      "without_field_review": 0
+    },
+    "project_gla": {
+      "populated": 4,
+      "reviewed_with_sources": 4,
+      "without_field_review": 0
+    }
+  },
+  "coordinate_statuses": {
+    "Координаты требуют проверки": 833,
+    "По точным координатам": 69,
+    "Нет координат": 22
+  },
+  "issue_counts": {
+    "district_layers_overlap": 89,
+    "map_fields_recomputed": 53,
+    "repeated_source_id": 4,
+    "snapshot_field_difference": 20,
+    "link_unresolved": 4,
+    "link_project_only": 1
+  },
+  "missing_fields": {
+    "cls": 398,
+    "gba": 341,
+    "gla": 433,
+    "office_area": 905,
+    "address": 17,
+    "latitude": 22,
+    "longitude": 22,
+    "commission_year": 562,
+    "developer": 114,
+    "geo_bizFormed": 683,
+    "geo_bizForming": 614
+  },
+  "issues": [
+    {
+      "kind": "district_layers_overlap",
+      "key": "12:01",
+      "formed": "Москва-Сити",
+      "forming": "Москва-Сити"
+    },
+    {
+      "kind": "map_fields_recomputed",
+      "key": "15:01",
+      "previous": {
+        "geo_submarket": null
+      }
+    },
+    {
+      "kind": "district_layers_overlap",
+      "key": "18:01",
+      "formed": "Москва-Сити",
+      "forming": "Москва-Сити"
+    },
+    {
+      "kind": "map_fields_recomputed",
+      "key": "22:01",
+      "previous": {
+        "geo_submarket": null
+      }
+    },
+    {
+      "kind": "map_fields_recomputed",
+      "key": "26:01",
+      "previous": {
+        "geo_submarket": null
+      }
+    },
+    {
+      "kind": "district_layers_overlap",
+      "key": "27:01",
+      "formed": "Ленинградский",
+      "forming": "Северный речной порт"
+    },
+    {
+      "kind": "map_fields_recomputed",
+      "key": "32:01",
+      "previous": {
+        "geo_submarket": null
+      }
+    },
+    {
+      "kind": "map_fields_recomputed",
+      "key": "39:01",
+      "previous": {
+        "geo_submarket": null
+      }
+    },
+    {
+      "kind": "district_layers_overlap",
+      "key": "45:01",
+      "formed": "Ленинградский",
+      "forming": "Ходынка"
+    },
+    {
+      "kind": "map_fields_recomputed",
+      "key": "48:01",
+      "previous": {
+        "geo_submarket": null
+      }
+    },
+    {
+      "kind": "map_fields_recomputed",
+      "key": "49:01",
+      "previous": {
+        "geo_submarket": null
+      }
+    },
+    {
+      "kind": "map_fields_recomputed",
+      "key": "50:01",
+      "previous": {
+        "geo_submarket": null
+      }
+    },
+    {
+      "kind": "map_fields_recomputed",
+      "key": "61:01",
+      "previous": {
+        "geo_submarket": null
+      }
+    },
+    {
+      "kind": "district_layers_overlap",
+      "key": "62:01",
+      "formed": "Ленинградский",
+      "forming": "Ходынка"
+    },
+    {
+      "kind": "district_layers_overlap",
+      "key": "68:01",
+      "formed": "Москва-Сити",
+      "forming": "Москва-Сити"
+    },
+    {
+      "kind": "district_layers_overlap",
+      "key": "78:01",
+      "formed": "Москва-Сити",
+      "forming": "Москва-Сити"
+    },
+    {
+      "kind": "district_layers_overlap",
+      "key": "85:01",
+      "formed": "Москва-Сити",
+      "forming": "Москва-Сити"
+    },
+    {
+      "kind": "district_layers_overlap",
+      "key": "100:01",
+      "formed": "Ленинградский",
+      "forming": "Северный речной порт"
+    },
+    {
+      "kind": "map_fields_recomputed",
+      "key": "102:01",
+      "previous": {
+        "geo_submarket": null
+      }
+    },
+    {
+      "kind": "map_fields_recomputed",
+      "key": "103:01",
+      "previous": {
+        "geo_submarket": null
+      }
+    },
+    {
+      "kind": "map_fields_recomputed",
+      "key": "104:01",
+      "previous": {
+        "geo_submarket": null
+      }
+    },
+    {
+      "kind": "district_layers_overlap",
+      "key": "105:01",
+      "formed": "Москва-Сити",
+      "forming": "Москва-Сити"
+    },
+    {
+      "kind": "district_layers_overlap",
+      "key": "107:01",
+      "formed": "Москва-Сити",
+      "forming": "Москва-Сити"
+    },
+    {
+      "kind": "district_layers_overlap",
+      "key": "110:01",
+      "formed": "Ленинградский",
+      "forming": "Северный речной порт"
+    },
+    {
+      "kind": "district_layers_overlap",
+      "key": "112:01",
+      "formed": "Ленинградский",
+      "forming": "Ходынка"
+    },
+    {
+      "kind": "district_layers_overlap",
+      "key": "112:02",
+      "formed": "Ленинградский",
+      "forming": "Ходынка"
+    },
+    {
+      "kind": "map_fields_recomputed",
+      "key": "122:01",
+      "previous": {
+        "geo_zone": null,
+        "geo_submarket": null
+      }
+    },
+    {
+      "kind": "map_fields_recomputed",
+      "key": "126:01",
+      "previous": {
+        "geo_raion": "Тверской"
+      }
+    },
+    {
+      "kind": "district_layers_overlap",
+      "key": "129:01",
+      "formed": "Москва-Сити",
+      "forming": "Москва-Сити"
+    },
+    {
+      "kind": "district_layers_overlap",
+      "key": "129:02",
+      "formed": "Москва-Сити",
+      "forming": "Москва-Сити"
+    },
+    {
+      "kind": "district_layers_overlap",
+      "key": "154:01",
+      "formed": "Ленинградский",
+      "forming": "Ходынка"
+    },
+    {
+      "kind": "district_layers_overlap",
+      "key": "164:01",
+      "formed": "Москва-Сити",
+      "forming": "Москва-Сити"
+    },
+    {
+      "kind": "map_fields_recomputed",
+      "key": "164:01",
+      "previous": {
+        "geo_submarket": "Сити (ТТК Запад) / City (TTR West)"
+      }
+    },
+    {
+      "kind": "map_fields_recomputed",
+      "key": "165:01",
+      "previous": {
+        "geo_submarket": "СК-ТТК Юг"
+      }
+    },
+    {
+      "kind": "district_layers_overlap",
+      "key": "196:01",
+      "formed": "Ленинградский",
+      "forming": "Ходынка"
+    },
+    {
+      "kind": "district_layers_overlap",
+      "key": "196:02",
+      "formed": "Ленинградский",
+      "forming": "Ходынка"
+    },
+    {
+      "kind": "district_layers_overlap",
+      "key": "196:03",
+      "formed": "Ленинградский",
+      "forming": "Ходынка"
+    },
+    {
+      "kind": "district_layers_overlap",
+      "key": "197:01",
+      "formed": "Ленинградский",
+      "forming": "Ходынка"
+    },
+    {
+      "kind": "district_layers_overlap",
+      "key": "197:02",
+      "formed": "Ленинградский",
+      "forming": "Ходынка"
+    },
+    {
+      "kind": "district_layers_overlap",
+      "key": "197:03",
+      "formed": "Ленинградский",
+      "forming": "Ходынка"
+    },
+    {
+      "kind": "district_layers_overlap",
+      "key": "200:01",
+      "formed": "Ленинградский",
+      "forming": "Ходынка"
+    },
+    {
+      "kind": "district_layers_overlap",
+      "key": "204:01",
+      "formed": "Москва-Сити",
+      "forming": "Москва-Сити"
+    },
+    {
+      "kind": "map_fields_recomputed",
+      "key": "226:01",
+      "previous": {
+        "geo_submarket": "Новая Москва"
+      }
+    },
+    {
+      "kind": "map_fields_recomputed",
+      "key": "227:01",
+      "previous": {
+        "geo_submarket": null
+      }
+    },
+    {
+      "kind": "map_fields_recomputed",
+      "key": "244:01",
+      "previous": {
+        "geo_zone": "За МКАД",
+        "geo_submarket": "За МКАД Запад"
+      }
+    },
+    {
+      "kind": "map_fields_recomputed",
+      "key": "244:02",
+      "previous": {
+        "geo_zone": "За МКАД",
+        "geo_submarket": "За МКАД Запад"
+      }
+    },
+    {
+      "kind": "district_layers_overlap",
+      "key": "245:01",
+      "formed": "Москва-Сити",
+      "forming": "Москва-Сити"
+    },
+    {
+      "kind": "district_layers_overlap",
+      "key": "245:02",
+      "formed": "Москва-Сити",
+      "forming": "Москва-Сити"
+    },
+    {
+      "kind": "map_fields_recomputed",
+      "key": "254:01",
+      "previous": {
+        "geo_submarket": null
+      }
+    },
+    {
+      "kind": "map_fields_recomputed",
+      "key": "254:02",
+      "previous": {
+        "geo_submarket": null
+      }
+    },
+    {
+      "kind": "map_fields_recomputed",
+      "key": "254:03",
+      "previous": {
+        "geo_submarket": null
+      }
+    },
+    {
+      "kind": "district_layers_overlap",
+      "key": "258:01",
+      "formed": "Ленинградский",
+      "forming": "Ходынка"
+    },
+    {
+      "kind": "district_layers_overlap",
+      "key": "258:02",
+      "formed": "Ленинградский",
+      "forming": "Ходынка"
+    },
+    {
+      "kind": "map_fields_recomputed",
+      "key": "264:01",
+      "previous": {
+        "geo_zone": null,
+        "geo_submarket": null
+      }
+    },
+    {
+      "kind": "district_layers_overlap",
+      "key": "268:01",
+      "formed": "Москва-Сити",
+      "forming": "Москва-Сити"
+    },
+    {
+      "kind": "map_fields_recomputed",
+      "key": "272:02",
+      "previous": {
+        "geo_ao": null,
+        "geo_raion": null
+      }
+    },
+    {
+      "kind": "map_fields_recomputed",
+      "key": "273:01",
+      "previous": {
+        "geo_zone": null,
+        "geo_submarket": null
+      }
+    },
+    {
+      "kind": "map_fields_recomputed",
+      "key": "274:05",
+      "previous": {
+        "geo_zone": null,
+        "geo_submarket": null
+      }
+    },
+    {
+      "kind": "district_layers_overlap",
+      "key": "280:01",
+      "formed": "Ленинградский",
+      "forming": "Ходынка"
+    },
+    {
+      "kind": "district_layers_overlap",
+      "key": "280:02",
+      "formed": "Ленинградский",
+      "forming": "Ходынка"
+    },
+    {
+      "kind": "district_layers_overlap",
+      "key": "286:01",
+      "formed": "Ленинградский",
+      "forming": "Большой Сити"
+    },
+    {
+      "kind": "district_layers_overlap",
+      "key": "287:01",
+      "formed": "Ленинградский",
+      "forming": "Северный речной порт"
+    },
+    {
+      "kind": "district_layers_overlap",
+      "key": "288:01",
+      "formed": "Ленинградский",
+      "forming": "Северный речной порт"
+    },
+    {
+      "kind": "map_fields_recomputed",
+      "key": "289:01",
+      "previous": {
+        "geo_ao": null,
+        "geo_raion": null
+      }
+    },
+    {
+      "kind": "map_fields_recomputed",
+      "key": "296:01",
+      "previous": {
+        "geo_ao": null,
+        "geo_raion": null,
+        "geo_submarket": "Новая Москва"
+      }
+    },
+    {
+      "kind": "map_fields_recomputed",
+      "key": "316:01",
+      "previous": {
+        "geo_submarket": null
+      }
+    },
+    {
+      "kind": "district_layers_overlap",
+      "key": "342:01",
+      "formed": "Ленинградский",
+      "forming": "Северный речной порт"
+    },
+    {
+      "kind": "district_layers_overlap",
+      "key": "355:01",
+      "formed": "Москва-Сити",
+      "forming": "Москва-Сити"
+    },
+    {
+      "kind": "map_fields_recomputed",
+      "key": "368:01",
+      "previous": {
+        "geo_zone": "БК"
+      }
+    },
+    {
+      "kind": "district_layers_overlap",
+      "key": "369:01",
+      "formed": "Москва-Сити",
+      "forming": "Москва-Сити"
+    },
+    {
+      "kind": "district_layers_overlap",
+      "key": "370:01",
+      "formed": "Ленинградский",
+      "forming": "Ходынка"
+    },
+    {
+      "kind": "district_layers_overlap",
+      "key": "378:01",
+      "formed": "Ленинградский",
+      "forming": "Ходынка"
+    },
+    {
+      "kind": "district_layers_overlap",
+      "key": "384:01",
+      "formed": "Москва-Сити",
+      "forming": "Москва-Сити"
+    },
+    {
+      "kind": "district_layers_overlap",
+      "key": "386:01",
+      "formed": "Ленинградский",
+      "forming": "Ходынка"
+    },
+    {
+      "kind": "map_fields_recomputed",
+      "key": "407:01",
+      "previous": {
+        "geo_submarket": null
+      }
+    },
+    {
+      "kind": "district_layers_overlap",
+      "key": "415:01",
+      "formed": "Ленинградский",
+      "forming": "Большой Сити"
+    },
+    {
+      "kind": "district_layers_overlap",
+      "key": "445:01",
+      "formed": "Ленинградский",
+      "forming": "Северный речной порт"
+    },
+    {
+      "kind": "district_layers_overlap",
+      "key": "446:01",
+      "formed": "Ленинградский",
+      "forming": "Северный речной порт"
+    },
+    {
+      "kind": "map_fields_recomputed",
+      "key": "459:01",
+      "previous": {
+        "geo_submarket": null
+      }
+    },
+    {
+      "kind": "map_fields_recomputed",
+      "key": "485:01",
+      "previous": {
+        "geo_submarket": null
+      }
+    },
+    {
+      "kind": "district_layers_overlap",
+      "key": "498:01",
+      "formed": "Ленинградский",
+      "forming": "Ходынка"
+    },
+    {
+      "kind": "map_fields_recomputed",
+      "key": "512:01",
+      "previous": {
+        "geo_submarket": null
+      }
+    },
+    {
+      "kind": "district_layers_overlap",
+      "key": "531:01",
+      "formed": "Ленинградский",
+      "forming": "Ходынка"
+    },
+    {
+      "kind": "district_layers_overlap",
+      "key": "534:01",
+      "formed": "Москва-Сити",
+      "forming": "Москва-Сити"
+    },
+    {
+      "kind": "district_layers_overlap",
+      "key": "560:01",
+      "formed": "Ленинградский",
+      "forming": "Ходынка"
+    },
+    {
+      "kind": "district_layers_overlap",
+      "key": "561:01",
+      "formed": "Ленинградский",
+      "forming": "Ходынка"
+    },
+    {
+      "kind": "map_fields_recomputed",
+      "key": "567:01",
+      "previous": {
+        "geo_raion": "Солнцево",
+        "geo_submarket": "За МКАД"
+      }
+    },
+    {
+      "kind": "district_layers_overlap",
+      "key": "576:01",
+      "formed": "Ленинградский",
+      "forming": "Ходынка"
+    },
+    {
+      "kind": "district_layers_overlap",
+      "key": "580:01",
+      "formed": "Ленинградский",
+      "forming": "Северный речной порт"
+    },
+    {
+      "kind": "district_layers_overlap",
+      "key": "586:01",
+      "formed": "Ленинградский",
+      "forming": "Ходынка"
+    },
+    {
+      "kind": "map_fields_recomputed",
+      "key": "598:01",
+      "previous": {
+        "geo_submarket": null
+      }
+    },
+    {
+      "kind": "map_fields_recomputed",
+      "key": "599:01",
+      "previous": {
+        "geo_submarket": null
+      }
+    },
+    {
+      "kind": "map_fields_recomputed",
+      "key": "602:01",
+      "previous": {
+        "geo_submarket": null
+      }
+    },
+    {
+      "kind": "map_fields_recomputed",
+      "key": "603:01",
+      "previous": {
+        "geo_submarket": null
+      }
+    },
+    {
+      "kind": "district_layers_overlap",
+      "key": "605:01",
+      "formed": "Ленинградский",
+      "forming": "Большой Сити"
+    },
+    {
+      "kind": "map_fields_recomputed",
+      "key": "606:01",
+      "previous": {
+        "geo_submarket": null
+      }
+    },
+    {
+      "kind": "map_fields_recomputed",
+      "key": "607:01",
+      "previous": {
+        "geo_submarket": null
+      }
+    },
+    {
+      "kind": "map_fields_recomputed",
+      "key": "608:01",
+      "previous": {
+        "geo_submarket": null
+      }
+    },
+    {
+      "kind": "map_fields_recomputed",
+      "key": "609:01",
+      "previous": {
+        "geo_submarket": null
+      }
+    },
+    {
+      "kind": "map_fields_recomputed",
+      "key": "611:01",
+      "previous": {
+        "geo_submarket": null
+      }
+    },
+    {
+      "kind": "district_layers_overlap",
+      "key": "612:01",
+      "formed": "Ленинградский",
+      "forming": "Большой Сити"
+    },
+    {
+      "kind": "map_fields_recomputed",
+      "key": "623:01",
+      "previous": {
+        "geo_submarket": null
+      }
+    },
+    {
+      "kind": "district_layers_overlap",
+      "key": "624:01",
+      "formed": "Ленинградский",
+      "forming": "Ходынка"
+    },
+    {
+      "kind": "map_fields_recomputed",
+      "key": "634:01",
+      "previous": {
+        "geo_zone": null,
+        "geo_submarket": null,
+        "geo_bizFormed": null
+      }
+    },
+    {
+      "kind": "district_layers_overlap",
+      "key": "635:01",
+      "formed": "Москва-Сити",
+      "forming": "Москва-Сити"
+    },
+    {
+      "kind": "district_layers_overlap",
+      "key": "636:01",
+      "formed": "Москва-Сити",
+      "forming": "Москва-Сити"
+    },
+    {
+      "kind": "district_layers_overlap",
+      "key": "639:01",
+      "formed": "Москва-Сити",
+      "forming": "Москва-Сити"
+    },
+    {
+      "kind": "district_layers_overlap",
+      "key": "642:01",
+      "formed": "Ленинградский",
+      "forming": "Большой Сити"
+    },
+    {
+      "kind": "district_layers_overlap",
+      "key": "648:01",
+      "formed": "Москва-Сити",
+      "forming": "Москва-Сити"
+    },
+    {
+      "kind": "district_layers_overlap",
+      "key": "649:01",
+      "formed": "Ленинградский",
+      "forming": "Ходынка"
+    },
+    {
+      "kind": "district_layers_overlap",
+      "key": "657:01",
+      "formed": "Москва-Сити",
+      "forming": "Москва-Сити"
+    },
+    {
+      "kind": "district_layers_overlap",
+      "key": "658:01",
+      "formed": "Ленинградский",
+      "forming": "Ходынка"
+    },
+    {
+      "kind": "district_layers_overlap",
+      "key": "661:01",
+      "formed": "Ленинградский",
+      "forming": "Большой Сити"
+    },
+    {
+      "kind": "district_layers_overlap",
+      "key": "665:01",
+      "formed": "Москва-Сити",
+      "forming": "Москва-Сити"
+    },
+    {
+      "kind": "district_layers_overlap",
+      "key": "674:01",
+      "formed": "Москва-Сити",
+      "forming": "Москва-Сити"
+    },
+    {
+      "kind": "district_layers_overlap",
+      "key": "686:01",
+      "formed": "Ленинградский",
+      "forming": "Ходынка"
+    },
+    {
+      "kind": "district_layers_overlap",
+      "key": "690:01",
+      "formed": "Москва-Сити",
+      "forming": "Москва-Сити"
+    },
+    {
+      "kind": "district_layers_overlap",
+      "key": "707:01",
+      "formed": "Москва-Сити",
+      "forming": "Москва-Сити"
+    },
+    {
+      "kind": "district_layers_overlap",
+      "key": "726:01",
+      "formed": "Москва-Сити",
+      "forming": "Москва-Сити"
+    },
+    {
+      "kind": "district_layers_overlap",
+      "key": "729:01",
+      "formed": "Москва-Сити",
+      "forming": "Москва-Сити"
+    },
+    {
+      "kind": "district_layers_overlap",
+      "key": "731:01",
+      "formed": "Москва-Сити",
+      "forming": "Москва-Сити"
+    },
+    {
+      "kind": "district_layers_overlap",
+      "key": "735:01",
+      "formed": "Москва-Сити",
+      "forming": "Москва-Сити"
+    },
+    {
+      "kind": "map_fields_recomputed",
+      "key": "742:01",
+      "previous": {
+        "geo_submarket": null
+      }
+    },
+    {
+      "kind": "district_layers_overlap",
+      "key": "747:01",
+      "formed": "Ленинградский",
+      "forming": "Ходынка"
+    },
+    {
+      "kind": "district_layers_overlap",
+      "key": "748:01",
+      "formed": "Москва-Сити",
+      "forming": "Москва-Сити"
+    },
+    {
+      "kind": "district_layers_overlap",
+      "key": "760:01",
+      "formed": "Москва-Сити",
+      "forming": "Москва-Сити"
+    },
+    {
+      "kind": "map_fields_recomputed",
+      "key": "761:01",
+      "previous": {
+        "geo_submarket": null
+      }
+    },
+    {
+      "kind": "map_fields_recomputed",
+      "key": "765:01",
+      "previous": {
+        "geo_ao": null,
+        "geo_raion": null
+      }
+    },
+    {
+      "kind": "map_fields_recomputed",
+      "key": "765:02",
+      "previous": {
+        "geo_ao": null,
+        "geo_raion": null
+      }
+    },
+    {
+      "kind": "district_layers_overlap",
+      "key": "766:01",
+      "formed": "Ленинградский",
+      "forming": "Ходынка"
+    },
+    {
+      "kind": "district_layers_overlap",
+      "key": "771:01",
+      "formed": "Москва-Сити",
+      "forming": "Москва-Сити"
+    },
+    {
+      "kind": "district_layers_overlap",
+      "key": "772:01",
+      "formed": "Москва-Сити",
+      "forming": "Москва-Сити"
+    },
+    {
+      "kind": "district_layers_overlap",
+      "key": "794:01",
+      "formed": "Ленинградский",
+      "forming": "Ходынка"
+    },
+    {
+      "kind": "district_layers_overlap",
+      "key": "797:01",
+      "formed": "Москва-Сити",
+      "forming": "Москва-Сити"
+    },
+    {
+      "kind": "district_layers_overlap",
+      "key": "821:01",
+      "formed": "Ленинградский",
+      "forming": "Большой Сити"
+    },
+    {
+      "kind": "district_layers_overlap",
+      "key": "835:01",
+      "formed": "Москва-Сити",
+      "forming": "Москва-Сити"
+    },
+    {
+      "kind": "district_layers_overlap",
+      "key": "836:01",
+      "formed": "Ленинградский",
+      "forming": "Ходынка"
+    },
+    {
+      "kind": "map_fields_recomputed",
+      "key": "843:01",
+      "previous": {
+        "geo_submarket": null
+      }
+    },
+    {
+      "kind": "district_layers_overlap",
+      "key": "845:01",
+      "formed": "Москва-Сити",
+      "forming": "Москва-Сити"
+    },
+    {
+      "kind": "district_layers_overlap",
+      "key": "853:01",
+      "formed": "Москва-Сити",
+      "forming": "Москва-Сити"
+    },
+    {
+      "kind": "district_layers_overlap",
+      "key": "860:01",
+      "formed": "Ленинградский",
+      "forming": "Ходынка"
+    },
+    {
+      "kind": "map_fields_recomputed",
+      "key": "861:01",
+      "previous": {
+        "geo_ao": null,
+        "geo_raion": null
+      }
+    },
+    {
+      "kind": "repeated_source_id",
+      "key": "221:01",
+      "names": [
+        "Бизнес-парк Переделкино",
+        "Бизнес-парк Переделкино (Корпус 1)"
+      ],
+      "differing_fields": [
+        "gba",
+        "gla",
+        "tower_label"
+      ]
+    },
+    {
+      "kind": "repeated_source_id",
+      "key": "279:03",
+      "names": [
+        "Ривер Парк Коломенское (корпус 12, секции 1, 2)",
+        "River Park Коломенское"
+      ],
+      "differing_fields": [
+        "address",
+        "cls"
+      ]
+    },
+    {
+      "kind": "repeated_source_id",
+      "key": "279:04",
+      "names": [
+        "Ривер Парк Коломенское (корпус 14, секция 1)",
+        "Ривер Парк Коломенское (корпус 14, секция 2)"
+      ],
+      "differing_fields": []
+    },
+    {
+      "kind": "repeated_source_id",
+      "key": "279:02",
+      "names": [
+        "Ривер Парк Коломенское (корпус 7, секция 1)",
+        "Ривер Парк Коломенское (корпус 7, секция 2)"
+      ],
+      "differing_fields": [
+        "gla"
+      ]
+    },
+    {
+      "kind": "snapshot_field_difference",
+      "key": "117:01",
+      "field": "cls",
+      "snapshot": "Prime",
+      "classifier": "A",
+      "reviewed": true
+    },
+    {
+      "kind": "snapshot_field_difference",
+      "key": "122:01",
+      "field": "gba",
+      "snapshot": 23602,
+      "classifier": 25749,
+      "reviewed": true
+    },
+    {
+      "kind": "snapshot_field_difference",
+      "key": "128:01",
+      "field": "gba",
+      "snapshot": 27117,
+      "classifier": 29500,
+      "reviewed": true
+    },
+    {
+      "kind": "snapshot_field_difference",
+      "key": "129:02",
+      "field": "gba",
+      "snapshot": 91397,
+      "classifier": 89416,
+      "reviewed": true
+    },
+    {
+      "kind": "snapshot_field_difference",
+      "key": "132:01",
+      "field": "gba",
+      "snapshot": 59839,
+      "classifier": 60368,
+      "reviewed": true
+    },
+    {
+      "kind": "snapshot_field_difference",
+      "key": "147:01",
+      "field": "gba",
+      "snapshot": 39000,
+      "classifier": 39050,
+      "reviewed": true
+    },
+    {
+      "kind": "snapshot_field_difference",
+      "key": "153:01",
+      "field": "gba",
+      "snapshot": 37254,
+      "classifier": 39161,
+      "reviewed": true
+    },
+    {
+      "kind": "snapshot_field_difference",
+      "key": "155:01",
+      "field": "gba",
+      "snapshot": 28000,
+      "classifier": 42120,
+      "reviewed": true
+    },
+    {
+      "kind": "snapshot_field_difference",
+      "key": "204:01",
+      "field": "cls",
+      "snapshot": "Prime",
+      "classifier": "A",
+      "reviewed": true
+    },
+    {
+      "kind": "snapshot_field_difference",
+      "key": "204:01",
+      "field": "gba",
+      "snapshot": 156030,
+      "classifier": 155000,
+      "reviewed": true
+    },
+    {
+      "kind": "snapshot_field_difference",
+      "key": "214:01",
+      "field": "gba",
+      "snapshot": 56702,
+      "classifier": 61696,
+      "reviewed": true
+    },
+    {
+      "kind": "snapshot_field_difference",
+      "key": "220:01",
+      "field": "gba",
+      "snapshot": 23800,
+      "classifier": 21000,
+      "reviewed": true
+    },
+    {
+      "kind": "snapshot_field_difference",
+      "key": "221:01",
+      "field": "gba",
+      "snapshot": 43246,
+      "classifier": 12886,
+      "reviewed": true
+    },
+    {
+      "kind": "snapshot_field_difference",
+      "key": "241:01",
+      "field": "gba",
+      "snapshot": 24947,
+      "classifier": 24000,
+      "reviewed": true
+    },
+    {
+      "kind": "snapshot_field_difference",
+      "key": "247:01",
+      "field": "cls",
+      "snapshot": "A",
+      "classifier": "B+",
+      "reviewed": true
+    },
+    {
+      "kind": "snapshot_field_difference",
+      "key": "249:01",
+      "field": "cls",
+      "snapshot": "Prime",
+      "classifier": "A",
+      "reviewed": true
+    },
+    {
+      "kind": "snapshot_field_difference",
+      "key": "250:01",
+      "field": "gba",
+      "snapshot": 23545,
+      "classifier": 18845,
+      "reviewed": true
+    },
+    {
+      "kind": "snapshot_field_difference",
+      "key": "267:01",
+      "field": "cls",
+      "snapshot": "B+",
+      "classifier": "A",
+      "reviewed": true
+    },
+    {
+      "kind": "snapshot_field_difference",
+      "key": "288:01",
+      "field": "gba",
+      "snapshot": 51078,
+      "classifier": 48000,
+      "reviewed": true
+    },
+    {
+      "kind": "snapshot_field_difference",
+      "key": "861:01",
+      "field": "gba",
+      "snapshot": 49181,
+      "classifier": 50000,
+      "reviewed": true
+    },
+    {
+      "kind": "link_unresolved",
+      "key": 180,
+      "name": "AFI GAllery",
+      "project": null
+    },
+    {
+      "kind": "link_unresolved",
+      "key": 242,
+      "name": "БЦ Сколковский",
+      "project": null
+    },
+    {
+      "kind": "link_unresolved",
+      "key": 252,
+      "name": "Октябрьское поле (бывший — Общественно-деловой центр \"Октябрьское поле\")",
+      "project": null
+    },
+    {
+      "kind": "link_project_only",
+      "key": 314,
+      "name": "Федерация (Сити)",
+      "project": "771"
+    },
+    {
+      "kind": "link_unresolved",
+      "key": 417,
+      "name": "Мнёвники от Гранель",
+      "project": null
+    }
+  ]
+}
