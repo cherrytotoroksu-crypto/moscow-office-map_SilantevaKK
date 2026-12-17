@@ -85,7 +85,7 @@ def run(t):
                 result.add(**row)
         # The complete catalogue contains office cards for this building.
         # Unknown statuses must remain subject to review.
-        result.complete_empty = not result.lots and set(counts) == {'UNAVAILABLE'}
+        result.complete_empty = not result.lots and set(counts) <= {'UNAVAILABLE', 'SOLD', 'RESERVED', 'BOOKED'}
         result.notes.append('Статусы офисных карточек в каталоге: ' +
                             ', '.join(f'{status} — {count}' for status, count in sorted(counts.items())))
     except (RuntimeError, ValueError, TypeError, KeyError, IndexError) as exc:

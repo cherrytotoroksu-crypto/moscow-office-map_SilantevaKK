@@ -3,7 +3,9 @@
 Карточка: ссылка /office/<id>/, № помещения, «этаж/этажей», площадь м², цена (с учётом скидки) и ₽/м², «-N%» — скидка."""
 import re, html, time
 import requests
-from core import HEAD, num, Result
+from urllib.parse import urljoin, urlparse, parse_qs
+from bs4 import BeautifulSoup
+from core import HEAD, num, Result, get
 
 URL = 'https://bc-sirenevyj-park.ru/ajax/getSelection.php'
 _cache = {}
@@ -67,15 +69,61 @@ def _load():
     return _cache['all']
 
 
+def parse_official_catalog(content, expected):
+    soup = BeautifulSoup(content, 'lxml')
+    cards = soup.select('a.product-card__header-link')
+    if not expected or len(cards) != expected:
+        raise ValueError(f'AFI: получено {len(cards)} карточек из {expected}')
+    rows, seen = [], set()
+    for link in cards:
+        card = link.find_parent(class_='product-card')
+        heading = link.select_one('.product-name h6')
+        price = link.select_one('.block h5')
+        href = link.get('href', '')
+        identity = re.fullmatch(r'/commerce/([0-9a-fA-F-]{36})', href)
+        title = heading.get_text(' ', strip=True) if heading else ''
+        area = re.fullmatch(r'Офис,\s*([\d.,]+)\s*м²', title, re.I)
+        text = card.get_text(' ', strip=True) if card else ''
+        floor = re.search(r'Этаж\s*(\d+)\s*/\s*\d+', text, re.I)
+        number = re.search(r'№\s*([\w-]+)', text)
+        ppm = re.search(r'([\d\s]+)\s*₽/м²', text)
+        value = num(price.get_text(' ', strip=True)) if price else None
+        if (not identity or identity[1] in seen or not area or not floor or not number or not value
+                or 'Бизнес-центр Сиреневый парк' not in text):
+            raise ValueError('AFI: карточка не соответствует офисному каталогу проекта')
+        seen.add(identity[1])
+        rows.append(dict(lot_id=number[1], lot_name='Офис', area=num(area[1]), floor=int(floor[1]),
+                         status='В продаже', price_total=value, price_m2=num(ppm[1]) if ppm else None,
+                         url=urljoin('https://afi-development.com', href)))
+    if len({r['lot_id'] for r in rows}) != len(rows):
+        raise ValueError('AFI: повторяющиеся номера офисов')
+    return rows
+
+
+def _official_catalog():
+    project = 'https://afi-development.com/project/bc-sirenevij-park'
+    soup = BeautifulSoup(get(project).content, 'lxml')
+    link = next((a for a in soup.select('a[href]')
+                 if re.search(r'Смотреть\s+\d+\s+офис', a.get_text(' ', strip=True), re.I)), None)
+    if not link:
+        raise ValueError('AFI: не найден счётчик офисов проекта')
+    count = int(re.search(r'Смотреть\s+(\d+)\s+офис', link.get_text(' ', strip=True), re.I)[1])
+    url = urljoin(project, link['href'])
+    parsed = urlparse(url)
+    query = parse_qs(parsed.query)
+    if (parsed.hostname != 'afi-development.com' or parsed.path != '/commerce'
+            or query.get('type') != ['Офис'] or not query.get('project')):
+        raise ValueError('AFI: изменился адрес офисного каталога')
+    return parse_official_catalog(get(url).content, count)
+
+
 def run(t):
     r = Result(t)
     try:
-        rows = _load()
+        rows = _official_catalog()
     except Exception as e:                           # noqa: BLE001
         r.error = str(e)
         return r
     for x in rows:
-        r.add(lot_id=x['number'], lot_name='Офис', area=x['area'], floor=x['floor'], status='В продаже', price_total=x['price'],
-              price_m2=x['price_m2'], url=f"https://bc-sirenevyj-park.ru/office/{x['id']}/",
-              flags=f"скидка на сайте {x['discount']}%" if x['discount'] else None)
+        r.add(**x)
     return r
