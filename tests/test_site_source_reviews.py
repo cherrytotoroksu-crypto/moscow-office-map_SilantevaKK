@@ -46,6 +46,19 @@ class SiteSourceReviewTests(unittest.TestCase):
         self.assertEqual(self.by_id["129:02"]["project_gla"], 143000)
         self.assertIsNone(self.by_id["129:02"].get("gla"))
 
+    def test_lavin_project_and_second_phase_areas_are_distinct(self):
+        first, second = self.by_id["141:01"], self.by_id["141:02"]
+        self.assertEqual(second["gba"], 37827)
+        self.assertEqual(second["office_area"], 16140)
+        self.assertEqual(first["office_area"] + second["office_area"], 29869)
+        self.assertEqual(second["project_total_area"], 69339)
+        self.assertIsNone(first["gba"])
+
+    def test_qoob_address_mapping_is_marked_provisional(self):
+        for key in ("171:01", "171:02"):
+            self.assertIn("требует проверки", self.by_id[key]["address"])
+            self.assertIn("address", self.by_id[key]["reviewed_fields"])
+
     def test_reviewed_fields_have_sources(self):
         for row in self.rows:
             if row.get("reviewed_fields"):

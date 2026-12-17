@@ -172,9 +172,11 @@
     "gla": null,
     "project_total_area": 69339,
     "project_office_area": 29869,
-    "review_reason": "Площади проекта Лавин по FORMA. Разбивка на корпуса требует подтверждения.",
+    "review_reason": "FORMA указывает 69 339 м² общей и 29 869 м² офисной площади для двух очередей вместе. Площади корпусов учитываются отдельно.",
     "review_sources": [
-      "https://workplace.forma.ru/projects/lavin"
+      "https://workplace.forma.ru/projects/lavin",
+      "https://workplace.forma.ru/projects/lavin%C2%B2",
+      "https://forma.ru/public/presentation_files/68c400e194c7ec2163e3f019/500f224f09dd80bb41952dc716e28405.pdf"
     ]
   },
   "144:01": {
@@ -213,14 +215,15 @@
     "gba": 10614,
     "gla": null,
     "project_total_area": 21450,
-    "review_reason": "Корпус Q выделен из прежней общей записи B/Q. Площадь корпуса по декларации округлена до 10 614 м². GLA корпуса не подтверждена.",
+    "review_reason": "Генподрядчик указывает 10 614 м² по адресу 17 и 10 835 м² по адресу 9/3 без букв корпусов. Соответствие Q адресу 17 предварительное. GLA корпуса не подтверждена.",
     "review_sources": [
-      "https://www.novostroy-m.ru/docs/presets/msk/novos/docs/81a01f7e84669e1c78bbaa405b2a2c34.pdf",
-      "https://d-a.ru/projects/offices/qoob/",
-      "https://d-a.ru/projects/offices/qoob/news/qoob-priznan-premeroy-goda-premii-arendator-awards/"
+      "https://sk-mts.ru/projects",
+      "https://archi.ru/projects/russia/18186/biznes-centr-na-ulice-alekseya-sviridova",
+      "https://www.mos.ru/upload/documents/files/9653/Spravkas30122022po14092023.pdf",
+      "https://d-a.ru/projects/offices/qoob/"
     ],
     "tower_label": "Корпус Q",
-    "address": "Москва, ул. Алексея Свиридова, вл. 17"
+    "address": "Москва, ул. Алексея Свиридова, 17 (соответствие корпусу Q требует проверки)"
   },
   "173:01": {
     "cls": "A",
@@ -1266,15 +1269,37 @@
   },
   "171:02": {
     "tower_label": "Корпус B",
-    "address": "Москва, ул. Алексея Свиридова, корпус B (адрес уточняется)",
+    "address": "Москва, ул. Алексея Свиридова, 9/3 (соответствие корпусу B требует проверки)",
     "cls": "A",
     "gba": 10835,
     "gla": null,
     "project_total_area": 21450,
-    "review_reason": "Отдельный корпус B проекта КУБ. Общая площадь 10 835 м² из прежнего реестра, адрес корпуса требует сверки по декларации. GLA не подтверждена.",
+    "review_reason": "Генподрядчик указывает 10 835 м² по адресу 9/3 без букв корпусов. Брокерские карточки связывают B с 9/3. GLA корпуса не подтверждена.",
     "review_sources": [
-      "https://d-a.ru/en/news/dominanta-otkryla-prodazhi-verkhnikh-etazhey-v-korpuse-b-biznes-tsentra-qoob/",
-      "https://d-a.ru/projects/offices/qoob/"
+      "https://sk-mts.ru/projects",
+      "https://archi.ru/projects/russia/18186/biznes-centr-na-ulice-alekseya-sviridova",
+      "https://www.mos.ru/upload/documents/files/9653/Spravkas30122022po14092023.pdf",
+      "https://d-a.ru/projects/offices/qoob/",
+      "https://d-a.ru/en/news/dominanta-otkryla-prodazhi-verkhnikh-etazhey-v-korpuse-b-biznes-tsentra-qoob/"
+    ]
+  },
+  "141:01": {
+    "office_area": 13729,
+    "review_reason": "Офисная площадь I очереди 13 729 м² указана в презентации и совпадает с разностью текущей площади проекта и II очереди. Общая площадь I очереди отдельно не подтверждена.",
+    "review_sources": [
+      "https://workplace.forma.ru/projects/lavin",
+      "https://workplace.forma.ru/projects/lavin%C2%B2",
+      "https://forma.ru/public/presentation_files/68c400e194c7ec2163e3f019/500f224f09dd80bb41952dc716e28405.pdf"
+    ]
+  },
+  "141:02": {
+    "gba": 37827,
+    "office_area": 16140,
+    "review_reason": "FORMA указывает для Лавин² 37 827 м² общей и 16 140 м² офисной площади. Продажа здания целиком, цена по запросу.",
+    "review_sources": [
+      "https://workplace.forma.ru/projects/lavin",
+      "https://workplace.forma.ru/projects/lavin%C2%B2",
+      "https://forma.ru/public/presentation_files/68c400e194c7ec2163e3f019/500f224f09dd80bb41952dc716e28405.pdf"
     ]
   }
 }

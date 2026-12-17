@@ -1,7 +1,6 @@
 """Официальный визуальный каталог бизнес-парка Переделкино."""
 import json
 import math
-import re
 
 from bs4 import BeautifulSoup
 from core import Result, get
@@ -24,8 +23,19 @@ def parse_catalog(html, building):
             raise ValueError('Переделкино: неверная ссылка в каталоге')
         return data[index]
 
-    catalogs = [item for item in data if isinstance(item, dict)
-                and 'units' in item and 'count' in item]
+    # В Nuxt одновременно могут быть общий кэш и каталог выбранного корпуса.
+    # Предпочитаем явно названный каталог корпуса из данных страницы.
+    catalogs = []
+    try:
+        page_data = deref(deref(data[1]['data'])[1])
+        scoped = page_data.get('flats-building-' + str(building))
+        if scoped is not None:
+            catalogs = [deref(scoped)]
+    except (IndexError, KeyError, TypeError, AttributeError):
+        pass
+    if not catalogs:
+        catalogs = [item for item in data if isinstance(item, dict)
+                    and 'units' in item and 'count' in item]
     if len(catalogs) != 1:
         raise ValueError('Переделкино: каталог помещений не найден однозначно')
     catalog = catalogs[0]
@@ -35,7 +45,6 @@ def parse_catalog(html, building):
         raise ValueError('Переделкино: неполный каталог')
 
     rows = {}
-    seen_offers = set()
     buildings = set()
     for index in indices:
         item = deref(index)
@@ -47,7 +56,7 @@ def parse_catalog(html, building):
         if row.get('project') != 'Переделкино':
             raise ValueError('Переделкино: посторонний проект')
         buildings.add(str(row.get('building')))
-        if (str(row.get('building')) != str(building) or row.get('type') != 'офис'
+        if (str(row.get('building')) != str(building) or row.get('type') not in ('офис', 'office')
                 or str(row.get('forsale')) != '1' or row.get('salecomment') != 'Y'):
             continue
         if row.get('currency') != 'rub':
@@ -58,22 +67,23 @@ def parse_catalog(html, building):
         try:
             area = float(row.get('sq') or 0)
             price = float(row.get('real_price_rub') or 0)
-            floor = int(row.get('floor'))
+            floor = row.get('floor')
+            if isinstance(floor, list):
+                if len(floor) != 1:
+                    raise ValueError('Переделкино: неоднозначный этаж')
+                floor = floor[0]
+            floor = int(floor)
         except (ValueError, TypeError):
             raise ValueError('Переделкино: неверные параметры офиса') from None
         if not math.isfinite(area) or not math.isfinite(price):
             raise ValueError('Переделкино: неверная площадь или цена')
         if area <= 0 or price <= 0:
             continue
-        # Подчёркивание и точка используются сайтом для одинаковых вариантов.
-        normalized = re.sub(r'_(\d+)$', r'.\1', ident)
-        key = (normalized, floor, area, price)
-        if key in seen_offers:
-            continue
-        seen_offers.add(key)
-        if normalized in rows:
+        # Номер сохраняется в исходном виде. Суффиксы могут обозначать
+        # разные помещения, даже когда площади и цены совпадают.
+        if ident in rows:
             raise ValueError('Переделкино: конфликт номера офиса')
-        rows[normalized] = dict(lot_id=normalized, area=area, floor=floor,
+        rows[ident] = dict(lot_id=ident, area=area, floor=floor,
                                 price_total=price, price_m2=price / area,
                                 finish=row.get('finishing'))
     if str(building) not in buildings:
@@ -87,11 +97,12 @@ def run(target):
         # Все страницы визуального выбора содержат общий каталог.
         # Номер корпуса берётся из отдельного subid, подтверждённого классификатором.
         building = str(target['sub_id']).lstrip('0')
-        rows = parse_catalog(get(CATALOG, timeout=25, retries=2).text, building)
+        url = CATALOG.replace('building-1', 'building-' + building)
+        rows = parse_catalog(get(url, timeout=25, retries=2).text, building)
         for row in rows:
             result.add(**row, lot_name='Офис', status='В продаже',
                        flags='Проверить пересечения альтернативных планировок',
-                       url=CATALOG.replace('building-1', 'building-' + building))
+                       url=url)
         result.notes.append('выгрузка неполная: Переделкино содержит альтернативные планировки; '
                             'пересечения целых блоков и частей требуют проверки')
     except Exception as exc:  # noqa: BLE001

@@ -12,6 +12,7 @@ header a{color:white}h1{margin:.5em 0}section{background:white;border:1px solid 
 label{display:inline-block;margin:5px 12px 5px 0}input,select,button{font:inherit;padding:8px;border:1px solid #aeb8c8;border-radius:5px;background:white;color:#202b42}
 .scroll{overflow:auto}table{width:100%;border-collapse:collapse;white-space:nowrap}th,td{text-align:left;padding:9px;border-bottom:1px solid #e1e5eb}th{background:#e8edf5}
 .muted{color:#596579}.controls{display:flex;flex-wrap:wrap;align-items:center;gap:8px}button:disabled{opacity:.5}
+[hidden]{display:none!important}
 </style>
 </head>
 <body>
@@ -21,35 +22,52 @@ label{display:inline-block;margin:5px 12px 5px 0}input,select,button{font:inheri
 <p class="muted">Уход означает отсутствие в двух последовательных надёжных выгрузках. Он не подтверждает продажу.</p></section>
 <section>
 <div class="controls">
-<label>Данные <select id="mode"><option value="events">События</option><option value="state">Последнее состояние</option><option value="runs">Прогоны</option></select></label>
+<label>Данные <select id="mode"><option value="events">События</option><option value="state">Последнее состояние</option><option value="runs">Прогоны</option><option value="health">Проверка корпусов</option></select></label>
 <label id="month-label">Месяц <select id="month"></select></label>
+<label id="status-label" hidden>Статус <select id="status-filter"><option value="">Все</option><option value="review">Требуют проверки</option><option value="ok">Надёжные</option></select></label>
 <label>Поиск <input id="query" placeholder="Проект, корпус или ID"></label>
 </div>
+<p id="health-info" class="muted" hidden></p>
 <div class="scroll"><table><thead id="head"></thead><tbody id="body"></tbody></table></div>
 <div class="controls"><button id="prev">Назад</button><span id="page" class="muted"></span><button id="next">Далее</button></div>
 </section>
 </main>
 <script>
 const $=id=>document.getElementById(id);
-let manifest=null, rows=[], page=0, generation=0, names=new Map();
+let manifest=null, rows=[], page=0, generation=0, names=new Map(), runNames=new Map();
 const kinds={baseline:'Первое наблюдение',new:'Новый',price_changed:'Изменение цены',not_seen_twice:'Не найден дважды',reappeared:'Вернулся'};
+const statuses={ok:'Подтверждено',ok_empty:'Подтверждено отсутствие',error:'Ошибка',manual:'Ручные данные',manual_error:'Нет ручных данных',auto_review:'Автопоиск',empty_unverified:'Пустая выдача без подтверждения',identity_review:'Проверить ID',partial_review:'Неполная выгрузка'};
+const reliable=s=>s==='ok'||s==='ok_empty';
+const finishLabel=d=>d?.finish?(d.finish+({building:' · корпус',project:' · проект'}[d.finish_scope]||'')):'—';
 const money=v=>v==null?'—':Number(v).toLocaleString('ru-RU');
 async function get(path){const r=await fetch('data/lot_history/'+path,{cache:'no-cache'});if(!r.ok)throw Error(r.status);return r.json()}
 function cell(tag,text){const e=document.createElement(tag);e.textContent=text??'—';return e}
+function registerRuns(runs,latest=false){
+  for(const run of runs)for(const a of run.attempts){
+    const label=a.project+' / '+a.corpus+' · '+a.target;
+    runNames.set(run.key+'|'+a.target,label);
+    if(latest)names.set(a.target,label);
+  }
+}
+function rowName(r){return runNames.get(r.run+'|'+r.target)||names.get(r.target)||r.target}
 function render(){
   const q=$('query').value.toLowerCase(), mode=$('mode').value;
-  const filtered=rows.filter(r=>JSON.stringify([r.target,r.lot_id,names.get(r.target),r.key,r.status]).toLowerCase().includes(q));
+  const statusFilter=$('status-filter').value;
+  const filtered=rows.filter(r=>(mode!=='health'||!statusFilter||(statusFilter==='ok')===reliable(r.status))&&
+    JSON.stringify([r.target,r.lot_id,r.project,r.corpus,r.site,rowName(r),r.key,r.status]).toLowerCase().includes(q));
   const pages=Math.max(1,Math.ceil(filtered.length/100));page=Math.min(page,pages-1);
   const labels=mode==='events'?['Время UTC','Проект / корпус','ID лота','Событие','Старая цена','Новая цена','Новая цена м²']:
     mode==='state'?['Проект / корпус','ID лота','Цена','Цена м²','Площадь','Этаж','Отделка','Терраса, м²','Статус','Последнее наблюдение']:
+    mode==='health'?['Проект','Корпус','ID проекта / корпуса','Парсер','Статус','Лотов']:
     ['Запуск UTC','ID','Надёжных','На проверке','Ошибок'];
   const tr=document.createElement('tr');labels.forEach(x=>tr.append(cell('th',x)));$('head').replaceChildren(tr);
   $('body').replaceChildren();
   for(const r of filtered.slice(page*100,(page+1)*100)){
-    const name=names.get(r.target)||r.target;
+    const name=rowName(r);
     const values=mode==='events'?[r.time,name,r.lot_id,kinds[r.kind]||r.kind,money(r.old_price),money(r.new_price),money(r.new_m2)]:
-      mode==='state'?[name,r.lot_id,money(r.price),money(r.price_m2),money(r.area),r.details?.floor,r.details?.finish,
+      mode==='state'?[name,r.lot_id,money(r.price),money(r.price_m2),money(r.area),r.details?.floor,finishLabel(r.details),
         r.details?.terrace==='да'?'Есть':money(r.details?.terrace),r.absent?'Не найден дважды':r.missing?'Нет в последнем прогоне':'Последнее известное',r.last_seen]:
+      mode==='health'?[r.project,r.corpus,r.target,r.site,statuses[r.status]||r.status,r.count]:
       [r.started,r.key,(r.counts.ok||0)+(r.counts.ok_empty||0),Object.entries(r.counts).filter(([k])=>!['ok','ok_empty','error'].includes(k)).reduce((n,[,v])=>n+v,0),r.counts.error||0];
     const line=document.createElement('tr');values.forEach(x=>line.append(cell('td',x)));$('body').append(line);
   }
@@ -58,16 +76,27 @@ function render(){
 }
 async function load(){
   const gen=++generation, mode=$('mode').value, month=$('month').value;
-  $('month-label').hidden=mode==='state';page=0;rows=[];render();
+  $('month-label').hidden=mode==='state'||mode==='health';$('status-label').hidden=mode!=='health';$('health-info').hidden=true;page=0;rows=[];render();
   try{
-    const data=await get(mode==='state'?'state.json':mode+'/'+month+'.json');
+    const data=mode==='health'?await fetch('data/parser_health.json',{cache:'no-cache'}).then(r=>{if(!r.ok)throw Error(r.status);return r.json()}):await get(mode==='state'?'state.json':mode+'/'+month+'.json');
     if(gen!==generation)return;
-    rows=mode==='state'?data.lots:data.slice().reverse();
-    if(mode==='runs')for(const run of rows)for(const a of run.attempts)names.set(a.target,a.project+' / '+a.corpus+' · '+a.target);
+    if(mode==='events'){
+      const runs=await get('runs/'+month+'.json');
+      if(gen!==generation)return;
+      registerRuns(runs);
+    }
+    if(mode==='health'){
+      $('health-info').hidden=false;
+      $('health-info').textContent='Последняя проверка UTC '+(data.finished||data.started||'—')+
+        (data.published?' · история опубликована':' · история не опубликована');
+    }
+    rows=mode==='health'?data.targets:mode==='state'?data.lots:data.slice().reverse();
+    if(mode==='runs')registerRuns(rows);
     render();
   }catch(e){if(gen===generation)$('summary').textContent='Не удалось загрузить выбранные данные.'}
 }
 $('mode').onchange=load;$('month').onchange=load;$('query').oninput=()=>{page=0;render()};
+$('status-filter').onchange=()=>{page=0;render()};
 $('prev').onclick=()=>{page--;render()};$('next').onclick=()=>{page++;render()};
 (async()=>{
   try{
@@ -75,7 +104,7 @@ $('prev').onclick=()=>{page--;render()};$('next').onclick=()=>{page++;render()};
     $('month').replaceChildren(...manifest.months.map(m=>{const o=cell('option',m);o.value=m;return o}));
     const r=manifest.last_run;
     $('summary').textContent=r?'Последний прогон UTC '+r.started+' · надёжных корпусов '+((r.counts.ok||0)+(r.counts.ok_empty||0))+' · остальные требуют проверки':'Прогонов пока нет.';
-    if(r){const runs=await get('runs/'+manifest.months[0]+'.json');for(const run of runs)for(const a of run.attempts)names.set(a.target,a.project+' / '+a.corpus+' · '+a.target)}
+    if(r){const runs=await get('runs/'+manifest.months[0]+'.json');registerRuns(runs,true)}
     await load();
   }catch(e){$('summary').textContent='История появится после первого успешного запуска сбора.';render()}
 })();

@@ -55,12 +55,15 @@ def public_details(lot):
     finish = lot.get('finish')
     if finish not in ('Без отделки', 'Предчистовая', 'Готовая отделка'):
         finish = None
+    scope = lot.get('finish_scope') if finish else None
+    if scope not in ('lot', 'building', 'project'):
+        scope = None
     terrace = lot.get('terrace')
     if terrace != 'да':
         terrace = history.number(terrace)
         if terrace is not None and (not math.isfinite(terrace) or terrace <= 0):
             terrace = None
-    return dict(floor=floor, finish=finish, terrace=terrace)
+    return dict(floor=floor, finish=finish, finish_scope=scope, terrace=terrace)
 
 
 def read_health(public=PUBLIC):

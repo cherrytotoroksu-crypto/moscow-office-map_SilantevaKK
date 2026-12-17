@@ -30,15 +30,19 @@ def office(**kw):
 
 
 class PeredelkinoParkTests(unittest.TestCase):
-    def test_building_status_type_and_duplicate_filter(self):
+    def test_building_status_type_and_distinct_layout_numbers(self):
         html = fixture([office(), office(num='1.2.03_1'), office(num='1.2.03.1'),
                         office(building='2'), office(forsale=''), office(type='ритейл'),
                         office(num='1.2.04', real_price_rub='0')])
         rows = parse_catalog(html, '1')
-        self.assertEqual(len(rows), 2)
-        self.assertEqual(rows[1]['lot_id'], '1.2.03.1')
+        self.assertEqual(len(rows), 3)
+        self.assertEqual(rows[2]['lot_id'], '1.2.03.1')
         self.assertEqual(rows[0]['price_m2'], 200000)
         self.assertEqual(len(parse_catalog(html, '2')), 1)
+
+    def test_english_type_and_floor_array(self):
+        rows = parse_catalog(fixture([office(type='office', floor=['2'])]), '1')
+        self.assertEqual(rows[0]['floor'], 2)
 
     def test_reject_incomplete_catalog(self):
         with self.assertRaises(ValueError):

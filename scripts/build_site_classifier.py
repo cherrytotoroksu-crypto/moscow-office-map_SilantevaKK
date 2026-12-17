@@ -256,7 +256,7 @@ def build():
                         row[dst] = geo[src] or None
                     row["geo_source"] = "Координаты и границы карты"
                     row["geo_review_status"] = "Координаты требуют проверки"
-            row["reviewed_fields"] = [k for k in ("cls", "tower_label", "gba", "gla", "office_area", "gia", "aboveground_area", "useful_area",
+            row["reviewed_fields"] = [k for k in ("cls", "tower_label", "address", "gba", "gla", "office_area", "gia", "aboveground_area", "useful_area",
                 "project_total_area", "project_aboveground_area", "project_office_area", "project_gla") if k in review]
             row["needs_review"] = True
             row["source_links"] = list(dict.fromkeys((review.get("review_sources") or []) +

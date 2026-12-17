@@ -13,9 +13,10 @@ class GitSnapshotTests(unittest.TestCase):
     def test_public_details_reject_untrusted_fields(self):
         self.assertEqual(export.public_details(dict(floor='17-24', finish='Предчистовая', terrace=177.5,
                                                     url='https://example.org/?token=secret')),
-                         dict(floor='17-24', finish='Предчистовая', terrace=177.5))
+                         dict(floor='17-24', finish='Предчистовая', finish_scope=None, terrace=177.5))
         self.assertEqual(export.public_details(dict(floor='https://example.org', finish='secret', terrace='secret')),
-                         dict(floor=None, finish=None, terrace=None))
+                         dict(floor=None, finish=None, finish_scope=None, terrace=None))
+        self.assertEqual(export.public_details(dict(finish='Предчистовая', finish_scope='building'))['finish_scope'], 'building')
         self.assertEqual(export.public_details(dict(floor=5.0))['floor'], 5)
         self.assertEqual(export.public_details(dict(floor=0))['floor'], 0)
 
@@ -48,7 +49,7 @@ class GitSnapshotTests(unittest.TestCase):
         export.publish('one', self.public)
         state = export.read(self.public / 'state.json', {})
         self.assertEqual(state['lots'][0]['price'], 100)
-        self.assertEqual(state['lots'][0]['details'], dict(floor=7, finish='Предчистовая', terrace=12.5))
+        self.assertEqual(state['lots'][0]['details'], dict(floor=7, finish='Предчистовая', finish_scope=None, terrace=12.5))
         (self.root / 'db.sqlite3').unlink()
         export.seed(self.public)
         self.collect(120)
