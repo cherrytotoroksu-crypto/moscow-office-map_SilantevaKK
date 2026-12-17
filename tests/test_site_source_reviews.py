@@ -22,6 +22,11 @@ class SiteSourceReviewTests(unittest.TestCase):
         self.assertEqual(self.by_id["245:01"]["gla"], 52034)
         self.assertEqual(self.by_id["245:02"]["gla"], 21273)
 
+    def test_emotion_building_and_section_are_distinct(self):
+        row = self.by_id["262:01"]
+        self.assertEqual(row["tower_label"], "Корпус 1, секция 3")
+        self.assertIn("tower_label", row["reviewed_fields"])
+
     def test_project_areas_are_not_building_gla(self):
         row = self.by_id["147:01"]
         self.assertEqual(row["project_total_area"], 174000)

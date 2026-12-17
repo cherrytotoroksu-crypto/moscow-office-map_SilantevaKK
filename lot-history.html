@@ -41,14 +41,15 @@ function render(){
   const filtered=rows.filter(r=>JSON.stringify([r.target,r.lot_id,names.get(r.target),r.key,r.status]).toLowerCase().includes(q));
   const pages=Math.max(1,Math.ceil(filtered.length/100));page=Math.min(page,pages-1);
   const labels=mode==='events'?['Время UTC','Проект / корпус','ID лота','Событие','Старая цена','Новая цена','Новая цена м²']:
-    mode==='state'?['Проект / корпус','ID лота','Цена','Цена м²','Площадь','Статус','Последнее наблюдение']:
+    mode==='state'?['Проект / корпус','ID лота','Цена','Цена м²','Площадь','Этаж','Отделка','Терраса, м²','Статус','Последнее наблюдение']:
     ['Запуск UTC','ID','Надёжных','На проверке','Ошибок'];
   const tr=document.createElement('tr');labels.forEach(x=>tr.append(cell('th',x)));$('head').replaceChildren(tr);
   $('body').replaceChildren();
   for(const r of filtered.slice(page*100,(page+1)*100)){
     const name=names.get(r.target)||r.target;
     const values=mode==='events'?[r.time,name,r.lot_id,kinds[r.kind]||r.kind,money(r.old_price),money(r.new_price),money(r.new_m2)]:
-      mode==='state'?[name,r.lot_id,money(r.price),money(r.price_m2),money(r.area),r.absent?'Не найден дважды':r.missing?'Нет в последнем прогоне':'Последнее известное',r.last_seen]:
+      mode==='state'?[name,r.lot_id,money(r.price),money(r.price_m2),money(r.area),r.details?.floor,r.details?.finish,
+        r.details?.terrace==='да'?'Есть':money(r.details?.terrace),r.absent?'Не найден дважды':r.missing?'Нет в последнем прогоне':'Последнее известное',r.last_seen]:
       [r.started,r.key,(r.counts.ok||0)+(r.counts.ok_empty||0),Object.entries(r.counts).filter(([k])=>!['ok','ok_empty','error'].includes(k)).reduce((n,[,v])=>n+v,0),r.counts.error||0];
     const line=document.createElement('tr');values.forEach(x=>line.append(cell('td',x)));$('body').append(line);
   }

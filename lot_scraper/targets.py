@@ -24,7 +24,7 @@ add('coldy', 201, '01', 'Taller', 'Корпус Восток', 'https://coldy.ci
 add('coldy', 201, '02', 'Taller', 'Корпус Запад', 'https://coldy.city/offices', coldy_project='Таллер', coldy_corpus='Корпус Запад')
 
 add('ahead', 109, '01', 'Ahead', 'Ahead', 'https://aheadmoscow.ru/shop/apartments/?type=office')
-add('peredelkino_offices', 297, '01', 'Родина Переделкино', 'Корпус 6 (офисы)', 'https://peredelkino-offices.ru/offices/')
+add('rodina_peredelkino', 297, '01', 'Родина Переделкино', 'Корпус 6 (офисы)', 'https://rodina-peredelkino.ru/offices/')
 add('air', 112, '01', 'Air', 'Корпус 1', 'https://air.pro/offices', air_corpus='Корпус 1')
 add('air', 112, '02', 'Air', 'Корпус 2', 'https://air.pro/offices', air_corpus='Корпус 2')
 add('geolog', 128, '01', 'Geolog 2', 'GEOLOG 2', 'https://geolog2.moscow/')
@@ -237,3 +237,4 @@ add('valtri', 209, '01', 'Валтри', 'Валтри', 'https://valtri.moscow/
 add('noon', 159, '01', 'NOON', 'НУН', 'https://d-a.ru/projects/offices/noon/choose/#/list/offices',
     developer='Dominanta')
 add('raila', 173, '01', 'Rail.A', 'Корпус 1', 'https://raila.ru/params')
+add('emotion', 262, '01', 'Emotion', 'Корпус 1, секция 3', 'https://gk-osnova.ru/emotion/office-premises')

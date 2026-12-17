@@ -21336,6 +21336,7 @@
       "layer_source_date": "2026-07-31",
       "layer_qa_notes": "offer_status и geometry_quality — производные значения (эвристика конвертации), не подтверждены отдельно; см. scripts/build_all_projects_layer.py. entity_role=office_project assigned 2026-08-22; source: user decision to keep coworking_site and host_building as distinct public entities; rule: scripts/all_projects_entity_roles.py. Lifecycle dates synchronized 2026-08-22 from data/building_dates.json key='emotion'; underlying source and its check date remain in that record (2026-07-28).",
       "source_links": [
+        "https://gk-osnova.ru/emotion/office-premises/0-komnatnaja/korpus-1/sekcija-3/etazh-7/nomer-2/02A0A55D-627A-416A-8341-0D81D5BB9148",
         "https://stroygaz.ru/news/construction/na-severo-zapade-moskvy-poyavitsya-mfk-biznes-klassa/",
         "https://cre.ru/news/99152",
         "https://trade-estate.ru/sale/emotion/?utm_source=osnova&utm_medium=news&utm_campaign=emotion_office&utm_content=social+site"
@@ -21345,14 +21346,14 @@
       "entity_type": "office_project_candidate",
       "classification_note": null,
       "needs_review": true,
-      "review_reason": "9 800 м² офисов и 77 700 м² всего МФК. Продаются отдельные офисы.",
+      "review_reason": "9 800 м² офисов и 77 700 м² всего МФК. Продаются отдельные офисы. Официальные карточки относят проверенные офисы к корпусу 1, секции 3; прежняя подпись «Корпус 3» смешивала корпус и секцию.",
       "sales_start_date": "2025-08-05",
       "sales_start_confidence": "needs_review",
       "sales_start_source": "audit batch1-26; see work/claude_verification_result_*.md",
       "canonical_no": 91,
       "canonical_project_id": "262",
       "subid": "01",
-      "tower_label": "Корпус 3",
+      "tower_label": "Корпус 1, секция 3",
       "geo_ao": "Северо-Западный",
       "geo_raion": "Хорошёво-Мнёвники",
       "geo_zone": "ТТК-МКАД",
@@ -21381,11 +21382,13 @@
       "office_area": 9800,
       "project_total_area": 77700,
       "review_sources": [
+        "https://gk-osnova.ru/emotion/office-premises/0-komnatnaja/korpus-1/sekcija-3/etazh-7/nomer-2/02A0A55D-627A-416A-8341-0D81D5BB9148",
         "https://stroygaz.ru/news/construction/na-severo-zapade-moskvy-poyavitsya-mfk-biznes-klassa/",
         "https://cre.ru/news/99152"
       ],
       "reviewed_fields": [
         "cls",
+        "tower_label",
         "gba",
         "gla",
         "office_area",

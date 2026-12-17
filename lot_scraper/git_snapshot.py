@@ -45,6 +45,22 @@ def public_time(value):
         raise ValueError('Invalid collection timestamp') from None
 
 
+def public_details(lot):
+    """Export only bounded, non-sensitive fields from a trusted observation."""
+    floor = lot.get('floor')
+    if isinstance(floor, bool) or not re.fullmatch(r'-?\d{1,3}(?:\s*[-–]\s*\d{1,3})?', str(floor or '')):
+        floor = None
+    finish = lot.get('finish')
+    if finish not in ('Без отделки', 'Предчистовая', 'Готовая отделка'):
+        finish = None
+    terrace = lot.get('terrace')
+    if terrace != 'да':
+        terrace = history.number(terrace)
+        if terrace is not None and (not math.isfinite(terrace) or terrace <= 0):
+            terrace = None
+    return dict(floor=floor, finish=finish, terrace=terrace)
+
+
 def read_health(public=PUBLIC):
     manifest = read(public / 'index.json', {'version': 1, 'last_run': None})
     if manifest.get('version') != 1:
@@ -145,17 +161,19 @@ def publish(run_key, public=PUBLIC):
             raise InsufficientCoverage(f"Insufficient reliable coverage: {reliable}/{len(attempts)}, required {check['required']}")
         previous = read(public / 'state.json', {'lots': []})
         old = {(r['target'], r['lot_id']): r for r in previous['lots']}
-        observed = {(t, lot): (area, started) for t, lot, area in db.execute(
-            'SELECT target,lot_id,area FROM observations WHERE run_id=?', (run_id,))}
+        observed = {(t, lot): (area, started, public_details(json.loads(payload)))
+                    for t, lot, area, payload in db.execute(
+                        'SELECT target,lot_id,area,payload FROM observations WHERE run_id=?', (run_id,))}
         lots = []
         for target, lot, price, ppm, missing, absent in db.execute(
                 'SELECT target,lot_id,price,price_m2,missing,absent FROM lot_state ORDER BY target,lot_id'):
             if not history.public_lot_id(lot):
                 raise ValueError('Unsafe lot identifier in state')
             prior = old.get((target, lot), {})
-            area, seen = observed.get((target, lot), (prior.get('area'), prior.get('last_seen')))
+            area, seen, details = observed.get((target, lot),
+                (prior.get('area'), prior.get('last_seen'), public_details(prior.get('details') or {})))
             lots.append(dict(target=target, lot_id=lot, price=price, price_m2=ppm, missing=missing,
-                             absent=absent, area=area, last_seen=seen))
+                             absent=absent, area=area, last_seen=seen, details=details))
         events = [dict(run=run_key, time=started, target=t, lot_id=l, kind=k,
                        old_price=op, new_price=np, old_m2=om, new_m2=nm)
                   for t, l, k, op, np, om, nm in db.execute(

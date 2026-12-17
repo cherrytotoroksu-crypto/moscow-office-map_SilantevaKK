@@ -10,6 +10,13 @@ import snapshot_history as history
 
 
 class GitSnapshotTests(unittest.TestCase):
+    def test_public_details_reject_untrusted_fields(self):
+        self.assertEqual(export.public_details(dict(floor='17-24', finish='Предчистовая', terrace=177.5,
+                                                    url='https://example.org/?token=secret')),
+                         dict(floor='17-24', finish='Предчистовая', terrace=177.5))
+        self.assertEqual(export.public_details(dict(floor='https://example.org', finish='secret', terrace='secret')),
+                         dict(floor=None, finish=None, terrace=None))
+
     def setUp(self):
         self.tmp = tempfile.TemporaryDirectory()
         self.root = Path(self.tmp.name)
@@ -27,7 +34,8 @@ class GitSnapshotTests(unittest.TestCase):
         db = history.connect()
         run = db.execute('INSERT INTO runs(started,finished) VALUES(?,?)',
                          ('2026-12-16T06:00:00+00:00', '2026-12-16T06:01:00+00:00')).lastrowid
-        lots = [dict(lot_id='A', status='В продаже', price_total=price, price_m2=10, area=10)] if price else []
+        lots = [dict(lot_id='A', status='В продаже', price_total=price, price_m2=10, area=10,
+                     floor=7, finish='Предчистовая', terrace=12.5)] if price else []
         history.record(db, run, self.target, False, dict(lots=lots, error=error))
         db.commit()
         db.close()
@@ -38,6 +46,7 @@ class GitSnapshotTests(unittest.TestCase):
         export.publish('one', self.public)
         state = export.read(self.public / 'state.json', {})
         self.assertEqual(state['lots'][0]['price'], 100)
+        self.assertEqual(state['lots'][0]['details'], dict(floor=7, finish='Предчистовая', terrace=12.5))
         (self.root / 'db.sqlite3').unlink()
         export.seed(self.public)
         self.collect(120)

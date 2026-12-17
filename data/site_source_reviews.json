@@ -819,13 +819,15 @@
     "class_review_status": "A по отраслевому источнику",
     "office_area": 9800,
     "project_total_area": 77700,
-    "review_reason": "9 800 м² офисов и 77 700 м² всего МФК. Продаются отдельные офисы.",
+    "review_reason": "9 800 м² офисов и 77 700 м² всего МФК. Продаются отдельные офисы. Официальные карточки относят проверенные офисы к корпусу 1, секции 3; прежняя подпись «Корпус 3» смешивала корпус и секцию.",
     "review_sources": [
+      "https://gk-osnova.ru/emotion/office-premises/0-komnatnaja/korpus-1/sekcija-3/etazh-7/nomer-2/02A0A55D-627A-416A-8341-0D81D5BB9148",
       "https://stroygaz.ru/news/construction/na-severo-zapade-moskvy-poyavitsya-mfk-biznes-klassa/",
       "https://cre.ru/news/99152"
     ],
     "gla": null,
-    "gba": null
+    "gba": null,
+    "tower_label": "Корпус 1, секция 3"
   },
   "284:01": {
     "class_review_status": "Бизнес-класс по девелоперу",

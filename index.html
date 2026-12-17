@@ -3424,7 +3424,7 @@ function mapAllProjectsLayerRecord(r, links) {
     layer_project_id: r.canonical_project_id,
     project_name: review?.project_name || identity?.project_name || r.project_name,
     subid: identity ? identity.subid : null,
-    tower_label: r.tower_label,
+    tower_label: review?.tower_label || r.tower_label,
     name: r.raw_name,
     canonical_name: r.canonical_name,
     address: review ? value('address') : (identity?.project_address || r.address),
