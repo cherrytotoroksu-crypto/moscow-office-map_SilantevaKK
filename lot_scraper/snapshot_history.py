@@ -40,6 +40,23 @@ def key(t):
     return f"{t['project_id']}|{t['sub_id']}"
 
 
+def collection_group(t):
+    site = t['site']
+    if site == 'stone':
+        # A failed catalogue query must not block unrelated STONE projects.
+        if t.get('stone_whole'):
+            return (site, 'building', str(t.get('url')))
+        return (site, 'catalogue', str(t.get('stone_projects')), str(t.get('stone_direction', '1,4')))
+    return (site,)
+
+
+def run_source_group(source, indices, folder, timeout, retry, stone_gate):
+    if source[0] == 'stone':
+        with stone_gate:
+            return run_group(indices, folder, timeout, retry)
+    return run_group(indices, folder, timeout, retry)
+
+
 def group_worker(indices, folder):
     # Share the adapters' in-process caches across corpora of the same source.
     import core
@@ -288,6 +305,7 @@ def collect(args):
 
 def collect_locked(args):
     from collections import Counter, defaultdict
+    from threading import BoundedSemaphore
     entries = targets()
     db = connect()
     run_id = db.execute('INSERT INTO runs(started) VALUES(?)', (now(),)).lastrowid
@@ -303,11 +321,12 @@ def collect_locked(args):
             counts[status] += 1
             db.commit()
             continue
-        groups[target['site']].append(i)
+        groups[collection_group(target)].append(i)
+    stone_gate = BoundedSemaphore(2)
     with tempfile.TemporaryDirectory(prefix='office-snap-', dir=STORE) as temp:
         with futures.ThreadPoolExecutor(max_workers=args.workers) as pool:
-            jobs = {pool.submit(run_group, indices, Path(temp) / str(n), args.timeout): indices
-                    for n, indices in enumerate(groups.values())}
+            jobs = {pool.submit(run_source_group, source, indices, Path(temp) / str(n), args.timeout, False, stone_gate): indices
+                    for n, (source, indices) in enumerate(sorted(groups.items(), key=lambda item: item[0][0] == 'stone'))}
             for job in futures.as_completed(jobs):
                 try:
                     results = job.result()
@@ -401,6 +420,7 @@ def reconcile_cached(db, run_id, entries):
 
 def retry_failed(args):
     from collections import defaultdict
+    from threading import BoundedSemaphore
     with collection_lock():
         db = connect()
         run = db.execute('SELECT id,finished FROM runs ORDER BY id DESC LIMIT 1').fetchone()
@@ -426,12 +446,13 @@ def retry_failed(args):
                 continue
             if args.site and entries[i][0]['site'] not in args.site:
                 continue
-            groups[entries[i][0]['site']].append(i)
+            groups[collection_group(entries[i][0])].append(i)
             previous[i] = (raw, status)
+        stone_gate = BoundedSemaphore(2)
         with tempfile.TemporaryDirectory(prefix='office-retry-', dir=STORE) as temp:
             with futures.ThreadPoolExecutor(max_workers=args.workers) as pool:
-                jobs = {pool.submit(run_group, group, Path(temp) / str(n), args.timeout, True): group
-                        for n, group in enumerate(groups.values())}
+                jobs = {pool.submit(run_source_group, source, group, Path(temp) / str(n), args.timeout, True, stone_gate): group
+                        for n, (source, group) in enumerate(sorted(groups.items(), key=lambda item: item[0][0] == 'stone'))}
                 for job in futures.as_completed(jobs):
                     try:
                         results = job.result()
