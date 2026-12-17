@@ -9,6 +9,12 @@ import diagnose_target as diagnostic
 
 
 class DiagnosticTests(unittest.TestCase):
+    def test_summary_redacts_urls_and_rejects_unknown_errors(self):
+        summary = diagnostic.safe_error_summary('TWIST: https://example.test/?token=abc token=secret')
+        self.assertNotIn('secret', summary)
+        self.assertNotIn('example.test', summary)
+        self.assertIsNone(diagnostic.safe_error_summary('unexpected private exception'))
+
     def test_error_summary_omits_raw_url(self):
         target = dict(project_id=1, sub_id='01', site='test')
         result = SimpleNamespace(error='https://example.test/?token=secret: HTTP 503', lots=[])
