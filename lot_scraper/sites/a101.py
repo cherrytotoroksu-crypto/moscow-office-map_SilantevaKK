@@ -57,6 +57,7 @@ def run(t):
         r.error = str(e)
         return r
     skipped = {}
+    scoped_statuses = []
     for x in d.get('results', []):
         if x.get('building') != t['a101_building']:
             continue
@@ -64,6 +65,7 @@ def run(t):
         if t.get('a101_types') and typ not in t['a101_types']:
             skipped[typ] = skipped.get(typ, 0) + 1
             continue
+        scoped_statuses.append(x.get('status'))
         if x.get('status') != 1:
             skipped[f"статус {x.get('status')}"] = skipped.get(f"статус {x.get('status')}", 0) + 1
             continue
@@ -75,4 +77,7 @@ def run(t):
         r.notes.append('не взято: ' + ', '.join(f'{k}: {v}' for k, v in skipped.items()))
     if d.get('count') is not None and d['count'] != len(d.get('results', [])):
         r.notes.append(f"сайт заявил {d['count']}, получено {len(d['results'])}")
+    r.complete_empty = (not r.lots and bool(scoped_statuses) and
+                        d.get('count') == len(d.get('results', [])) and
+                        all(s in (2, 3, 4, 5) for s in scoped_statuses))
     return r

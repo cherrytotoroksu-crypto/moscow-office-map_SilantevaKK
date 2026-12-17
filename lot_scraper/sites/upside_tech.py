@@ -83,6 +83,9 @@ def run(t):
         for (house, _), row in rows.items():
             if house == building:
                 result.add(**row)
+        # The complete catalogue contains office cards for this building.
+        # Unknown statuses must remain subject to review.
+        result.complete_empty = not result.lots and set(counts) == {'UNAVAILABLE'}
         result.notes.append('Статусы офисных карточек в каталоге: ' +
                             ', '.join(f'{status} — {count}' for status, count in sorted(counts.items())))
     except (RuntimeError, ValueError, TypeError, KeyError, IndexError) as exc:

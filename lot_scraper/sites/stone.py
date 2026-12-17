@@ -64,18 +64,30 @@ def _confirmed_no_offices(t, lots, total):
     """Only confirm an empty office selection from a fully read, identified catalogue."""
     if not t.get('stone_offices_only') or total != len(lots):
         return False
+    # Whole buildings may be advertised in a separate catalogue.
     if t.get('stone_project_scan'):
-        relevant = lots
-    else:
-        housing = _housing_key(t.get('stone_housing'))
-        if not housing:
-            return False
-        relevant = [x for x in lots if _housing_key(x.get('housing')) == housing]
-        if not relevant:
-            return False
+        return False
+    housing = _housing_key(t.get('stone_housing'))
+    if not housing:
+        return False
+    relevant = [x for x in lots if _housing_key(x.get('housing')) == housing]
+    if not relevant:
+        return False
     nonoffice = ('ритейл', 'торгов', 'кладов', 'машино', 'паркинг', 'квартир', 'ресторан')
     return all(any(word in str(x.get('type_name') or '').casefold() for word in nonoffice)
                for x in relevant)
+
+
+def _confirmed_no_housing(t, lots, total, targets):
+    if t.get('stone_project_scan') or t.get('stone_whole') or not lots or total != len(lots):
+        return False
+    expected = _housing_key(t.get('stone_housing'))
+    known = {_housing_key(x.get('stone_housing')) for x in targets
+             if x.get('site') == 'stone' and x.get('stone_projects') == t.get('stone_projects')
+             and x.get('stone_direction', '1,4') == t.get('stone_direction', '1,4')}
+    observed = {_housing_key(x.get('housing')) for x in lots}
+    return bool(expected and expected in known and observed and '' not in observed
+                and observed <= known and expected not in observed)
 
 
 def _load(projects, direction):
@@ -200,4 +212,7 @@ def run(t):
             r.notes.append('В API STONE нет опубликованных карточек офисных лотов; страница проекта проверена отдельно')
         else:
             r.notes.append('В официальном каталоге нет опубликованных свободных офисов этого корпуса')
+    if not r.lots and _confirmed_no_housing(t, lots, total, T):
+        r.complete_empty = True
+        r.notes.append('Полный каталог содержит только другие сопоставленные корпуса этого проекта')
     return r
