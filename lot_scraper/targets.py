@@ -236,3 +236,4 @@ add('sminex_tishinskiy', 873, '01', 'Тишинский бульвар', 'Офи
 add('valtri', 209, '01', 'Валтри', 'Валтри', 'https://valtri.moscow/offices', developer='ESVE GROUP')
 add('noon', 159, '01', 'NOON', 'НУН', 'https://d-a.ru/projects/offices/noon/choose/#/list/offices',
     developer='Dominanta')
+add('raila', 173, '01', 'Rail.A', 'Корпус 1', 'https://raila.ru/params')
