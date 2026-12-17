@@ -30,7 +30,7 @@ def _housing_key(value):
 def _load_uncached(projects, direction):
     key = (projects, direction)
     if key not in _cache:
-        lots, seen, page = [], set(), 1
+        lots, seen, page, expected = [], set(), 1, None
         while True:
             url = (f'https://stone.ru/api/lots?filter[direction]={direction}&filter[status]=1&sort=lots.selling_price'
                    f'&filter[projects]={projects}&page={page}&per_page={PAGE}')
@@ -45,7 +45,12 @@ def _load_uncached(projects, direction):
             new = [x for lid, x in {x['id']: x for x in batch}.items() if lid not in seen]
             seen.update(x.get('id') for x in new)
             lots += new
-            total = (d.get('meta') or {}).get('total', len(lots))
+            total = (d.get('meta') or {}).get('total')
+            if type(total) is not int or total < 0 or (expected is not None and total != expected):
+                raise RuntimeError('STONE: отсутствует или изменилось число лотов каталога')
+            expected = total
+            if len(lots) > total:
+                raise RuntimeError('STONE: число уникальных лотов превышает размер каталога')
             if len(lots) >= total:
                 break
             if not new or page >= 500:
@@ -53,6 +58,24 @@ def _load_uncached(projects, direction):
             page += 1
         _cache[key] = (lots, total)
     return _cache[key]
+
+
+def _confirmed_no_offices(t, lots, total):
+    """Only confirm an empty office selection from a fully read, identified catalogue."""
+    if not t.get('stone_offices_only') or total != len(lots):
+        return False
+    if t.get('stone_project_scan'):
+        relevant = lots
+    else:
+        housing = _housing_key(t.get('stone_housing'))
+        if not housing:
+            return False
+        relevant = [x for x in lots if _housing_key(x.get('housing')) == housing]
+        if not relevant:
+            return False
+    nonoffice = ('ритейл', 'торгов', 'кладов', 'машино', 'паркинг', 'квартир', 'ресторан')
+    return all(any(word in str(x.get('type_name') or '').casefold() for word in nonoffice)
+               for x in relevant)
 
 
 def _load(projects, direction):
@@ -172,6 +195,7 @@ def run(t):
     if total != len(lots):
         r.notes.append(f'сайт заявил {total}, получено {len(lots)}')
     if t.get('stone_offices_only') and not r.lots:
+        r.complete_empty = _confirmed_no_offices(t, lots, total)
         if t.get('stone_project_scan'):
             r.notes.append('В API STONE нет опубликованных карточек офисных лотов; страница проекта проверена отдельно')
         else:
