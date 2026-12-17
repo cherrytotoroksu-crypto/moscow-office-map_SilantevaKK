@@ -34,7 +34,7 @@ label{display:inline-block;margin:5px 12px 5px 0}input,select,button{font:inheri
 </main>
 <script>
 const $=id=>document.getElementById(id);
-let manifest=null, rows=[], page=0, generation=0, names=new Map(), runNames=new Map();
+let manifest=null, rows=[], page=0, generation=0, names=new Map(), runNames=new Map(), corrections=[];
 const kinds={baseline:'Первое наблюдение',new:'Новый',price_changed:'Изменение цены',not_seen_twice:'Не найден дважды',reappeared:'Вернулся'};
 const statuses={ok:'Подтверждено',ok_empty:'Подтверждено отсутствие',error:'Ошибка',manual:'Ручные данные',manual_error:'Нет ручных данных',auto_review:'Автопоиск',empty_unverified:'Пустая выдача без подтверждения',identity_review:'Проверить ID',partial_review:'Неполная выгрузка'};
 const reliable=s=>s==='ok'||s==='ok_empty';
@@ -50,6 +50,14 @@ function registerRuns(runs,latest=false){
   }
 }
 function rowName(r){return runNames.get(r.run+'|'+r.target)||names.get(r.target)||r.target}
+function correctedEvent(r){
+  return corrections.find(c=>c.target===r.target&&c.old_id===r.lot_id&&c.invalid_event_run===r.run&&r.kind==='not_seen_twice');
+}
+function eventLabel(r){
+  const c=correctedEvent(r);
+  return c?'Исправлен номер → '+c.new_id:(kinds[r.kind]||r.kind);
+}
+
 function render(){
   const q=$('query').value.toLowerCase(), mode=$('mode').value;
   const statusFilter=$('status-filter').value;
@@ -64,7 +72,7 @@ function render(){
   $('body').replaceChildren();
   for(const r of filtered.slice(page*100,(page+1)*100)){
     const name=rowName(r);
-    const values=mode==='events'?[r.time,name,r.lot_id,kinds[r.kind]||r.kind,money(r.old_price),money(r.new_price),money(r.new_m2)]:
+    const values=mode==='events'?[r.time,name,r.lot_id,eventLabel(r),money(r.old_price),money(r.new_price),money(r.new_m2)]:
       mode==='state'?[name,r.lot_id,money(r.price),money(r.price_m2),money(r.area),r.details?.floor,finishLabel(r.details),
         r.details?.terrace==='да'?'Есть':money(r.details?.terrace),r.absent?'Не найден дважды':r.missing?'Нет в последнем прогоне':'Последнее известное',r.last_seen]:
       mode==='health'?[r.project,r.corpus,r.target,r.site,statuses[r.status]||r.status,r.count]:
@@ -101,6 +109,7 @@ $('prev').onclick=()=>{page--;render()};$('next').onclick=()=>{page++;render()};
 (async()=>{
   try{
     manifest=await get('index.json');
+    corrections=await get('identity_corrections.json').catch(()=>[]);
     $('month').replaceChildren(...manifest.months.map(m=>{const o=cell('option',m);o.value=m;return o}));
     const r=manifest.last_run;
     $('summary').textContent=r?'Последний прогон UTC '+r.started+' · надёжных корпусов '+((r.counts.ok||0)+(r.counts.ok_empty||0))+' · остальные требуют проверки':'Прогонов пока нет.';

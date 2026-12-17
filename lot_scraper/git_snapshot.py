@@ -143,6 +143,24 @@ def state_sources(public, state):
     return sources
 
 
+def corrected_seed_lots(lots, corrections):
+    """Drop a verified truncated duplicate only when both records match its evidence."""
+    by_key = {(r.get('target'), r.get('lot_id')): r for r in lots}
+    duplicates = set()
+    for correction in corrections:
+        target = correction.get('target')
+        old_key, new_key = (target, correction.get('old_id')), (target, correction.get('new_id'))
+        if old_key == new_key or old_key not in by_key or new_key not in by_key:
+            continue
+        old, new = by_key[old_key], by_key[new_key]
+        if (old.get('absent') and correction.get('area') is not None
+                and correction.get('price') is not None
+                and all(r.get('area') == correction['area'] and r.get('price') == correction['price']
+                        for r in (old, new)) and not new.get('absent')):
+            duplicates.add(old_key)
+    return [r for r in lots if (r.get('target'), r.get('lot_id')) not in duplicates]
+
+
 def seed(public=PUBLIC):
     state = read(public / 'state.json', {'version': 1, 'lots': []})
     if state.get('version') != 1:
@@ -155,7 +173,8 @@ def seed(public=PUBLIC):
         with db:
             db.executemany('INSERT INTO lot_state(target,lot_id,price,price_m2,last_run,missing,absent) '
                            'VALUES(?,?,?,?,0,?,?)',
-                           [tuple(lot.get(k) for k in STATE_FIELDS) for lot in state['lots']])
+                           [tuple(lot.get(k) for k in STATE_FIELDS) for lot in corrected_seed_lots(
+                               state['lots'], read(public / 'identity_corrections.json', []))])
             targets = state.get('successful_targets', sorted({r['target'] for r in state['lots']}))
             sources = state_sources(public, state)
             db.executemany('INSERT OR IGNORE INTO target_state(target,last_run,site) VALUES(?,0,?)',

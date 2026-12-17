@@ -3435,6 +3435,7 @@ function mapAllProjectsLayerRecord(r, links) {
     project_gla: identity?.project_gla ?? null,
     project_gba: identity?.project_gba ?? null,
     project_office_area: identity?.project_office_area ?? null,
+    project_office_area_approximate: identity?.project_office_area_approximate ?? false,
     area_summary: identity?.area_summary ?? null,
     area_scope: r.area_scope,
     cls: review && Object.prototype.hasOwnProperty.call(review, 'cls') ? review.cls
@@ -3493,6 +3494,8 @@ function groupClassifierProjects(rows) {
       lng: coords.length ? coords.reduce((s, p) => s + +p.lng, 0) / coords.length : null,
       project_gba: projectArea('project_gba'),
       project_gla: projectArea('project_gla'),
+      project_office_area: projectArea('project_office_area'),
+      project_office_area_approximate: members.some(p => p.project_office_area_approximate),
       market_channel: [...new Set(members.flatMap(p => p.market_channel || []))],
       needs_review: members.some(p => p.needs_review),
       corpora: details,
@@ -3527,6 +3530,7 @@ function siteOnlyProjectRows(records, pairs, existingProjects) {
       gba: r.gba, gla: r.gla, office_area: r.office_area,
       project_gba: r.project_total_area, project_gla: r.project_gla,
       project_office_area: r.project_office_area,
+      project_office_area_approximate: !!r.project_office_area_approximate,
       lat: r.latitude ?? null, lng: r.longitude ?? null,
       commission_year: r.commission_year, commission_quarter: r.commission_quarter,
       status: APL_STATUS_MAP[r.status] || 'Не определён',
@@ -3590,6 +3594,7 @@ async function loadFutureProjects() {
           project_address: projectValue(l.canonical_project_id, 'address'),
           project_gba: projectValue(l.canonical_project_id, 'project_total_area'),
           project_office_area: projectValue(l.canonical_project_id, 'project_office_area'),
+          project_office_area_approximate: !!projectValue(l.canonical_project_id, 'project_office_area_approximate'),
           area_summary: (unified.project_area_summaries || {})[String(l.canonical_project_id)] ?? null,
           project_gla: projectValue(l.canonical_project_id, 'project_gla') }];
     }));
@@ -4051,7 +4056,7 @@ function fpPopupHtml(p) {
     ['Девелопер', p.developer],
     ['Общая площадь проекта, кв.м', p.project_gba != null ? fmt(Math.round(p.project_gba)) : (p.legacy_supplement && p.gba != null ? fmt(Math.round(p.gba)) : null)],
     ['GLA проекта, кв.м', p.project_gla != null ? fmt(Math.round(p.project_gla)) : (p.legacy_supplement && p.gla != null ? fmt(Math.round(p.gla)) : null)],
-    ['Офисная площадь проекта, кв.м', p.project_office_area != null ? fmt(Math.round(p.project_office_area)) : null],
+    ['Офисная площадь проекта, кв.м', p.project_office_area != null ? (p.project_office_area_approximate ? '≈ ' : '') + fmt(Math.round(p.project_office_area)) : null],
     ...[['gba','GBA'], ['gla','GLA'], ['office_area','Офисы']].map(([key, label]) => {
       const m = p.area_summary?.[key];
       return ['Сумма корпусов · ' + label, m && m.sum_known != null

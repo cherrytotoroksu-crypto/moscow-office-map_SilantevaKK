@@ -563,10 +563,13 @@
     "project_total_area": 36280,
     "cls": "A",
     "class_review_status": "A",
-    "review_reason": "Общая площадь двух корпусов по сайту девелопера. GLA по корпусам не подтверждена.",
+    "review_reason": "Upside указывает порядка 23 000 м² офисов для двух корпусов. Это округлённый показатель проекта, не точная GLA корпусов.",
     "review_sources": [
-      "https://upside.ru/ofisy/kuntsevo/"
-    ]
+      "https://upside.ru/ofisy/kuntsevo/",
+      "https://upside.ru/news/dolshchiki-biznes-tsentra-na-rublevskom-shosse-poluchili-klyuchi-ot-ofisov/"
+    ],
+    "project_office_area": 23000,
+    "project_office_area_approximate": true
   },
   "159:01": {
     "cls": "B",
@@ -1071,15 +1074,14 @@
   "263:02": {
     "cls": "A",
     "class_review_status": "A по брокеру",
-    "office_area": 44167,
-    "project_total_area": 120572,
-    "project_office_area": 69139,
-    "review_reason": "Площади по брокеру, офисная площадь башни Б не равна GLA. Продаются отдельные офисы.",
-    "review_sources": [
-      "https://office.moscow/bc/cityzen/"
-    ],
+    "gba": null,
     "gla": null,
-    "gba": null
+    "office_area": null,
+    "review_reason": "Разбивка офисной площади башен у брокеров не подтверждена девелопером.",
+    "review_sources": [
+      "https://realty.rbc.ru/news/69e23ee09a79472a33ae8d67",
+      "https://office.moscow/bc/cityzen/"
+    ]
   },
   "272:01": {
     "cls": "A",
@@ -1300,6 +1302,47 @@
       "https://workplace.forma.ru/projects/lavin",
       "https://workplace.forma.ru/projects/lavin%C2%B2",
       "https://forma.ru/public/presentation_files/68c400e194c7ec2163e3f019/500f224f09dd80bb41952dc716e28405.pdf"
+    ]
+  },
+  "project:108": {
+    "project_total_area": 60700,
+    "review_reason": "AFI указывает около 60 700 м² общей площади комплекса с торговлей и паркингом. Полная офисная площадь не подтверждена.",
+    "review_sources": [
+      "https://afi-development.com/project/bc-sirenevij-park"
+    ]
+  },
+  "project:236": {
+    "project_total_area": 40000,
+    "review_reason": "Архитектор указывает 40 000 м² всего для МФК с технопарком, медцентром, гостиницей и БЦ. Офисная площадь требует подтверждения.",
+    "review_sources": [
+      "https://www.hlarch.ru/mnogofunkcionalnyj-kompleks-v-strogino/"
+    ]
+  },
+  "138:01": {
+    "gba": null,
+    "gla": null,
+    "review_reason": "Общая площадь 36 280 м² относится к двум корпусам Upside Кунцево. GBA и GLA первого корпуса отдельно не подтверждены.",
+    "review_sources": [
+      "https://upside.ru/ofisy/kuntsevo/"
+    ]
+  },
+  "263:01": {
+    "gba": null,
+    "gla": null,
+    "office_area": null,
+    "review_reason": "Общая площадь проекта не относится к одной башне. Разбивка площадей башен требует подтверждения девелопером.",
+    "review_sources": [
+      "https://realty.rbc.ru/news/69e23ee09a79472a33ae8d67"
+    ]
+  },
+  "project:263": {
+    "project_total_area": 120572,
+    "project_office_area": 69300,
+    "project_office_area_approximate": true,
+    "review_reason": "По сообщению MR Office в РБК около 120,6 тыс. м² общей и 69,3 тыс. м² офисной площади проекта. Точная разбивка башен не подтверждена.",
+    "review_sources": [
+      "https://realty.rbc.ru/news/69e23ee09a79472a33ae8d67",
+      "https://www.cian.ru/ofisnyy-kvartal-cityzen-moskva-345476/"
     ]
   }
 }

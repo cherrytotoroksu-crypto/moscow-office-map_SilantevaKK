@@ -67,6 +67,15 @@ class GitSnapshotTests(unittest.TestCase):
             export.publish('failed', self.public)
         self.assertFalse((self.public / 'index.json').exists())
 
+    def test_verified_duplicate_seed_requires_matching_evidence(self):
+        old = dict(target='297|01', lot_id='old', area=71.5, price=41291250, absent=1)
+        new = dict(target='297|01', lot_id='new', area=71.5, price=41291250, absent=0)
+        correction = dict(target='297|01', old_id='old', new_id='new', area=71.5, price=41291250)
+        self.assertEqual(export.corrected_seed_lots([old, new], [correction]), [new])
+        self.assertEqual(export.corrected_seed_lots([old], [correction]), [old])
+        self.assertEqual(export.corrected_seed_lots([old, {**new, 'price': 1}], [correction]),
+                         [old, {**new, 'price': 1}])
+
     def test_seed_rejects_nonempty_database(self):
         export.seed(self.public)
         self.collect(100)

@@ -6372,7 +6372,8 @@
       "layer_source_date": "2026-07-31",
       "layer_qa_notes": "offer_status и geometry_quality — производные значения (эвристика конвертации), не подтверждены отдельно; см. scripts/build_all_projects_layer.py. entity_role=office_project assigned 2026-08-22; source: user decision to keep coworking_site and host_building as distinct public entities; rule: scripts/all_projects_entity_roles.py. Lifecycle dates synchronized 2026-08-22 from data/building_dates.json key='afi2b tagilskaya'; underlying source and its check date remain in that record (2026-08-01).",
       "source_links": [
-        "https://afi-development.com/project/afi2b-tagilskaya/"
+        "https://afi-development.com/project/afi2b-tagilskaya/",
+        "https://afi-development.com/project/bc-sirenevij-park"
       ],
       "verification_status": "Создано 2026-09-17 — строка отсутствовала в кодификаторе, добавлена из data/all_projects_layer.json (entity_role=office_project, canonical_project_id=proj-108).",
       "confidence": "medium",
@@ -6410,10 +6411,11 @@
         "gla": 32186
       },
       "project_total_area": 60700,
-      "class_review_status": "A",
       "review_sources": [
-        "https://afi-development.com/project/afi2b-tagilskaya/"
+        "https://afi-development.com/project/afi2b-tagilskaya/",
+        "https://afi-development.com/project/bc-sirenevij-park"
       ],
+      "class_review_status": "A",
       "reviewed_fields": [
         "cls",
         "gba",
@@ -9024,8 +9026,8 @@
       "name": "Upside Кунцево",
       "address": "Молдавская ул., 1",
       "developer": "Upside Development",
-      "gba": 36280.3,
-      "gla": 23225.0,
+      "gba": null,
+      "gla": null,
       "cls": "A",
       "commission_year": 2025,
       "commission_quarter": 4,
@@ -9057,14 +9059,15 @@
       "layer_source_date": "2026-07-31",
       "layer_qa_notes": "offer_status и geometry_quality — производные значения (эвристика конвертации), не подтверждены отдельно; см. scripts/build_all_projects_layer.py. entity_role=office_project assigned 2026-08-22; source: user decision to keep coworking_site and host_building as distinct public entities; rule: scripts/all_projects_entity_roles.py. Lifecycle dates synchronized 2026-08-22 from data/building_dates.json key='upside кунцево'; underlying source and its check date remain in that record (2026-08-01).",
       "source_links": [
-        "https://upside.ru/ofisy/kuntsevo/"
+        "https://upside.ru/ofisy/kuntsevo/",
+        "https://upside.ru/news/dolshchiki-biznes-tsentra-na-rublevskom-shosse-poluchili-klyuchi-ot-ofisov/"
       ],
       "verification_status": "Сверить конфликты",
       "confidence": "Низкий",
       "entity_type": "office_project_candidate",
       "classification_note": "2026-10-05: ключ корпуса 138/01 (proj-138-01), метка «Корпус 1» по Upside_ID_правка_классификатора_05.10.2026.json (пользователь явно разрешил присвоение ID для правки классификатора); прежние subid/tower_label: 01/—; source_id OBJ-0050 и unified_id UC-OBJ-0050 сохранены.",
       "needs_review": true,
-      "review_reason": "Общая площадь двух корпусов по сайту девелопера. GLA по корпусам не подтверждена.",
+      "review_reason": "Общая площадь 36 280 м² относится к двум корпусам Upside Кунцево. GBA и GLA первого корпуса отдельно не подтверждены.",
       "sales_start_date": "2024-Q1",
       "sales_start_confidence": "needs_review",
       "sales_start_source": "data/building_dates.json key=upside кунцево; checked 2026-08-01; УТОЧНЕНО (2026-08-01): cre.ru/news/100754, kuntsevo-gazeta.ru, mm-g.ru (все от 18.12.2025) — Мосгосстройнадзор оформил РВЭ для Upside Кунцево (Рублёвское ш., 21); дата публикации подтверждает Q4 2025, а не Q3 2025 как было ранее; старт продаж 2024 без изменений",
@@ -9095,11 +9098,17 @@
       "project_total_area": 36280,
       "class_review_status": "A",
       "review_sources": [
-        "https://upside.ru/ofisy/kuntsevo/"
+        "https://upside.ru/ofisy/kuntsevo/",
+        "https://upside.ru/news/dolshchiki-biznes-tsentra-na-rublevskom-shosse-poluchili-klyuchi-ot-ofisov/"
       ],
+      "project_office_area": 23000,
+      "project_office_area_approximate": true,
       "reviewed_fields": [
         "cls",
-        "project_total_area"
+        "gba",
+        "gla",
+        "project_total_area",
+        "project_office_area"
       ],
       "registry_timeline": [
         {
@@ -9147,7 +9156,8 @@
       "layer_source_date": null,
       "layer_qa_notes": null,
       "source_links": [
-        "https://upside.ru/ofisy/kuntsevo/"
+        "https://upside.ru/ofisy/kuntsevo/",
+        "https://upside.ru/news/dolshchiki-biznes-tsentra-na-rublevskom-shosse-poluchili-klyuchi-ot-ofisov/"
       ],
       "verification_status": "Создано 2026-10-05 по Upside_ID_правка_классификатора_05.10.2026.json (пользователь явно разрешил присвоение ID для правки классификатора)",
       "confidence": "Средний",
@@ -9189,13 +9199,17 @@
       "project_total_area": 36280,
       "class_review_status": "A",
       "review_sources": [
-        "https://upside.ru/ofisy/kuntsevo/"
+        "https://upside.ru/ofisy/kuntsevo/",
+        "https://upside.ru/news/dolshchiki-biznes-tsentra-na-rublevskom-shosse-poluchili-klyuchi-ot-ofisov/"
       ],
+      "project_office_area": 23000,
+      "project_office_area_approximate": true,
       "reviewed_fields": [
         "cls",
         "gba",
         "gla",
-        "project_total_area"
+        "project_total_area",
+        "project_office_area"
       ],
       "registry_timeline": [
         {
@@ -18801,12 +18815,12 @@
         "gba": 28390.0,
         "gla": 13390.0
       },
-      "class_review_status": "A по архитектору",
       "project_total_area": 40000,
       "review_sources": [
         "https://www.hlarch.ru/mnogofunkcionalnyj-kompleks-v-strogino/",
         "https://ppt-online.org/1574991"
       ],
+      "class_review_status": "A по архитектору",
       "reviewed_fields": [
         "cls",
         "gba",
@@ -21569,8 +21583,8 @@
       "name": "Cityzen",
       "address": "Вишневая, 7",
       "developer": "MR Group",
-      "gba": 120572.0,
-      "gla": 69295.0,
+      "gba": null,
+      "gla": null,
       "cls": "A",
       "commission_year": null,
       "commission_quarter": null,
@@ -21593,15 +21607,16 @@
       "layer_source_date": "2026-07-31",
       "layer_qa_notes": "offer_status и geometry_quality — производные значения (эвристика конвертации), не подтверждены отдельно; см. scripts/build_all_projects_layer.py. entity_role=office_project assigned 2026-08-22; source: user decision to keep coworking_site and host_building as distinct public entities; rule: scripts/all_projects_entity_roles.py. Lifecycle dates synchronized 2026-08-22 from data/building_dates.json key='cityzen'; underlying source and its check date remain in that record (2026-07-16).",
       "source_links": [
-        "https://t.me/stroi_news/8624",
-        "https://realty.rbc.ru/news/69e23ee09a79472a33ae8d67"
+        "https://realty.rbc.ru/news/69e23ee09a79472a33ae8d67",
+        "https://www.cian.ru/ofisnyy-kvartal-cityzen-moskva-345476/",
+        "https://t.me/stroi_news/8624"
       ],
       "verification_status": "Проверено по открытым источникам, значение не найдено: год ввода",
       "confidence": "Низкий",
       "entity_type": "office_project_candidate",
       "classification_note": null,
-      "needs_review": false,
-      "review_reason": null,
+      "needs_review": true,
+      "review_reason": "Общая площадь проекта не относится к одной башне. Разбивка площадей башен требует подтверждения девелопером.",
       "sales_start_date": "2024-Q1",
       "sales_start_confidence": "needs_review",
       "sales_start_source": "data/building_dates.json key=cityzen; checked 2026-07-16; mr-group.ru — разрешение на строительство первой очереди 02.02.2024, продажи начались тогда же; план сдачи Q3 2027. Даты относятся к жилой первой очереди мультиквартала (корпуса Parus/Volna), для офисного компонента отдельно не подтверждены.",
@@ -21636,6 +21651,26 @@
       ],
       "geo_source": "Координаты и границы карты",
       "geo_review_status": "Координаты требуют проверки",
+      "previous_source_values": {
+        "cls": "A",
+        "gba": 120572.0,
+        "gla": 69295.0
+      },
+      "project_total_area": 120572,
+      "project_office_area": 69300,
+      "project_office_area_approximate": true,
+      "review_sources": [
+        "https://realty.rbc.ru/news/69e23ee09a79472a33ae8d67",
+        "https://www.cian.ru/ofisnyy-kvartal-cityzen-moskva-345476/"
+      ],
+      "office_area": null,
+      "reviewed_fields": [
+        "gba",
+        "gla",
+        "office_area",
+        "project_total_area",
+        "project_office_area"
+      ],
       "registry_timeline": [
         {
           "sales_start_year": 2024,
@@ -21681,15 +21716,16 @@
       "layer_source_date": null,
       "layer_qa_notes": null,
       "source_links": [
+        "https://realty.rbc.ru/news/69e23ee09a79472a33ae8d67",
         "https://office.moscow/bc/cityzen/",
-        "https://realty.rbc.ru/news/69e23ee09a79472a33ae8d67"
+        "https://www.cian.ru/ofisnyy-kvartal-cityzen-moskva-345476/"
       ],
       "verification_status": "Создано 2026-10-05 (решение пользователя 2026-10-05 («унифицируй»)): запись башни/корпуса приведена в соответствие со строкой карты buildings_202606.json (263/02)",
       "confidence": "Средний",
       "entity_type": "office_project_candidate",
       "classification_note": "2026-10-05: башня/корпус Башня Б проекта 263 (SubID 02); значения GBA/GLA, статус и год — как в строке карты (источники и оговорки — в слое all_projects_layer, canonical_building_id tower-263-02); квартал ввода не заполнен; координата — точка проекта.",
       "needs_review": true,
-      "review_reason": "Площади по брокеру, офисная площадь башни Б не равна GLA. Продаются отдельные офисы.",
+      "review_reason": "Разбивка офисной площади башен у брокеров не подтверждена девелопером.",
       "canonical_no": null,
       "subid": "02",
       "tower_label": "Башня Б",
@@ -21733,13 +21769,16 @@
         "gba": 44177,
         "gla": null
       },
-      "class_review_status": "A по брокеру",
-      "office_area": 44167,
       "project_total_area": 120572,
-      "project_office_area": 69139,
+      "project_office_area": 69300,
+      "project_office_area_approximate": true,
       "review_sources": [
-        "https://office.moscow/bc/cityzen/"
+        "https://realty.rbc.ru/news/69e23ee09a79472a33ae8d67",
+        "https://office.moscow/bc/cityzen/",
+        "https://www.cian.ru/ofisnyy-kvartal-cityzen-moskva-345476/"
       ],
+      "class_review_status": "A по брокеру",
+      "office_area": null,
       "reviewed_fields": [
         "cls",
         "gba",
@@ -61363,8 +61402,8 @@
     },
     "138": {
       "gba": {
-        "sum_known": 36280.3,
-        "known_count": 1,
+        "sum_known": null,
+        "known_count": 0,
         "building_count": 2,
         "reported_values": [
           36280
@@ -61373,8 +61412,8 @@
         "difference": null
       },
       "gla": {
-        "sum_known": 23225.0,
-        "known_count": 1,
+        "sum_known": null,
+        "known_count": 0,
         "building_count": 2,
         "reported_values": [],
         "status": "incomplete",
@@ -61384,7 +61423,9 @@
         "sum_known": null,
         "known_count": 0,
         "building_count": 2,
-        "reported_values": [],
+        "reported_values": [
+          23000
+        ],
         "status": "incomplete",
         "difference": null
       }
@@ -65045,11 +65086,11 @@
         "difference": null
       },
       "office_area": {
-        "sum_known": 44167,
-        "known_count": 1,
+        "sum_known": null,
+        "known_count": 0,
         "building_count": 2,
         "reported_values": [
-          69139
+          69300
         ],
         "status": "scope_check_required",
         "difference": null
