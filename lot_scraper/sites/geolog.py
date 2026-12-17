@@ -14,8 +14,13 @@ def run(t):
     except Exception as e:
         r.error = f'{type(e).__name__}: {str(e)[:80]}'
         return r
+    excluded = 0
     for row in BeautifulSoup(html, 'lxml').select(SEL):
         txt = row.get_text(' | ', strip=True).replace('\xa0', ' ')
+        # The same catalogue includes street retail. It is not office supply.
+        if re.match(r'^\s*(?:ритейл|торгов\w*|street\s+retail)\b', txt, re.I):
+            excluded += 1
+            continue
         # Номер может быть составным (например, 17.1+17.4+17.5 или 17.1-17.5).
         # Захватываем всё до разделителя полей, иначе разные лоты получают один ID.
         m_n = re.search(r'№\s*([^|]+)', txt)
@@ -33,4 +38,6 @@ def run(t):
         r.add(lot_id=m_n.group(1).strip() if m_n else None, lot_name=txt[:40], area=num(m_a.group(1)) if m_a else None,
               floor=int(m_f.group(1)) if m_f else None, status='В продаже', price_total=total, price_m2=ppm,
               url=t['url'], flags=flags)
+    if excluded:
+        r.notes.append(f'Исключён ритейл: {excluded}')
     return r
