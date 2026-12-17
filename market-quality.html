@@ -34,6 +34,7 @@ th,td{text-align:left;padding:8px;border-bottom:1px solid #e1e4ea}th{position:st
     <div class="controls"><select id="group" aria-label="Группировка"><option value="total">Весь рынок</option><option value="classes">По классам</option><option value="projects">По проектам</option></select><button id="exportComparison">Скачать CSV</button></div>
     <div class="scroll"><table><thead><tr><th>Группа</th><th>Лоты Q3</th><th>Лоты Q4</th><th>м² Q3</th><th>м² Q4</th><th>Δ площади</th><th>Цена/м² Q3</th><th>Цена/м² Q4</th><th>Δ цены</th></tr></thead><tbody id="comparison"></tbody></table></div>
     <p id="pricedCoverage" class="muted"></p>
+    <p id="snapshotCoverage" class="notice"></p>
     <p id="matchNote" class="notice"></p>
     <div id="notes" class="muted"></div>
   </section>
@@ -143,6 +144,9 @@ fetch('data/market_quality.json').then(r=>{if(!r.ok) throw Error(r.status); retu
   const m=data.comparison.matching;
   const coverage=q=>{const t=data.comparison[q].totals;return t.area?Math.round(t.priced_area/t.area*100)+'%':'—';};
   $('pricedCoverage').textContent='Доля площади с полной ценой — Q3: '+coverage('Q3')+', Q4: '+coverage('Q4')+'.';
+  $('snapshotCoverage').textContent='Статусы строк Q4 — '+
+    Object.entries(data.comparison.Q4.totals.status_counts||{}).map(([s,n])=>s+': '+fmt(n)).join(' · ')+
+    '. Эти строки описывают срез Q4. Текущую доступность проверяйте в истории лотов.';
   $('matchNote').textContent='Точных совпадений ID лотов — '+fmt(m.exact_id_matches)+'. '+m.note+
     (data.comparison.Q3.totals.unique_identified_lots===0?' В Q3 нет уникальных ID лотов.':'');
   for (const note of data.notes) {const p=document.createElement('p');p.textContent=note;$('notes').appendChild(p);}

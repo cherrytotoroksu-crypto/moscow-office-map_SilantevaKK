@@ -1,5 +1,8 @@
-"""river-park.ru: GET /ajax/flats/ (JSON, все лоты за один запрос). Берём «апартаменты» нужного корпуса,
-жилые «Квартира» (корпус 4) отбрасываем. reserved=Y пропускаем."""
+"""river-park.ru: GET /ajax/flats/ (JSON, все лоты за один запрос).
+В корпусах 7, 12, 14 офисное назначение подтверждено по номеру, этажу и секции
+в проектных декларациях https://river-park.ru/info/docs/ . В API эти лоты
+маркированы как «апартаменты». Жилые квартиры и бронь пропускаем.
+"""
 from core import get, num, Result
 from finishes import finish_fields, normalize_finish
 
@@ -30,6 +33,8 @@ def run(t):
         return r
     skipped_res = skipped_apt = 0
     for x in d.get('data', []):
+        if x.get('project') != 'Riverpark':
+            continue
         if str(x.get('building')) != str(t['river_building']):
             continue
         if x.get('articlesubtype') != 'апартаменты':

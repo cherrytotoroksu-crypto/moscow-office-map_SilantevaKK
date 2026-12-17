@@ -49,6 +49,15 @@ class MarketQualityTests(unittest.TestCase):
             dict(lot_id="1"), dict(lot_id="1")]})
         self.assertEqual(result["totals"]["duplicate_id_rows"], 2)
 
+    def test_snapshot_statuses_count_only_linked_rows(self):
+        result, _ = quality.summarize([building()], {
+            "B": [dict(status="Ранее в Q4"), dict(status="Снимок / прайс"), {}],
+            "Unknown": [dict(status="В продаже")],
+        })
+        self.assertEqual(result["totals"]["status_counts"], {
+            "Ранее в Q4": 1, "Снимок / прайс": 1, "Статус не указан": 1,
+        })
+
     def test_ambiguous_names_and_wrong_identity_are_unlinked(self):
         result, _ = quality.summarize([building(), building(project="2")], {"B": [dict(area=1)]})
         self.assertEqual(result["totals"]["unlinked_lots"], 1)
@@ -66,6 +75,15 @@ class MarketQualityTests(unittest.TestCase):
         self.assertEqual(result["matching"]["price_changed"], 1)
         result = quality.compare_quarters([building()], old, [building(sub="02")], new)
         self.assertEqual(result["matching"]["exact_id_matches"], 0)
+
+    def test_lot_ids_match_history_case_normalization(self):
+        old = {"B": [dict(lot_id=" К1-А ", price=100)]}
+        new = {"B": [dict(lot_id="к1-а", price=120)]}
+        result = quality.compare_quarters([building()], old, [building()], new)
+        self.assertEqual(result["matching"]["exact_id_matches"], 1)
+        duplicate = {"B": [dict(lot_id="К1-А"), dict(lot_id="к1-а")]}
+        self.assertEqual(quality.summarize([building()], duplicate)[1], {})
+        self.assertIn("Q4:lot_duplicate_id", [f["kind"] for f in quality.lot_findings([building()], duplicate, "Q4")])
 
     def test_missing_ids_do_not_imply_price_changes(self):
         lots = {"B": [dict(area=10, price=100)]}

@@ -32,6 +32,11 @@ def positive(value):
     return type(value) in (int, float) and math.isfinite(value) and value > 0
 
 
+def lot_identity(value):
+    """Use the same case-insensitive lot IDs as the snapshot history."""
+    return str(value).strip().casefold() if value is not None else ""
+
+
 def summarize(buildings, buckets):
     """Keep unknown prices out of both sides of the weighted average."""
     by_name = {}
@@ -43,6 +48,7 @@ def summarize(buildings, buckets):
         by_name[name] = building
     projects, classes, ids = {}, {}, {}
     id_counts = Counter()
+    status_counts = Counter()
     totals = dict(lots=0, area=0, priced_area=0, value=0, unlinked_lots=0)
 
     def add(group, lot):
@@ -69,19 +75,21 @@ def summarize(buildings, buckets):
                 totals["unlinked_lots"] += 1
                 continue
             add(totals, lot)
+            status_counts[str(lot.get("status") or "Статус не указан")] += 1
             project = projects.setdefault(pair[0], dict(empty(), name=building.get("project_name") or building.get("name")))
             add(project, lot)
             cls = str(building.get("cls") or "Не указан")
             add(classes.setdefault(cls, empty()), lot)
-            lid = lot.get("lot_id")
-            if lid is not None and str(lid).strip():
-                key = (*pair, str(lid).strip())
+            lid = lot_identity(lot.get("lot_id"))
+            if lid:
+                key = (*pair, lid)
                 id_counts[key] += 1
                 ids[key] = lot
     ids = {key: lot for key, lot in ids.items() if id_counts[key] == 1}
     for group in [totals, *projects.values(), *classes.values()]:
         group["weighted_price"] = group["value"] / group["priced_area"] if group["priced_area"] else None
     totals["unique_identified_lots"] = len(ids)
+    totals["status_counts"] = dict(status_counts)
     totals["duplicate_id_rows"] = sum(n for n in id_counts.values() if n > 1)
     totals["projects"] = len(projects)
     totals["buildings"] = len({identity(b) for b in buildings if identity(b)})
@@ -126,9 +134,9 @@ def lot_findings(buildings, buckets, quarter):
                 expected = total / area
                 if abs(price - expected) > max(1, expected * .01):
                     counts["lot_price_inconsistent"] += 1
-            lid = lot.get("lot_id")
-            if lid is not None and str(lid).strip():
-                seen[str(lid).strip()] += 1
+            lid = lot_identity(lot.get("lot_id"))
+            if lid:
+                seen[lid] += 1
         counts["lot_duplicate_id"] = sum(n - 1 for n in seen.values() if n > 1)
         for kind, count in counts.items():
             if count:
