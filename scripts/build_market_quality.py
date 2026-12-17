@@ -137,6 +137,8 @@ def lot_findings(buildings, buckets, quarter):
             lid = lot_identity(lot.get("lot_id"))
             if lid:
                 seen[lid] += 1
+            elif quarter == "Q4":
+                counts["lot_id_missing"] += 1
         counts["lot_duplicate_id"] = sum(n - 1 for n in seen.values() if n > 1)
         for kind, count in counts.items():
             if count:

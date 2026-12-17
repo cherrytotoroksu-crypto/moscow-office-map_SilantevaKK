@@ -85,6 +85,11 @@ class MarketQualityTests(unittest.TestCase):
         self.assertEqual(quality.summarize([building()], duplicate)[1], {})
         self.assertIn("Q4:lot_duplicate_id", [f["kind"] for f in quality.lot_findings([building()], duplicate, "Q4")])
 
+    def test_missing_lot_ids_are_reported_for_q4(self):
+        lots = {"B": [dict(lot_id=None, area=10, total=1000)]}
+        self.assertIn("Q4:lot_id_missing", [f["kind"] for f in quality.lot_findings([building()], lots, "Q4")])
+        self.assertNotIn("Q3:lot_id_missing", [f["kind"] for f in quality.lot_findings([building()], lots, "Q3")])
+
     def test_missing_ids_do_not_imply_price_changes(self):
         lots = {"B": [dict(area=10, price=100)]}
         result = quality.compare_quarters([building()], lots, [building()], lots)
