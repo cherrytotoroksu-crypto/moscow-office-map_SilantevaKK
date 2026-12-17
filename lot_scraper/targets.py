@@ -194,7 +194,7 @@ add('glincom', 175, '01', 'Solo', 'Корпус 1', 'https://glincom.com/solo-of
 # --- AFI2B Сиреневый парк (ajax-фрагмент по этажам)
 add('afi2b', 108, '01', 'AFI2B Tagilskaya', 'Бизнес-центр «Сиреневый парк» (АФИ2B Тагильская)', 'https://bc-sirenevyj-park.ru/')
 # Руновский 14: сайт ziggurat.group недоступен без VPN, лоты внесены вручную по скриншоту (13.11.2026). Вернуть на парсер, когда будет VPN.
-add('runovsky', 265, '01', 'Руновский 14', 'Руновский 14', 'https://runovsky14.ru/')
+add('runovsky_catalog', 265, '01', 'Руновский 14', 'Руновский 14', 'https://runovsky14.ru/')
 
 # Проверено 02.12.2026 по официальным каталогам и сообщениям о старте продаж.
 # 867–869 — локальные ID парсера до включения проектов в общий кодификатор.
@@ -232,3 +232,7 @@ for sub, section, tower in (('01', 'Башня А', 'А'), ('02', 'Башня Б
 add('sminex_tishinskiy', 873, '01', 'Тишинский бульвар', 'Офисный особняк К5С2',
     'https://sminex.com/tishinskiy-b/office-mansion/podbor-nedvizhimosti-visual',
     sminex_project='Тишинский бульвар', developer='Sminex')
+
+add('valtri', 209, '01', 'Валтри', 'Валтри', 'https://valtri.moscow/offices', developer='ESVE GROUP')
+add('noon', 159, '01', 'NOON', 'НУН', 'https://d-a.ru/projects/offices/noon/choose/#/list/offices',
+    developer='Dominanta')

@@ -2589,6 +2589,8 @@ async function loadBuildings() {
     const reviews = new Map((unified?.records || []).filter(r => r.canonical_building_id && r.reviewed_fields)
       .map(r => [r.canonical_building_id, r]));
     for (const b of data) {
+      // Prime requires an explicit class review in the unified classifier.
+      if (b.cls === 'Prime') b.cls = null;
       if (b.identity_review) continue;
       const key = `${b.canonical_project_id}:${String(b.subid ?? '').padStart(2, '0')}`;
       const review = reviews.get(key);
@@ -3404,6 +3406,12 @@ const MARKET_CHANNEL_LABEL = { sale: 'Продажа', rent: 'Аренда', cow
 function layerIdentityKey(project, building, subid) {
   return JSON.stringify([project ?? null, building ?? null, subid ?? null]);
 }
+function reviewedProjectClass(members) {
+  if (!members.length || !members.every(r => r.reviewed_fields?.includes('cls'))) return undefined;
+  const classes = new Set(members.map(r => r.cls ?? null));
+  return classes.size === 1 ? [...classes][0] : null;
+}
+
 function mapAllProjectsLayerRecord(r, links) {
   const identity = links.get(layerIdentityKey(r.canonical_project_id, r.canonical_building_id, r.subid));
   const review = identity?.review;
@@ -3429,7 +3437,9 @@ function mapAllProjectsLayerRecord(r, links) {
     project_office_area: identity?.project_office_area ?? null,
     area_summary: identity?.area_summary ?? null,
     area_scope: r.area_scope,
-    cls: value('cls'),
+    cls: review && Object.prototype.hasOwnProperty.call(review, 'cls') ? review.cls
+      : identity?.project_cls !== undefined && r.entity_grain === 'project' ? identity.project_cls
+      : r.cls === 'Prime' ? null : value('cls'),
     commission_quarter: r.input_quarter,
     commission_year: r.input_year,
     status: APL_STATUS_MAP[r.project_status] || 'Не определён',
@@ -3512,7 +3522,8 @@ function siteOnlyProjectRows(records, pairs, existingProjects) {
       id: pid, project_no: pid, subid: sub, site_only: true, canonical_building_id: r.canonical_building_id,
       project_name: r.project_name, name: r.name || r.project_name,
       canonical_name: r.canonical_name, tower_label: r.tower_label,
-      address: r.address, developer: r.developer, cls: r.cls,
+      address: r.address, developer: r.developer,
+      cls: r.cls === 'Prime' && !r.reviewed_fields?.includes('cls') ? null : r.cls,
       gba: r.gba, gla: r.gla, office_area: r.office_area,
       project_gba: r.project_total_area, project_gla: r.project_gla,
       project_office_area: r.project_office_area,
@@ -3572,6 +3583,7 @@ async function loadFutureProjects() {
       const review = buildings.get(JSON.stringify([l.canonical_project_id, l.subid]));
       return [layerIdentityKey(l.layer_project_id, l.layer_building_id, l.layer_subid),
         { ...l, canonical_building_id: review?.canonical_building_id ?? null, review,
+          project_cls: reviewedProjectClass(projectRows.get(String(l.canonical_project_id)) || []),
           project_name: projectValue(l.canonical_project_id, 'project_name'),
           project_sources: [...new Set((projectRows.get(String(l.canonical_project_id)) || [])
             .flatMap(r => r.source_links || []).filter(u => /^https?:\/\//i.test(u)))],

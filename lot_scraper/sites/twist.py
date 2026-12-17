@@ -6,6 +6,35 @@ from bs4 import BeautifulSoup
 from core import get, num, Result
 
 
+def _published_offer():
+    """Find the latest matching public Sminex Business post, retaining its date."""
+    before = None
+    pattern = (r'\bTwist\s*[—–-]\s*последний офис\s*([\d.,]+)\s*кв\.\s*м\s*'
+               r'(\d+)-й этаж\s*[·•]\s*([\d.,]+)\s*млн рублей с НДС')
+    for _ in range(5):
+        url = 'https://t.me/s/sminexbusiness' + (f'?before={before}' if before else '')
+        soup = BeautifulSoup(get(url, timeout=12, retries=1).content, 'lxml')
+        posts = soup.select('.tgme_widget_message')
+        ids = []
+        for post in reversed(posts):
+            identity = re.fullmatch(r'sminexbusiness/(\d+)', post.get('data-post') or '')
+            if not identity:
+                continue
+            ids.append(int(identity[1]))
+            body, stamp = post.select_one('.tgme_widget_message_text'), post.select_one('time[datetime]')
+            match = re.search(pattern, body.get_text(' ', strip=True), re.I) if body else None
+            date = (stamp.get('datetime') or '')[:10] if stamp else ''
+            if match and re.fullmatch(r'\d{4}-\d{2}-\d{2}', date):
+                area, price = num(match[1]), num(match[3])
+                if area and price and area > 0 and price > 0:
+                    return dict(area=area, floor=int(match[2]), price_total=round(price * 1_000_000),
+                                date=date, url=f'https://t.me/sminexbusiness/{identity[1]}')
+        if not ids or (before is not None and min(ids) >= before):
+            break
+        before = min(ids)
+    return None
+
+
 def parse_catalog(data):
     rows = data.get('data')
     count = data.get('count')
@@ -55,7 +84,20 @@ def run(t):
             r.no_retry = True
             return r
         if re.search(r'\b1\s+офис\s+в\s+продаже\b', text, re.I):
-            r.error = 'официальная главная сообщает 1 офис в продаже, а JSON-каталог вернул 0; цену нужно обновить вручную'
+            try:
+                offer = _published_offer()
+            except Exception as e:                           # noqa: BLE001
+                r.error = f'Каталог Twist пуст; публичная лента недоступна: {e}'
+                r.no_retry = True
+                return r
+            if offer:
+                r.stale = offer['date']
+                r.add(lot_id=None, lot_name='Последний офис', area=offer['area'], floor=offer['floor'],
+                      price_total=offer['price_total'], status='В продаже', url=offer['url'], collected=None,
+                      flags=f"Публикация Sminex от {offer['date']}; площадь округлена, цена требует проверки, номер лота не указан")
+                r.notes.append('Главная подтверждает количество офисов; параметры взяты из архивной публикации Sminex')
+                return r
+            r.error = 'официальная главная сообщает 1 офис в продаже, а JSON-каталог вернул 0; свежая карточка не найдена'
             r.no_retry = True
             return r
         if not re.search(r'\b0\s+офис(?:а|ов)?\s+в\s+продаже\b|офисов\s+в\s+продаже\s+нет', text, re.I):

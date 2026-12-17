@@ -129,7 +129,7 @@ def load_last(t):
 
 
 def save_last(r):
-    if r.error or not r.lots:
+    if r.error or getattr(r, 'stale', None) or not r.lots:
         return
     HISTORY.mkdir(exist_ok=True)
     _hist_path(r.t).write_text(json.dumps({'date': datetime.date.today().isoformat(), 'lots': r.lots},

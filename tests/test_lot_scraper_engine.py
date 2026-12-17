@@ -47,6 +47,14 @@ class EngineSafetyTests(unittest.TestCase):
         engine.save_last(bad)
         self.assertIsNone(engine.load_last(T))
 
+    def test_archived_run_does_not_replace_last_live_snapshot(self):
+        live = make([(50, 15_000_000)])
+        engine.save_last(live)
+        archived = make([(60, 18_000_000)])
+        archived.stale = '2026-11-11'
+        engine.save_last(archived)
+        self.assertEqual(engine.load_last(T)['lots'], live.lots)
+
     def test_anomalies(self):
         prev = {'date': '2026-10-01', 'lots': make([(50, 15_000_000)] * 10).lots}
         r = make([(50, 15_000_000)] * 3 + [(50, 500_000)])          # лотов -60%, один ₽/м² вне коридора
