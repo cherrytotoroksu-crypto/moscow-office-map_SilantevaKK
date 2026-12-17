@@ -7332,6 +7332,8 @@
       "layer_source_date": "2026-07-31",
       "layer_qa_notes": "offer_status и geometry_quality — производные значения (эвристика конвертации), не подтверждены отдельно; см. scripts/build_all_projects_layer.py. entity_role=office_project assigned 2026-08-22; source: user decision to keep coworking_site and host_building as distinct public entities; rule: scripts/all_projects_entity_roles.py.",
       "source_links": [
+        "https://t.me/s/mrgroupbro?q=%23BELL",
+        "https://t.me/s/mrgroupoffice",
         "https://office-investment.mr-group.ru/",
         "https://archi.ru/projects/russia/20241/biznes-centr-bell",
         "https://cre.ru/news/100848",
@@ -7398,15 +7400,23 @@
         "gba": 84790,
         "gla": 68645
       },
-      "source_reported_class": "Prime",
-      "class_review_status": "A, предварительно",
+      "project_total_area": 84790,
+      "project_office_area": 59994,
       "review_sources": [
+        "https://t.me/s/mrgroupbro?q=%23BELL",
+        "https://t.me/s/mrgroupoffice",
         "https://office-investment.mr-group.ru/",
         "https://archi.ru/projects/russia/20241/biznes-centr-bell"
       ],
+      "office_area": 59994,
+      "source_reported_class": "Prime",
+      "class_review_status": "A, предварительно",
       "reviewed_fields": [
         "cls",
-        "gla"
+        "gla",
+        "office_area",
+        "project_total_area",
+        "project_office_area"
       ],
       "registry_timeline": [
         {
@@ -8696,7 +8706,7 @@
       "address": "г. Москва, 3-й Силикатный проезд, 10",
       "developer": "MR Group",
       "gba": 31659,
-      "gla": 22000,
+      "gla": null,
       "cls": "A",
       "commission_year": 2028,
       "commission_quarter": 4,
@@ -8723,13 +8733,17 @@
       "layer_source": "classifier.html",
       "layer_source_date": "2026-07-31",
       "layer_qa_notes": "offer_status и geometry_quality — производные значения (эвристика конвертации), не подтверждены отдельно; см. scripts/build_all_projects_layer.py. entity_role=office_project assigned 2026-08-22; source: user decision to keep coworking_site and host_building as distinct public entities; rule: scripts/all_projects_entity_roles.py. Lifecycle dates synchronized 2026-08-22 from data/building_dates.json key='jois'; underlying source and its check date remain in that record (2026-07-16). 2026-09-14: разбит на 2 записи по башням CREDO/MAST (MR Group, официальные названия из verification_status классификатора UC-OBJ-0113; 47-56 этажей — диапазон для ДВУХ башен, без указания какая именно, brightrich.moscow/biznes-centry/jois). Отдельных GBA/GLA по конкретной башне НЕТ ни в классификаторе, ни в открытых источниках, и пропорция этажности между CREDO и MAST не установлена (в отличие от Air/Set, где точные числа этажей на каждую башню были известны) — поэтому делю ПОРОВНУ (50/50) как наименее предвзятую оценку при отсутствии дифференцирующих данных, а не пропорционально. Общая GBA/GLA комплекса 118000/82000. confidence=low на обеих записях. 2026-09-14 ОБНОВЛЕНО по запросу пользователя (искать реальные данные, не делить поровну/по этажности): найдена РЕАЛЬНАЯ офисная площадь по каждой башне — CREDO 22000 кв.м (14 эт., 64м), MAST 60000 кв.м (43 эт., 179м); сумма 82000 ТОЧНО совпадает с прежней проектной GLA — подтверждает источник. GBA по башням не публикуется отдельно — разделена по этой же РЕАЛЬНОЙ пропорции GLA (22000:60000), не поровну как раньше: CREDO=31659, MAST=86341.",
-      "source_links": [],
+      "source_links": [
+        "https://t.me/mrgroupoffice/691",
+        "https://t.me/mrgroupoffice/573",
+        "https://www.vedomosti.ru/press_releases/2026/07/30/v-bolshom-siti-aktivno-stroyatsya-monolitnie-konstruktsii-ofisnogo-kompleksa"
+      ],
       "verification_status": "Создано 2026-09-17 — строка отсутствовала в кодификаторе, добавлена из data/all_projects_layer.json (entity_role=office_project, canonical_project_id=proj-134).",
       "confidence": "medium",
       "entity_type": "office_project_candidate",
       "classification_note": "2026-09-17: заменяет устаревшую слитую запись UC-OBJ-0113 (JOIS -> Jois (CREDO)/(MAST)) — площади по корпусам подтверждены в этой сессии в data/all_projects_layer.json.",
-      "needs_review": false,
-      "review_reason": null,
+      "needs_review": true,
+      "review_reason": "MR Office в феврале 2026 указывает 25 000 м² офисов CREDO, ранее указывал 22 000 м². GLA отдельно не названа.",
       "canonical_no": null,
       "subid": "01",
       "tower_label": "CREDO",
@@ -8750,6 +8764,23 @@
       "canonical_building_id": "134:01",
       "geo_source": "Координаты и границы карты",
       "geo_review_status": "Координаты требуют проверки",
+      "previous_source_values": {
+        "cls": "A",
+        "gba": 31659,
+        "gla": 22000
+      },
+      "project_office_area": 82100,
+      "review_sources": [
+        "https://t.me/mrgroupoffice/691",
+        "https://t.me/mrgroupoffice/573",
+        "https://www.vedomosti.ru/press_releases/2026/07/30/v-bolshom-siti-aktivno-stroyatsya-monolitnie-konstruktsii-ofisnogo-kompleksa"
+      ],
+      "office_area": 25000,
+      "reviewed_fields": [
+        "gla",
+        "office_area",
+        "project_office_area"
+      ],
       "registry_timeline": [
         {
           "sales_start_year": 2023,
@@ -8802,6 +8833,7 @@
       "layer_qa_notes": "offer_status и geometry_quality — производные значения (эвристика конвертации), не подтверждены отдельно; см. scripts/build_all_projects_layer.py. entity_role=office_project assigned 2026-08-22; source: user decision to keep coworking_site and host_building as distinct public entities; rule: scripts/all_projects_entity_roles.py. Lifecycle dates synchronized 2026-08-22 from data/building_dates.json key='jois'; underlying source and its check date remain in that record (2026-07-16). 2026-09-14: разбит на 2 записи по башням CREDO/MAST (MR Group, официальные названия из verification_status классификатора UC-OBJ-0113; 47-56 этажей — диапазон для ДВУХ башен, без указания какая именно, brightrich.moscow/biznes-centry/jois). Отдельных GBA/GLA по конкретной башне НЕТ ни в классификаторе, ни в открытых источниках, и пропорция этажности между CREDO и MAST не установлена (в отличие от Air/Set, где точные числа этажей на каждую башню были известны) — поэтому делю ПОРОВНУ (50/50) как наименее предвзятую оценку при отсутствии дифференцирующих данных, а не пропорционально. Общая GBA/GLA комплекса 118000/82000. confidence=low на обеих записях. 2026-09-14 ОБНОВЛЕНО по запросу пользователя (искать реальные данные, не делить поровну/по этажности): найдена РЕАЛЬНАЯ офисная площадь по каждой башне — CREDO 22000 кв.м (14 эт., 64м), MAST 60000 кв.м (43 эт., 179м); сумма 82000 ТОЧНО совпадает с прежней проектной GLA — подтверждает источник. GBA по башням не публикуется отдельно — разделена по этой же РЕАЛЬНОЙ пропорции GLA (22000:60000), не поровну как раньше: CREDO=31659, MAST=86341.",
       "source_links": [
         "https://jois.business/",
+        "https://www.vedomosti.ru/press_releases/2026/07/30/v-bolshom-siti-aktivno-stroyatsya-monolitnie-konstruktsii-ofisnogo-kompleksa",
         "https://cre.ru/news/98654",
         "https://jois.moscow/images/investments/zpif.pdf"
       ],
@@ -8810,7 +8842,7 @@
       "entity_type": "office_project_candidate",
       "classification_note": "2026-09-17: заменяет устаревшую слитую запись UC-OBJ-0113 (JOIS -> Jois (CREDO)/(MAST)) — площади по корпусам подтверждены в этой сессии в data/all_projects_layer.json.",
       "needs_review": true,
-      "review_reason": "22 000 м² относятся к CREDO, не к MAST. Площадь корпуса MAST и продажа целиком не подтверждены.",
+      "review_reason": "Офисная площадь MAST отдельно в актуальном пресс-релизе не указана. Вычитать площадь CREDO из общей площади проекта с разными датами нельзя.",
       "canonical_no": null,
       "subid": "02",
       "tower_label": "MAST",
@@ -8869,14 +8901,17 @@
         "gba": 86341,
         "gla": 60000
       },
-      "class_review_status": "A",
+      "project_office_area": 82100,
       "review_sources": [
-        "https://jois.business/"
+        "https://jois.business/",
+        "https://www.vedomosti.ru/press_releases/2026/07/30/v-bolshom-siti-aktivno-stroyatsya-monolitnie-konstruktsii-ofisnogo-kompleksa"
       ],
+      "class_review_status": "A",
       "reviewed_fields": [
         "cls",
         "gba",
-        "gla"
+        "gla",
+        "project_office_area"
       ],
       "registry_timeline": [
         {
@@ -12219,6 +12254,7 @@
       "layer_source_date": "2026-07-31",
       "layer_qa_notes": "offer_status и geometry_quality — производные значения (эвристика конвертации), не подтверждены отдельно; см. scripts/build_all_projects_layer.py. entity_role=office_project assigned 2026-08-22; source: user decision to keep coworking_site and host_building as distinct public entities; rule: scripts/all_projects_entity_roles.py. Lifecycle dates synchronized 2026-08-22 from data/building_dates.json key='qoob'; underlying source and its check date remain in that record (2026-07-14). Date audit 2026-08-23: IBC Real Estate (https://ibcrealestate.ru/catalog/T96_15935/) states commissioning in 2026; IPG.Estate (https://ipg-estate.ru/msk/ofisnaia-nedvizhimost/biznes-centr-qoob-korpus-b-9380) states 2025 for QOOB B. Conflict may reflect different QOOB buildings/phases; input year/quarter not changed. Gap fill verified 2026-09-26: The current EISZhS object card for non-residential object 54664 identifies the exact QOOB/KUB project and gives planned commissioning in Q3 2026 with status under construction. The developer reports ZOS rather than a permit to use, so the registry quarter is recorded as planned and the row is not marked commissioned.",
       "source_links": [
+        "https://d-a.ru/upload/iblock/0f5/6pesicp3f5t987oqgj63peh4eegpurps/KUB_compressed.pdf#page=10",
         "https://sk-mts.ru/projects",
         "https://archi.ru/projects/russia/18186/biznes-centr-na-ulice-alekseya-sviridova",
         "https://www.mos.ru/upload/documents/files/9653/Spravkas30122022po14092023.pdf",
@@ -12235,7 +12271,7 @@
       "entity_type": "office_project_candidate",
       "classification_note": "2026-09-26: актуальная карточка ЕИСЖС объекта 54664 для БЦ «КУБ» (QOOB) указывает плановый ввод в III квартале 2026 года и статус «Строится». Новость Dominanta от 25.02.2026 подтверждает только получение ЗОС, поэтому дата не повышена до подтверждённого ввода.",
       "needs_review": true,
-      "review_reason": "Генподрядчик указывает 10 614 м² по адресу 17 и 10 835 м² по адресу 9/3 без букв корпусов. Соответствие Q адресу 17 предварительное. GLA корпуса не подтверждена.",
+      "review_reason": "Буклет Dominanta указывает 10 614 м² общей площади Q и 10 835 м² B. Связь Q с адресом 17 предварительная. GLA корпуса не подтверждена.",
       "sales_start_date": "2023-08-15",
       "sales_start_confidence": "needs_review",
       "sales_start_source": "audit batch1-26; see work/claude_verification_result_*.md",
@@ -12301,6 +12337,7 @@
       },
       "project_total_area": 21450,
       "review_sources": [
+        "https://d-a.ru/upload/iblock/0f5/6pesicp3f5t987oqgj63peh4eegpurps/KUB_compressed.pdf#page=10",
         "https://sk-mts.ru/projects",
         "https://archi.ru/projects/russia/18186/biznes-centr-na-ulice-alekseya-sviridova",
         "https://www.mos.ru/upload/documents/files/9653/Spravkas30122022po14092023.pdf",
@@ -12356,6 +12393,7 @@
       "layer_source_date": null,
       "layer_qa_notes": null,
       "source_links": [
+        "https://d-a.ru/upload/iblock/0f5/6pesicp3f5t987oqgj63peh4eegpurps/KUB_compressed.pdf#page=9",
         "https://sk-mts.ru/projects",
         "https://archi.ru/projects/russia/18186/biznes-centr-na-ulice-alekseya-sviridova",
         "https://www.mos.ru/upload/documents/files/9653/Spravkas30122022po14092023.pdf",
@@ -12371,7 +12409,7 @@
       "entity_type": "office_project_candidate",
       "classification_note": null,
       "needs_review": true,
-      "review_reason": "Генподрядчик указывает 10 835 м² по адресу 9/3 без букв корпусов. Брокерские карточки связывают B с 9/3. GLA корпуса не подтверждена.",
+      "review_reason": "Буклет Dominanta указывает 10 835 м² общей площади B. Связь B с адресом 9/3 требует проверки. GLA корпуса не подтверждена.",
       "sales_start_date": "2023-08-15",
       "sales_start_confidence": "needs_review",
       "sales_start_source": "audit batch1-26; see work/claude_verification_result_*.md",
@@ -12433,6 +12471,7 @@
       "tower_label": "Корпус B",
       "project_total_area": 21450,
       "review_sources": [
+        "https://d-a.ru/upload/iblock/0f5/6pesicp3f5t987oqgj63peh4eegpurps/KUB_compressed.pdf#page=9",
         "https://sk-mts.ru/projects",
         "https://archi.ru/projects/russia/18186/biznes-centr-na-ulice-alekseya-sviridova",
         "https://www.mos.ru/upload/documents/files/9653/Spravkas30122022po14092023.pdf",
@@ -13074,6 +13113,7 @@
       "layer_source_date": "2026-07-31",
       "layer_qa_notes": "offer_status и geometry_quality — производные значения (эвристика конвертации), не подтверждены отдельно; см. scripts/build_all_projects_layer.py. entity_role=office_project assigned 2026-08-22; source: user decision to keep coworking_site and host_building as distinct public entities; rule: scripts/all_projects_entity_roles.py. Sales start rechecked 2026-09-07: IBC Real Estate Office Market Q2 2024 lists STONE Калужская among projects with sales start in Q2 2024; https://ibcrealestate.ru/upload/iblock/f86/31ml8xl0nu3dc86qw6u79g72if6eiw8o/OFFICE-MARKET-Q2-2024_2pdf.com_edit_metadata.pdf. 2026-09-14: разбит на 3 записи по башням K1(23 эт.)/K2(13 эт.)/K3(20 эт.), общий стилобат, STONE — archi.ru/projects/russia/20246, stone.ru/commercial/kaluzhskaya (зафиксировано в раннем аудите больших проектов). Отдельных GBA/GLA по башням нет — общая площадь 83000/58000 (GBA/GLA) разделена ПРОПОРЦИОНАЛЬНО этажности (23:13:20 из 56 суммарных этажей), не гадаю равным делением. confidence=low на всех трёх записях. 2026-09-14 ОБНОВЛЕНО по прямому запросу пользователя (\"не дели пропорционально, этажи разной площади\"): найдены РЕАЛЬНЫЕ подтверждённые площади по каждой башне отдельно — stone.ru/commercial/kaluzhskaya1/kaluzhskaya2/kaluzhskaya3, wewall.ru, realty-guide.ru, brightrich.moscow (независимо согласуются): K1 GBA=24000 (23 эт.), K2 GBA=21000/GLA=14700 (13 эт.), K3 GBA=24300/GLA=20900 (20 эт., продаётся целиком под штаб-квартиру). K1 GLA нигде не опубликована отдельно — оценена через коэффициент эффективности K2 (14700/21000=70%, сравнимая многоарендаторная башня, не единый HQ-объём как K3): 24000*0.7=16800, это оценка, не отдельно измеренное число. ВНИМАНИЕ: сумма реальных GBA по башням (24000+21000+24300=69300) заметно меньше прежней проектной GBA=83000 (расхождение 13700, 16.5%) — вероятно проектная цифра включает инфраструктуру/стилобат/паркинг сверх чистой площади башен; это конфликт источников, не моя ошибка, не пересчитываю проектный итог.",
       "source_links": [
+        "https://stone-s3.storage.yandexcloud.net/2026_02_STONE_OFFICE_5000_10000_f127c855ec.pdf#page=40",
         "https://stone.ru/commercial/kaluzhskaya"
       ],
       "verification_status": "Создано 2026-09-17 — строка отсутствовала в кодификаторе, добавлена из data/all_projects_layer.json (entity_role=office_project, canonical_project_id=proj-180).",
@@ -13081,7 +13121,7 @@
       "entity_type": "office_project_candidate",
       "classification_note": "2026-09-19: слито с UC-OBJ-0114 (Stone Калужская) — та же сущность под другим написанием либо устаревшая агрегатная строка (единый ID проекта 180); вторая запись удалена.",
       "needs_review": true,
-      "review_reason": "Наземная площадь относится к трём башням. GLA по корпусам не подтверждена.",
+      "review_reason": "Буклет STONE указывает 83 900 м² наземной площади и 59 100 м² офисов трёх башен. Полная площадь и GLA отдельно не названы.",
       "canonical_no": null,
       "subid": "01",
       "tower_label": "Башня К1",
@@ -13112,13 +13152,16 @@
         "gla": 16800
       },
       "project_aboveground_area": 83900,
+      "project_office_area": 59100,
       "review_sources": [
+        "https://stone-s3.storage.yandexcloud.net/2026_02_STONE_OFFICE_5000_10000_f127c855ec.pdf#page=40",
         "https://stone.ru/commercial/kaluzhskaya"
       ],
       "reviewed_fields": [
         "gba",
         "gla",
-        "project_aboveground_area"
+        "project_aboveground_area",
+        "project_office_area"
       ],
       "registry_timeline": [
         {
@@ -13176,6 +13219,7 @@
       "layer_source_date": "2026-07-31",
       "layer_qa_notes": "offer_status и geometry_quality — производные значения (эвристика конвертации), не подтверждены отдельно; см. scripts/build_all_projects_layer.py. entity_role=office_project assigned 2026-08-22; source: user decision to keep coworking_site and host_building as distinct public entities; rule: scripts/all_projects_entity_roles.py. Sales start rechecked 2026-09-07: IBC Real Estate Office Market Q2 2024 lists STONE Калужская among projects with sales start in Q2 2024; https://ibcrealestate.ru/upload/iblock/f86/31ml8xl0nu3dc86qw6u79g72if6eiw8o/OFFICE-MARKET-Q2-2024_2pdf.com_edit_metadata.pdf. 2026-09-14: разбит на 3 записи по башням K1(23 эт.)/K2(13 эт.)/K3(20 эт.), общий стилобат, STONE — archi.ru/projects/russia/20246, stone.ru/commercial/kaluzhskaya (зафиксировано в раннем аудите больших проектов). Отдельных GBA/GLA по башням нет — общая площадь 83000/58000 (GBA/GLA) разделена ПРОПОРЦИОНАЛЬНО этажности (23:13:20 из 56 суммарных этажей), не гадаю равным делением. confidence=low на всех трёх записях. 2026-09-14 ОБНОВЛЕНО по прямому запросу пользователя (\"не дели пропорционально, этажи разной площади\"): найдены РЕАЛЬНЫЕ подтверждённые площади по каждой башне отдельно — stone.ru/commercial/kaluzhskaya1/kaluzhskaya2/kaluzhskaya3, wewall.ru, realty-guide.ru, brightrich.moscow (независимо согласуются): K1 GBA=24000 (23 эт.), K2 GBA=21000/GLA=14700 (13 эт.), K3 GBA=24300/GLA=20900 (20 эт., продаётся целиком под штаб-квартиру). K1 GLA нигде не опубликована отдельно — оценена через коэффициент эффективности K2 (14700/21000=70%, сравнимая многоарендаторная башня, не единый HQ-объём как K3): 24000*0.7=16800, это оценка, не отдельно измеренное число. ВНИМАНИЕ: сумма реальных GBA по башням (24000+21000+24300=69300) заметно меньше прежней проектной GBA=83000 (расхождение 13700, 16.5%) — вероятно проектная цифра включает инфраструктуру/стилобат/паркинг сверх чистой площади башен; это конфликт источников, не моя ошибка, не пересчитываю проектный итог.",
       "source_links": [
+        "https://stone-s3.storage.yandexcloud.net/2026_02_STONE_OFFICE_5000_10000_f127c855ec.pdf#page=40",
         "https://stone.ru/commercial/kaluzhskaya"
       ],
       "verification_status": "Создано 2026-09-17 — строка отсутствовала в кодификаторе, добавлена из data/all_projects_layer.json (entity_role=office_project, canonical_project_id=proj-180).",
@@ -13183,7 +13227,7 @@
       "entity_type": "office_project_candidate",
       "classification_note": null,
       "needs_review": true,
-      "review_reason": "Наземная площадь относится к трём башням. GLA по корпусам не подтверждена.",
+      "review_reason": "Буклет STONE указывает 83 900 м² наземной площади и 59 100 м² офисов трёх башен. Полная площадь и GLA отдельно не названы.",
       "canonical_no": null,
       "subid": "02",
       "tower_label": "Башня К2",
@@ -13214,13 +13258,16 @@
         "gla": 14700
       },
       "project_aboveground_area": 83900,
+      "project_office_area": 59100,
       "review_sources": [
+        "https://stone-s3.storage.yandexcloud.net/2026_02_STONE_OFFICE_5000_10000_f127c855ec.pdf#page=40",
         "https://stone.ru/commercial/kaluzhskaya"
       ],
       "reviewed_fields": [
         "gba",
         "gla",
-        "project_aboveground_area"
+        "project_aboveground_area",
+        "project_office_area"
       ],
       "registry_timeline": [
         {
@@ -13279,6 +13326,7 @@
       "layer_qa_notes": "offer_status и geometry_quality — производные значения (эвристика конвертации), не подтверждены отдельно; см. scripts/build_all_projects_layer.py. entity_role=office_project assigned 2026-08-22; source: user decision to keep coworking_site and host_building as distinct public entities; rule: scripts/all_projects_entity_roles.py. Sales start rechecked 2026-09-07: IBC Real Estate Office Market Q2 2024 lists STONE Калужская among projects with sales start in Q2 2024; https://ibcrealestate.ru/upload/iblock/f86/31ml8xl0nu3dc86qw6u79g72if6eiw8o/OFFICE-MARKET-Q2-2024_2pdf.com_edit_metadata.pdf. 2026-09-14: разбит на 3 записи по башням K1(23 эт.)/K2(13 эт.)/K3(20 эт.), общий стилобат, STONE — archi.ru/projects/russia/20246, stone.ru/commercial/kaluzhskaya (зафиксировано в раннем аудите больших проектов). Отдельных GBA/GLA по башням нет — общая площадь 83000/58000 (GBA/GLA) разделена ПРОПОРЦИОНАЛЬНО этажности (23:13:20 из 56 суммарных этажей), не гадаю равным делением. confidence=low на всех трёх записях. 2026-09-14 ОБНОВЛЕНО по прямому запросу пользователя (\"не дели пропорционально, этажи разной площади\"): найдены РЕАЛЬНЫЕ подтверждённые площади по каждой башне отдельно — stone.ru/commercial/kaluzhskaya1/kaluzhskaya2/kaluzhskaya3, wewall.ru, realty-guide.ru, brightrich.moscow (независимо согласуются): K1 GBA=24000 (23 эт.), K2 GBA=21000/GLA=14700 (13 эт.), K3 GBA=24300/GLA=20900 (20 эт., продаётся целиком под штаб-квартиру). K1 GLA нигде не опубликована отдельно — оценена через коэффициент эффективности K2 (14700/21000=70%, сравнимая многоарендаторная башня, не единый HQ-объём как K3): 24000*0.7=16800, это оценка, не отдельно измеренное число. ВНИМАНИЕ: сумма реальных GBA по башням (24000+21000+24300=69300) заметно меньше прежней проектной GBA=83000 (расхождение 13700, 16.5%) — вероятно проектная цифра включает инфраструктуру/стилобат/паркинг сверх чистой площади башен; это конфликт источников, не моя ошибка, не пересчитываю проектный итог.",
       "source_links": [
         "https://stone.ru/commercial/kaluzhskaya3",
+        "https://stone-s3.storage.yandexcloud.net/2026_02_STONE_OFFICE_5000_10000_f127c855ec.pdf#page=40",
         "https://stone.ru/commercial/kaluzhskaya"
       ],
       "verification_status": "Создано 2026-09-17 — строка отсутствовала в кодификаторе, добавлена из data/all_projects_layer.json (entity_role=office_project, canonical_project_id=proj-180).",
@@ -13313,8 +13361,10 @@
         "gla": 20900
       },
       "project_aboveground_area": 83900,
+      "project_office_area": 59100,
       "review_sources": [
         "https://stone.ru/commercial/kaluzhskaya3",
+        "https://stone-s3.storage.yandexcloud.net/2026_02_STONE_OFFICE_5000_10000_f127c855ec.pdf#page=40",
         "https://stone.ru/commercial/kaluzhskaya"
       ],
       "aboveground_area": 24300,
@@ -13326,7 +13376,8 @@
         "gla",
         "office_area",
         "aboveground_area",
-        "project_aboveground_area"
+        "project_aboveground_area",
+        "project_office_area"
       ],
       "registry_timeline": [
         {
@@ -13965,6 +14016,8 @@
       "layer_qa_notes": "offer_status и geometry_quality — производные значения (эвристика конвертации), не подтверждены отдельно; см. scripts/build_all_projects_layer.py. entity_role=office_project assigned 2026-08-22; source: user decision to keep coworking_site and host_building as distinct public entities; rule: scripts/all_projects_entity_roles.py. Lifecycle dates synchronized 2026-08-22 from data/building_dates.json key='stone мневники ii'; underlying source and its check date remain in that record (2026-07-16).",
       "source_links": [
         "https://stone.ru/commercial/mnevniki2",
+        "https://stone-s3.storage.yandexcloud.net/STONE_ot_etazha_do_bashni_czelikom_7365b589fe.pdf#page=26",
+        "https://www.kommersant.ru/doc/8232088",
         "https://stone.ru/media/smi-o-nas/kommersant-stone-otkryl-prodazhi-vo-vtoroj-ocheredi-biznes-czentra-stone-mnyovniki"
       ],
       "verification_status": "Создано 2026-09-17 — строка отсутствовала в кодификаторе, добавлена из data/all_projects_layer.json (entity_role=office_project, canonical_project_id=proj-188).",
@@ -14014,14 +14067,22 @@
         "gba": 54900,
         "gla": 33900
       },
-      "class_review_status": "A",
+      "project_total_area": 54300,
+      "project_aboveground_area": 42000,
+      "project_office_area": 33500,
       "review_sources": [
-        "https://stone.ru/commercial/mnevniki2"
+        "https://stone.ru/commercial/mnevniki2",
+        "https://stone-s3.storage.yandexcloud.net/STONE_ot_etazha_do_bashni_czelikom_7365b589fe.pdf#page=26",
+        "https://www.kommersant.ru/doc/8232088"
       ],
+      "class_review_status": "A",
       "reviewed_fields": [
         "cls",
         "gba",
-        "gla"
+        "gla",
+        "project_total_area",
+        "project_aboveground_area",
+        "project_office_area"
       ],
       "registry_timeline": [
         {
@@ -14068,6 +14129,9 @@
       "layer_source_date": "2026-12-10",
       "layer_qa_notes": "Корпус обнаружен в официальном API STONE; сохранённая проверка 02.12.2026 показывала 17 лотов. Площадь корпуса отдельно не подтверждена.",
       "source_links": [
+        "https://stone-s3.storage.yandexcloud.net/STONE_ot_etazha_do_bashni_czelikom_7365b589fe.pdf#page=26",
+        "https://www.kommersant.ru/doc/8232088",
+        "https://stone.ru/commercial/mnevniki2",
         "https://stone.ru/media/smi-o-nas/kommersant-stone-otkryl-prodazhi-vo-vtoroj-ocheredi-biznes-czentra-stone-mnyovniki"
       ],
       "verification_status": "Проверено 2026-12-10 по официальному сайту STONE",
@@ -14075,7 +14139,7 @@
       "entity_type": "office_project_candidate",
       "classification_note": "Корпус обнаружен в официальном API STONE; сохранённая проверка 02.12.2026 показывала 17 лотов. Площадь корпуса отдельно не подтверждена.",
       "needs_review": true,
-      "review_reason": "Нет подтверждённых площадей корпуса.",
+      "review_reason": "STONE указывает 42 000 м² наземной площади и 33 500 м² офисных помещений. В публикации о разрешении на строительство указано 54 300 м² общей площади. Разбивка по башням не подтверждена.",
       "canonical_no": null,
       "subid": "02",
       "tower_label": "M2.2",
@@ -14105,6 +14169,24 @@
           "qualifier": "Объявление 25.11.2024",
           "source": "https://stone.ru/media/smi-o-nas/kommersant-stone-otkryl-prodazhi-vo-vtoroj-ocheredi-biznes-czentra-stone-mnyovniki"
         }
+      ],
+      "previous_source_values": {
+        "cls": "A",
+        "gba": null,
+        "gla": null
+      },
+      "project_total_area": 54300,
+      "project_aboveground_area": 42000,
+      "project_office_area": 33500,
+      "review_sources": [
+        "https://stone-s3.storage.yandexcloud.net/STONE_ot_etazha_do_bashni_czelikom_7365b589fe.pdf#page=26",
+        "https://www.kommersant.ru/doc/8232088",
+        "https://stone.ru/commercial/mnevniki2"
+      ],
+      "reviewed_fields": [
+        "project_total_area",
+        "project_aboveground_area",
+        "project_office_area"
       ],
       "registry_timeline": [
         {
@@ -15332,7 +15414,7 @@
       "name": "STONE Ходынка II (Башня G1)",
       "address": "Москва, Ходынский бульвар, 20а/2",
       "developer": "STONE",
-      "gba": null,
+      "gba": 37000,
       "gla": null,
       "cls": "A",
       "commission_year": 2028,
@@ -15365,6 +15447,10 @@
       "layer_source_date": "2026-07-31",
       "layer_qa_notes": "offer_status и geometry_quality — производные значения (эвристика конвертации), не подтверждены отдельно; см. scripts/build_all_projects_layer.py. entity_role=office_project assigned 2026-08-22; source: user decision to keep coworking_site and host_building as distinct public entities; rule: scripts/all_projects_entity_roles.py. Lifecycle dates synchronized 2026-08-22 from data/building_dates.json key='stone ходынка ii'; underlying source and its check date remain in that record (2026-07-14).",
       "source_links": [
+        "https://stone-s3.storage.yandexcloud.net/STONE_ot_etazha_do_bashni_czelikom_7ed770becf.pdf#page=12",
+        "https://archi.ru/projects/russia/19108/bc-stone-hodynka",
+        "https://www.mskagency.ru/materials/3493777",
+        "https://psk-holding.ru/objects/ofisnye-tsentry/biznes-tsentr-stone-2-na-khodynskom-pole-g-moskva/",
         "https://stone.ru/commercial/hodinka2",
         "https://t.me/CREconsultant/3490",
         "https://archi.ru/projects/russia/19108/stone-hodynka"
@@ -15374,7 +15460,7 @@
       "entity_type": "office_project_candidate",
       "classification_note": "2026-09-19: слито с UC-OBJ-0115 (STONE Ходынка 2) — та же сущность под другим написанием либо устаревшая агрегатная строка (единый ID проекта 197); вторая запись удалена.",
       "needs_review": true,
-      "review_reason": "Наземная площадь относится к трём башням проекта. GLA по корпусам не подтверждена.",
+      "review_reason": "По презентации STONE башня G1 имеет 37 000 м² общей площади и 27 000 м² офисов на этажах 5–23.",
       "canonical_no": null,
       "subid": "01",
       "tower_label": "Башня G1",
@@ -15404,14 +15490,24 @@
         "gba": 116200,
         "gla": 56300
       },
+      "project_total_area": 124805.38,
+      "project_office_area": 56200,
       "project_aboveground_area": 87000,
       "review_sources": [
+        "https://stone-s3.storage.yandexcloud.net/STONE_ot_etazha_do_bashni_czelikom_7ed770becf.pdf#page=12",
+        "https://archi.ru/projects/russia/19108/bc-stone-hodynka",
+        "https://www.mskagency.ru/materials/3493777",
+        "https://psk-holding.ru/objects/ofisnye-tsentry/biznes-tsentr-stone-2-na-khodynskom-pole-g-moskva/",
         "https://stone.ru/commercial/hodinka2"
       ],
+      "office_area": 27000,
       "reviewed_fields": [
         "gba",
         "gla",
-        "project_aboveground_area"
+        "office_area",
+        "project_total_area",
+        "project_aboveground_area",
+        "project_office_area"
       ],
       "registry_timeline": [
         {
@@ -15456,6 +15552,9 @@
       "layer_source_date": null,
       "layer_qa_notes": null,
       "source_links": [
+        "https://archi.ru/projects/russia/19108/bc-stone-hodynka",
+        "https://www.mskagency.ru/materials/3493777",
+        "https://psk-holding.ru/objects/ofisnye-tsentry/biznes-tsentr-stone-2-na-khodynskom-pole-g-moskva/",
         "https://stone.ru/commercial/hodinka2"
       ],
       "verification_status": "Создано 2026-10-05 (решение пользователя 2026-10-05 («унифицируй»)): запись башни/корпуса приведена в соответствие со строкой карты buildings_202606.json (197/02)",
@@ -15463,7 +15562,7 @@
       "entity_type": "office_project_candidate",
       "classification_note": "2026-10-05: башня/корпус G2 проекта 197 (SubID 02); значения GBA/GLA, статус и год — как в строке карты (источники и оговорки — в слое all_projects_layer, canonical_building_id tower-197-02); квартал ввода не заполнен; координата — точка проекта.",
       "needs_review": true,
-      "review_reason": "Наземная площадь относится к трём башням проекта. GLA по корпусам не подтверждена.",
+      "review_reason": "Общая площадь трёх башен с подземной частью — 124 805,38 м². Городская пресс-служба указывает около 56 200 м² офисов и 87 000 м² наземной площади. GLA не названа.",
       "canonical_no": null,
       "subid": "02",
       "tower_label": "G2",
@@ -15489,14 +15588,21 @@
         "gba": 16000,
         "gla": null
       },
+      "project_total_area": 124805.38,
+      "project_office_area": 56200,
       "project_aboveground_area": 87000,
       "review_sources": [
+        "https://archi.ru/projects/russia/19108/bc-stone-hodynka",
+        "https://www.mskagency.ru/materials/3493777",
+        "https://psk-holding.ru/objects/ofisnye-tsentry/biznes-tsentr-stone-2-na-khodynskom-pole-g-moskva/",
         "https://stone.ru/commercial/hodinka2"
       ],
       "reviewed_fields": [
         "gba",
         "gla",
-        "project_aboveground_area"
+        "project_total_area",
+        "project_aboveground_area",
+        "project_office_area"
       ],
       "registry_timeline": [
         {
@@ -15543,6 +15649,9 @@
       "layer_source_date": null,
       "layer_qa_notes": null,
       "source_links": [
+        "https://archi.ru/projects/russia/19108/bc-stone-hodynka",
+        "https://www.mskagency.ru/materials/3493777",
+        "https://psk-holding.ru/objects/ofisnye-tsentry/biznes-tsentr-stone-2-na-khodynskom-pole-g-moskva/",
         "https://stone.ru/commercial/hodinka2"
       ],
       "verification_status": "Создано 2026-10-05 (решение пользователя 2026-10-05 («унифицируй»)): запись башни/корпуса приведена в соответствие со строкой карты buildings_202606.json (197/03)",
@@ -15550,7 +15659,7 @@
       "entity_type": "office_project_candidate",
       "classification_note": "2026-10-05: башня/корпус G3 проекта 197 (SubID 03); значения GBA/GLA, статус и год — как в строке карты (источники и оговорки — в слое all_projects_layer, canonical_building_id tower-197-03); квартал ввода не заполнен; координата — точка проекта.",
       "needs_review": true,
-      "review_reason": "Наземная площадь относится к трём башням проекта. GLA по корпусам не подтверждена.",
+      "review_reason": "Общая площадь трёх башен с подземной частью — 124 805,38 м². Городская пресс-служба указывает около 56 200 м² офисов и 87 000 м² наземной площади. GLA не названа.",
       "canonical_no": null,
       "subid": "03",
       "tower_label": "Башня G3",
@@ -15580,14 +15689,21 @@
         "gba": null,
         "gla": null
       },
+      "project_total_area": 124805.38,
+      "project_office_area": 56200,
       "project_aboveground_area": 87000,
       "review_sources": [
+        "https://archi.ru/projects/russia/19108/bc-stone-hodynka",
+        "https://www.mskagency.ru/materials/3493777",
+        "https://psk-holding.ru/objects/ofisnye-tsentry/biznes-tsentr-stone-2-na-khodynskom-pole-g-moskva/",
         "https://stone.ru/commercial/hodinka2"
       ],
       "reviewed_fields": [
         "gba",
         "gla",
-        "project_aboveground_area"
+        "project_total_area",
+        "project_aboveground_area",
+        "project_office_area"
       ],
       "registry_timeline": [
         {
@@ -20403,7 +20519,7 @@
       "name": "Бизнес-парк Раменки (бывший — Огни)",
       "address": "г. Москва, ул. Лобачевского, з/у 114Б",
       "developer": "Донстрой",
-      "gba": null,
+      "gba": 81800,
       "gla": null,
       "cls": "A",
       "commission_year": 2029,
@@ -20429,6 +20545,7 @@
       "layer_source_date": "2026-07-31",
       "layer_qa_notes": "offer_status и geometry_quality — производные значения (эвристика конвертации), не подтверждены отдельно; см. scripts/build_all_projects_layer.py. entity_role=office_project assigned 2026-08-22; source: user decision to keep coworking_site and host_building as distinct public entities; rule: scripts/all_projects_entity_roles.py. Lifecycle dates synchronized 2026-08-22 from data/building_dates.json key='бизнес-парк раменки (бывший — огни)'; underlying source and its check date remain in that record (2026-07-14).",
       "source_links": [
+        "https://south.vedomosti.ru/press_releases/2026/11/25/nevidimii-komfort-kakie-tehnologii-otlichayut-ofis-novogo-pokoleniya",
         "https://donstroy.moscow/press/news/donstroy-postroit-biznes-park-klassa-a-v-ramenkakh/"
       ],
       "verification_status": "Создано 2026-09-17 — строка отсутствовала в кодификаторе, добавлена из data/all_projects_layer.json (entity_role=office_project, canonical_project_id=proj-252).",
@@ -20436,7 +20553,7 @@
       "entity_type": "office_project_candidate",
       "classification_note": null,
       "needs_review": true,
-      "review_reason": "Класс A по Донстрой. GLA корпуса не найдена.",
+      "review_reason": "Донстрой указывает 81 800 м² общей площади здания. Пресс-релиз девелопера называет 48 900 м² офисных помещений. GLA отдельно не названа.",
       "canonical_no": null,
       "subid": "01",
       "tower_label": "Корпус 1",
@@ -20468,12 +20585,19 @@
       },
       "class_review_status": "A",
       "review_sources": [
+        "https://south.vedomosti.ru/press_releases/2026/11/25/nevidimii-komfort-kakie-tehnologii-otlichayut-ofis-novogo-pokoleniya",
         "https://donstroy.moscow/press/news/donstroy-postroit-biznes-park-klassa-a-v-ramenkakh/"
       ],
+      "project_total_area": 81800,
+      "project_office_area": 48900,
+      "office_area": 48900,
       "reviewed_fields": [
         "cls",
         "gba",
-        "gla"
+        "gla",
+        "office_area",
+        "project_total_area",
+        "project_office_area"
       ],
       "registry_timeline": [
         {
@@ -61055,9 +61179,11 @@
         "sum_known": 84790,
         "known_count": 1,
         "building_count": 1,
-        "reported_values": [],
-        "status": "no_reported_total",
-        "difference": null
+        "reported_values": [
+          84790
+        ],
+        "status": "consistent",
+        "difference": 0
       },
       "gla": {
         "sum_known": null,
@@ -61068,12 +61194,14 @@
         "difference": null
       },
       "office_area": {
-        "sum_known": null,
-        "known_count": 0,
+        "sum_known": 59994,
+        "known_count": 1,
         "building_count": 1,
-        "reported_values": [],
-        "status": "incomplete",
-        "difference": null
+        "reported_values": [
+          59994
+        ],
+        "status": "consistent",
+        "difference": 0
       }
     },
     "118": {
@@ -61560,18 +61688,20 @@
         "difference": null
       },
       "gla": {
-        "sum_known": 22000,
-        "known_count": 1,
+        "sum_known": null,
+        "known_count": 0,
         "building_count": 2,
         "reported_values": [],
         "status": "incomplete",
         "difference": null
       },
       "office_area": {
-        "sum_known": null,
-        "known_count": 0,
+        "sum_known": 25000,
+        "known_count": 1,
         "building_count": 2,
-        "reported_values": [],
+        "reported_values": [
+          82100
+        ],
         "status": "incomplete",
         "difference": null
       }
@@ -62915,7 +63045,9 @@
         "sum_known": 20900,
         "known_count": 1,
         "building_count": 3,
-        "reported_values": [],
+        "reported_values": [
+          59100
+        ],
         "status": "incomplete",
         "difference": null
       }
@@ -63109,7 +63241,9 @@
         "sum_known": null,
         "known_count": 0,
         "building_count": 2,
-        "reported_values": [],
+        "reported_values": [
+          54300
+        ],
         "status": "incomplete",
         "difference": null
       },
@@ -63125,7 +63259,9 @@
         "sum_known": null,
         "known_count": 0,
         "building_count": 2,
-        "reported_values": [],
+        "reported_values": [
+          33500
+        ],
         "status": "incomplete",
         "difference": null
       }
@@ -63376,10 +63512,12 @@
     },
     "197": {
       "gba": {
-        "sum_known": null,
-        "known_count": 0,
+        "sum_known": 37000,
+        "known_count": 1,
         "building_count": 3,
-        "reported_values": [],
+        "reported_values": [
+          124805.38
+        ],
         "status": "incomplete",
         "difference": null
       },
@@ -63392,10 +63530,12 @@
         "difference": null
       },
       "office_area": {
-        "sum_known": null,
-        "known_count": 0,
+        "sum_known": 27000,
+        "known_count": 1,
         "building_count": 3,
-        "reported_values": [],
+        "reported_values": [
+          56200
+        ],
         "status": "incomplete",
         "difference": null
       }
@@ -65000,12 +65140,14 @@
     },
     "252": {
       "gba": {
-        "sum_known": null,
-        "known_count": 0,
+        "sum_known": 81800,
+        "known_count": 1,
         "building_count": 1,
-        "reported_values": [],
-        "status": "incomplete",
-        "difference": null
+        "reported_values": [
+          81800
+        ],
+        "status": "consistent",
+        "difference": 0
       },
       "gla": {
         "sum_known": null,
@@ -65016,12 +65158,14 @@
         "difference": null
       },
       "office_area": {
-        "sum_known": null,
-        "known_count": 0,
+        "sum_known": 48900,
+        "known_count": 1,
         "building_count": 1,
-        "reported_values": [],
-        "status": "incomplete",
-        "difference": null
+        "reported_values": [
+          48900
+        ],
+        "status": "consistent",
+        "difference": 0
       }
     },
     "253": {

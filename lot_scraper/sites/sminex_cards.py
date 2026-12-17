@@ -18,6 +18,22 @@ SITEMAP = 'https://www.sminex.com/sitemap/roompicker/sitemap.xml'
 SITEMAP_SLUGS = {'Мануфактура XIX': 'manufaktura-xix'}
 
 
+def sitemap_root(content):
+    """HTTP 200 can contain a protection page instead of the sitemap."""
+    try:
+        root = ET.fromstring(content)
+    except ET.ParseError as exc:
+        sample = content[:4096].lower()
+        if b'gorizontal-vertikal' in sample:
+            raise ValueError('Sminex: карта сайта закрыта защитной страницей (HTTP 200)') from exc
+        if b'<html' in sample or b'<!doctype html' in sample:
+            raise ValueError('Sminex: вместо карты сайта получен HTML') from exc
+        raise ValueError('Sminex: некорректный XML карты сайта') from exc
+    if not root.tag.endswith('urlset'):
+        raise ValueError('Sminex: неизвестный формат карты сайта')
+    return root
+
+
 def fetch_cards(fetch, urls, workers):
     """Повторяем только сетевые сбои, не ошибки разбора и запреты доступа."""
     with ThreadPoolExecutor(max_workers=workers) as pool:
@@ -58,7 +74,7 @@ def _sitemap_card_urls(target):
     slug = SITEMAP_SLUGS.get(target.get('sminex_project'))
     if not slug:
         raise ValueError('Sminex: проект не сопоставлен с картой сайта')
-    root = ET.fromstring(get(SITEMAP).content)
+    root = sitemap_root(get(SITEMAP).content)
     urls = []
     for node in root.iter():
         if not node.tag.endswith('loc') or not node.text:

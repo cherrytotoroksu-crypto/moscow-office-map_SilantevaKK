@@ -4,15 +4,13 @@ import re
 import xml.etree.ElementTree as ET
 
 from core import Result, get
-from sites.sminex_cards import SITEMAP, _card_key, parse_card, fetch_cards
+from sites.sminex_cards import SITEMAP, _card_key, parse_card, fetch_cards, sitemap_root
 
 PROJECT = 'Лужнецкий'
 
 
 def catalog_urls(xml):
-    root = ET.fromstring(xml)
-    if not root.tag.endswith('urlset'):
-        raise ValueError('Sminex: неизвестный формат карты сайта')
+    root = sitemap_root(xml)
     urls = []
     for node in root.iter():
         if node.tag.endswith('loc') and node.text:

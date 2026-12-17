@@ -63,7 +63,7 @@ const matches = (obj, query) => Object.values(obj).join(' ').toLocaleLowerCase('
 const statusNames = {ok:'Свежая выгрузка',ok_empty:'Подтверждённое отсутствие',error:'Ошибка',manual:'Ручной источник',
   manual_error:'Ошибка ручного источника',
   empty_unverified:'Пусто, не проверено',identity_review:'Проверить ID',partial_review:'Неполная выгрузка',auto_review:'Проверить автоопределение'};
-const reasons = {timeout:'Таймаут',connection:'Соединение',http:'HTTP',other:'Другая ошибка'};
+  const reasons = {timeout:'Таймаут',connection:'Соединение',http:'HTTP',site_protection:'Защитная страница сайта',other:'Другая ошибка'};
 const issueNames = {
   coordinates_missing:'Нет координат',coordinates_outside_check:'Координаты вне контрольной области',
   site_unresolved:'Не определён ID',link_unresolved:'Связь не подтверждена',link_project_only:'Подтверждён только проект',

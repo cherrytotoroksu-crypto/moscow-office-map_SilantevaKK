@@ -376,6 +376,8 @@ def collect_locked(args):
 
 def failure_reason(detail):
     text = (detail or '').casefold()
+    if 'sminex: карта сайта закрыта защитной страницей' in text:
+        return 'site_protection'
     if any(s in text for s in ('timeout', 'timed out', 'timed_out', 'таймаут')):
         return 'timeout'
     if any(s in text for s in ('connectionerror', 'name resolution', 'connection refused', 'net::err_')):

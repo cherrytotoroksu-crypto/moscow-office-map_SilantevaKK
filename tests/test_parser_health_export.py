@@ -89,6 +89,17 @@ class ParserHealthExportTests(unittest.TestCase):
         self.assertEqual(report['targets'][0]['reason'], 'timeout')
         self.assertNotIn('secret', json.dumps(report))
 
+    def test_sminex_protection_is_public_without_raw_detail(self):
+        self.run_collection(['error'])
+        db = history.connect()
+        db.execute("UPDATE attempts SET detail=?", (
+            'Sminex: карта сайта закрыта защитной страницей (HTTP 200) https://example.com/?token=secret',))
+        db.commit()
+        db.close()
+        report = export.read_health(self.public)
+        self.assertEqual(report['targets'][0]['reason'], 'site_protection')
+        self.assertNotIn('secret', json.dumps(report))
+
     def test_manual_failures_do_not_inflate_automatic_denominator(self):
         coverage = export.coverage({'ok': 4, 'error': 1, 'manual_error': 5}, 10, {})
         self.assertEqual(coverage['required'], 4)

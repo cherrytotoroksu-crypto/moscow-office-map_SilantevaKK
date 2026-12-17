@@ -37,11 +37,14 @@
   },
   "117:01": {
     "cls": "A",
+    "office_area": 59994,
     "gla": null,
     "source_reported_class": "Prime",
     "class_review_status": "A, предварительно",
     "review_reason": "Есть предложения отдельных офисов. GLA из прежней базы не подтверждена официальным источником.",
     "review_sources": [
+      "https://t.me/s/mrgroupbro?q=%23BELL",
+      "https://t.me/s/mrgroupoffice",
       "https://office-investment.mr-group.ru/",
       "https://archi.ru/projects/russia/20241/biznes-centr-bell"
     ]
@@ -215,8 +218,9 @@
     "gba": 10614,
     "gla": null,
     "project_total_area": 21450,
-    "review_reason": "Генподрядчик указывает 10 614 м² по адресу 17 и 10 835 м² по адресу 9/3 без букв корпусов. Соответствие Q адресу 17 предварительное. GLA корпуса не подтверждена.",
+    "review_reason": "Буклет Dominanta указывает 10 614 м² общей площади Q и 10 835 м² B. Связь Q с адресом 17 предварительная. GLA корпуса не подтверждена.",
     "review_sources": [
+      "https://d-a.ru/upload/iblock/0f5/6pesicp3f5t987oqgj63peh4eegpurps/KUB_compressed.pdf#page=10",
       "https://sk-mts.ru/projects",
       "https://archi.ru/projects/russia/18186/biznes-centr-na-ulice-alekseya-sviridova",
       "https://www.mos.ru/upload/documents/files/9653/Spravkas30122022po14092023.pdf",
@@ -268,8 +272,10 @@
     "gba": null,
     "gla": null,
     "project_aboveground_area": 83900,
-    "review_reason": "Наземная площадь относится к трём башням. GLA по корпусам не подтверждена.",
+    "project_office_area": 59100,
+    "review_reason": "Буклет STONE указывает 83 900 м² наземной площади и 59 100 м² офисов трёх башен. Полная площадь и GLA отдельно не названы.",
     "review_sources": [
+      "https://stone-s3.storage.yandexcloud.net/2026_02_STONE_OFFICE_5000_10000_f127c855ec.pdf#page=40",
       "https://stone.ru/commercial/kaluzhskaya"
     ]
   },
@@ -373,10 +379,24 @@
   "project:197": {
     "gba": null,
     "gla": null,
+    "project_total_area": 124805.38,
+    "project_office_area": 56200,
     "project_aboveground_area": 87000,
-    "review_reason": "Наземная площадь относится к трём башням проекта. GLA по корпусам не подтверждена.",
+    "review_reason": "Общая площадь трёх башен с подземной частью — 124 805,38 м². Городская пресс-служба указывает около 56 200 м² офисов и 87 000 м² наземной площади. GLA не названа.",
     "review_sources": [
+      "https://archi.ru/projects/russia/19108/bc-stone-hodynka",
+      "https://www.mskagency.ru/materials/3493777",
+      "https://psk-holding.ru/objects/ofisnye-tsentry/biznes-tsentr-stone-2-na-khodynskom-pole-g-moskva/",
       "https://stone.ru/commercial/hodinka2"
+    ]
+  },
+  "197:01": {
+    "gba": 37000,
+    "office_area": 27000,
+    "gla": null,
+    "review_reason": "По презентации STONE башня G1 имеет 37 000 м² общей площади и 27 000 м² офисов на этажах 5–23.",
+    "review_sources": [
+      "https://stone-s3.storage.yandexcloud.net/STONE_ot_etazha_do_bashni_czelikom_7ed770becf.pdf#page=12"
     ]
   },
   "project:280": {
@@ -645,7 +665,7 @@
   "134:02": {
     "cls": "A",
     "class_review_status": "A",
-    "review_reason": "22 000 м² относятся к CREDO, не к MAST. Площадь корпуса MAST и продажа целиком не подтверждены.",
+    "review_reason": "Офисная площадь MAST отдельно в актуальном пресс-релизе не указана. Вычитать площадь CREDO из общей площади проекта с разными датами нельзя.",
     "review_sources": [
       "https://jois.business/"
     ],
@@ -726,10 +746,13 @@
   "project:252": {
     "cls": "A",
     "class_review_status": "A",
-    "review_reason": "Девелопер указывает класс A. GLA не найдена.",
+    "review_reason": "Донстрой описывает одно здание общей площадью 81 800 м². В пресс-релизе указано 48 900 м² офисных помещений. GLA отдельно не названа.",
     "review_sources": [
-      "https://donstroy.moscow/press/news/donstroy-postroit-biznes-park-klassa-a-v-ramenkakh/"
-    ]
+      "https://donstroy.moscow/press/news/donstroy-postroit-biznes-park-klassa-a-v-ramenkakh/",
+      "https://south.vedomosti.ru/press_releases/2026/11/25/nevidimii-komfort-kakie-tehnologii-otlichayut-ofis-novogo-pokoleniya"
+    ],
+    "project_total_area": 81800,
+    "project_office_area": 48900
   },
   "247:01": {
     "cls": "B+",
@@ -1186,11 +1209,13 @@
   },
   "252:01": {
     "cls": "A",
-    "gba": null,
+    "gba": 81800,
     "gla": null,
+    "office_area": 48900,
     "class_review_status": "A",
-    "review_reason": "Класс A по Донстрой. GLA корпуса не найдена.",
+    "review_reason": "Донстрой указывает 81 800 м² общей площади здания. Пресс-релиз девелопера называет 48 900 м² офисных помещений. GLA отдельно не названа.",
     "review_sources": [
+      "https://south.vedomosti.ru/press_releases/2026/11/25/nevidimii-komfort-kakie-tehnologii-otlichayut-ofis-novogo-pokoleniya",
       "https://donstroy.moscow/press/news/donstroy-postroit-biznes-park-klassa-a-v-ramenkakh/"
     ]
   },
@@ -1302,8 +1327,9 @@
     "gba": 10835,
     "gla": null,
     "project_total_area": 21450,
-    "review_reason": "Генподрядчик указывает 10 835 м² по адресу 9/3 без букв корпусов. Брокерские карточки связывают B с 9/3. GLA корпуса не подтверждена.",
+    "review_reason": "Буклет Dominanta указывает 10 835 м² общей площади B. Связь B с адресом 9/3 требует проверки. GLA корпуса не подтверждена.",
     "review_sources": [
+      "https://d-a.ru/upload/iblock/0f5/6pesicp3f5t987oqgj63peh4eegpurps/KUB_compressed.pdf#page=9",
       "https://sk-mts.ru/projects",
       "https://archi.ru/projects/russia/18186/biznes-centr-na-ulice-alekseya-sviridova",
       "https://www.mos.ru/upload/documents/files/9653/Spravkas30122022po14092023.pdf",
@@ -1389,6 +1415,42 @@
     "review_sources": [
       "https://api.avium.ru/upload/iblock/080/c5hlvis54ltzn2pvqvxuse5afhwfp88a.pdf",
       "https://avium.ru/news/bts-avium-mosgosstroynadzor-soobshchaet-o-nachale-aktivnogo-stroitelstva/"
+    ]
+  },
+  "project:117": {
+    "project_total_area": 84790,
+    "project_office_area": 59994,
+    "review_reason": "MR Office указывает 84 790 м² общей и 59 994 м² офисной площади BELL. GLA отдельно не названа.",
+    "review_sources": [
+      "https://t.me/s/mrgroupoffice",
+      "https://t.me/s/mrgroupbro?q=%23BELL"
+    ]
+  },
+  "134:01": {
+    "gla": null,
+    "office_area": 25000,
+    "review_reason": "MR Office в феврале 2026 указывает 25 000 м² офисов CREDO, ранее указывал 22 000 м². GLA отдельно не названа.",
+    "review_sources": [
+      "https://t.me/mrgroupoffice/691",
+      "https://t.me/mrgroupoffice/573"
+    ]
+  },
+  "project:134": {
+    "project_office_area": 82100,
+    "review_reason": "В пресс-релизе MR Group от июля 2026 указано 82 100 м² офисных помещений всего комплекса. Площадь MAST отдельно в релизе не указана.",
+    "review_sources": [
+      "https://www.vedomosti.ru/press_releases/2026/07/30/v-bolshom-siti-aktivno-stroyatsya-monolitnie-konstruktsii-ofisnogo-kompleksa"
+    ]
+  },
+  "project:188": {
+    "project_total_area": 54300,
+    "project_aboveground_area": 42000,
+    "project_office_area": 33500,
+    "review_reason": "STONE указывает 42 000 м² наземной площади и 33 500 м² офисных помещений. В публикации о разрешении на строительство указано 54 300 м² общей площади. Разбивка по башням не подтверждена.",
+    "review_sources": [
+      "https://stone-s3.storage.yandexcloud.net/STONE_ot_etazha_do_bashni_czelikom_7365b589fe.pdf#page=26",
+      "https://www.kommersant.ru/doc/8232088",
+      "https://stone.ru/commercial/mnevniki2"
     ]
   }
 }
