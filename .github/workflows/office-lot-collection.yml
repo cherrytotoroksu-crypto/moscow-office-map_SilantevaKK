@@ -13,8 +13,28 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
-  collect:
+  stone_recovery:
     if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install -r lot_scraper/requirements.txt
+      - name: Collect independent STONE results
+        run: python -u lot_scraper/stone_recovery.py export "$RUNNER_TEMP/stone-recovery.json"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: stone-recovery
+          path: ${{ runner.temp }}/stone-recovery.json
+          retention-days: 1
+  collect:
+    needs: stone_recovery
+    if: ${{ always() && github.ref == 'refs/heads/main' }}
     runs-on: ubuntu-latest
     timeout-minutes: 330
     steps:
@@ -31,6 +51,11 @@ jobs:
           python -m playwright install --with-deps chromium
       - name: Set isolated snapshot storage
         run: echo "OFFICE_SNAPSHOT_STORE=$RUNNER_TEMP/office-snapshots" >> "$GITHUB_ENV"
+      - uses: actions/download-artifact@v4
+        continue-on-error: true
+        with:
+          name: stone-recovery
+          path: ${{ runner.temp }}/stone-recovery
       - name: Verify history transfer
         run: |
           python -m unittest discover -s tests -p test_git_snapshot.py
@@ -40,6 +65,9 @@ jobs:
         run: |
           python lot_scraper/git_snapshot.py seed
           python -u lot_scraper/snapshot_history.py collect --workers 4 --timeout 90
+          if [ -f "$RUNNER_TEMP/stone-recovery/stone-recovery.json" ]; then
+            python lot_scraper/stone_recovery.py merge "$RUNNER_TEMP/stone-recovery/stone-recovery.json"
+          fi
           python -u lot_scraper/snapshot_history.py retry --workers 2 --timeout 120 --transient-only
       - name: Export public history and parser health
         run: |
