@@ -74,7 +74,7 @@ class NewSourcesTests(unittest.TestCase):
         row = krekshino.parse_page(html)
         self.assertEqual(row['area'], 8564)
         self.assertEqual(row['record_type'], 'Здание')
-        self.assertEqual(row['status'], 'По запросу')
+        self.assertEqual(row['status'], 'Наличие уточняется')
         self.assertEqual(json.loads(row['object_metadata'])['Общая площадь корпуса'], 12218)
 
     def test_stone_whole_building_requires_the_project_status_and_ignores_menu_prices(self):

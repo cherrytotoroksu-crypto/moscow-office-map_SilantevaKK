@@ -28,15 +28,16 @@ def parse_page(html):
     metadata = {'Общая площадь корпуса': gross}
     if 'объект введен в эксплуатацию' in text:
         metadata.update({'Введен / не введен': 'Введен', 'Фаза проекта': 'сдан'})
-    return dict(lot_id='МФК целиком', lot_name='МФК целиком', area=area, status='По запросу', record_type='Здание',
+    return dict(lot_id='МФК целиком', lot_name='МФК целиком', area=area, status='Наличие уточняется', record_type='Здание',
                 object_metadata=json.dumps(metadata, ensure_ascii=False),
-                flags='Продаваемая площадь здания, включая неофисные помещения, цена по запросу')
+                flags='Вариант приобретения целиком; наличие и цена не подтверждены, площадь включает неофисные помещения')
 
 
 def run(target):
     result = Result(target)
     try:
         result.add(**parse_page(get(target['url']).content), url=target['url'])
+        result.notes.append('Сайт показывает варианты приобретения здания и этажей; наличие здания целиком требует подтверждения')
     except Exception as exc:
         result.error = str(exc)
     return result

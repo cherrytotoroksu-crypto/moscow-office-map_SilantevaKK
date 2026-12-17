@@ -37,6 +37,27 @@ def parse(html):
             atoms = [a.get_text(' ', strip=True) for a in record.select('.tn-atom')]
             row = _fields([a for a in atoms if a], detail=True)
             details.setdefault(row['lot_id'], []).append(row)
+    # Some collection buttons and their card fields belong to different Tilda
+    # groups. Follow each published button to its explicitly linked popup.
+    popups = {p.get('data-tooltip-hook'): p for p in soup.select('[data-tooltip-hook^="#zeropopup"]')
+              if re.fullmatch(r'#zeropopup\d+', p.get('data-tooltip-hook', ''))}
+    for button in soup.select('a[href^="#zeropopup"]'):
+        if button.get_text(' ', strip=True) != 'Увидеть детали':
+            continue
+        popup = popups.get(button.get('href'))
+        if not popup:
+            raise ValueError('RUNOVSKY: нет деталей для кнопки коллекции')
+        record_ids = popup.get('data-popup-rec-ids', '').split(',')
+        records = [soup.find(id=rid.strip()) for rid in record_ids if rid.strip()]
+        if not records or any(record is None for record in records):
+            raise ValueError('RUNOVSKY: запись деталей отсутствует')
+        atoms = [a.get_text(' ', strip=True) for record in records for a in record.select('.tn-atom')]
+        row = _fields([a for a in atoms if a], detail=True)
+        ident = row['lot_id']
+        if ident in cards and cards[ident] != row:
+            raise ValueError(f'RUNOVSKY: конфликт карточки и деталей {ident}')
+        cards[ident] = row
+        details.setdefault(ident, []).append(row)
     if not cards:
         raise ValueError('RUNOVSKY: видимые предложения не найдены')
     for ident, card in cards.items():

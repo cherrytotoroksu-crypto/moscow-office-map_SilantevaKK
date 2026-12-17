@@ -24117,7 +24117,7 @@
       "unified_id": "UC-OBJ-0724",
       "source_id": "OBJ-0724",
       "name": "River Park Коломенское (Корпус 7)",
-      "address": "ул. Речников, зу 7/8",
+      "address": "Москва, ул. Корабельная, д. 7",
       "developer": "Речников Инвест",
       "gba": null,
       "gla": null,
@@ -24137,6 +24137,7 @@
       "layer_source_date": null,
       "layer_qa_notes": null,
       "source_links": [
+        "https://river-park.ru/upload/iblock/6ee/hegoxt0wji8r3r4v6m5n805pl5t4qyiy/MFTS_RV.PDF",
         "https://aeondevelopment.ru/news/finalnye-korpusa-river-parka-kolomenskoe-poluchili-razresheniya-na-vvod-v-ekspluatatsiyu/",
         "https://river-park.ru/info/docs/"
       ],
@@ -24145,7 +24146,7 @@
       "entity_type": "office_project_candidate",
       "classification_note": "2026-10-05: единый проект River Park Коломенское = ID проекта 279 (all_projects_layer proj-279; UC-OBJ-ADD-001 — здание 12, SubID 03). Иерархия: проект 279 → корпуса 7, 12, 14 → секции. Площади: GBA 26000 — значение повторяется в обеих секциях корпуса, это масштаб корпуса, а не секции (не суммировать); GLA секции не подтверждена как офисная площадь секции/корпуса, не суммировалась. Ввод: разрешение от 03.04.2026 (корпус 7) по указанию пользователя (официальные документы river-park.ru/info/docs); сайт недоступен из среды выполнения 2026-10-05 (таймаут), повторная проверка документов не выполнена — статус «Сданный», 2026 Q2 внесён по этим датам. Координата — общая centroid-точка группы корпусов у ул. Речников, не точная координата корпуса/секции. Адрес «зу» — номер земельного участка ЖК; округ/район/зона/субрынок (Южный/Нагатинский Затон/ТТК-МКАД/ТТК-МКАД Юг) — по слою и кодировщику. | 2026-10-05: ключ корпуса River Park — проект 279, SubID по возрастанию номера корпуса: 01 корпус 4, 02 корпус 7, 03 корпус 12, 04 корпус 14 (решение пользователя 2026-10-05 (SubID по возрастанию номера корпуса)). Секции корпуса несут тот же ключ корпуса и различаются названием записи.",
       "needs_review": true,
-      "review_reason": "Корпус 7 содержит ФОК, корпуса 12 и 14 названы офисно-деловыми. Класс жилого квартала нельзя переносить на офисы.",
+      "review_reason": "Разрешение на ввод корпуса 7 связывает Корабельную, 7 со строительным адресом Речников, зу 7/8. В декларации есть офисные помещения и ФОК. Класс офисов не подтверждён.",
       "canonical_no": 583,
       "geo_ao": "Южный",
       "geo_raion": "Нагатинский Затон",
@@ -24183,11 +24184,13 @@
       },
       "class_review_status": "Класс здания требует проверки",
       "review_sources": [
+        "https://river-park.ru/upload/iblock/6ee/hegoxt0wji8r3r4v6m5n805pl5t4qyiy/MFTS_RV.PDF",
         "https://aeondevelopment.ru/news/finalnye-korpusa-river-parka-kolomenskoe-poluchili-razresheniya-na-vvod-v-ekspluatatsiyu/",
         "https://river-park.ru/info/docs/"
       ],
       "reviewed_fields": [
         "cls",
+        "address",
         "gba",
         "gla"
       ],
@@ -24211,7 +24214,7 @@
       "unified_id": "UC-OBJ-0753",
       "source_id": "OBJ-0753",
       "name": "River Park Коломенское (Корпус 12)",
-      "address": "ул. Речников, зу 7/3",
+      "address": "Москва, ул. Корабельная, д. 2",
       "developer": "Речников Инвест",
       "gba": null,
       "gla": null,
@@ -24231,6 +24234,8 @@
       "layer_source_date": null,
       "layer_qa_notes": null,
       "source_links": [
+        "https://river-park.ru/upload/iblock/5a4/qo4ccwhrnltet52onyl4pabjqwfgbnp5/RV-7_3-_77_05_013108_2026.pdf",
+        "https://river-park.ru/upload/iblock/4da/gbrjgy32o29n9ob72wxc5i7h743iqqor/ODTS-u-reki-_River-Park-Kolomenskiy_-_K.12_.pdf",
         "https://aeondevelopment.ru/news/finalnye-korpusa-river-parka-kolomenskoe-poluchili-razresheniya-na-vvod-v-ekspluatatsiyu/",
         "https://river-park.ru/info/docs/"
       ],
@@ -24239,7 +24244,7 @@
       "entity_type": "office_project_candidate",
       "classification_note": "2026-10-05: единый проект River Park Коломенское = ID проекта 279 (all_projects_layer proj-279; UC-OBJ-ADD-001 — здание 12, SubID 03). Иерархия: проект 279 → корпуса 7, 12, 14 → секции. Корпус 12 — то же здание, что UC-OBJ-ADD-001 (279/03, GBA 10800, РНВ); ключ 279/03 закреплён за ADD-001, запись 0753 сохранена без удаления (дубль источника). GLA 8050→8243.8: офисный блок здания 12 по разрешению на ввод (зафиксировано в UC-OBJ-ADD-001 / слое 2026-09-26); GBA 10800 относится ко всему корпусу 12 (обе секции), не к секции. Ввод: разрешение от 03.04.2026 (корпус 12) по указанию пользователя (официальные документы river-park.ru/info/docs); сайт недоступен из среды выполнения 2026-10-05 (таймаут), повторная проверка документов не выполнена — статус «Сданный», 2026 Q2 внесён по этим датам. Координата — общая centroid-точка группы корпусов у ул. Речников, не точная координата корпуса/секции. Адрес «зу» — номер земельного участка ЖК; округ/район/зона/субрынок (Южный/Нагатинский Затон/ТТК-МКАД/ТТК-МКАД Юг) — по слою и кодировщику. | 2026-10-05: ключ корпуса River Park — проект 279, SubID по возрастанию номера корпуса: 01 корпус 4, 02 корпус 7, 03 корпус 12, 04 корпус 14 (решение пользователя 2026-10-05 (SubID по возрастанию номера корпуса)). Секции корпуса несут тот же ключ корпуса и различаются названием записи.",
       "needs_review": true,
-      "review_reason": "Корпус 7 содержит ФОК, корпуса 12 и 14 названы офисно-деловыми. Класс жилого квартала нельзя переносить на офисы.",
+      "review_reason": "Разрешение на ввод корпуса 12 связывает адрес Корабельная, 2 со строительным адресом Речников, зу 7/3. Корабельная, 3А не подтверждена. Класс офисов в документах не указан.",
       "canonical_no": 580,
       "geo_ao": "Южный",
       "geo_raion": "Нагатинский Затон",
@@ -24261,10 +24266,6 @@
         "cls": [
           "A",
           "B"
-        ],
-        "address": [
-          "ул. Речников, зу 7/3",
-          "ул. Корабельная, 3А"
         ]
       },
       "zone": "ТТК-МКАД",
@@ -24279,13 +24280,25 @@
         "gba": 10800,
         "gla": 8050
       },
+      "resolved_source_fields": [
+        "address"
+      ],
       "class_review_status": "Класс здания требует проверки",
       "review_sources": [
+        "https://river-park.ru/upload/iblock/5a4/qo4ccwhrnltet52onyl4pabjqwfgbnp5/RV-7_3-_77_05_013108_2026.pdf",
+        "https://river-park.ru/upload/iblock/4da/gbrjgy32o29n9ob72wxc5i7h743iqqor/ODTS-u-reki-_River-Park-Kolomenskiy_-_K.12_.pdf",
         "https://aeondevelopment.ru/news/finalnye-korpusa-river-parka-kolomenskoe-poluchili-razresheniya-na-vvod-v-ekspluatatsiyu/",
         "https://river-park.ru/info/docs/"
       ],
+      "previous_source_field_conflicts": {
+        "address": [
+          "ул. Речников, зу 7/3",
+          "ул. Корабельная, 3А"
+        ]
+      },
       "reviewed_fields": [
         "cls",
+        "address",
         "gba",
         "gla"
       ],
@@ -24309,7 +24322,7 @@
       "unified_id": "UC-OBJ-0713",
       "source_id": "OBJ-0713",
       "name": "River Park Коломенское (Корпус 14)",
-      "address": "ул. Речников, зу 7/7",
+      "address": "Москва, ул. Корабельная, д. 5",
       "developer": "Речников Инвест",
       "gba": null,
       "gla": null,
@@ -24329,6 +24342,7 @@
       "layer_source_date": null,
       "layer_qa_notes": null,
       "source_links": [
+        "https://river-park.ru/upload/iblock/798/3hopjvfj79hcl7hhb9fglqyhiw4rbzig/RV-ODTS-7_7-_77_05_013123_2026-ot-15.04.26.pdf",
         "https://aeondevelopment.ru/news/finalnye-korpusa-river-parka-kolomenskoe-poluchili-razresheniya-na-vvod-v-ekspluatatsiyu/",
         "https://river-park.ru/info/docs/"
       ],
@@ -24337,7 +24351,7 @@
       "entity_type": "office_project_candidate",
       "classification_note": "2026-10-05: единый проект River Park Коломенское = ID проекта 279 (all_projects_layer proj-279; UC-OBJ-ADD-001 — здание 12, SubID 03). Иерархия: проект 279 → корпуса 7, 12, 14 → секции. Площади: GBA 29200 — значение повторяется в обеих секциях корпуса, это масштаб корпуса, а не секции (не суммировать); GLA секции не подтверждена как офисная площадь секции/корпуса, не суммировалась. Ввод: разрешение от 15.04.2026 (корпус 14) по указанию пользователя (официальные документы river-park.ru/info/docs); сайт недоступен из среды выполнения 2026-10-05 (таймаут), повторная проверка документов не выполнена — статус «Сданный», 2026 Q2 внесён по этим датам. Координата — общая centroid-точка группы корпусов у ул. Речников, не точная координата корпуса/секции. Адрес «зу» — номер земельного участка ЖК; округ/район/зона/субрынок (Южный/Нагатинский Затон/ТТК-МКАД/ТТК-МКАД Юг) — по слою и кодировщику. | 2026-10-05: ключ корпуса River Park — проект 279, SubID по возрастанию номера корпуса: 01 корпус 4, 02 корпус 7, 03 корпус 12, 04 корпус 14 (решение пользователя 2026-10-05 (SubID по возрастанию номера корпуса)). Секции корпуса несут тот же ключ корпуса и различаются названием записи.",
       "needs_review": true,
-      "review_reason": "Корпус 7 содержит ФОК, корпуса 12 и 14 названы офисно-деловыми. Класс жилого квартала нельзя переносить на офисы.",
+      "review_reason": "Разрешение на ввод корпуса 14 связывает Корабельную, 5 со строительным адресом Речников, зу 7/7. Класс офисов в документе не указан.",
       "canonical_no": 581,
       "geo_ao": "Южный",
       "geo_raion": "Нагатинский Затон",
@@ -24369,11 +24383,13 @@
       },
       "class_review_status": "Класс здания требует проверки",
       "review_sources": [
+        "https://river-park.ru/upload/iblock/798/3hopjvfj79hcl7hhb9fglqyhiw4rbzig/RV-ODTS-7_7-_77_05_013123_2026-ot-15.04.26.pdf",
         "https://aeondevelopment.ru/news/finalnye-korpusa-river-parka-kolomenskoe-poluchili-razresheniya-na-vvod-v-ekspluatatsiyu/",
         "https://river-park.ru/info/docs/"
       ],
       "reviewed_fields": [
         "cls",
+        "address",
         "gba",
         "gla"
       ],

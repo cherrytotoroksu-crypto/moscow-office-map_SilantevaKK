@@ -1123,9 +1123,11 @@
   },
   "279:02": {
     "cls": null,
+    "address": "Москва, ул. Корабельная, д. 7",
     "class_review_status": "Класс здания требует проверки",
-    "review_reason": "Корпус 7 содержит ФОК, корпуса 12 и 14 названы офисно-деловыми. Класс жилого квартала нельзя переносить на офисы.",
+    "review_reason": "Разрешение на ввод корпуса 7 связывает Корабельную, 7 со строительным адресом Речников, зу 7/8. В декларации есть офисные помещения и ФОК. Класс офисов не подтверждён.",
     "review_sources": [
+      "https://river-park.ru/upload/iblock/6ee/hegoxt0wji8r3r4v6m5n805pl5t4qyiy/MFTS_RV.PDF",
       "https://aeondevelopment.ru/news/finalnye-korpusa-river-parka-kolomenskoe-poluchili-razresheniya-na-vvod-v-ekspluatatsiyu/",
       "https://river-park.ru/info/docs/"
     ],
@@ -1134,9 +1136,13 @@
   },
   "279:03": {
     "cls": null,
+    "address": "Москва, ул. Корабельная, д. 2",
+    "resolved_source_fields": ["address"],
     "class_review_status": "Класс здания требует проверки",
-    "review_reason": "Корпус 7 содержит ФОК, корпуса 12 и 14 названы офисно-деловыми. Класс жилого квартала нельзя переносить на офисы.",
+    "review_reason": "Разрешение на ввод корпуса 12 связывает адрес Корабельная, 2 со строительным адресом Речников, зу 7/3. Корабельная, 3А не подтверждена. Класс офисов в документах не указан.",
     "review_sources": [
+      "https://river-park.ru/upload/iblock/5a4/qo4ccwhrnltet52onyl4pabjqwfgbnp5/RV-7_3-_77_05_013108_2026.pdf",
+      "https://river-park.ru/upload/iblock/4da/gbrjgy32o29n9ob72wxc5i7h743iqqor/ODTS-u-reki-_River-Park-Kolomenskiy_-_K.12_.pdf",
       "https://aeondevelopment.ru/news/finalnye-korpusa-river-parka-kolomenskoe-poluchili-razresheniya-na-vvod-v-ekspluatatsiyu/",
       "https://river-park.ru/info/docs/"
     ],
@@ -1145,9 +1151,11 @@
   },
   "279:04": {
     "cls": null,
+    "address": "Москва, ул. Корабельная, д. 5",
     "class_review_status": "Класс здания требует проверки",
-    "review_reason": "Корпус 7 содержит ФОК, корпуса 12 и 14 названы офисно-деловыми. Класс жилого квартала нельзя переносить на офисы.",
+    "review_reason": "Разрешение на ввод корпуса 14 связывает Корабельную, 5 со строительным адресом Речников, зу 7/7. Класс офисов в документе не указан.",
     "review_sources": [
+      "https://river-park.ru/upload/iblock/798/3hopjvfj79hcl7hhb9fglqyhiw4rbzig/RV-ODTS-7_7-_77_05_013123_2026-ot-15.04.26.pdf",
       "https://aeondevelopment.ru/news/finalnye-korpusa-river-parka-kolomenskoe-poluchili-razresheniya-na-vvod-v-ekspluatatsiyu/",
       "https://river-park.ru/info/docs/"
     ],

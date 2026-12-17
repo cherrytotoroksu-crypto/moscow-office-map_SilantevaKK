@@ -24,6 +24,8 @@ class KrekshinoTests(unittest.TestCase):
         self.assertEqual(offer['lot_id'], 'МФК целиком')
         self.assertEqual(offer['area'], 8564)
         self.assertEqual(offer['record_type'], 'Здание')
+        self.assertEqual(offer['status'], 'Наличие уточняется')
+        self.assertIn('не подтверждены', offer['flags'])
         self.assertNotIn('price_total', offer)
 
     def test_rejects_missing_offer_or_area(self):
