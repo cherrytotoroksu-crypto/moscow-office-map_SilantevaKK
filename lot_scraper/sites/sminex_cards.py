@@ -4,6 +4,7 @@ import re
 from collections import Counter
 from concurrent.futures import ThreadPoolExecutor
 from urllib.parse import urlparse
+import xml.etree.ElementTree as ET
 
 import openpyxl
 from bs4 import BeautifulSoup
@@ -11,6 +12,9 @@ from bs4 import BeautifulSoup
 from build_39 import svod_path
 from core import Result, get, normalize_sub_id, num
 from finishes import finish_fields
+
+SITEMAP = 'https://www.sminex.com/sitemap/roompicker/sitemap.xml'
+SITEMAP_SLUGS = {'Мануфактура XIX': 'manufaktura-xix'}
 
 
 def _card_key(url):
@@ -33,6 +37,23 @@ def _q3_card_urls(target):
                                   and isinstance(row[u], str) and _card_key(row[u].strip())))
     finally:
         workbook.close()
+
+
+def _sitemap_card_urls(target):
+    slug = SITEMAP_SLUGS.get(target.get('sminex_project'))
+    if not slug:
+        raise ValueError('Sminex: проект не сопоставлен с картой сайта')
+    root = ET.fromstring(get(SITEMAP).content)
+    urls = []
+    for node in root.iter():
+        if not node.tag.endswith('loc') or not node.text:
+            continue
+        key = _card_key(node.text.strip())
+        if key and re.fullmatch(r'/podbor-nedvizhimosti/' + re.escape(slug) + r'-ofis-[a-z0-9-]+', key):
+            urls.append(node.text.strip())
+    if not urls:
+        raise ValueError('Sminex: в карте сайта нет офисных карточек проекта')
+    return list(dict.fromkeys(urls))
 
 
 def parse_card(html, url, project):
@@ -86,7 +107,11 @@ def parse_card(html, url, project):
 
 def run(target):
     result = Result(target)
-    urls = _q3_card_urls(target)
+    try:
+        urls = _sitemap_card_urls(target)
+    except Exception as exc:
+        result.error = str(exc)
+        return result
     if not urls:
         result.error = 'В Q3 нет ссылок на карточки проекта Sminex'
         return result
@@ -109,8 +134,10 @@ def run(target):
             counts[status] += 1
             if lot:
                 result.add(**lot)
-    result.notes.append(f'Проверены {len(urls)} ссылок из Q3. Новые лоты вне этого списка требуют отдельной проверки')
+    result.notes.append(f'Проверены {len(urls)} офисных ссылок из карты сайта Sminex')
     result.notes.extend(f'{status}: {count}' for status, count in counts.items())
+    if any(status not in ('в продаже', 'бронь или закрытая карточка') for status in counts):
+        result.notes.append('выгрузка неполная: часть карточек карты сайта требует проверки')
     if not result.lots:
         result.error = 'По известным ссылкам не подтверждено ни одного свободного офиса'
     return result
