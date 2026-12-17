@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "review_count": 1,
+  "review_count": 3,
   "records": [
     {
       "unified_id": "UC-VERIFIED-AFI-GALLERY",
@@ -6585,58 +6585,6 @@
       ]
     },
     {
-      "unified_id": "UC-OBJ-0175",
-      "source_id": "OBJ-0175",
-      "name": "Ре:Порт",
-      "address": "г. Москва, шоссе Ленинградское, ЗУ 63А/3",
-      "developer": "Plus Development",
-      "gba": 48000.0,
-      "gla": 23600.0,
-      "cls": "A",
-      "commission_year": 2027,
-      "commission_quarter": null,
-      "status": "Проектный",
-      "latitude": 55.8647574012732,
-      "longitude": 37.4601193289415,
-      "coordinates_status": "unverified",
-      "legacy_ids": [],
-      "quarter_offer_refs": [],
-      "market_channel": [],
-      "layer_status": null,
-      "layer_offer_status": null,
-      "layer_source": null,
-      "layer_source_date": null,
-      "layer_qa_notes": null,
-      "source_links": [
-        "https://t.me/Jelezobetonniyzames/26046"
-      ],
-      "verification_status": "Сверить конфликты",
-      "confidence": "Низкий",
-      "entity_type": "office_project_candidate",
-      "classification_note": null,
-      "needs_review": true,
-      "review_reason": "no conservative layer match",
-      "canonical_no": 579,
-      "geo_ao": "Северный",
-      "geo_raion": "Левобережный",
-      "geo_zone": "ТТК-МКАД",
-      "geo_submarket": "ТТК-МКАД Северо-Запад",
-      "geo_bizFormed": "Ленинградский",
-      "geo_bizForming": "Северный речной порт",
-      "canonical_project_id": "110",
-      "subid": "01",
-      "project_name": "Ре:Порт",
-      "registry_project_id": "OBJ-0175",
-      "building_parts": [
-        "Ре:Порт"
-      ],
-      "data_as_of": null,
-      "data_source": "Аудированный классификатор",
-      "canonical_building_id": "110:01",
-      "geo_source": "Координаты и границы карты",
-      "geo_review_status": "Координаты требуют проверки"
-    },
-    {
       "unified_id": "UC-OBJ-0178",
       "source_id": "OBJ-0178",
       "name": "Неверовского, вл. 10",
@@ -7037,8 +6985,8 @@
       "name": "Avium",
       "address": "3-я Хорошёвская улица, ЗУ 18/2",
       "developer": "Capital Alliance (Alias Group + Capital Group)",
-      "gba": 135000.0,
-      "gla": 77000.0,
+      "gba": null,
+      "gla": null,
       "cls": "A",
       "commission_year": 2028,
       "commission_quarter": null,
@@ -7065,15 +7013,16 @@
       "layer_source_date": "2026-07-31",
       "layer_qa_notes": "offer_status и geometry_quality — производные значения (эвристика конвертации), не подтверждены отдельно; см. scripts/build_all_projects_layer.py. entity_role=office_project assigned 2026-08-22; source: user decision to keep coworking_site and host_building as distinct public entities; rule: scripts/all_projects_entity_roles.py. Input year rechecked 2026-08-23: official AVIUM site (https://avium.ru/) and CIAN listing (https://www.cian.ru/biznes-centr-avium-moskva-326010/) both state completion in 2028; quarter not specified.",
       "source_links": [
-        "https://avium.ru/news/start-prodazh-v-biznes-tsentre-avium/",
-        "https://avium.ru/news/bts-avium-mosgosstroynadzor-soobshchaet-o-nachale-aktivnogo-stroitelstva/"
+        "https://api.avium.ru/upload/iblock/080/c5hlvis54ltzn2pvqvxuse5afhwfp88a.pdf",
+        "https://avium.ru/news/bts-avium-mosgosstroynadzor-soobshchaet-o-nachale-aktivnogo-stroitelstva/",
+        "https://avium.ru/news/start-prodazh-v-biznes-tsentre-avium/"
       ],
       "verification_status": "Сверить конфликты",
       "confidence": "Низкий",
       "entity_type": "office_project_candidate",
       "classification_note": null,
-      "needs_review": false,
-      "review_reason": null,
+      "needs_review": true,
+      "review_reason": "Отдельная площадь башни не подтверждена. Показатели разрешения относятся к первой очереди целиком.",
       "sales_start_date": "2025-05-12",
       "sales_start_confidence": "needs_review",
       "sales_start_source": "audit batch1-26; see work/claude_verification_result_*.md",
@@ -7128,6 +7077,26 @@
       ],
       "geo_source": "Координаты и границы карты",
       "geo_review_status": "По точным координатам",
+      "previous_source_values": {
+        "cls": "A",
+        "gba": 135000.0,
+        "gla": 77000.0
+      },
+      "project_total_area": 134839.4,
+      "project_office_area": 76989.08,
+      "review_sources": [
+        "https://api.avium.ru/upload/iblock/080/c5hlvis54ltzn2pvqvxuse5afhwfp88a.pdf",
+        "https://avium.ru/news/bts-avium-mosgosstroynadzor-soobshchaet-o-nachale-aktivnogo-stroitelstva/"
+      ],
+      "project_area_scope": "Первая очередь, две башни и паркинг",
+      "office_area": null,
+      "reviewed_fields": [
+        "gba",
+        "gla",
+        "office_area",
+        "project_total_area",
+        "project_office_area"
+      ],
       "registry_timeline": [
         {
           "sales_start_year": null,
@@ -7171,16 +7140,16 @@
       "layer_source_date": null,
       "layer_qa_notes": null,
       "source_links": [
-        "https://avium.moscow/",
-        "https://avium.ru/news/start-prodazh-v-biznes-tsentre-avium/",
-        "https://avium.ru/news/bts-avium-mosgosstroynadzor-soobshchaet-o-nachale-aktivnogo-stroitelstva/"
+        "https://api.avium.ru/upload/iblock/080/c5hlvis54ltzn2pvqvxuse5afhwfp88a.pdf",
+        "https://avium.ru/news/bts-avium-mosgosstroynadzor-soobshchaet-o-nachale-aktivnogo-stroitelstva/",
+        "https://avium.ru/news/start-prodazh-v-biznes-tsentre-avium/"
       ],
       "verification_status": "Создано 2026-10-05 (решение пользователя 2026-10-05 («унифицируй»)): запись башни/корпуса приведена в соответствие со строкой карты buildings_202606.json (115/02)",
       "confidence": "Средний",
       "entity_type": "office_project_candidate",
       "classification_note": "2026-10-05: башня/корпус Башня B проекта 115 (SubID 02); значения GBA/GLA, статус и год — как в строке карты (источники и оговорки — в слое all_projects_layer, canonical_building_id tower-115-02); квартал ввода не заполнен; координата — точка проекта.",
       "needs_review": true,
-      "review_reason": "Продаются отдельные офисы. GLA корпуса требует подтверждения.",
+      "review_reason": "Отдельная площадь башни не подтверждена. Показатели разрешения относятся к первой очереди целиком.",
       "canonical_no": null,
       "subid": "02",
       "tower_label": "Башня B",
@@ -7244,14 +7213,20 @@
         "gba": null,
         "gla": null
       },
-      "class_review_status": "A",
+      "project_total_area": 134839.4,
+      "project_office_area": 76989.08,
       "review_sources": [
-        "https://avium.moscow/"
+        "https://api.avium.ru/upload/iblock/080/c5hlvis54ltzn2pvqvxuse5afhwfp88a.pdf",
+        "https://avium.ru/news/bts-avium-mosgosstroynadzor-soobshchaet-o-nachale-aktivnogo-stroitelstva/"
       ],
+      "project_area_scope": "Первая очередь, две башни и паркинг",
+      "office_area": null,
       "reviewed_fields": [
-        "cls",
         "gba",
-        "gla"
+        "gla",
+        "office_area",
+        "project_total_area",
+        "project_office_area"
       ],
       "registry_timeline": [
         {
@@ -25261,64 +25236,92 @@
       ]
     },
     {
-      "coordinates_status": "geocoded_approx",
+      "unified_id": "UC-OBJ-0175",
+      "source_id": "OBJ-0175",
+      "name": "БЦ «РЕ:ПОРТ»",
+      "address": "Москва, Ленинградское шоссе, вл. 63А/3",
+      "developer": "PLUS Development",
+      "gba": null,
+      "gla": null,
+      "cls": "A",
+      "commission_year": 2028,
       "commission_quarter": 1,
+      "status": "Строится",
+      "latitude": 55.864363,
+      "longitude": 37.461145,
+      "coordinates_status": "unverified",
+      "legacy_ids": [
+        "110"
+      ],
       "quarter_offer_refs": [],
+      "market_channel": [],
       "layer_status": null,
       "layer_offer_status": null,
       "layer_source": null,
       "layer_source_date": null,
       "layer_qa_notes": null,
+      "source_links": [
+        "https://plus.dev/press/plus-development-provel-delovoj-zavtrak-dlja-ekspertov-rynka-v-chest-starta-prodazh-bts-report",
+        "https://plus.dev/press/kogda-pokupka-ofisa-vyigryvaet-u-arendy-ahp-i-plus-development",
+        "https://archi.ru/projects/russia/20924/biznes-centr-re-port",
+        "https://t.me/Jelezobetonniyzames/26046"
+      ],
+      "verification_status": "Сверить конфликты",
+      "confidence": "Низкий",
       "entity_type": "office_project_candidate",
       "classification_note": null,
       "needs_review": true,
-      "review_reason": "Общая площадь около 48 000 м² по девелоперу. GLA не подтверждена.",
-      "canonical_no": null,
-      "subid": "01",
-      "tower_label": "РЕ:ПОРТ",
-      "confidence": "Высокий",
-      "legacy_ids": [
-        "proj-284"
-      ],
-      "unified_id": "UC-OBJ-ADD-028",
-      "source_id": "buildings202606-288",
-      "name": "БЦ «РЕ:ПОРТ»",
-      "address": "Ленинградское шоссе, 63А/3, Москва",
-      "developer": "PLUS Development",
-      "gba": 48000,
-      "gla": null,
-      "cls": "A",
-      "commission_year": 2028,
-      "latitude": 55.858,
-      "longitude": 37.465,
-      "market_channel": [
-        "sale"
-      ],
-      "source_links": [
-        "https://plus.dev/press/biznes-tsentr-report-polucheno-razreshenie-na-stroitelstvo",
-        "https://re-port.business/",
-        "https://www.kommersant.ru/doc/8738240"
-      ],
-      "verification_status": "Проверено 2026-09-11 (re-port.business). Координаты приблизительные (geocoded_approx), в районе Северный речной порт/м.Беломорская, рядом с Северным Портом.",
-      "canonical_project_id": "288",
+      "review_reason": "110 и 288 — один проект PLUS. Девелопер указывает 51 292 м² всего и около 23 000 м² офисов. Координаты по карточке архитектора KANVA; площади корпуса отдельно не подтверждены.",
+      "canonical_no": 579,
       "geo_ao": "Северный",
       "geo_raion": "Левобережный",
       "geo_zone": "ТТК-МКАД",
       "geo_submarket": "ТТК-МКАД Северо-Запад",
       "geo_bizFormed": "Ленинградский",
       "geo_bizForming": "Северный речной порт",
+      "canonical_project_id": "288",
+      "subid": "01",
       "project_name": "БЦ «РЕ:ПОРТ»",
+      "registry_project_id": "OBJ-0175",
       "building_parts": [
+        "Ре:Порт",
         "БЦ «РЕ:ПОРТ»"
       ],
       "data_as_of": "2026-12-13",
       "data_source": "Q4 2026",
-      "status": "Строится",
+      "tower_label": "РЕ:ПОРТ",
       "zone": "ТТК-МКАД",
       "submarket": "ТТК-МКАД Северо-Запад",
       "snapshot_status": "Ранее в Q4",
       "sale_scheme_todo": "Не подтверждена в источниках Q3/Q4",
       "canonical_building_id": "288:01",
+      "reviewed_timeline": [
+        {
+          "project_id": "288",
+          "subid": "01",
+          "kind": "sales_start",
+          "year": 2026,
+          "quarter": 4,
+          "label": "Старт продаж",
+          "qualifier": "О старте сообщено 20.11.2026",
+          "source": "https://plus.dev/press/plus-development-provel-delovoj-zavtrak-dlja-ekspertov-rynka-v-chest-starta-prodazh-bts-report"
+        },
+        {
+          "project_id": "288",
+          "subid": "01",
+          "kind": "commission_planned",
+          "year": 2028,
+          "quarter": 1,
+          "label": "Плановый ввод",
+          "qualifier": "По странице девелопера",
+          "source": "https://plus.dev/press/kogda-pokupka-ofisa-vyigryvaet-u-arendy-ahp-i-plus-development"
+        }
+      ],
+      "previous_commission": {
+        "year": 2028,
+        "quarter": null
+      },
+      "commission_date_kind": "commission_planned",
       "geo_source": "Координаты и границы карты",
       "geo_review_status": "Координаты требуют проверки",
       "previous_source_values": {
@@ -25326,16 +25329,58 @@
         "gba": 51078,
         "gla": 22821
       },
-      "class_review_status": "A по отраслевому источнику",
+      "class_review_status": "A по девелоперу",
+      "office_area": null,
+      "project_total_area": 51292,
+      "project_office_area": 23000,
+      "project_office_area_approximate": true,
       "review_sources": [
-        "https://plus.dev/press/biznes-tsentr-report-polucheno-razreshenie-na-stroitelstvo"
+        "https://plus.dev/press/plus-development-provel-delovoj-zavtrak-dlja-ekspertov-rynka-v-chest-starta-prodazh-bts-report",
+        "https://plus.dev/press/kogda-pokupka-ofisa-vyigryvaet-u-arendy-ahp-i-plus-development",
+        "https://archi.ru/projects/russia/20924/biznes-centr-re-port"
       ],
-      "office_area": 23000,
-      "reviewed_fields": [
-        "cls",
+      "resolved_source_fields": [
         "gba",
         "gla",
-        "office_area"
+        "address",
+        "latitude",
+        "longitude",
+        "commission_year"
+      ],
+      "previous_source_field_conflicts": {
+        "gba": [
+          48000.0,
+          51078.0
+        ],
+        "gla": [
+          23600.0,
+          22821.0
+        ],
+        "address": [
+          "г. Москва, шоссе Ленинградское, ЗУ 63А/3",
+          "Ленинградское ш., 63А/3, Москва"
+        ],
+        "latitude": [
+          55.8647574012732,
+          55.858
+        ],
+        "longitude": [
+          37.4601193289415,
+          37.465
+        ],
+        "commission_year": [
+          2027,
+          2028
+        ]
+      },
+      "reviewed_fields": [
+        "cls",
+        "address",
+        "gba",
+        "gla",
+        "office_area",
+        "project_total_area",
+        "project_office_area"
       ],
       "registry_timeline": [
         {
@@ -30562,55 +30607,6 @@
       "data_as_of": null,
       "data_source": "Аудированный классификатор",
       "canonical_building_id": "386:01",
-      "geo_source": "Координаты и границы карты",
-      "geo_review_status": "Координаты требуют проверки"
-    },
-    {
-      "unified_id": "UC-OBJ-0441",
-      "source_id": "OBJ-0441",
-      "name": "Avium 2 очередь",
-      "address": "3-я Хорошёвская улица, 18/2",
-      "developer": "Capital Group",
-      "gba": null,
-      "gla": null,
-      "cls": "A",
-      "commission_year": null,
-      "commission_quarter": null,
-      "status": "Проектный",
-      "latitude": 55.776791,
-      "longitude": 37.502525,
-      "coordinates_status": "unverified",
-      "legacy_ids": [],
-      "quarter_offer_refs": [],
-      "market_channel": [],
-      "layer_status": null,
-      "layer_offer_status": null,
-      "layer_source": null,
-      "layer_source_date": null,
-      "layer_qa_notes": null,
-      "source_links": [],
-      "verification_status": "Нужно найти: общая площадь, GLA, год ввода",
-      "confidence": "Низкий",
-      "entity_type": "office_project_candidate",
-      "classification_note": null,
-      "needs_review": true,
-      "review_reason": "no conservative layer match",
-      "canonical_no": 136,
-      "geo_ao": "Северо-Западный",
-      "geo_raion": "Хорошёво-Мнёвники",
-      "geo_zone": "ТТК-МКАД",
-      "geo_submarket": "ТТК-МКАД Запад",
-      "geo_bizFormed": null,
-      "geo_bizForming": "Большой Сити",
-      "canonical_project_id": "387",
-      "subid": "01",
-      "project_name": "Avium 2 очередь",
-      "building_parts": [
-        "Avium 2 очередь"
-      ],
-      "data_as_of": null,
-      "data_source": "Аудированный классификатор",
-      "canonical_building_id": "387:01",
       "geo_source": "Координаты и границы карты",
       "geo_review_status": "Координаты требуют проверки"
     },
@@ -39813,55 +39809,6 @@
         "gba",
         "gla"
       ]
-    },
-    {
-      "unified_id": "UC-OBJ-0710",
-      "source_id": "OBJ-0710",
-      "name": "Бизнес-квартал Прокшино (Башня 3) (3-я оч.)",
-      "address": "БК Прокшино, пос. Сосенское, 5",
-      "developer": "А101",
-      "gba": 30380.0,
-      "gla": 24500.0,
-      "cls": "A",
-      "commission_year": null,
-      "commission_quarter": null,
-      "status": "Строящийся",
-      "latitude": 55.593538,
-      "longitude": 37.432147,
-      "coordinates_status": "approximate",
-      "legacy_ids": [],
-      "quarter_offer_refs": [],
-      "market_channel": [],
-      "layer_status": null,
-      "layer_offer_status": null,
-      "layer_source": null,
-      "layer_source_date": null,
-      "layer_qa_notes": null,
-      "source_links": [],
-      "verification_status": "Нужно найти: год ввода, координаты Координаты приняты 2026-09 приблизительно: Яндекс.Карты дал точку 'Бизнес-квартал Прокшино' (квартал №35) на весь комплекс, без разбивки по башням 1/2/3 - три записи НЕ объединены (проект в списке запрещённых к слиянию), просто все получили одну и ту же точку общего квартала.",
-      "confidence": "Низкий",
-      "entity_type": "office_project_candidate",
-      "classification_note": null,
-      "needs_review": true,
-      "review_reason": "no conservative layer match",
-      "canonical_no": 257,
-      "geo_ao": "Новомосковский",
-      "geo_raion": "Сосенское",
-      "geo_zone": "за МКАД",
-      "geo_submarket": "Новая Москва",
-      "geo_bizFormed": null,
-      "geo_bizForming": "Новая Москва",
-      "canonical_project_id": "568",
-      "subid": "01",
-      "project_name": "Бизнес-квартал Прокшино",
-      "building_parts": [
-        "Бизнес-квартал Прокшино (Башня 3) (3-я оч.)"
-      ],
-      "data_as_of": null,
-      "data_source": "Аудированный классификатор",
-      "canonical_building_id": "568:01",
-      "geo_source": "Координаты и границы карты",
-      "geo_review_status": "Координаты требуют проверки"
     },
     {
       "unified_id": "UC-OBJ-0711",
@@ -57635,6 +57582,98 @@
       ]
     },
     {
+      "unified_id": "UC-OBJ-0441",
+      "source_id": "OBJ-0441",
+      "name": "Avium 2 очередь",
+      "address": "3-я Хорошёвская улица, 18/2",
+      "developer": "Capital Group",
+      "gba": null,
+      "gla": null,
+      "cls": null,
+      "commission_year": null,
+      "commission_quarter": null,
+      "status": "Проектный",
+      "latitude": null,
+      "longitude": null,
+      "coordinates_status": "unverified",
+      "legacy_ids": [],
+      "quarter_offer_refs": [],
+      "market_channel": [],
+      "layer_status": null,
+      "layer_offer_status": null,
+      "layer_source": null,
+      "layer_source_date": null,
+      "layer_qa_notes": null,
+      "source_links": [],
+      "verification_status": "Нужно найти: общая площадь, GLA, год ввода",
+      "confidence": "Низкий",
+      "entity_type": "office_project_candidate",
+      "classification_note": null,
+      "needs_review": true,
+      "review_reason": "Вторая очередь Avium не подтверждена как офисный корпус. В разрешении первая очередь включает две башни.",
+      "canonical_no": 136,
+      "geo_ao": "Северо-Западный",
+      "geo_raion": "Хорошёво-Мнёвники",
+      "geo_zone": "ТТК-МКАД",
+      "geo_submarket": "ТТК-МКАД Запад",
+      "geo_bizFormed": null,
+      "geo_bizForming": "Большой Сити",
+      "canonical_project_id": null,
+      "subid": null,
+      "project_name": "Avium 2 очередь",
+      "source_project_id": "387",
+      "source_subid": "01",
+      "candidate_project_id": "115",
+      "canonical_building_id": null,
+      "office_area": null
+    },
+    {
+      "unified_id": "UC-OBJ-0710",
+      "source_id": "OBJ-0710",
+      "name": "Бизнес-квартал Прокшино (Башня 3) (3-я оч.)",
+      "address": "БК Прокшино, пос. Сосенское, 5",
+      "developer": "А101",
+      "gba": null,
+      "gla": null,
+      "cls": null,
+      "commission_year": null,
+      "commission_quarter": null,
+      "status": "Строящийся",
+      "latitude": null,
+      "longitude": null,
+      "coordinates_status": "approximate",
+      "legacy_ids": [],
+      "quarter_offer_refs": [],
+      "market_channel": [],
+      "layer_status": null,
+      "layer_offer_status": null,
+      "layer_source": null,
+      "layer_source_date": null,
+      "layer_qa_notes": null,
+      "source_links": [],
+      "verification_status": "Нужно найти: год ввода, координаты Координаты приняты 2026-09 приблизительно: Яндекс.Карты дал точку 'Бизнес-квартал Прокшино' (квартал №35) на весь комплекс, без разбивки по башням 1/2/3 - три записи НЕ объединены (проект в списке запрещённых к слиянию), просто все получили одну и ту же точку общего квартала.",
+      "confidence": "Низкий",
+      "entity_type": "office_project_candidate",
+      "classification_note": null,
+      "needs_review": true,
+      "review_reason": "Вероятный дубль третьей очереди Прокшино. Площади и адрес корпуса требуют сверки.",
+      "canonical_no": 257,
+      "geo_ao": "Новомосковский",
+      "geo_raion": "Сосенское",
+      "geo_zone": "за МКАД",
+      "geo_submarket": "Новая Москва",
+      "geo_bizFormed": null,
+      "geo_bizForming": "Новая Москва",
+      "canonical_project_id": null,
+      "subid": null,
+      "project_name": "Бизнес-квартал Прокшино",
+      "source_project_id": "568",
+      "source_subid": "01",
+      "candidate_project_id": "216",
+      "canonical_building_id": null,
+      "office_area": null
+    },
+    {
       "unified_id": "UC-OBJ-0306",
       "source_id": "OBJ-0306",
       "name": "Митьково грузовой двор",
@@ -60833,32 +60872,6 @@
         "difference": null
       }
     },
-    "110": {
-      "gba": {
-        "sum_known": 48000.0,
-        "known_count": 1,
-        "building_count": 1,
-        "reported_values": [],
-        "status": "no_reported_total",
-        "difference": null
-      },
-      "gla": {
-        "sum_known": 23600.0,
-        "known_count": 1,
-        "building_count": 1,
-        "reported_values": [],
-        "status": "no_reported_total",
-        "difference": null
-      },
-      "office_area": {
-        "sum_known": null,
-        "known_count": 0,
-        "building_count": 1,
-        "reported_values": [],
-        "status": "incomplete",
-        "difference": null
-      }
-    },
     "111": {
       "gba": {
         "sum_known": null,
@@ -60970,7 +60983,9 @@
         "sum_known": null,
         "known_count": 0,
         "building_count": 2,
-        "reported_values": [],
+        "reported_values": [
+          134839.4
+        ],
         "status": "scope_check_required",
         "difference": null
       },
@@ -60986,7 +61001,9 @@
         "sum_known": null,
         "known_count": 0,
         "building_count": 2,
-        "reported_values": [],
+        "reported_values": [
+          76989.08
+        ],
         "status": "scope_check_required",
         "difference": null
       }
@@ -66001,11 +66018,13 @@
     },
     "288": {
       "gba": {
-        "sum_known": 48000,
-        "known_count": 1,
+        "sum_known": null,
+        "known_count": 0,
         "building_count": 1,
-        "reported_values": [],
-        "status": "no_reported_total",
+        "reported_values": [
+          51292
+        ],
+        "status": "incomplete",
         "difference": null
       },
       "gla": {
@@ -66017,11 +66036,13 @@
         "difference": null
       },
       "office_area": {
-        "sum_known": 23000,
-        "known_count": 1,
+        "sum_known": null,
+        "known_count": 0,
         "building_count": 1,
-        "reported_values": [],
-        "status": "no_reported_total",
+        "reported_values": [
+          23000
+        ],
+        "status": "incomplete",
         "difference": null
       }
     },
@@ -68850,32 +68871,6 @@
         "building_count": 1,
         "reported_values": [],
         "status": "no_reported_total",
-        "difference": null
-      },
-      "office_area": {
-        "sum_known": null,
-        "known_count": 0,
-        "building_count": 1,
-        "reported_values": [],
-        "status": "incomplete",
-        "difference": null
-      }
-    },
-    "387": {
-      "gba": {
-        "sum_known": null,
-        "known_count": 0,
-        "building_count": 1,
-        "reported_values": [],
-        "status": "incomplete",
-        "difference": null
-      },
-      "gla": {
-        "sum_known": null,
-        "known_count": 0,
-        "building_count": 1,
-        "reported_values": [],
-        "status": "incomplete",
         "difference": null
       },
       "office_area": {
@@ -74076,32 +74071,6 @@
         "building_count": 1,
         "reported_values": [],
         "status": "incomplete",
-        "difference": null
-      },
-      "office_area": {
-        "sum_known": null,
-        "known_count": 0,
-        "building_count": 1,
-        "reported_values": [],
-        "status": "incomplete",
-        "difference": null
-      }
-    },
-    "568": {
-      "gba": {
-        "sum_known": 30380.0,
-        "known_count": 1,
-        "building_count": 1,
-        "reported_values": [],
-        "status": "no_reported_total",
-        "difference": null
-      },
-      "gla": {
-        "sum_known": 24500.0,
-        "known_count": 1,
-        "building_count": 1,
-        "reported_values": [],
-        "status": "no_reported_total",
         "difference": null
       },
       "office_area": {

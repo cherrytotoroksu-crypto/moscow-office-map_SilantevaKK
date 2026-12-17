@@ -388,5 +388,25 @@
     "label": "Плановый ввод Башни Слава",
     "qualifier": "Пресс-релиз MR от 26.11.2026",
     "source": "https://www.vedomosti.ru/press_releases/2026/11/26/kaskadnaya-arhitektura-s-panoramnim-ostekleniem-dopolnit-vizualnii-kod-raiona-vblizi-belorusskoi"
+  },
+  {
+    "project_id": "288",
+    "subid": "01",
+    "kind": "sales_start",
+    "year": 2026,
+    "quarter": 4,
+    "label": "Старт продаж",
+    "qualifier": "О старте сообщено 20.11.2026",
+    "source": "https://plus.dev/press/plus-development-provel-delovoj-zavtrak-dlja-ekspertov-rynka-v-chest-starta-prodazh-bts-report"
+  },
+  {
+    "project_id": "288",
+    "subid": "01",
+    "kind": "commission_planned",
+    "year": 2028,
+    "quarter": 1,
+    "label": "Плановый ввод",
+    "qualifier": "По странице девелопера",
+    "source": "https://plus.dev/press/kogda-pokupka-ofisa-vyigryvaet-u-arendy-ahp-i-plus-development"
   }
 ]

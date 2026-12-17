@@ -3436,6 +3436,7 @@ function mapAllProjectsLayerRecord(r, links) {
     project_gba: identity?.project_gba ?? null,
     project_office_area: identity?.project_office_area ?? null,
     project_office_area_approximate: identity?.project_office_area_approximate ?? false,
+    project_area_scope: identity?.project_area_scope ?? null,
     area_summary: identity?.area_summary ?? null,
     area_scope: r.area_scope,
     cls: review && Object.prototype.hasOwnProperty.call(review, 'cls') ? review.cls
@@ -3496,6 +3497,7 @@ function groupClassifierProjects(rows) {
       project_gla: projectArea('project_gla'),
       project_office_area: projectArea('project_office_area'),
       project_office_area_approximate: members.some(p => p.project_office_area_approximate),
+      project_area_scope: projectArea('project_area_scope'),
       market_channel: [...new Set(members.flatMap(p => p.market_channel || []))],
       needs_review: members.some(p => p.needs_review),
       corpora: details,
@@ -3531,6 +3533,7 @@ function siteOnlyProjectRows(records, pairs, existingProjects) {
       project_gba: r.project_total_area, project_gla: r.project_gla,
       project_office_area: r.project_office_area,
       project_office_area_approximate: !!r.project_office_area_approximate,
+      project_area_scope: r.project_area_scope || null,
       reviewed_timeline: r.reviewed_timeline || [],
       lat: r.latitude ?? null, lng: r.longitude ?? null,
       commission_year: r.commission_year, commission_quarter: r.commission_quarter,
@@ -3596,6 +3599,7 @@ async function loadFutureProjects() {
           project_gba: projectValue(l.canonical_project_id, 'project_total_area'),
           project_office_area: projectValue(l.canonical_project_id, 'project_office_area'),
           project_office_area_approximate: !!projectValue(l.canonical_project_id, 'project_office_area_approximate'),
+          project_area_scope: projectValue(l.canonical_project_id, 'project_area_scope'),
           area_summary: (unified.project_area_summaries || {})[String(l.canonical_project_id)] ?? null,
           project_gla: projectValue(l.canonical_project_id, 'project_gla') }];
     }));
@@ -4063,6 +4067,7 @@ function fpPopupHtml(p) {
       return ['Сумма корпусов · ' + label, m && m.sum_known != null
         ? fmt(Math.round(m.sum_known)) + ' м² (' + m.known_count + '/' + m.building_count + ')' : null];
     }),
+    ['Область учёта площадей', p.project_area_scope],
     ['Класс', p.cls],
     ['Ввод', [p.commission_quarter ? 'Q' + p.commission_quarter : null, p.commission_year].filter(Boolean).join(' ') || null],
     ['Статус', p.status],

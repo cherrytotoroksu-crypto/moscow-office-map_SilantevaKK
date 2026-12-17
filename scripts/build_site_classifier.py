@@ -52,6 +52,19 @@ def build():
         pid, sub = str(row.get("canonical_project_id") or ""), str(row.get("subid") or "")
         if not pid or not sub:
             continue
+        # These entries may describe an existing project's phase, but lack
+        # evidence identifying a distinct office building. Keep them for review.
+        uncertain = {
+            "387": ("Avium 2 очередь", "115", "Вторая очередь Avium не подтверждена как офисный корпус. В разрешении первая очередь включает две башни."),
+            "568": ("Бизнес-квартал Прокшино (Башня 3) (3-я оч.)", "216", "Вероятный дубль третьей очереди Прокшино. Площади и адрес корпуса требуют сверки."),
+        }
+        candidate = uncertain.get(pid)
+        if candidate and row.get("name") == candidate[0]:
+            pending.append(dict(row, canonical_project_id=None, source_project_id=pid, source_subid=sub,
+                                candidate_project_id=candidate[1], subid=None, canonical_building_id=None,
+                                needs_review=True, gba=None, gla=None, office_area=None, cls=None,
+                                latitude=None, longitude=None, review_reason=candidate[2]))
+            continue
         if pid == "289" and row.get("project_name") == "Митьково грузовой двор":
             pending.append(dict(row, canonical_project_id=None, source_project_id=pid, source_subid=sub, subid=None,
                                 canonical_building_id=None, needs_review=True, gba=None, gla=None, cls=None,
@@ -247,6 +260,15 @@ def build():
         if review:
             row["previous_source_values"] = {k: row.get(k) for k in ("cls", "gba", "gla")}
             row.update(review)
+            conflicts = row.get("source_field_conflicts") or {}
+            resolved = {k: v for k, v in conflicts.items() if k in review.get("resolved_source_fields", [])}
+            if resolved:
+                row["previous_source_field_conflicts"] = resolved
+                remaining = {k: v for k, v in conflicts.items() if k not in resolved}
+                if remaining:
+                    row["source_field_conflicts"] = remaining
+                else:
+                    row.pop("source_field_conflicts", None)
             if "latitude" in review or "longitude" in review:
                 lat, lng = row.get("latitude"), row.get("longitude")
                 if (isinstance(lat, (int, float)) and isinstance(lng, (int, float))

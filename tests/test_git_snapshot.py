@@ -10,6 +10,11 @@ import snapshot_history as history
 
 
 class GitSnapshotTests(unittest.TestCase):
+    def test_public_labels_preserve_project_punctuation(self):
+        self.assertEqual(export.public_label('БЦ «РЕ:ПОРТ»'), 'БЦ «РЕ:ПОРТ»')
+        self.assertEqual(export.public_label('https://example.org'), '')
+        self.assertEqual(export.public_label('x\ny'), '')
+
     def test_public_details_reject_untrusted_fields(self):
         self.assertEqual(export.public_details(dict(floor='17-24', finish='Предчистовая', terrace=177.5,
                                                     url='https://example.org/?token=secret')),

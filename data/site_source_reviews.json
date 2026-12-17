@@ -528,14 +528,14 @@
     "gba": null
   },
   "115:02": {
-    "cls": "A",
-    "class_review_status": "A",
-    "review_reason": "Продаются отдельные офисы. GLA корпуса требует подтверждения.",
-    "review_sources": [
-      "https://avium.moscow/"
-    ],
+    "gba": null,
     "gla": null,
-    "gba": null
+    "office_area": null,
+    "review_reason": "Отдельная площадь башни не подтверждена. Показатели разрешения относятся к первой очереди целиком.",
+    "review_sources": [
+      "https://api.avium.ru/upload/iblock/080/c5hlvis54ltzn2pvqvxuse5afhwfp88a.pdf",
+      "https://avium.ru/news/bts-avium-mosgosstroynadzor-soobshchaet-o-nachale-aktivnogo-stroitelstva/"
+    ]
   },
   "122:01": {
     "gba": 25749,
@@ -860,15 +860,33 @@
     "gba": null
   },
   "288:01": {
+    "name": "БЦ «РЕ:ПОРТ»",
+    "project_name": "БЦ «РЕ:ПОРТ»",
     "cls": "A",
-    "class_review_status": "A по отраслевому источнику",
-    "gba": 48000,
-    "review_reason": "Общая площадь около 48 000 м² по девелоперу. GLA не подтверждена.",
+    "class_review_status": "A по девелоперу",
+    "address": "Москва, Ленинградское шоссе, вл. 63А/3",
+    "latitude": 55.864363,
+    "longitude": 37.461145,
+    "gba": null,
+    "gla": null,
+    "office_area": null,
+    "project_total_area": 51292,
+    "project_office_area": 23000,
+    "project_office_area_approximate": true,
+    "review_reason": "110 и 288 — один проект PLUS. Девелопер указывает 51 292 м² всего и около 23 000 м² офисов. Координаты по карточке архитектора KANVA; площади корпуса отдельно не подтверждены.",
     "review_sources": [
-      "https://plus.dev/press/biznes-tsentr-report-polucheno-razreshenie-na-stroitelstvo"
+      "https://plus.dev/press/plus-development-provel-delovoj-zavtrak-dlja-ekspertov-rynka-v-chest-starta-prodazh-bts-report",
+      "https://plus.dev/press/kogda-pokupka-ofisa-vyigryvaet-u-arendy-ahp-i-plus-development",
+      "https://archi.ru/projects/russia/20924/biznes-centr-re-port"
     ],
-    "office_area": 23000,
-    "gla": null
+    "resolved_source_fields": [
+      "gba",
+      "gla",
+      "address",
+      "latitude",
+      "longitude",
+      "commission_year"
+    ]
   },
   "567:01": {
     "cls": "A",
@@ -1343,6 +1361,26 @@
     "review_sources": [
       "https://realty.rbc.ru/news/69e23ee09a79472a33ae8d67",
       "https://www.cian.ru/ofisnyy-kvartal-cityzen-moskva-345476/"
+    ]
+  },
+  "project:115": {
+    "project_total_area": 134839.4,
+    "project_office_area": 76989.08,
+    "review_reason": "Площади первой очереди двух башен по разрешению на строительство, стр. 2–3. Вторая очередь описана как общественное пространство и парк.",
+    "review_sources": [
+      "https://api.avium.ru/upload/iblock/080/c5hlvis54ltzn2pvqvxuse5afhwfp88a.pdf",
+      "https://avium.ru/news/bts-avium-mosgosstroynadzor-soobshchaet-o-nachale-aktivnogo-stroitelstva/"
+    ],
+    "project_area_scope": "Первая очередь, две башни и паркинг"
+  },
+  "115:01": {
+    "gba": null,
+    "gla": null,
+    "office_area": null,
+    "review_reason": "Отдельная площадь башни не подтверждена. Показатели разрешения относятся к первой очереди целиком.",
+    "review_sources": [
+      "https://api.avium.ru/upload/iblock/080/c5hlvis54ltzn2pvqvxuse5afhwfp88a.pdf",
+      "https://avium.ru/news/bts-avium-mosgosstroynadzor-soobshchaet-o-nachale-aktivnogo-stroitelstva/"
     ]
   }
 }

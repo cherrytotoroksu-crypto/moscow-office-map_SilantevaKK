@@ -35,7 +35,7 @@ def coverage(counts, total, manifest):
 def public_label(value):
     # Registry labels only. Never export raw adapter notes or URLs.
     value = str(value or '')
-    return value if len(value) <= 160 and re.fullmatch(r'[\w .()/|№—–-]+', value) else ''
+    return value if len(value) <= 160 and '://' not in value and re.fullmatch(r'[\w .()/|№—–:«»„“”-]+', value) else ''
 
 
 def public_time(value):

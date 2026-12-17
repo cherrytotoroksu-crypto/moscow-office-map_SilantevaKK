@@ -150,7 +150,8 @@ for sub, house in (('01', 'Альфа'), ('02', 'Бета')):
 
 # --- платформа Monique/Ida: KORP, РЕ:ПОРТ (карточки отрисовывает скрипт; догрузка кнопкой «Показать ещё»)
 add('monique', 251, '01', 'KORP. Молодежная', 'Корпус 1', 'https://korp-akvilon.ru/commercial')
-add('monique', 288, '01', 'БЦ «РЕ:ПОРТ»', 'РЕ:ПОРТ', 'https://plus.dev/commercial')
+add('monique', 288, '01', 'БЦ «РЕ:ПОРТ»', 'РЕ:ПОРТ', 'https://plus.dev/commercial',
+    monique_project='Бизнес-центр РЕ:ПОРТ')
 add('monique', 269, '01', 'DIUS', 'Корпус 0', 'https://dius-mfk.ru/commercial')
 add('monique', 280, '01', 'Поле', 'Поле', 'https://pole-office.moscow/commercial',
     monique_office_gallery='https://pole-office.moscow/')

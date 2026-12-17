@@ -6,9 +6,11 @@ PROJECT_ALIASES = {
     "proj-add-split-20260917": "861",
     # QOOB B was recorded as a separate project. It is the second building of 171.
     "600": "171",
+    # RE:PORT was duplicated under two project IDs at the same address. Keep the active parser ID.
+    "110": "288",
 }
 
-PROJECT_SUBIDS = {"600": "02"}
+PROJECT_SUBIDS = {"600": "02", "110": "01"}
 
 
 def canonicalize_project_rows(rows):

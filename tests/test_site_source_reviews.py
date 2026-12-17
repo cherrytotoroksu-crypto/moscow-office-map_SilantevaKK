@@ -59,6 +59,26 @@ class SiteSourceReviewTests(unittest.TestCase):
             self.assertIn("требует проверки", self.by_id[key]["address"])
             self.assertIn("address", self.by_id[key]["reviewed_fields"])
 
+    def test_report_duplicate_uses_one_project_and_reviewed_coordinates(self):
+        row = self.by_id["288:01"]
+        self.assertNotIn("110:01", self.by_id)
+        self.assertIn("110", row["legacy_ids"])
+        self.assertEqual((row["latitude"], row["longitude"]), (55.864363, 37.461145))
+        self.assertEqual(row["project_total_area"], 51292)
+        self.assertIsNone(row["gla"])
+        self.assertNotIn("source_field_conflicts", row)
+        self.assertTrue(row["previous_source_field_conflicts"])
+
+    def test_unconfirmed_phase_duplicates_are_not_counted_as_projects(self):
+        for old, candidate in (("387", "115"), ("568", "216")):
+            self.assertNotIn(old + ":01", self.by_id)
+            pending = [r for r in self.rows if r.get("source_project_id") == old]
+            self.assertTrue(pending)
+            self.assertEqual(pending[0]["candidate_project_id"], candidate)
+            self.assertIsNone(pending[0]["canonical_project_id"])
+        self.assertEqual(self.by_id["115:01"]["project_office_area"], 76989.08)
+        self.assertIsNone(self.by_id["115:01"]["gba"])
+
     def test_reviewed_fields_have_sources(self):
         for row in self.rows:
             if row.get("reviewed_fields"):

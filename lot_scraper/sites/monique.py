@@ -84,12 +84,23 @@ def office_gallery_finish(html, url):
     return finish_fields(labels.pop(), url, scope='building')
 
 
+def project_matches(raw, project):
+    """Project must be the card's own label, immediately after its number."""
+    lines = [line.strip() for line in _squash(raw).split('|') if line.strip()]
+    if len(lines) < 2 or not lines[0].startswith('№'):
+        return False
+    return lines[1].casefold() == project.casefold() or lines[1].casefold().startswith(project.casefold() + ',')
+
+
 def run(t):
     r = Result(t)
     try:
         text, dom_cards = _render(t['url'])
     except Exception as e:                           # noqa: BLE001
         r.error = f'{type(e).__name__}: {str(e)[:120]}'
+        return r
+    if t.get('monique_project') and (not dom_cards or not all(project_matches(c, t['monique_project']) for c in dom_cards)):
+        r.error = 'Не подтверждена принадлежность всех карточек целевому проекту'
         return r
     # Текст каждой карточки отдельно: подпись следующего лота не должна менять отделку предыдущего.
     cards = [(row, raw) for raw in dom_cards for row in parse_text(raw)] if dom_cards else [(row, '') for row in parse_text(text)]
