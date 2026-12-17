@@ -1,0 +1,28 @@
+name: Parser diagnostics
+
+on:
+  workflow_dispatch:
+    inputs:
+      target:
+        description: Registered project ID and SubID
+        required: true
+        default: '128|01'
+
+permissions:
+  contents: read
+
+jobs:
+  diagnose:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install -r lot_scraper/requirements.txt
+      - run: python -m playwright install --with-deps chromium
+      - name: Inspect registered target
+        env:
+          TARGET: ${{ inputs.target }}
+        run: python lot_scraper/diagnose_target.py "$TARGET"
