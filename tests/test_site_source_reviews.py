@@ -27,6 +27,12 @@ class SiteSourceReviewTests(unittest.TestCase):
         self.assertEqual(row["tower_label"], "Корпус 1, секция 3")
         self.assertIn("tower_label", row["reviewed_fields"])
 
+    def test_qoob_is_one_project_with_two_buildings(self):
+        self.assertEqual(self.by_id["171:01"]["tower_label"], "Корпус Q")
+        self.assertEqual(self.by_id["171:02"]["tower_label"], "Корпус B")
+        self.assertIn("600", self.by_id["171:02"]["legacy_ids"])
+        self.assertIsNone(self.by_id["171:01"]["gla"])
+
     def test_project_areas_are_not_building_gla(self):
         row = self.by_id["147:01"]
         self.assertEqual(row["project_total_area"], 174000)

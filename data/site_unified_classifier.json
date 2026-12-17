@@ -11983,9 +11983,9 @@
       "unified_id": "UC-OBJ-0056",
       "source_id": "OBJ-0056",
       "name": "QOOB",
-      "address": "Москва, ул. Алексея Свиридова, 17",
+      "address": "Москва, ул. Алексея Свиридова, вл. 17",
       "developer": "Dominanta",
-      "gba": null,
+      "gba": 10614,
       "gla": null,
       "cls": "A",
       "commission_year": 2026,
@@ -12017,6 +12017,8 @@
       "layer_source_date": "2026-07-31",
       "layer_qa_notes": "offer_status и geometry_quality — производные значения (эвристика конвертации), не подтверждены отдельно; см. scripts/build_all_projects_layer.py. entity_role=office_project assigned 2026-08-22; source: user decision to keep coworking_site and host_building as distinct public entities; rule: scripts/all_projects_entity_roles.py. Lifecycle dates synchronized 2026-08-22 from data/building_dates.json key='qoob'; underlying source and its check date remain in that record (2026-07-14). Date audit 2026-08-23: IBC Real Estate (https://ibcrealestate.ru/catalog/T96_15935/) states commissioning in 2026; IPG.Estate (https://ipg-estate.ru/msk/ofisnaia-nedvizhimost/biznes-centr-qoob-korpus-b-9380) states 2025 for QOOB B. Conflict may reflect different QOOB buildings/phases; input year/quarter not changed. Gap fill verified 2026-09-26: The current EISZhS object card for non-residential object 54664 identifies the exact QOOB/KUB project and gives planned commissioning in Q3 2026 with status under construction. The developer reports ZOS rather than a permit to use, so the registry quarter is recorded as planned and the row is not marked commissioned.",
       "source_links": [
+        "https://www.novostroy-m.ru/docs/presets/msk/novos/docs/81a01f7e84669e1c78bbaa405b2a2c34.pdf",
+        "https://d-a.ru/projects/offices/qoob/",
         "https://d-a.ru/projects/offices/qoob/news/qoob-priznan-premeroy-goda-premii-arendator-awards/",
         "https://xn--80az8a.xn--d1aqf.xn--p1ai/сервисы/каталог-новостроек/объект/54664?id=54664&objectIds=55682%2C55617%2C56126",
         "https://xn--80az8a.xn--d1aqf.xn--p1ai/проверка-новостроек/жк-куб-54664/",
@@ -12030,14 +12032,14 @@
       "entity_type": "office_project_candidate",
       "classification_note": "2026-09-26: актуальная карточка ЕИСЖС объекта 54664 для БЦ «КУБ» (QOOB) указывает плановый ввод в III квартале 2026 года и статус «Строится». Новость Dominanta от 25.02.2026 подтверждает только получение ЗОС, поэтому дата не повышена до подтверждённого ввода.",
       "needs_review": true,
-      "review_reason": "Общая площадь проекта из двух корпусов. GLA корпуса не подтверждена.",
+      "review_reason": "Корпус Q выделен из прежней общей записи B/Q. Площадь корпуса по декларации округлена до 10 614 м². GLA корпуса не подтверждена.",
       "sales_start_date": "2023-08-15",
       "sales_start_confidence": "needs_review",
       "sales_start_source": "audit batch1-26; see work/claude_verification_result_*.md",
       "canonical_no": 26,
       "canonical_project_id": "171",
       "subid": "01",
-      "tower_label": "Корпус B/Q",
+      "tower_label": "Корпус Q",
       "geo_ao": "Западный",
       "geo_raion": "Фили-Давыдково",
       "geo_zone": "ТТК-МКАД",
@@ -12096,10 +12098,139 @@
       },
       "project_total_area": 21450,
       "review_sources": [
+        "https://www.novostroy-m.ru/docs/presets/msk/novos/docs/81a01f7e84669e1c78bbaa405b2a2c34.pdf",
+        "https://d-a.ru/projects/offices/qoob/",
         "https://d-a.ru/projects/offices/qoob/news/qoob-priznan-premeroy-goda-premii-arendator-awards/"
       ],
       "reviewed_fields": [
         "cls",
+        "tower_label",
+        "gba",
+        "gla",
+        "project_total_area"
+      ],
+      "registry_timeline": [
+        {
+          "sales_start_year": 2023,
+          "sales_start_quarter": 4,
+          "construction_start_year": 2024,
+          "construction_start_quarter": 1,
+          "input_year": 2026,
+          "input_quarter": 3,
+          "input_date_kind": "planned",
+          "scope": "project",
+          "layer_project_id": "proj-171",
+          "layer_building_id": null,
+          "source": "classifier.html"
+        }
+      ]
+    },
+    {
+      "unified_id": "UC-OBJ-0752",
+      "source_id": "OBJ-0752",
+      "name": "QOOB (Корпус B)",
+      "address": "Москва, ул. Алексея Свиридова, корпус B (адрес уточняется)",
+      "developer": "Dominanta",
+      "gba": 10835,
+      "gla": null,
+      "cls": "A",
+      "commission_year": null,
+      "commission_quarter": null,
+      "status": "Строящийся",
+      "latitude": 55.7272088,
+      "longitude": 37.4552862,
+      "coordinates_status": "unverified",
+      "legacy_ids": [
+        "600"
+      ],
+      "quarter_offer_refs": [],
+      "market_channel": [],
+      "layer_status": null,
+      "layer_offer_status": null,
+      "layer_source": null,
+      "layer_source_date": null,
+      "layer_qa_notes": null,
+      "source_links": [
+        "https://d-a.ru/en/news/dominanta-otkryla-prodazhi-verkhnikh-etazhey-v-korpuse-b-biznes-tsentra-qoob/",
+        "https://d-a.ru/projects/offices/qoob/",
+        "https://nominatim.openstreetmap.org/search?format=jsonv2&limit=1&countrycodes=ru&q=%D1%83%D0%BB.%20%D0%90%D0%BB%D0%B5%D0%BA%D1%81%D0%B5%D1%8F%20%D0%A1%D0%B2%D0%B8%D1%80%D0%B8%D0%B4%D0%BE%D0%B2%D0%B0%2C%20%D0%B2%D0%BB.%2017%2C%20%D0%9C%D0%BE%D1%81%D0%BA%D0%B2%D0%B0",
+        "https://d-a.ru/projects/offices/qoob/news/startovali-prodazhi-biznes-tsentra-qoob-na-zapade-moskvy/",
+        "https://d-a.ru/projects/offices/qoob/news/zalit-pervyy-kub-betona-na-stroyploshchadke-qoob/",
+        "https://d-a.ru/projects/offices/qoob/news/na-zapade-moskvy-vveden-v-ekspluatatsiyu-biznes-tsentr-kub-/"
+      ],
+      "verification_status": "Проверено по открытым источникам, значение не найдено: год ввода",
+      "confidence": "Низкий",
+      "entity_type": "office_project_candidate",
+      "classification_note": null,
+      "needs_review": true,
+      "review_reason": "Отдельный корпус B проекта КУБ. Общая площадь 10 835 м² из прежнего реестра, адрес корпуса требует сверки по декларации. GLA не подтверждена.",
+      "sales_start_date": "2023-08-15",
+      "sales_start_confidence": "needs_review",
+      "sales_start_source": "audit batch1-26; see work/claude_verification_result_*.md",
+      "canonical_no": 192,
+      "geo_ao": "Западный",
+      "geo_raion": "Фили-Давыдково",
+      "geo_zone": "ТТК-МКАД",
+      "geo_submarket": "ТТК-МКАД Запад",
+      "geo_bizFormed": null,
+      "geo_bizForming": "Кутузовский деловой район",
+      "canonical_project_id": "171",
+      "subid": "02",
+      "project_name": "QOOB",
+      "building_parts": [
+        "QOOB (Корпус B)"
+      ],
+      "data_as_of": null,
+      "data_source": "Аудированный классификатор",
+      "canonical_building_id": "171:02",
+      "reviewed_timeline": [
+        {
+          "project_id": "171",
+          "subid": null,
+          "kind": "sales_start",
+          "year": 2023,
+          "quarter": 4,
+          "label": "Старт открытых продаж",
+          "qualifier": "Объявление 05.10.2023, закрытые продажи шли ранее",
+          "source": "https://d-a.ru/projects/offices/qoob/news/startovali-prodazhi-biznes-tsentra-qoob-na-zapade-moskvy/"
+        },
+        {
+          "project_id": "171",
+          "subid": null,
+          "kind": "construction_milestone",
+          "year": 2024,
+          "quarter": 1,
+          "label": "Первый бетон",
+          "qualifier": "21.02.2024, этап строительства",
+          "source": "https://d-a.ru/projects/offices/qoob/news/zalit-pervyy-kub-betona-na-stroyploshchadke-qoob/"
+        },
+        {
+          "project_id": "171",
+          "subid": null,
+          "kind": "commission_actual",
+          "year": 2026,
+          "quarter": 4,
+          "label": "Ввод QOOB",
+          "qualifier": "Объявлено 19.10.2026",
+          "source": "https://d-a.ru/projects/offices/qoob/news/na-zapade-moskvy-vveden-v-ekspluatatsiyu-biznes-tsentr-kub-/"
+        }
+      ],
+      "geo_source": "Координаты и границы карты",
+      "geo_review_status": "Координаты требуют проверки",
+      "previous_source_values": {
+        "cls": "A",
+        "gba": 10835.0,
+        "gla": 7675.0
+      },
+      "tower_label": "Корпус B",
+      "project_total_area": 21450,
+      "review_sources": [
+        "https://d-a.ru/en/news/dominanta-otkryla-prodazhi-verkhnikh-etazhey-v-korpuse-b-biznes-tsentra-qoob/",
+        "https://d-a.ru/projects/offices/qoob/"
+      ],
+      "reviewed_fields": [
+        "cls",
+        "tower_label",
         "gba",
         "gla",
         "project_total_area"
@@ -40906,60 +41037,6 @@
       "geo_review_status": "Координаты требуют проверки"
     },
     {
-      "unified_id": "UC-OBJ-0752",
-      "source_id": "OBJ-0752",
-      "name": "QOOB (Корпус B)",
-      "address": "ул. Алексея Свиридова, вл. 17",
-      "developer": "Dominanta",
-      "gba": 10835.0,
-      "gla": 7675.0,
-      "cls": "A",
-      "commission_year": null,
-      "commission_quarter": null,
-      "status": "Строящийся",
-      "latitude": 55.7272088,
-      "longitude": 37.4552862,
-      "coordinates_status": "unverified",
-      "legacy_ids": [],
-      "quarter_offer_refs": [],
-      "market_channel": [],
-      "layer_status": null,
-      "layer_offer_status": null,
-      "layer_source": null,
-      "layer_source_date": null,
-      "layer_qa_notes": null,
-      "source_links": [
-        "https://nominatim.openstreetmap.org/search?format=jsonv2&limit=1&countrycodes=ru&q=%D1%83%D0%BB.%20%D0%90%D0%BB%D0%B5%D0%BA%D1%81%D0%B5%D1%8F%20%D0%A1%D0%B2%D0%B8%D1%80%D0%B8%D0%B4%D0%BE%D0%B2%D0%B0%2C%20%D0%B2%D0%BB.%2017%2C%20%D0%9C%D0%BE%D1%81%D0%BA%D0%B2%D0%B0"
-      ],
-      "verification_status": "Проверено по открытым источникам, значение не найдено: год ввода",
-      "confidence": "Низкий",
-      "entity_type": "office_project_candidate",
-      "classification_note": null,
-      "needs_review": true,
-      "review_reason": "no conservative layer match",
-      "sales_start_date": "2023-08-15",
-      "sales_start_confidence": "needs_review",
-      "sales_start_source": "audit batch1-26; see work/claude_verification_result_*.md",
-      "canonical_no": 192,
-      "geo_ao": "Западный",
-      "geo_raion": "Фили-Давыдково",
-      "geo_zone": "ТТК-МКАД",
-      "geo_submarket": "ТТК-МКАД Запад",
-      "geo_bizFormed": null,
-      "geo_bizForming": "Кутузовский деловой район",
-      "canonical_project_id": "600",
-      "subid": "01",
-      "project_name": "QOOB",
-      "building_parts": [
-        "QOOB (Корпус B)"
-      ],
-      "data_as_of": null,
-      "data_source": "Аудированный классификатор",
-      "canonical_building_id": "600:01",
-      "geo_source": "Координаты и границы карты",
-      "geo_review_status": "Координаты требуют проверки"
-    },
-    {
       "unified_id": "UC-OBJ-0754",
       "source_id": "OBJ-0754",
       "name": "Лофт Квартал Сколково (корпус 5)",
@@ -62239,19 +62316,19 @@
     },
     "171": {
       "gba": {
-        "sum_known": null,
-        "known_count": 0,
-        "building_count": 1,
+        "sum_known": 21449,
+        "known_count": 2,
+        "building_count": 2,
         "reported_values": [
           21450
         ],
-        "status": "incomplete",
-        "difference": null
+        "status": "consistent",
+        "difference": -1
       },
       "gla": {
         "sum_known": null,
         "known_count": 0,
-        "building_count": 1,
+        "building_count": 2,
         "reported_values": [],
         "status": "incomplete",
         "difference": null
@@ -62259,7 +62336,7 @@
       "office_area": {
         "sum_known": null,
         "known_count": 0,
-        "building_count": 1,
+        "building_count": 2,
         "reported_values": [],
         "status": "incomplete",
         "difference": null
@@ -74568,32 +74645,6 @@
       },
       "gla": {
         "sum_known": 8296.0,
-        "known_count": 1,
-        "building_count": 1,
-        "reported_values": [],
-        "status": "no_reported_total",
-        "difference": null
-      },
-      "office_area": {
-        "sum_known": null,
-        "known_count": 0,
-        "building_count": 1,
-        "reported_values": [],
-        "status": "incomplete",
-        "difference": null
-      }
-    },
-    "600": {
-      "gba": {
-        "sum_known": 10835.0,
-        "known_count": 1,
-        "building_count": 1,
-        "reported_values": [],
-        "status": "no_reported_total",
-        "difference": null
-      },
-      "gla": {
-        "sum_known": 7675.0,
         "known_count": 1,
         "building_count": 1,
         "reported_values": [],

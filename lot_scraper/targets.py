@@ -169,8 +169,8 @@ add('sold_out', 293, '01', 'Мнёвники от Гранель', 'Офисно
     sold_out_note='нет в продаже: страница проекта на granelle.ru отдаёт 404, в списке офисов Гранели только Звенигородская и Павелецкая (проверено 11.11.2026, пользователем не подтверждено)')
 
 # --- Roomfi: агрегатор, берём только объявления «от собственника» там, где сайт застройщика не читается (sites/roomfi.py)
-add('roomfi', 171, '01', 'QOOB', 'Корпус B/Q', 'https://roomfi.ru/prodazha-ofisov-v-moskve/obj-53067-biznes-tsentr-qoob/',
-    roomfi_url='https://roomfi.ru/prodazha-ofisov-v-moskve/obj-53067-biznes-tsentr-qoob/')
+add('qoob', 171, '01', 'QOOB', 'Корпус Q', 'https://d-a.ru/projects/offices/qoob/choose/', qoob_building='Q', developer='Dominanta')
+add('qoob', 171, '02', 'QOOB', 'Корпус B', 'https://d-a.ru/projects/offices/qoob/choose/', qoob_building='B', developer='Dominanta')
 
 # --- MR Group: сайт за проверкой на бота, список лотов человек выгружает из браузера (manual/mr-group/*.json), см. sites/mr_api.py
 # (старый разбор сохранённых html-страниц остался в sites/mr_manual.py)
@@ -238,3 +238,7 @@ add('noon', 159, '01', 'NOON', 'НУН', 'https://d-a.ru/projects/offices/noon/c
     developer='Dominanta')
 add('raila', 173, '01', 'Rail.A', 'Корпус 1', 'https://raila.ru/params')
 add('emotion', 262, '01', 'Emotion', 'Корпус 1, секция 3', 'https://gk-osnova.ru/emotion/office-premises')
+add('ryabov', 220, '01', 'Башня Рябов', 'Башня Рябов', 'https://sales.tovarishestvo.com/')
+for sub in ('01', '02', '03'):
+    add('peredelkino_park', 221, sub, 'Бизнес-парк Переделкино', 'Корпус ' + str(int(sub)),
+        'https://peredelkino-park.ru/vizualnyj-vybor/building-' + str(int(sub)))

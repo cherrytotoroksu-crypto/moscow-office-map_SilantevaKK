@@ -174,10 +174,22 @@ def connect(path=DB):
     CREATE TABLE IF NOT EXISTS retry_audit(
       id INTEGER PRIMARY KEY, run_id INTEGER, target TEXT, retried TEXT, previous TEXT);
     CREATE TABLE IF NOT EXISTS target_state(
-      target TEXT PRIMARY KEY, last_run INTEGER NOT NULL);
-    INSERT OR IGNORE INTO target_state
-      SELECT target,MAX(run_id) FROM attempts WHERE status IN ('ok','ok_empty') GROUP BY target;
+      target TEXT PRIMARY KEY, last_run INTEGER NOT NULL, site TEXT);
     ''')
+    # Older databases have only target and last_run. Keep the last successful
+    # adapter alongside the state so IDs from different catalogues never mix.
+    if 'site' not in {r[1] for r in db.execute('PRAGMA table_info(target_state)')}:
+        db.execute('ALTER TABLE target_state ADD COLUMN site TEXT')
+    db.execute("""INSERT OR IGNORE INTO target_state(target,last_run,site)
+      SELECT a.target,a.run_id,a.site FROM attempts a JOIN
+      (SELECT target,MAX(run_id) AS run_id FROM attempts
+       WHERE status IN ('ok','ok_empty') GROUP BY target) latest
+      ON a.target=latest.target AND a.run_id=latest.run_id""")
+    db.execute("""UPDATE target_state SET site=(
+      SELECT a.site FROM attempts a WHERE a.target=target_state.target
+      AND a.run_id=target_state.last_run AND a.status IN ('ok','ok_empty'))
+      WHERE site IS NULL AND last_run<>0""")
+    db.commit()
     # Older snapshots may have treated saved MR catalog files or autodetection as live.
     # Keep the raw attempts, but remove their derived observations and events.
     with db:
@@ -240,17 +252,26 @@ def record(db, run_id, t, research, result):
         detail.append('Проверка ID: ' + json.dumps(identity_issues(ids), ensure_ascii=False))
     else:
         status = 'ok'
+    prior_target = db.execute('SELECT last_run,site FROM target_state WHERE target=?', (k,)).fetchone()
+    same_source = bool(prior_target and prior_target[1] == t['site'])
     prev = db.execute('SELECT COUNT(*) FROM lot_state WHERE target=? AND absent=0', (k,)).fetchone()[0]
-    if status == 'ok' and prev >= 5 and len(ids) < prev * .5:
+    if status == 'ok' and same_source and prev >= 5 and len(ids) < prev * .5:
         status = 'partial_review'
         detail.append(f'Резкое падение числа лотов {prev} → {len(ids)}')
+    if status in ('ok', 'ok_empty') and prior_target and not same_source:
+        detail.append('Смена или неизвестный источник: новый базовый снимок')
     db.execute('INSERT INTO attempts VALUES(?,?,?,?,?,?,?,?,?)',
                (run_id, k, t['project'], t['corpus'], t['site'], status, len(lots),
                 json.dumps(detail, ensure_ascii=False, default=str), json.dumps(result, ensure_ascii=False, default=str)))
     if status not in ('ok', 'ok_empty'):
         return status
-    was_observed = db.execute('SELECT 1 FROM target_state WHERE target=?', (k,)).fetchone() is not None
-    db.execute('INSERT OR REPLACE INTO target_state VALUES(?,?)', (k, run_id))
+    was_observed = same_source
+    if not same_source:
+        # Old observations and events remain in the audit history. Only the
+        # current comparison state is replaced after a successful collection.
+        db.execute('DELETE FROM lot_state WHERE target=?', (k,))
+    db.execute('INSERT OR REPLACE INTO target_state(target,last_run,site) VALUES(?,?,?)',
+               (k, run_id, t['site']))
     old = {row[0]: row[1:] for row in db.execute(
         'SELECT lot_id,price,price_m2,missing,absent FROM lot_state WHERE target=?', (k,))}
     def event(identity, kind, before, price, ppm):

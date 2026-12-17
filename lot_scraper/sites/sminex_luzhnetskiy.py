@@ -1,11 +1,10 @@
 """Офисные предложения ДЦ «Лужнецкий» по официальным карточкам Sminex."""
 from collections import Counter
-from concurrent.futures import ThreadPoolExecutor
 import re
 import xml.etree.ElementTree as ET
 
 from core import Result, get
-from sites.sminex_cards import SITEMAP, _card_key, parse_card
+from sites.sminex_cards import SITEMAP, _card_key, parse_card, fetch_cards
 
 PROJECT = 'Лужнецкий'
 
@@ -75,11 +74,10 @@ def run(target):
             return None, 'ошибка: ' + str(exc)
 
     counts, lots = Counter(), []
-    with ThreadPoolExecutor(max_workers=6) as pool:
-        for lot, status in pool.map(fetch, urls):
-            counts[status] += 1
-            if lot:
-                lots.append(lot)
+    for lot, status in fetch_cards(fetch, urls, 6):
+        counts[status] += 1
+        if lot:
+            lots.append(lot)
     lots, conflicts = nonoverlapping(lots)
     for lot in lots:
         result.add(**lot)

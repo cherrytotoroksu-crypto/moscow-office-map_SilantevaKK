@@ -210,13 +210,17 @@
   },
   "171:01": {
     "cls": "A",
-    "gba": null,
+    "gba": 10614,
     "gla": null,
     "project_total_area": 21450,
-    "review_reason": "Общая площадь проекта из двух корпусов. GLA корпуса не подтверждена.",
+    "review_reason": "Корпус Q выделен из прежней общей записи B/Q. Площадь корпуса по декларации округлена до 10 614 м². GLA корпуса не подтверждена.",
     "review_sources": [
+      "https://www.novostroy-m.ru/docs/presets/msk/novos/docs/81a01f7e84669e1c78bbaa405b2a2c34.pdf",
+      "https://d-a.ru/projects/offices/qoob/",
       "https://d-a.ru/projects/offices/qoob/news/qoob-priznan-premeroy-goda-premii-arendator-awards/"
-    ]
+    ],
+    "tower_label": "Корпус Q",
+    "address": "Москва, ул. Алексея Свиридова, вл. 17"
   },
   "173:01": {
     "cls": "A",
@@ -1258,6 +1262,19 @@
     "review_sources": [
       "https://archi.ru/projects/russia/21578/stone-belorusskaya",
       "https://stone.ru/commercial/belorusskaya2"
+    ]
+  },
+  "171:02": {
+    "tower_label": "Корпус B",
+    "address": "Москва, ул. Алексея Свиридова, корпус B (адрес уточняется)",
+    "cls": "A",
+    "gba": 10835,
+    "gla": null,
+    "project_total_area": 21450,
+    "review_reason": "Отдельный корпус B проекта КУБ. Общая площадь 10 835 м² из прежнего реестра, адрес корпуса требует сверки по декларации. GLA не подтверждена.",
+    "review_sources": [
+      "https://d-a.ru/en/news/dominanta-otkryla-prodazhi-verkhnikh-etazhey-v-korpuse-b-biznes-tsentra-qoob/",
+      "https://d-a.ru/projects/offices/qoob/"
     ]
   }
 }

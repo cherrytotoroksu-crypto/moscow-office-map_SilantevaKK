@@ -16,6 +16,8 @@ class GitSnapshotTests(unittest.TestCase):
                          dict(floor='17-24', finish='Предчистовая', terrace=177.5))
         self.assertEqual(export.public_details(dict(floor='https://example.org', finish='secret', terrace='secret')),
                          dict(floor=None, finish=None, terrace=None))
+        self.assertEqual(export.public_details(dict(floor=5.0))['floor'], 5)
+        self.assertEqual(export.public_details(dict(floor=0))['floor'], 0)
 
     def setUp(self):
         self.tmp = tempfile.TemporaryDirectory()

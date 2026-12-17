@@ -1,6 +1,7 @@
 """Проверка известных ссылок на офисы Sminex по публичным карточкам застройщика."""
 import json
 import re
+import time
 from collections import Counter
 from concurrent.futures import ThreadPoolExecutor
 from urllib.parse import urlparse
@@ -15,6 +16,20 @@ from finishes import finish_fields
 
 SITEMAP = 'https://www.sminex.com/sitemap/roompicker/sitemap.xml'
 SITEMAP_SLUGS = {'Мануфактура XIX': 'manufaktura-xix'}
+
+
+def fetch_cards(fetch, urls, workers):
+    """Повторяем только сетевые сбои, не ошибки разбора и запреты доступа."""
+    with ThreadPoolExecutor(max_workers=workers) as pool:
+        results = list(pool.map(fetch, urls))
+    transient = re.compile(r': (?:ConnectionError|ReadTimeout|ConnectTimeout|HTTP 5\d\d)$')
+    retry = [i for i, (_, status) in enumerate(results) if transient.search(status)]
+    if retry:
+        time.sleep(2)
+        with ThreadPoolExecutor(max_workers=min(3, workers)) as pool:
+            for i, result in zip(retry, pool.map(fetch, (urls[i] for i in retry))):
+                results[i] = result
+    return results
 
 
 def _card_key(url):
@@ -129,11 +144,10 @@ def run(target):
             return None, str(exc)
 
     counts = Counter()
-    with ThreadPoolExecutor(max_workers=4) as pool:
-        for lot, status in pool.map(fetch, urls):
-            counts[status] += 1
-            if lot:
-                result.add(**lot)
+    for lot, status in fetch_cards(fetch, urls, 4):
+        counts[status] += 1
+        if lot:
+            result.add(**lot)
     result.notes.append(f'Проверены {len(urls)} офисных ссылок из карты сайта Sminex')
     result.notes.extend(f'{status}: {count}' for status, count in counts.items())
     if any(status not in ('в продаже', 'бронь или закрытая карточка') for status in counts):

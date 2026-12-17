@@ -48,7 +48,9 @@ def public_time(value):
 def public_details(lot):
     """Export only bounded, non-sensitive fields from a trusted observation."""
     floor = lot.get('floor')
-    if isinstance(floor, bool) or not re.fullmatch(r'-?\d{1,3}(?:\s*[-–]\s*\d{1,3})?', str(floor or '')):
+    if isinstance(floor, float) and math.isfinite(floor) and floor.is_integer():
+        floor = int(floor)
+    if isinstance(floor, bool) or not re.fullmatch(r'-?\d{1,3}(?:\s*[-–]\s*\d{1,3})?', str(floor)):
         floor = None
     finish = lot.get('finish')
     if finish not in ('Без отделки', 'Предчистовая', 'Готовая отделка'):
@@ -117,6 +119,27 @@ def write(path, value):
     os.replace(tmp, path)
 
 
+def source_name(value):
+    """Accept adapter module names only in the public state."""
+    return value if isinstance(value, str) and re.fullmatch(r'[A-Za-z0-9_.]{1,100}', value) else None
+
+
+def state_sources(public, state):
+    """Recover successful adapter names for legacy v1 states when possible."""
+    sources = {}
+    runs = []
+    for path in (public / 'runs').glob('*.json'):
+        runs.extend(read(path, []))
+    for run in sorted(runs, key=lambda r: (r.get('started') or '', r.get('key') or '')):
+        for attempt in run.get('attempts') or []:
+            if attempt.get('status') in ('ok', 'ok_empty'):
+                sources[attempt.get('target')] = source_name(attempt.get('site'))
+    # Explicit state metadata is authoritative, including an unknown source.
+    for target, site in (state.get('target_sources') or {}).items():
+        sources[target] = source_name(site)
+    return sources
+
+
 def seed(public=PUBLIC):
     state = read(public / 'state.json', {'version': 1, 'lots': []})
     if state.get('version') != 1:
@@ -131,7 +154,9 @@ def seed(public=PUBLIC):
                            'VALUES(?,?,?,?,0,?,?)',
                            [tuple(lot.get(k) for k in STATE_FIELDS) for lot in state['lots']])
             targets = state.get('successful_targets', sorted({r['target'] for r in state['lots']}))
-            db.executemany('INSERT OR IGNORE INTO target_state VALUES(?,0)', [(t,) for t in targets])
+            sources = state_sources(public, state)
+            db.executemany('INSERT OR IGNORE INTO target_state(target,last_run,site) VALUES(?,0,?)',
+                           [(t, sources.get(t)) for t in targets])
     finally:
         db.close()
 
@@ -182,6 +207,8 @@ def publish(run_key, public=PUBLIC):
         if any(not history.public_lot_id(e['lot_id']) for e in events):
             raise ValueError('Unsafe lot identifier in events')
         successful_targets = [r[0] for r in db.execute('SELECT target FROM target_state ORDER BY target')]
+        target_sources = {target: source_name(site) for target, site in
+                          db.execute('SELECT target,site FROM target_state ORDER BY target')}
         month = started[:7]
         event_path, run_path = public / 'events' / (month + '.json'), public / 'runs' / (month + '.json')
         month_events, month_runs = read(event_path, []), read(run_path, [])
@@ -193,7 +220,8 @@ def publish(run_key, public=PUBLIC):
         manifest['months'] = sorted(set(manifest['months']) | {month}, reverse=True)
         write(event_path, month_events + events)
         write(run_path, month_runs + [summary])
-        write(public / 'state.json', {'version': 1, 'lots': lots, 'successful_targets': successful_targets})
+        write(public / 'state.json', {'version': 1, 'lots': lots, 'successful_targets': successful_targets,
+                                      'target_sources': target_sources})
         write(public / 'index.json', manifest)
         print('Published', run_key, 'targets', counts, 'lots', len(lots), 'events', len(events))
     finally:
