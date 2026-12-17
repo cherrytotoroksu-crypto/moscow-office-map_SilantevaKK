@@ -31,3 +31,10 @@ class SSKTransportTests(unittest.TestCase):
             with self.assertRaises(ValueError):
                 ssk._post({})
         self.assertEqual(post.call_count, 1)
+
+    def test_transport_failure_stops_outer_retry(self):
+        target = dict(ssk_city=22, ssk_project='Сити Строгино', ssk_project_id=128)
+        with patch.object(ssk, '_load', side_effect=ssk.SSKTransportError('API unavailable')):
+            result = ssk.run(target)
+        self.assertTrue(result.no_retry)
+        self.assertEqual(result.error, 'API unavailable')

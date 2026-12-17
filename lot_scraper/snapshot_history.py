@@ -51,9 +51,12 @@ def collection_group(t):
 
 
 def run_source_group(source, indices, folder, timeout, retry, stone_gate):
-    if source[0] == 'sminex_cards':
+    if source[0] in ('sminex_cards', 'sminex_tishinskiy'):
         # This source verifies individual public cards from the official sitemap.
         timeout = max(timeout, 180)
+    if source[0] == 'sminex_luzhnetskiy':
+        # Up to 89 individual cards, fetched with six concurrent requests.
+        timeout = max(timeout, 240)
     if source[0] == 'glincom':
         timeout = max(timeout, 240)
     if source[0] == 'stone':

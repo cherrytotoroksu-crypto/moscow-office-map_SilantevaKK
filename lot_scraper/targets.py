@@ -117,7 +117,7 @@ add('manual_csv', 864, '01', 'Риплейс (Страна.Офисы, Рижс�
     manual_note='внесено вручную со снимка каталога 10.11.2026 (strana.com закрыт для скриптов): сверить')
 add('afi_vorontsovsky', 106, '01', 'AFI Парк Воронцовский', 'Офисный корпус', 'https://afi-development.com/project/bc-afi-park')
 
-add('sminex_manual', 865, '01', 'Лужнецкий (Sminex)', 'Лужнецкий', 'https://www.sminex.com/podbor-nedvizhimosti?type=commercial&profiles=office', sminex_project='Лужнецкий', developer='Sminex')
+add('sminex_luzhnetskiy', 865, '01', 'Лужнецкий (Sminex)', 'Лужнецкий', 'https://www.sminex.com/podbor-nedvizhimosti?type=commercial&profiles=office', sminex_project='Лужнецкий', developer='Sminex')
 add('sminex_cards', 270, '01', 'Мануфактура XIX', 'Мануфактура XIX', 'https://www.sminex.com/manufaktura/office', sminex_project='Мануфактура XIX')
 
 # --- Krost (krost.ru)

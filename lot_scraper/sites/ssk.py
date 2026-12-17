@@ -9,6 +9,10 @@ from finishes import from_fields
 API = 'https://apiv2.sskuban.ru/api/v2/objects/filter_objects'
 
 
+class SSKTransportError(RuntimeError):
+    pass
+
+
 def _post(body):
     last = None
     for attempt in range(2):
@@ -24,10 +28,10 @@ def _post(body):
             last = str(exc)
             status = getattr(getattr(exc, 'response', None), 'status_code', None)
             if status is not None and status != 429 and status < 500:
-                raise RuntimeError(f'ССК: HTTP {status}') from exc
+                raise SSKTransportError(f'ССК: HTTP {status}') from exc
             if attempt == 0:
                 time.sleep(attempt + 1)
-    raise RuntimeError(f'ССК: {last}')
+    raise SSKTransportError(f'ССК: API каталога недоступен после двух попыток: {last}')
 
 
 def _load(target):
@@ -97,4 +101,8 @@ def run(target):
             result.notes.append('Не взято: ' + ', '.join(f'{status}: {count}' for status, count in skipped.items()))
     except Exception as exc:
         result.error = str(exc)
+        # _post already retried transport failures. Let the engine use its
+        # marked stale snapshot without repeating the same network wait.
+        if isinstance(exc, SSKTransportError):
+            result.no_retry = True
     return result
