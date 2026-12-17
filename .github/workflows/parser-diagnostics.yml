@@ -7,6 +7,10 @@ on:
         description: Registered project ID and SubID
         required: true
         default: '128|01'
+      stone_catalogue:
+        description: Inspect up to 8 STONE targets separated by commas
+        type: boolean
+        default: false
 
 permissions:
   contents: read
@@ -23,6 +27,12 @@ jobs:
       - run: python -m pip install -r lot_scraper/requirements.txt
       - run: python -m playwright install --with-deps chromium
       - name: Inspect registered target
+        if: ${{ !inputs.stone_catalogue }}
         env:
           TARGET: ${{ inputs.target }}
         run: python lot_scraper/diagnose_target.py "$TARGET"
+      - name: Inspect STONE catalogue scopes
+        if: ${{ inputs.stone_catalogue }}
+        env:
+          TARGET: ${{ inputs.target }}
+        run: python lot_scraper/diagnose_stone_catalogue.py "$TARGET"
