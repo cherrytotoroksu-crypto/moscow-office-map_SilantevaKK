@@ -337,6 +337,13 @@ def failure_reason(detail):
     return 'other'
 
 
+def retryable_error(detail):
+    reason = failure_reason(detail)
+    if reason in ('timeout', 'connection'):
+        return True
+    return bool(re.search(r'\bhttp\s*(?:429|5\d\d)\b', (detail or '').casefold()))
+
+
 def report():
     db = connect()
     run = db.execute('SELECT id,started,finished FROM runs ORDER BY id DESC LIMIT 1').fetchone()
@@ -402,12 +409,14 @@ def retry_failed(args):
         entries = targets()
         indices = {key(t): i for i, (t, _) in enumerate(entries)}
         reconcile_cached(db, run[0], entries)
-        failed = db.execute("""SELECT target,raw_json,status FROM attempts WHERE run_id=?
+        failed = db.execute("""SELECT target,raw_json,status,detail FROM attempts WHERE run_id=?
                               AND status IN ('error','identity_review','partial_review','empty_unverified','auto_review')""",
                             (run[0],)).fetchall()
         groups = defaultdict(list)
         previous = {}
-        for target, raw, status in failed:
+        for target, raw, status, detail in failed:
+            if getattr(args, 'transient_only', False) and (status != 'error' or not retryable_error(detail)):
+                continue
             if target not in indices:
                 continue
             i = indices[target]
@@ -477,6 +486,8 @@ if __name__ == '__main__':
         parser.add_argument('--workers', type=int, default=6)
         parser.add_argument('--timeout', type=int, default=90)
         parser.add_argument('--site', action='append', help='Ограничить повторную проверку указанным парсером')
+        parser.add_argument('--transient-only', action='store_true',
+                            help='Повторить только временные сетевые ошибки')
         parser.add_argument('--include-auto', action='store_true',
                             help='Запустить автоопределение для ручной проверки (результат не попадает в историю)')
         args = parser.parse_args()

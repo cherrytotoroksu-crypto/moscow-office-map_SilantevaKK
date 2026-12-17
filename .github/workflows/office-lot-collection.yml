@@ -40,14 +40,17 @@ jobs:
         run: |
           python lot_scraper/git_snapshot.py seed
           python -u lot_scraper/snapshot_history.py collect --workers 4 --timeout 90
+          python -u lot_scraper/snapshot_history.py retry --workers 2 --timeout 120 --transient-only
       - name: Export public history and parser health
-        run: python lot_scraper/git_snapshot.py publish --run-key "$GITHUB_RUN_ID" --health-output data/parser_health.json
+        run: |
+          python lot_scraper/git_snapshot.py publish --run-key "$GITHUB_RUN_ID" --health-output data/parser_health.json
+          python scripts/build_market_quality.py
       - name: Commit and push history
         run: |
           set -euo pipefail
           git config user.name "office-lot-collector[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add -- data/lot_history data/parser_health.json
+          git add -- data/lot_history data/parser_health.json data/market_quality.json
           if git diff --cached --quiet; then exit 0; fi
           git commit -m "Update office lot history (run $GITHUB_RUN_ID)"
           git fetch origin main
