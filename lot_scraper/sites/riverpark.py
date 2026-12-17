@@ -5,6 +5,7 @@
 """
 from core import get, num, Result
 from finishes import finish_fields, normalize_finish
+from sites.riverpark_office_registry import is_office_lot
 
 API = ('https://river-park.ru/ajax/flats/?page=1&cnt=500&filter%5Bproject%5D=Riverpark&filter%5Bspecial%5D='
        '&filter%5Btype%5D=&filter%5Bbld%5D=&filter%5Boffers%5D=&filter%5Bfinishing%5D=0&sort%5Bsec%5D=0'
@@ -32,6 +33,7 @@ def run(t):
         r.error = str(e)
         return r
     skipped_res = skipped_apt = 0
+    unverified = []
     for x in d.get('data', []):
         if x.get('project') != 'Riverpark':
             continue
@@ -42,6 +44,9 @@ def run(t):
             continue
         if x.get('reserved') == 'Y':
             skipped_res += 1
+            continue
+        if not is_office_lot(x):
+            unverified.append(str(x.get('lotcode') or x.get('num') or '?'))
             continue
         url = 'https://river-park.ru/lots/scheme/%s/%s/%s/%s/' % (x['building'], x['section'], x['floor'], x['num'])
         r.add(lot_id=x.get('lotcode') or x.get('num'), lot_name=f"Корпус {x['building']}, секция {x['section']}",
@@ -54,4 +59,6 @@ def run(t):
         r.notes.append(f'бронь, не взято: {skipped_res}')
     if skipped_apt:
         r.notes.append(f'не апартаменты, не взято: {skipped_apt}')
+    if unverified:
+        r.error = f'Офисное назначение не подтверждено декларацией: {", ".join(unverified[:5])} (всего {len(unverified)})'
     return r

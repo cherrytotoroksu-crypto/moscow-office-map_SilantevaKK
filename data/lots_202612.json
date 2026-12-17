@@ -23848,7 +23848,7 @@
   ],
   "Valtri": [
     {
-      "lot_id": null,
+      "lot_id": "8",
       "canonical_project_id": "209",
       "subid": "01",
       "snapshot_as_of": "2026-12-13",
@@ -23860,10 +23860,11 @@
       "scheme": null,
       "finish": null,
       "status": "Ранее в Q4",
-      "source_date": 46368
+      "source_date": 46368,
+      "source_url": "https://valtri.moscow/offices/2"
     },
     {
-      "lot_id": null,
+      "lot_id": "9",
       "canonical_project_id": "209",
       "subid": "01",
       "snapshot_as_of": "2026-12-13",
@@ -23875,10 +23876,11 @@
       "scheme": null,
       "finish": null,
       "status": "Ранее в Q4",
-      "source_date": 46368
+      "source_date": 46368,
+      "source_url": "https://valtri.moscow/offices/3"
     },
     {
-      "lot_id": null,
+      "lot_id": "17",
       "canonical_project_id": "209",
       "subid": "01",
       "snapshot_as_of": "2026-12-13",
@@ -23890,10 +23892,11 @@
       "scheme": null,
       "finish": null,
       "status": "Ранее в Q4",
-      "source_date": 46368
+      "source_date": 46368,
+      "source_url": "https://valtri.moscow/offices/6"
     },
     {
-      "lot_id": null,
+      "lot_id": "16",
       "canonical_project_id": "209",
       "subid": "01",
       "snapshot_as_of": "2026-12-13",
@@ -23905,7 +23908,8 @@
       "scheme": null,
       "finish": null,
       "status": "Ранее в Q4",
-      "source_date": 46368
+      "source_date": 46368,
+      "source_url": "https://valtri.moscow/offices/82"
     }
   ],
   "Минто (бывший — Workplace Волоколамское)": [
