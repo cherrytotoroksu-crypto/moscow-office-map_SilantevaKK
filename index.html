@@ -3433,6 +3433,7 @@ function mapAllProjectsLayerRecord(r, links) {
     office_area: value('office_area'),
     gla: !review && r.entity_grain === 'project' ? (identity?.project_gla ?? r.gla) : value('gla'),
     project_gla: identity?.project_gla ?? null,
+    project_gla_approximate: identity?.project_gla_approximate ?? false,
     project_gba: identity?.project_gba ?? null,
     project_office_area: identity?.project_office_area ?? null,
     project_office_area_approximate: identity?.project_office_area_approximate ?? false,
@@ -3495,6 +3496,8 @@ function groupClassifierProjects(rows) {
       lng: coords.length ? coords.reduce((s, p) => s + +p.lng, 0) / coords.length : null,
       project_gba: projectArea('project_gba'),
       project_gla: projectArea('project_gla'),
+      project_gla_approximate: projectArea('project_gla') != null &&
+        members.some(p => p.project_gla_approximate === true && p.project_gla === projectArea('project_gla')),
       project_office_area: projectArea('project_office_area'),
       project_office_area_approximate: members.some(p => p.project_office_area_approximate),
       project_area_scope: projectArea('project_area_scope'),
@@ -3531,6 +3534,7 @@ function siteOnlyProjectRows(records, pairs, existingProjects) {
       cls: r.cls === 'Prime' && !r.reviewed_fields?.includes('cls') ? null : r.cls,
       gba: r.gba, gla: r.gla, office_area: r.office_area,
       project_gba: r.project_total_area, project_gla: r.project_gla,
+      project_gla_approximate: r.project_gla_approximate === true,
       project_office_area: r.project_office_area,
       project_office_area_approximate: !!r.project_office_area_approximate,
       project_area_scope: r.project_area_scope || null,
@@ -3587,6 +3591,11 @@ async function loadFutureProjects() {
         .filter(v => v != null && v !== ''))];
       return values.length === 1 ? values[0] : null;
     };
+    const projectGlaApproximate = pid => {
+      const value = projectValue(pid, 'project_gla');
+      return value != null && (projectRows.get(String(pid)) || []).some(r =>
+        r.project_gla === value && r.project_gla_approximate === true);
+    };
     const links = new Map((unified.layer_links || []).map(l => {
       const review = buildings.get(JSON.stringify([l.canonical_project_id, l.subid]));
       return [layerIdentityKey(l.layer_project_id, l.layer_building_id, l.layer_subid),
@@ -3601,7 +3610,8 @@ async function loadFutureProjects() {
           project_office_area_approximate: !!projectValue(l.canonical_project_id, 'project_office_area_approximate'),
           project_area_scope: projectValue(l.canonical_project_id, 'project_area_scope'),
           area_summary: (unified.project_area_summaries || {})[String(l.canonical_project_id)] ?? null,
-          project_gla: projectValue(l.canonical_project_id, 'project_gla') }];
+          project_gla: projectValue(l.canonical_project_id, 'project_gla'),
+          project_gla_approximate: projectGlaApproximate(l.canonical_project_id) }];
     }));
     // duplicate_of отмечает записи, уже представленные другой канонической
     // строкой того же проекта — на карте не дублируем.
@@ -4060,7 +4070,7 @@ function fpPopupHtml(p) {
     ['Совпавшая запись', [p.matched_existing_id, p.matched_existing_name].filter(Boolean).join(' — ') || null],
     ['Девелопер', p.developer],
     ['Общая площадь проекта, кв.м', p.project_gba != null ? fmt(Math.round(p.project_gba)) : (p.legacy_supplement && p.gba != null ? fmt(Math.round(p.gba)) : null)],
-    ['GLA проекта, кв.м', p.project_gla != null ? fmt(Math.round(p.project_gla)) : (p.legacy_supplement && p.gla != null ? fmt(Math.round(p.gla)) : null)],
+    ['GLA проекта, кв.м', p.project_gla != null ? (p.project_gla_approximate ? '≈ ' : '') + fmt(Math.round(p.project_gla)) : (p.legacy_supplement && p.gla != null ? fmt(Math.round(p.gla)) : null)],
     ['Офисная площадь проекта, кв.м', p.project_office_area != null ? (p.project_office_area_approximate ? '≈ ' : '') + fmt(Math.round(p.project_office_area)) : null],
     ...[['gba','GBA'], ['gla','GLA'], ['office_area','Офисы']].map(([key, label]) => {
       const m = p.area_summary?.[key];

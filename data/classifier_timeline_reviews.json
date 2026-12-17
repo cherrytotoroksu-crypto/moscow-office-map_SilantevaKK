@@ -1,5 +1,75 @@
 [
   {
+    "project_id": "154",
+    "subid": null,
+    "kind": "commission_planned",
+    "year": 2030,
+    "quarter": 2,
+    "label": "Плановый ввод Upside Гранде",
+    "qualifier": "План девелопера озвучен 10.12.2026. Старт продаж запланирован на январь 2027, фактический старт не подтверждён.",
+    "source": "https://upside.ru/news/evgeniya-borzova-nazvala-chetyre-kriteriya-vybora-ofisa-dlya-investitsiy-v-2027-godu/"
+  },
+  {
+    "project_id": "141",
+    "subid": null,
+    "kind": "sales_announcement",
+    "year": 2025,
+    "quarter": 3,
+    "label": "Открыты продажи офисов Лавин",
+    "qualifier": "Об открытии продаж проекта объявлено 12.09.2025. По корпусам дата не уточнена.",
+    "source": "https://workplace.forma.ru/new/otkryty-prodazhi-v-chetyreh-novyh-delovyh-prostranstvah"
+  },
+  {
+    "project_id": "141",
+    "subid": null,
+    "kind": "construction_milestone",
+    "year": 2026,
+    "quarter": 1,
+    "label": "Начало подготовительных работ Лавин",
+    "qualifier": "18.02.2026 сообщено о начатых демонтаже и строительстве наружных сетей. Точная дата начала работ и корпус не указаны.",
+    "source": "https://workplace.forma.ru/new/nachalos-stroitelstvo-delovogo-prostranstva-lavin"
+  },
+  {
+    "project_id": "108",
+    "subid": "01",
+    "kind": "sales_announcement",
+    "year": 2025,
+    "quarter": 2,
+    "label": "Старт продаж офисов AFI2B Tagilskaya",
+    "qualifier": "О старте продаж сообщено 05.05.2025. Точная дата первой продажи не указана.",
+    "source": "https://afi-development.com/news/afi2b-tagilskaya-start-prodazh-ofisov-v-novom-delovom-tsentre-klassa-a-na-vostoke-moskvy"
+  },
+  {
+    "project_id": "252",
+    "subid": "01",
+    "kind": "construction_milestone",
+    "year": 2026,
+    "quarter": 3,
+    "label": "Разрешение на строительство Раменки",
+    "qualifier": "23.09.2026 девелопер сообщил о получении разрешения. Дата начала строительных работ не указана.",
+    "source": "https://donstroy.moscow/press/news/donstroy-postroit-biznes-park-klassa-a-v-ramenkakh/"
+  },
+  {
+    "project_id": "109",
+    "subid": "01",
+    "kind": "sales_start",
+    "year": 2023,
+    "quarter": 1,
+    "label": "Старт продаж офисов Ahead",
+    "qualifier": "Девелопер объявил старт продаж офисного блока 08.02.2023",
+    "source": "https://voshodmoscow.ru/news/88"
+  },
+  {
+    "project_id": "109",
+    "subid": "01",
+    "kind": "commission_announcement",
+    "year": 2026,
+    "quarter": 4,
+    "label": "Объявление о вводе Ahead",
+    "qualifier": "30.10.2026 опубликовано сообщение о получении разрешения. Точная дата выдачи неизвестна, квартал относится к публикации.",
+    "source": "https://voshodmoscow.ru/news/vos-hod-zavershil-stroitelstvo-mfk-akhed"
+  },
+  {
     "project_id": "171",
     "subid": null,
     "kind": "sales_start",

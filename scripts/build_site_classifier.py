@@ -279,7 +279,7 @@ def build():
                     row["geo_source"] = "Координаты и границы карты"
                     row["geo_review_status"] = "Координаты требуют проверки"
             row["reviewed_fields"] = [k for k in ("cls", "tower_label", "address", "gba", "gla", "office_area", "gia", "aboveground_area", "useful_area",
-                "project_total_area", "project_aboveground_area", "project_office_area", "project_gla") if k in review]
+                "project_total_area", "project_aboveground_area", "project_office_area", "project_gla", "project_gla_approximate") if k in review]
             row["needs_review"] = True
             row["source_links"] = list(dict.fromkeys((review.get("review_sources") or []) +
                                                     (row.get("source_links") or [])))
@@ -331,7 +331,20 @@ def build():
                 continue
             row.setdefault("registry_timeline", []).append(timeline)
     return {"schema_version": 1, "review_count": len(pending), "records": records, "layer_links": links,
-            "project_area_summaries": build_project_area_summaries(records)}
+            "project_area_summaries": scoped_area_summaries(records)}
+
+
+def scoped_area_summaries(records):
+    """Preserve the source's approximation marker on a single project GLA."""
+    summaries = build_project_area_summaries(records)
+    for row in records:
+        pid = str(row.get("canonical_project_id") or "")
+        metric = summaries.get(pid, {}).get("gla")
+        if (metric and row.get("project_gla_approximate") is True
+                and len(metric["reported_values"]) == 1
+                and row.get("project_gla") == metric["reported_values"][0]):
+            metric["approximate"] = True
+    return summaries
 
 
 if __name__ == "__main__":

@@ -1,4 +1,21 @@
 {
+  "project:204": {
+    "project_total_area": 155000,
+    "project_office_area": 97500,
+    "review_reason": "В презентации MR Office TOP TOWER на странице 7 указаны 155 000 м² проекта и 97 500 м² офисов. На странице 85 той же презентации приведены округлённые 156 000 и 96 700 м²; расхождение требует уточнения. GLA отдельно не названа.",
+    "review_sources": [
+      "https://city.mr-group.ru/files/top-tower-present.pdf#page=7"
+    ]
+  },
+  "project:268": {
+    "project_total_area": 190600,
+    "project_office_area": 133350,
+    "project_gla": 133350,
+    "review_reason": "Сайт Sezar Tower указывает 190 600 м² общей площади здания и 133 350 м² арендопригодной площади именно офисных помещений. Девелопер заявляет Prime, но класс A сохранён до отдельной проверки.",
+    "review_sources": [
+      "https://sezartower.com/"
+    ]
+  },
   "project:289": {
     "cls": "A",
     "gla": null,
@@ -715,12 +732,39 @@
   "109:01": {
     "cls": "A",
     "class_review_status": "A по брокеру",
-    "review_reason": "Класс A по брокеру. Официальная GLA не найдена.",
+    "project_total_area": 25280,
+    "project_office_area": 5483,
+    "project_area_scope": "Общая площадь МФК с жилой частью. Офисная площадь полезная.",
+    "review_reason": "После ввода сообщалось о 25 280 м² МФК, 11 071 м² общей площади делового центра и 5 483 м² полезной офисной площади. Ранний план 7 928 м² относился к продаваемой площади. GLA отдельно не названа.",
     "review_sources": [
+      "https://rnrf.ru/news/37026-vvod-mnogofunkcionalnogo-zhilogo-kompleksa-ahed-na-kutuzovskom/",
+      "https://voshodmoscow.ru/news/vos-hod-zavershil-stroitelstvo-mfk-akhed",
+      "https://voshodmoscow.ru/news/155",
       "https://ipg-estate.ru/msk/ofisnaia-nedvizhimost/biznes-centr-ahead"
     ],
     "gla": null,
     "gba": null
+  },
+  "154:01": {
+    "project_total_area": 62600,
+    "project_gla": 40500,
+    "project_gla_approximate": true,
+    "project_area_scope": "Предварительная концепция двух корпусов, параметры могут измениться.",
+    "review_reason": "Upside указывает 62 600 м² общей площади. По публикации о концепции арендопригодная площадь составляет около 40 500 м². В декабре сообщалось о предварительном бронировании. Открытые продажи планируются на январь 2027.",
+    "review_sources": [
+      "https://upside.ru/news/evgeniya-borzova-nazvala-chetyre-kriteriya-vybora-ofisa-dlya-investitsiy-v-2027-godu/",
+      "https://rnrf.ru/news/39825-upside-development-predstavila-koncepciyu-ofisnogo-kompleksa-na-leningradskom-prospekte/",
+      "https://upside.ru/news/upside-development-anonsirovala-novyy-bts/"
+    ]
+  },
+  "561:01": {
+    "cls": null,
+    "related_project_id": "154",
+    "review_reason": "Fly Tower — прежняя концепция участка Ленинградский проспект, 37, корп. 3. Новый проект Upside Гранде учитывается под ID 154. Исторический объект оставлен замороженным.",
+    "review_sources": [
+      "https://rnrf.ru/news/39825-upside-development-predstavila-koncepciyu-ofisnogo-kompleksa-na-leningradskom-prospekte/",
+      "https://upside.ru/news/upside-development-anonsirovala-novyy-bts/"
+    ]
   },
   "106:01": {
     "cls": "A",
@@ -1023,7 +1067,7 @@
   "868:01": {
     "cls": "A",
     "class_review_status": "A",
-    "review_reason": "STONE указывает 68 600 м² наземной площади и 51 900 м² общей. Показатели противоречат друг другу, GBA не подтверждена. Продаются отдельные офисы.",
+    "review_reason": "Показатели STONE 68 600 м² наземной площади и 51 900 м² офисов относятся к проекту. Площади корпусов и GLA отдельно не подтверждены.",
     "review_sources": [
       "https://stone.ru/media/smi-o-nas/rbk-perspektiva-na-zapade-chem-interesen-biznes-czentr-stone-kunczevskaya",
       "https://stone.ru/commercial/kuntsevskaya"
@@ -1034,7 +1078,7 @@
   "868:02": {
     "cls": "A",
     "class_review_status": "A",
-    "review_reason": "STONE указывает 68 600 м² наземной площади и 51 900 м² общей. Показатели противоречат друг другу, GBA не подтверждена. Продаются отдельные офисы.",
+    "review_reason": "Показатели STONE 68 600 м² наземной площади и 51 900 м² офисов относятся к проекту. Площади корпусов и GLA отдельно не подтверждены.",
     "review_sources": [
       "https://stone.ru/media/smi-o-nas/rbk-perspektiva-na-zapade-chem-interesen-biznes-czentr-stone-kunczevskaya",
       "https://stone.ru/commercial/kuntsevskaya"
@@ -1085,7 +1129,8 @@
   },
   "project:868": {
     "project_aboveground_area": 68600,
-    "review_reason": "Наземная площадь на проект по STONE, общая площадь противоречива.",
+    "project_office_area": 51900,
+    "review_reason": "STONE указывает 68 600 м² наземной площади и 51 900 м² офисов двух корпусов. Общая площадь с подземной частью и GLA не названы.",
     "review_sources": [
       "https://stone.ru/commercial/kuntsevskaya"
     ]

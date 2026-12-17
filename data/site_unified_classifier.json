@@ -6412,7 +6412,8 @@
       "layer_qa_notes": "offer_status и geometry_quality — производные значения (эвристика конвертации), не подтверждены отдельно; см. scripts/build_all_projects_layer.py. entity_role=office_project assigned 2026-08-22; source: user decision to keep coworking_site and host_building as distinct public entities; rule: scripts/all_projects_entity_roles.py. Lifecycle dates synchronized 2026-08-22 from data/building_dates.json key='afi2b tagilskaya'; underlying source and its check date remain in that record (2026-08-01).",
       "source_links": [
         "https://afi-development.com/project/afi2b-tagilskaya/",
-        "https://afi-development.com/project/bc-sirenevij-park"
+        "https://afi-development.com/project/bc-sirenevij-park",
+        "https://afi-development.com/news/afi2b-tagilskaya-start-prodazh-ofisov-v-novom-delovom-tsentre-klassa-a-na-vostoke-moskvy"
       ],
       "verification_status": "Создано 2026-09-17 — строка отсутствовала в кодификаторе, добавлена из data/all_projects_layer.json (entity_role=office_project, canonical_project_id=proj-108).",
       "confidence": "medium",
@@ -6442,6 +6443,18 @@
       "snapshot_status": "Ранее в Q4",
       "sale_scheme_todo": "ДДУ",
       "canonical_building_id": "108:01",
+      "reviewed_timeline": [
+        {
+          "project_id": "108",
+          "subid": "01",
+          "kind": "sales_announcement",
+          "year": 2025,
+          "quarter": 2,
+          "label": "Старт продаж офисов AFI2B Tagilskaya",
+          "qualifier": "О старте продаж сообщено 05.05.2025. Точная дата первой продажи не указана.",
+          "source": "https://afi-development.com/news/afi2b-tagilskaya-start-prodazh-ofisov-v-novom-delovom-tsentre-klassa-a-na-vostoke-moskvy"
+        }
+      ],
       "geo_source": "Координаты и границы карты",
       "geo_review_status": "Координаты требуют проверки",
       "previous_source_values": {
@@ -6520,14 +6533,18 @@
       "layer_source_date": "2026-07-31",
       "layer_qa_notes": "offer_status и geometry_quality — производные значения (эвристика конвертации), не подтверждены отдельно; см. scripts/build_all_projects_layer.py. entity_role=office_project assigned 2026-08-22; source: user decision to keep coworking_site and host_building as distinct public entities; rule: scripts/all_projects_entity_roles.py. Lifecycle dates synchronized 2026-08-22 from data/building_dates.json key='ahead'; underlying source and its check date remain in that record (2026-07-14).",
       "source_links": [
-        "https://ipg-estate.ru/msk/ofisnaia-nedvizhimost/biznes-centr-ahead"
+        "https://rnrf.ru/news/37026-vvod-mnogofunkcionalnogo-zhilogo-kompleksa-ahed-na-kutuzovskom/",
+        "https://voshodmoscow.ru/news/vos-hod-zavershil-stroitelstvo-mfk-akhed",
+        "https://voshodmoscow.ru/news/155",
+        "https://ipg-estate.ru/msk/ofisnaia-nedvizhimost/biznes-centr-ahead",
+        "https://voshodmoscow.ru/news/88"
       ],
       "verification_status": "Сверить конфликты",
       "confidence": "Низкий",
       "entity_type": "office_project_candidate",
       "classification_note": null,
       "needs_review": true,
-      "review_reason": "Класс A по брокеру. Официальная GLA не найдена.",
+      "review_reason": "После ввода сообщалось о 25 280 м² МФК, 11 071 м² общей площади делового центра и 5 483 м² полезной офисной площади. Ранний план 7 928 м² относился к продаваемой площади. GLA отдельно не названа.",
       "sales_start_date": "2023-02-08",
       "sales_start_confidence": "needs_review",
       "sales_start_source": "audit batch1-26; see work/claude_verification_result_*.md",
@@ -6552,6 +6569,28 @@
       "snapshot_status": "Ранее в Q4",
       "sale_scheme_todo": "ДКП",
       "canonical_building_id": "109:01",
+      "reviewed_timeline": [
+        {
+          "project_id": "109",
+          "subid": "01",
+          "kind": "sales_start",
+          "year": 2023,
+          "quarter": 1,
+          "label": "Старт продаж офисов Ahead",
+          "qualifier": "Девелопер объявил старт продаж офисного блока 08.02.2023",
+          "source": "https://voshodmoscow.ru/news/88"
+        },
+        {
+          "project_id": "109",
+          "subid": "01",
+          "kind": "commission_announcement",
+          "year": 2026,
+          "quarter": 4,
+          "label": "Объявление о вводе Ahead",
+          "qualifier": "30.10.2026 опубликовано сообщение о получении разрешения. Точная дата выдачи неизвестна, квартал относится к публикации.",
+          "source": "https://voshodmoscow.ru/news/vos-hod-zavershil-stroitelstvo-mfk-akhed"
+        }
+      ],
       "geo_source": "Координаты и границы карты",
       "geo_review_status": "Координаты требуют проверки",
       "previous_source_values": {
@@ -6560,13 +6599,21 @@
         "gla": 10000
       },
       "class_review_status": "A по брокеру",
+      "project_total_area": 25280,
+      "project_office_area": 5483,
+      "project_area_scope": "Общая площадь МФК с жилой частью. Офисная площадь полезная.",
       "review_sources": [
+        "https://rnrf.ru/news/37026-vvod-mnogofunkcionalnogo-zhilogo-kompleksa-ahed-na-kutuzovskom/",
+        "https://voshodmoscow.ru/news/vos-hod-zavershil-stroitelstvo-mfk-akhed",
+        "https://voshodmoscow.ru/news/155",
         "https://ipg-estate.ru/msk/ofisnaia-nedvizhimost/biznes-centr-ahead"
       ],
       "reviewed_fields": [
         "cls",
         "gba",
-        "gla"
+        "gla",
+        "project_total_area",
+        "project_office_area"
       ],
       "registry_timeline": [
         {
@@ -9530,7 +9577,9 @@
         "https://workplace.forma.ru/projects/lavin",
         "https://workplace.forma.ru/projects/lavin%C2%B2",
         "https://forma.ru/public/presentation_files/68c400e194c7ec2163e3f019/500f224f09dd80bb41952dc716e28405.pdf",
-        "https://t.me/CREconsultant/5788"
+        "https://t.me/CREconsultant/5788",
+        "https://workplace.forma.ru/new/otkryty-prodazhi-v-chetyreh-novyh-delovyh-prostranstvah",
+        "https://workplace.forma.ru/new/nachalos-stroitelstvo-delovogo-prostranstva-lavin"
       ],
       "verification_status": "Проверено; 2026-10-05: статус и GBA сверены с workplace.forma.ru/projects/lavin",
       "confidence": "Высокий",
@@ -9559,6 +9608,28 @@
       "snapshot_status": "Ранее в Q4",
       "sale_scheme_todo": "ДКПБВ",
       "canonical_building_id": "141:01",
+      "reviewed_timeline": [
+        {
+          "project_id": "141",
+          "subid": null,
+          "kind": "sales_announcement",
+          "year": 2025,
+          "quarter": 3,
+          "label": "Открыты продажи офисов Лавин",
+          "qualifier": "Об открытии продаж проекта объявлено 12.09.2025. По корпусам дата не уточнена.",
+          "source": "https://workplace.forma.ru/new/otkryty-prodazhi-v-chetyreh-novyh-delovyh-prostranstvah"
+        },
+        {
+          "project_id": "141",
+          "subid": null,
+          "kind": "construction_milestone",
+          "year": 2026,
+          "quarter": 1,
+          "label": "Начало подготовительных работ Лавин",
+          "qualifier": "18.02.2026 сообщено о начатых демонтаже и строительстве наружных сетей. Точная дата начала работ и корпус не указаны.",
+          "source": "https://workplace.forma.ru/new/nachalos-stroitelstvo-delovogo-prostranstva-lavin"
+        }
+      ],
       "geo_source": "Координаты и границы карты",
       "geo_review_status": "Координаты требуют проверки",
       "previous_source_values": {
@@ -9622,6 +9693,35 @@
       "snapshot_status": "Ранее в Q4",
       "sale_scheme_todo": "ДКПБВ",
       "canonical_building_id": "141:02",
+      "reviewed_timeline": [
+        {
+          "project_id": "141",
+          "subid": null,
+          "kind": "sales_announcement",
+          "year": 2025,
+          "quarter": 3,
+          "label": "Открыты продажи офисов Лавин",
+          "qualifier": "Об открытии продаж проекта объявлено 12.09.2025. По корпусам дата не уточнена.",
+          "source": "https://workplace.forma.ru/new/otkryty-prodazhi-v-chetyreh-novyh-delovyh-prostranstvah"
+        },
+        {
+          "project_id": "141",
+          "subid": null,
+          "kind": "construction_milestone",
+          "year": 2026,
+          "quarter": 1,
+          "label": "Начало подготовительных работ Лавин",
+          "qualifier": "18.02.2026 сообщено о начатых демонтаже и строительстве наружных сетей. Точная дата начала работ и корпус не указаны.",
+          "source": "https://workplace.forma.ru/new/nachalos-stroitelstvo-delovogo-prostranstva-lavin"
+        }
+      ],
+      "source_links": [
+        "https://workplace.forma.ru/projects/lavin",
+        "https://workplace.forma.ru/projects/lavin%C2%B2",
+        "https://forma.ru/public/presentation_files/68c400e194c7ec2163e3f019/500f224f09dd80bb41952dc716e28405.pdf",
+        "https://workplace.forma.ru/new/otkryty-prodazhi-v-chetyreh-novyh-delovyh-prostranstvah",
+        "https://workplace.forma.ru/new/nachalos-stroitelstvo-delovogo-prostranstva-lavin"
+      ],
       "previous_source_values": {
         "cls": "A",
         "gba": 37827.0,
@@ -9641,11 +9741,6 @@
         "office_area",
         "project_total_area",
         "project_office_area"
-      ],
-      "source_links": [
-        "https://workplace.forma.ru/projects/lavin",
-        "https://workplace.forma.ru/projects/lavin%C2%B2",
-        "https://forma.ru/public/presentation_files/68c400e194c7ec2163e3f019/500f224f09dd80bb41952dc716e28405.pdf"
       ],
       "registry_timeline": [
         {
@@ -10954,7 +11049,7 @@
     {
       "unified_id": "UC-OBJ-0228",
       "source_id": "OBJ-0228",
-      "name": "Upside на Ленинградском",
+      "name": "Upside Гранде",
       "address": "Ленинградский проспект, вл. 37, корп. 3",
       "developer": "Upside Development",
       "gba": 52000.0,
@@ -10975,8 +11070,10 @@
       "layer_source_date": null,
       "layer_qa_notes": null,
       "source_links": [
-        "https://www.upside.ru/news/upside-development-priobrel-uchastok-pod-stroitelstvo-biznes-tsentra-klassa-a-na-leningradskom-prosp/",
+        "https://upside.ru/news/evgeniya-borzova-nazvala-chetyre-kriteriya-vybora-ofisa-dlya-investitsiy-v-2027-godu/",
+        "https://rnrf.ru/news/39825-upside-development-predstavila-koncepciyu-ofisnogo-kompleksa-na-leningradskom-prospekte/",
         "https://upside.ru/news/upside-development-anonsirovala-novyy-bts/",
+        "https://www.upside.ru/news/upside-development-priobrel-uchastok-pod-stroitelstvo-biznes-tsentra-klassa-a-na-leningradskom-prosp/",
         "https://cre.ru/news/100878"
       ],
       "verification_status": "Проверено по открытым источникам, значение не найдено: год ввода",
@@ -10984,7 +11081,7 @@
       "entity_type": "office_project_candidate",
       "classification_note": null,
       "needs_review": true,
-      "review_reason": "no conservative layer match",
+      "review_reason": "Upside указывает 62 600 м² общей площади. По публикации о концепции арендопригодная площадь составляет около 40 500 м². В декабре сообщалось о предварительном бронировании. Открытые продажи планируются на январь 2027.",
       "canonical_no": 229,
       "geo_ao": "Северный",
       "geo_raion": "Хорошёвский",
@@ -10994,15 +11091,50 @@
       "geo_bizForming": "Ходынка",
       "canonical_project_id": "154",
       "subid": "01",
-      "project_name": "Upside на Ленинградском",
+      "project_name": "Upside Гранде",
       "building_parts": [
         "Upside на Ленинградском"
       ],
       "data_as_of": null,
       "data_source": "Аудированный классификатор",
       "canonical_building_id": "154:01",
+      "reviewed_timeline": [
+        {
+          "project_id": "154",
+          "subid": null,
+          "kind": "commission_planned",
+          "year": 2030,
+          "quarter": 2,
+          "label": "Плановый ввод Upside Гранде",
+          "qualifier": "План девелопера озвучен 10.12.2026. Старт продаж запланирован на январь 2027, фактический старт не подтверждён.",
+          "source": "https://upside.ru/news/evgeniya-borzova-nazvala-chetyre-kriteriya-vybora-ofisa-dlya-investitsiy-v-2027-godu/"
+        }
+      ],
       "geo_source": "Координаты и границы карты",
-      "geo_review_status": "Координаты требуют проверки"
+      "geo_review_status": "Координаты требуют проверки",
+      "previous_source_values": {
+        "cls": "A",
+        "gba": 52000.0,
+        "gla": 40248.0
+      },
+      "project_total_area": 62600,
+      "project_gla": 40500,
+      "project_gla_approximate": true,
+      "project_area_scope": "Предварительная концепция двух корпусов, параметры могут измениться.",
+      "review_sources": [
+        "https://upside.ru/news/evgeniya-borzova-nazvala-chetyre-kriteriya-vybora-ofisa-dlya-investitsiy-v-2027-godu/",
+        "https://rnrf.ru/news/39825-upside-development-predstavila-koncepciyu-ofisnogo-kompleksa-na-leningradskom-prospekte/",
+        "https://upside.ru/news/upside-development-anonsirovala-novyy-bts/"
+      ],
+      "reviewed_fields": [
+        "project_total_area",
+        "project_gla",
+        "project_gla_approximate"
+      ],
+      "name_aliases": [
+        "Upside на Ленинградском"
+      ],
+      "display_name_source": "https://upside.ru/news/evgeniya-borzova-nazvala-chetyre-kriteriya-vybora-ofisa-dlya-investitsiy-v-2027-godu/"
     },
     {
       "unified_id": "UC-OBJ-0717",
@@ -16253,6 +16385,7 @@
       "source_links": [
         "https://city.mr-group.ru/",
         "https://city.mr-group.ru/files/top-tower-present.pdf",
+        "https://city.mr-group.ru/files/top-tower-present.pdf#page=7",
         "https://moscow-city.guide/en/news/mr-group-vyvela-v-prodazhi-ofisnyy-neboskryeb-top-tower-ryadom-s-icity/",
         "https://www.vsngroup.ru/news/start_prodazh_ofisov_top_tower.html",
         "https://www.missrealtor.ru/news/136109/",
@@ -16327,18 +16460,23 @@
         "gba": 156030,
         "gla": 96660
       },
+      "project_total_area": 155000,
+      "project_office_area": 97500,
+      "review_sources": [
+        "https://city.mr-group.ru/",
+        "https://city.mr-group.ru/files/top-tower-present.pdf",
+        "https://city.mr-group.ru/files/top-tower-present.pdf#page=7"
+      ],
       "office_area": 97500,
       "source_reported_class": "Prime",
       "class_review_status": "A, предварительно",
-      "review_sources": [
-        "https://city.mr-group.ru/",
-        "https://city.mr-group.ru/files/top-tower-present.pdf"
-      ],
       "reviewed_fields": [
         "cls",
         "gba",
         "gla",
-        "office_area"
+        "office_area",
+        "project_total_area",
+        "project_office_area"
       ],
       "registry_timeline": [
         {
@@ -20576,6 +20714,18 @@
       "snapshot_status": "Ранее в Q4",
       "sale_scheme_todo": "ДКПБВ",
       "canonical_building_id": "252:01",
+      "reviewed_timeline": [
+        {
+          "project_id": "252",
+          "subid": "01",
+          "kind": "construction_milestone",
+          "year": 2026,
+          "quarter": 3,
+          "label": "Разрешение на строительство Раменки",
+          "qualifier": "23.09.2026 девелопер сообщил о получении разрешения. Дата начала строительных работ не указана.",
+          "source": "https://donstroy.moscow/press/news/donstroy-postroit-biznes-park-klassa-a-v-ramenkakh/"
+        }
+      ],
       "geo_source": "Координаты и границы карты",
       "geo_review_status": "Координаты требуют проверки",
       "previous_source_values": {
@@ -22609,13 +22759,15 @@
       "layer_source": "classifier.html",
       "layer_source_date": "2026-07-31",
       "layer_qa_notes": "offer_status и geometry_quality — производные значения (эвристика конвертации), не подтверждены отдельно; см. scripts/build_all_projects_layer.py. entity_role=office_project assigned 2026-08-22; source: user decision to keep coworking_site and host_building as distinct public entities; rule: scripts/all_projects_entity_roles.py. Lifecycle dates synchronized 2026-08-22 from data/building_dates.json key='sezar tower'; underlying source and its check date remain in that record (2026-07-14).",
-      "source_links": [],
+      "source_links": [
+        "https://sezartower.com/"
+      ],
       "verification_status": "Сверить конфликты",
       "confidence": "Низкий",
       "entity_type": "office_project_candidate",
       "classification_note": "2026-09-18: слито с UC-OBJ-ADD-247 (SEZAR TOWER) — дубль по имени/координатам, создан повторным бэкфиллом из реестра. Данные объединены, вторая запись удалена.",
-      "needs_review": false,
-      "review_reason": null,
+      "needs_review": true,
+      "review_reason": "Сайт Sezar Tower указывает 190 600 м² общей площади здания и 133 350 м² арендопригодной площади именно офисных помещений. Девелопер заявляет Prime, но класс A сохранён до отдельной проверки.",
       "canonical_no": 108,
       "canonical_project_id": "268",
       "subid": "01",
@@ -22635,6 +22787,22 @@
       "canonical_building_id": "268:01",
       "geo_source": "Координаты и границы карты",
       "geo_review_status": "Координаты требуют проверки",
+      "previous_source_values": {
+        "cls": "A",
+        "gba": 179502.0,
+        "gla": 126895.0
+      },
+      "project_total_area": 190600,
+      "project_office_area": 133350,
+      "project_gla": 133350,
+      "review_sources": [
+        "https://sezartower.com/"
+      ],
+      "reviewed_fields": [
+        "project_total_area",
+        "project_office_area",
+        "project_gla"
+      ],
       "registry_timeline": [
         {
           "sales_start_year": null,
@@ -39523,7 +39691,7 @@
       "developer": "KR Properties",
       "gba": 41319.0,
       "gla": 31800.0,
-      "cls": "A",
+      "cls": null,
       "commission_year": null,
       "commission_quarter": null,
       "status": "Замороженный",
@@ -39551,14 +39719,16 @@
       "layer_source_date": "2026-07-31",
       "layer_qa_notes": "offer_status и geometry_quality — производные значения (эвристика конвертации), не подтверждены отдельно; см. scripts/build_all_projects_layer.py. | classifier_11_review_fix 2026-08-19: fortexgroup.ru/bc/fly-tower подтверждает \"Год постройки: 2025\", объект представлен как готовый к аренде/продаже, а не строящийся. project_status исправлен Строится->Введён, input_year=2025 (квартал не уточнён источником, оставлен null). offer_status/quarter_offer_refs НЕ трогал — это производные поля от квартальных файлов лотов (scripts/build_all_projects_layer.py), нужна отдельная сверка с data/lots_*.json, а не ручная правка. entity_role=office_project assigned 2026-08-22; source: user decision to keep coworking_site and host_building as distinct public entities; rule: scripts/all_projects_entity_roles.py.",
       "source_links": [
+        "https://rnrf.ru/news/39825-upside-development-predstavila-koncepciyu-ofisnogo-kompleksa-na-leningradskom-prospekte/",
+        "https://upside.ru/news/upside-development-anonsirovala-novyy-bts/",
         "https://ibcrealestate.ru/upload/iblock/04e/enarpmtych8mv9uecycs89x1m8ybaxol/IBC_Prezentatsiya_Leningradskiy-koridor_versiya-dlya-sayta_-08.12.2023.pdf"
       ],
       "verification_status": "Координаты восстановлены по устойчивому совпадению в реестрах; статус «Замороженный» сохранён по отраслевому отчёту",
       "confidence": "Средний",
       "entity_type": "office_project_candidate",
       "classification_note": null,
-      "needs_review": false,
-      "review_reason": null,
+      "needs_review": true,
+      "review_reason": "Fly Tower — прежняя концепция участка Ленинградский проспект, 37, корп. 3. Новый проект Upside Гранде учитывается под ID 154. Исторический объект оставлен замороженным.",
       "canonical_no": 12,
       "geo_ao": "Северный",
       "geo_raion": "Хорошёвский",
@@ -39577,6 +39747,19 @@
       "canonical_building_id": "561:01",
       "geo_source": "Координаты и границы карты",
       "geo_review_status": "Координаты требуют проверки",
+      "previous_source_values": {
+        "cls": "A",
+        "gba": 41319.0,
+        "gla": 31800.0
+      },
+      "related_project_id": "154",
+      "review_sources": [
+        "https://rnrf.ru/news/39825-upside-development-predstavila-koncepciyu-ofisnogo-kompleksa-na-leningradskom-prospekte/",
+        "https://upside.ru/news/upside-development-anonsirovala-novyy-bts/"
+      ],
+      "reviewed_fields": [
+        "cls"
+      ],
       "registry_timeline": [
         {
           "sales_start_year": null,
@@ -57485,7 +57668,7 @@
         "STONE Кунцевская (Башня MD1)"
       ],
       "needs_review": true,
-      "review_reason": "STONE указывает 68 600 м² наземной площади и 51 900 м² общей. Показатели противоречат друг другу, GBA не подтверждена. Продаются отдельные офисы.",
+      "review_reason": "Показатели STONE 68 600 м² наземной площади и 51 900 м² офисов относятся к проекту. Площади корпусов и GLA отдельно не подтверждены.",
       "name": "STONE Кунцевская (Башня MD1)",
       "project_name": "STONE Кунцевская",
       "tower_label": "Башня MD1",
@@ -57507,6 +57690,7 @@
         "gla": null
       },
       "project_aboveground_area": 68600,
+      "project_office_area": 51900,
       "review_sources": [
         "https://stone.ru/media/smi-o-nas/rbk-perspektiva-na-zapade-chem-interesen-biznes-czentr-stone-kunczevskaya",
         "https://stone.ru/commercial/kuntsevskaya"
@@ -57519,7 +57703,8 @@
         "cls",
         "gba",
         "gla",
-        "project_aboveground_area"
+        "project_aboveground_area",
+        "project_office_area"
       ],
       "source_links": [
         "https://stone.ru/media/smi-o-nas/rbk-perspektiva-na-zapade-chem-interesen-biznes-czentr-stone-kunczevskaya",
@@ -57531,7 +57716,7 @@
         "STONE Кунцевская (Башня MD2)"
       ],
       "needs_review": true,
-      "review_reason": "STONE указывает 68 600 м² наземной площади и 51 900 м² общей. Показатели противоречат друг другу, GBA не подтверждена. Продаются отдельные офисы.",
+      "review_reason": "Показатели STONE 68 600 м² наземной площади и 51 900 м² офисов относятся к проекту. Площади корпусов и GLA отдельно не подтверждены.",
       "name": "STONE Кунцевская (Башня MD2)",
       "project_name": "STONE Кунцевская",
       "tower_label": "Башня MD2",
@@ -57553,6 +57738,7 @@
         "gla": null
       },
       "project_aboveground_area": 68600,
+      "project_office_area": 51900,
       "review_sources": [
         "https://stone.ru/media/smi-o-nas/rbk-perspektiva-na-zapade-chem-interesen-biznes-czentr-stone-kunczevskaya",
         "https://stone.ru/commercial/kuntsevskaya"
@@ -57565,7 +57751,8 @@
         "cls",
         "gba",
         "gla",
-        "project_aboveground_area"
+        "project_aboveground_area",
+        "project_office_area"
       ],
       "source_links": [
         "https://stone.ru/media/smi-o-nas/rbk-perspektiva-na-zapade-chem-interesen-biznes-czentr-stone-kunczevskaya",
@@ -60965,7 +61152,9 @@
         "sum_known": null,
         "known_count": 0,
         "building_count": 1,
-        "reported_values": [],
+        "reported_values": [
+          25280
+        ],
         "status": "incomplete",
         "difference": null
       },
@@ -60981,7 +61170,9 @@
         "sum_known": null,
         "known_count": 0,
         "building_count": 1,
-        "reported_values": [],
+        "reported_values": [
+          5483
+        ],
         "status": "incomplete",
         "difference": null
       }
@@ -62271,17 +62462,22 @@
         "sum_known": 52000.0,
         "known_count": 1,
         "building_count": 1,
-        "reported_values": [],
-        "status": "no_reported_total",
-        "difference": null
+        "reported_values": [
+          62600
+        ],
+        "status": "scope_check_required",
+        "difference": -10600.0
       },
       "gla": {
         "sum_known": 40248.0,
         "known_count": 1,
         "building_count": 1,
-        "reported_values": [],
-        "status": "no_reported_total",
-        "difference": null
+        "reported_values": [
+          40500
+        ],
+        "status": "scope_check_required",
+        "difference": -252.0,
+        "approximate": true
       },
       "office_area": {
         "sum_known": null,
@@ -63753,9 +63949,11 @@
         "sum_known": 155000,
         "known_count": 1,
         "building_count": 1,
-        "reported_values": [],
-        "status": "no_reported_total",
-        "difference": null
+        "reported_values": [
+          155000
+        ],
+        "status": "consistent",
+        "difference": 0
       },
       "gla": {
         "sum_known": null,
@@ -63769,9 +63967,11 @@
         "sum_known": 97500,
         "known_count": 1,
         "building_count": 1,
-        "reported_values": [],
-        "status": "no_reported_total",
-        "difference": null
+        "reported_values": [
+          97500
+        ],
+        "status": "consistent",
+        "difference": 0
       }
     },
     "205": {
@@ -65605,23 +65805,29 @@
         "sum_known": 179502.0,
         "known_count": 1,
         "building_count": 1,
-        "reported_values": [],
-        "status": "no_reported_total",
-        "difference": null
+        "reported_values": [
+          190600
+        ],
+        "status": "scope_check_required",
+        "difference": -11098.0
       },
       "gla": {
         "sum_known": 126895.0,
         "known_count": 1,
         "building_count": 1,
-        "reported_values": [],
-        "status": "no_reported_total",
-        "difference": null
+        "reported_values": [
+          133350
+        ],
+        "status": "scope_check_required",
+        "difference": -6455.0
       },
       "office_area": {
         "sum_known": null,
         "known_count": 0,
         "building_count": 1,
-        "reported_values": [],
+        "reported_values": [
+          133350
+        ],
         "status": "incomplete",
         "difference": null
       }
@@ -82695,7 +82901,9 @@
         "sum_known": null,
         "known_count": 0,
         "building_count": 2,
-        "reported_values": [],
+        "reported_values": [
+          51900
+        ],
         "status": "incomplete",
         "difference": null
       }

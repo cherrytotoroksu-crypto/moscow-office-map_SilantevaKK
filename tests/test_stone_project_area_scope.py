@@ -14,7 +14,7 @@ class StoneProjectAreaScopeTests(unittest.TestCase):
         )
 
     def test_project_office_areas_are_not_tower_totals(self):
-        for project_id, office_area, tower_count in [('180', 59100, 3), ('188', 33500, 2)]:
+        for project_id, office_area, tower_count in [('180', 59100, 3), ('188', 33500, 2), ('868', 51900, 2)]:
             with self.subTest(project_id=project_id):
                 records = [r for r in self.data['records']
                            if str(r.get('canonical_project_id')) == project_id]
@@ -26,7 +26,7 @@ class StoneProjectAreaScopeTests(unittest.TestCase):
                 self.assertEqual(summary['status'], 'incomplete')
 
     def test_office_area_does_not_imply_gla(self):
-        for project_id in ('180', '188'):
+        for project_id in ('180', '188', '868'):
             with self.subTest(project_id=project_id):
                 summary = self.data['project_area_summaries'][project_id]['gla']
                 self.assertEqual(summary['reported_values'], [])
