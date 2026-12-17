@@ -25,43 +25,67 @@
     "files": [
       "lots_202612.json"
     ],
-    "status": "unresolved",
-    "candidate": null
+    "status": "classifier_exact",
+    "candidate": {
+      "canonical_project_id": "272",
+      "subid": "01",
+      "name": "CHALET Пятницкая 40 (Корпус «Пятницкая»)"
+    }
   },
   "Lavin (Корпус 1)": {
     "files": [
       "lots_202612.json"
     ],
-    "status": "unresolved",
-    "candidate": null
+    "status": "classifier_exact",
+    "candidate": {
+      "canonical_project_id": "141",
+      "subid": "01",
+      "name": "Lavin (Корпус 1)"
+    }
   },
   "Lavin (Лавин² — вторая очередь)": {
     "files": [
       "lots_202612.json"
     ],
-    "status": "unresolved",
-    "candidate": null
+    "status": "classifier_exact",
+    "candidate": {
+      "canonical_project_id": "141",
+      "subid": "02",
+      "name": "Lavin (Лавин² — вторая очередь)"
+    }
   },
   "River Park Коломенское (Корпус 12)": {
     "files": [
       "lots_202612.json"
     ],
-    "status": "unresolved",
-    "candidate": null
+    "status": "classifier_exact",
+    "candidate": {
+      "canonical_project_id": "279",
+      "subid": "03",
+      "name": "River Park Коломенское (Корпус 12)"
+    }
   },
   "River Park Коломенское (Корпус 14)": {
     "files": [
       "lots_202612.json"
     ],
-    "status": "unresolved",
-    "candidate": null
+    "status": "classifier_exact",
+    "candidate": {
+      "canonical_project_id": "279",
+      "subid": "04",
+      "name": "River Park Коломенское (Корпус 14)"
+    }
   },
   "River Park Коломенское (Корпус 7)": {
     "files": [
       "lots_202612.json"
     ],
-    "status": "unresolved",
-    "candidate": null
+    "status": "classifier_exact",
+    "candidate": {
+      "canonical_project_id": "279",
+      "subid": "02",
+      "name": "River Park Коломенское (Корпус 7)"
+    }
   },
   "STONE SKY Ходынка IV (Камерная башня F2)": {
     "files": [
@@ -111,15 +135,23 @@
     "files": [
       "lots_202612.json"
     ],
-    "status": "unresolved",
-    "candidate": null
+    "status": "classifier_exact",
+    "candidate": {
+      "canonical_project_id": "868",
+      "subid": "01",
+      "name": "STONE Кунцевская (Башня MD1)"
+    }
   },
   "STONE Кунцевская (Башня MD2)": {
     "files": [
       "lots_202612.json"
     ],
-    "status": "unresolved",
-    "candidate": null
+    "status": "classifier_exact",
+    "candidate": {
+      "canonical_project_id": "868",
+      "subid": "02",
+      "name": "STONE Кунцевская (Башня MD2)"
+    }
   },
   "STONE Мневники III (Башня M3.1)": {
     "files": [
@@ -147,15 +179,23 @@
     "files": [
       "lots_202612.json"
     ],
-    "status": "unresolved",
-    "candidate": null
+    "status": "classifier_exact",
+    "candidate": {
+      "canonical_project_id": "867",
+      "subid": "01",
+      "name": "STONE Парк Победы (Башня N1)"
+    }
   },
   "STONE Парк Победы (Башня N2)": {
     "files": [
       "lots_202612.json"
     ],
-    "status": "unresolved",
-    "candidate": null
+    "status": "classifier_exact",
+    "candidate": {
+      "canonical_project_id": "867",
+      "subid": "02",
+      "name": "STONE Парк Победы (Башня N2)"
+    }
   },
   "STONE Римская (Башня R1)": {
     "files": [
@@ -238,15 +278,23 @@
     "files": [
       "lots_202612.json"
     ],
-    "status": "unresolved",
-    "candidate": null
+    "status": "classifier_exact",
+    "candidate": {
+      "canonical_project_id": "201",
+      "subid": "01",
+      "name": "Taller (Корпус Восток)"
+    }
   },
   "Upside Останкино (Корпус 1)": {
     "files": [
       "lots_202612.json"
     ],
-    "status": "unresolved",
-    "candidate": null
+    "status": "classifier_exact",
+    "candidate": {
+      "canonical_project_id": "253",
+      "subid": "01",
+      "name": "Upside Останкино (Корпус 1)"
+    }
   },
   "А101 Прокшино (Корпус 2.1)": {
     "files": [
@@ -274,50 +322,78 @@
     "files": [
       "lots_202612.json"
     ],
-    "status": "unresolved",
-    "candidate": null
+    "status": "classifier_exact",
+    "candidate": {
+      "canonical_project_id": "869",
+      "subid": "01",
+      "name": "Башня Слава"
+    }
   },
   "Бизнес-парк Переделкино (Корпус 1)": {
     "files": [
       "lots_202612.json"
     ],
-    "status": "unresolved",
-    "candidate": null
+    "status": "classifier_exact",
+    "candidate": {
+      "canonical_project_id": "221",
+      "subid": "01",
+      "name": "Бизнес-парк Переделкино (Корпус 1)"
+    }
   },
   "Лужнецкий (Sminex)": {
     "files": [
       "lots_202612.json"
     ],
-    "status": "unresolved",
-    "candidate": null
+    "status": "classifier_exact",
+    "candidate": {
+      "canonical_project_id": "865",
+      "subid": "01",
+      "name": "Лужнецкий (Sminex)"
+    }
   },
   "Норд Гейт": {
     "files": [
       "lots_202612.json"
     ],
-    "status": "unresolved",
-    "candidate": null
+    "status": "classifier_exact",
+    "candidate": {
+      "canonical_project_id": "866",
+      "subid": "01",
+      "name": "Норд Гейт"
+    }
   },
   "Плэйн": {
     "files": [
       "lots_202612.json"
     ],
-    "status": "unresolved",
-    "candidate": null
+    "status": "classifier_exact",
+    "candidate": {
+      "canonical_project_id": "273",
+      "subid": "01",
+      "name": "Плэйн"
+    }
   },
   "Прайм Лайф Варшавская (ЭОН) (Корпус 1)": {
     "files": [
       "lots_202612.json"
     ],
-    "status": "unresolved",
-    "candidate": null
+    "status": "classifier_exact",
+    "candidate": {
+      "canonical_project_id": "765",
+      "subid": "01",
+      "name": "Прайм Лайф Варшавская (ЭОН) (Корпус 1)"
+    }
   },
   "Прайм Лайф Варшавская (ЭОН) (Корпус 2)": {
     "files": [
       "lots_202612.json"
     ],
-    "status": "unresolved",
-    "candidate": null
+    "status": "classifier_exact",
+    "candidate": {
+      "canonical_project_id": "765",
+      "subid": "02",
+      "name": "Прайм Лайф Варшавская (ЭОН) (Корпус 2)"
+    }
   },
   "Прайм Лайф Варшавская (корпус 1 (21 эт.))": {
     "files": [
@@ -337,8 +413,12 @@
     "files": [
       "lots_202612.json"
     ],
-    "status": "unresolved",
-    "candidate": null
+    "status": "classifier_exact",
+    "candidate": {
+      "canonical_project_id": "864",
+      "subid": "01",
+      "name": "Риплейс (Страна.Офисы, Рижская)"
+    }
   },
   "Рублево Бизнес-Парк (Башня B)": {
     "files": [
@@ -366,21 +446,33 @@
     "files": [
       "lots_202612.json"
     ],
-    "status": "unresolved",
-    "candidate": null
+    "status": "classifier_exact",
+    "candidate": {
+      "canonical_project_id": "264",
+      "subid": "01",
+      "name": "Энтузиаст (Башня А)"
+    }
   },
   "Энтузиаст (Башня Б)": {
     "files": [
       "lots_202612.json"
     ],
-    "status": "unresolved",
-    "candidate": null
+    "status": "classifier_exact",
+    "candidate": {
+      "canonical_project_id": "264",
+      "subid": "02",
+      "name": "Энтузиаст (Башня Б)"
+    }
   },
   "Энтузиаст (Общий стилобат)": {
     "files": [
       "lots_202612.json"
     ],
-    "status": "unresolved",
-    "candidate": null
+    "status": "classifier_exact",
+    "candidate": {
+      "canonical_project_id": "264",
+      "subid": "03",
+      "name": "Энтузиаст (Общий стилобат)"
+    }
   }
 }

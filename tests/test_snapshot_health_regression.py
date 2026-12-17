@@ -23,6 +23,12 @@ class SnapshotHealthTests(unittest.TestCase):
         run = self.db.execute('INSERT INTO runs(started) VALUES(?)', (history.now(),)).lastrowid
         return history.record(self.db, run, self.target, False, result)
 
+    def test_published_office_number_formats_are_preserved(self):
+        ids = ['№6.11', 'Офис №808', '17.1+17.4', '17.1–17.5']
+        self.assertEqual(self.record(lots=[dict(lot_id=i, status='В продаже') for i in ids]), 'ok')
+        for unsafe in ('https://example.com', 'a\nb', 'x' * 121):
+            self.assertFalse(history.public_lot_id(unsafe))
+
     def test_partial_empty_cannot_trigger_disappearance(self):
         lots = [dict(lot_id=str(i), status='В продаже') for i in range(5)]
         self.assertEqual(self.record(lots=lots), 'ok')

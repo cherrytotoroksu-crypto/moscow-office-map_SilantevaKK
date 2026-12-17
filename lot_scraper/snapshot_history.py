@@ -174,7 +174,8 @@ def number(v):
 
 def public_lot_id(value):
     """Reject URLs, control characters and unusually long identifiers from exports."""
-    return bool(re.fullmatch(r'[\w.@ /-]{1,120}', value or ''))
+    # Published office numbers may include №, compound numbers and dash ranges.
+    return bool(re.fullmatch(r'[\w.@ /№+–—-]{1,120}', value or ''))
 
 
 def record(db, run_id, t, research, result):

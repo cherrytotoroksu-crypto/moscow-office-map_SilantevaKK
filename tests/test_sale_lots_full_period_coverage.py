@@ -76,14 +76,23 @@ class SaleLotsFullPeriodCoverageTest(unittest.TestCase):
 
     def test_review_candidates_have_current_crosswalk_evidence(self):
         buildings = json.loads((DATA / "buildings_202612.json").read_text(encoding="utf-8"))
+        classifier = json.loads((DATA / "site_unified_classifier.json").read_text(encoding="utf-8"))["records"]
         links = json.loads((DATA / "project_identity_crosswalk.json").read_text(encoding="utf-8"))
         for name, entry in self.review_queue.items():
             self.assertIn(name, self.lot_keys_by_file)
-            self.assertIn(entry["status"], {"unresolved", "q4_crosswalk_candidate"})
+            self.assertIn(entry["status"], {"unresolved", "q4_crosswalk_candidate", "classifier_exact"})
             if entry["status"] == "unresolved":
                 self.assertIsNone(entry["candidate"])
                 continue
             candidate = entry["candidate"]
+            if entry["status"] == "classifier_exact":
+                def exact(rows):
+                    return [(str(r.get("canonical_project_id")), str(r.get("subid"))) for r in rows
+                            if (r.get("name") or "").strip().casefold() == name.strip().casefold()]
+                pair = [(str(candidate["canonical_project_id"]), str(candidate["subid"]))]
+                self.assertEqual(exact(buildings), pair, name)
+                self.assertEqual(exact(classifier), pair, name)
+                continue
             pairs = {(str(b["canonical_project_id"]), str(b["subid"]).zfill(2))
                      for b in buildings if b["name"] == name}
             matches = [self.registry[l["layer_index"]] for l in links
