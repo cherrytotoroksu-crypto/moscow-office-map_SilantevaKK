@@ -2,17 +2,28 @@
 Страница списка с &page=N на сервере всегда отдаёт первые 21 лот, поэтому читаем API напрямую. Фильтр floor.min=2 — как у сайта по умолчанию: первый этаж там розница, в Q3 офисов на 1 этаже нет (кроме 1 лота Lakes 2).
 price — цена, которую показывает сайт; «Выгодная цена N%» (benefits.cash) — акция при полной оплате, идёт в пометки.
 Забронированные (status=reserve) берём, но помечаем."""
-import time, requests
+import time, threading, requests
 from core import HEAD, num, terr, Result
 from finishes import forma_finish
 
 _cache = {}
+_network_lock = threading.Lock()
+_network_failures = 0
+_network_open_until = 0.0
+NETWORK_COOLDOWN = 60
 MAX_PAGES = 40
 API = 'https://manager.forma.ru/api/v2/marketplace'
 LIMIT = 21
 
 
 def _post(project, page):
+    global _network_failures, _network_open_until
+    with _network_lock:
+        if time.monotonic() < _network_open_until:
+            raise RuntimeError('FORMA: сетевой таймаут, повторные запросы временно пропущены')
+        if _network_open_until:
+            _network_failures = 0
+            _network_open_until = 0.0
     body = {'projects': [int(project)], 'price': {}, 'area': {}, 'floor': {'min': 2}, 'attributes': [], 'page': page, 'limit': LIMIT,
             'order': {'key': 'area', 'type': 'asc'}, 'type': 4, 'objectType': 'commercial', 'ceilingHeight': {},
             'sanpinPeopleCount': {}}
@@ -22,12 +33,25 @@ def _post(project, page):
     for i in range(2):
         try:
             r = requests.post(API, json=body, headers=hdr, timeout=15)
+            with _network_lock:
+                _network_failures = 0
+                _network_open_until = 0.0
             if r.status_code in (200, 201):
                 return r.json()
             last = f'HTTP {r.status_code}'
-        except Exception as e:                       # noqa: BLE001
+            if 400 <= r.status_code < 500 and r.status_code != 429:
+                break
+        except requests.exceptions.RequestException as e:
             last = type(e).__name__
-        time.sleep(1.5 * (i + 1))
+            if isinstance(e, (requests.exceptions.Timeout, requests.exceptions.ConnectionError)):
+                with _network_lock:
+                    _network_failures += 1
+                    if _network_failures >= 3:
+                        _network_open_until = time.monotonic() + NETWORK_COOLDOWN
+                if _network_open_until:
+                    break
+        if i == 0:
+            time.sleep(1.5)
     raise RuntimeError(f'{API} (projects={project}, page={page}): {last}')
 
 
@@ -89,6 +113,5 @@ def run(t):
               terrace_evidence='Признак «Терраса» в карточке лота FORMA' if terrace else None)
     if total and total != len(flats):
         r.notes.append(f'сайт заявил {total}, получено {len(flats)}')
-        if notes:                                    # частичная выгрузка хуже честной ошибки: не подсовываем 21 лот вместо 75
-            r.error = f'получено {len(flats)} из {total} лотов: {notes[0]}'
+        r.error = f'получено {len(flats)} из {total} лотов' + (f': {notes[0]}' if notes else '')
     return r

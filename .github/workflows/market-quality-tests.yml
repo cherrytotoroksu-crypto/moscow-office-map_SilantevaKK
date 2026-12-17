@@ -18,5 +18,6 @@ jobs:
       - run: python -m unittest discover -s tests -p test_market_quality.py -v
       - run: python -m unittest discover -s tests -p test_market_lot_quality.py -v
       - run: python -m unittest discover -s tests -p test_snapshot_health_regression.py -v
+      - run: python -m unittest discover -s tests -p test_forma_network_health.py -v
       - run: node --test tests/test_future_map_interaction.js tests/test_map_quality_regression.js tests/test_site_only_projects.js
       - run: python scripts/build_market_quality.py --output "${{ runner.temp }}/market_quality.json"
