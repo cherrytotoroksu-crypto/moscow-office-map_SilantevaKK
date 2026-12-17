@@ -150,7 +150,7 @@
     "gla": null,
     "project_total_area": 230000,
     "project_office_area": 136000,
-    "review_reason": "89 416 м² — общая площадь Space Tower. 136 000 м² офисов относятся к обеим башням.",
+    "review_reason": "Общая площадь Space Tower 89 416 м² по MR. Проектная площадь 230 000 м² имеет более широкий охват.",
     "review_sources": [
       "https://city.mr-group.ru/files/icity-present.pdf#page=4"
     ]
@@ -268,12 +268,12 @@
   },
   "180:03": {
     "cls": "A",
-    "gba": null,
     "gla": null,
-    "aboveground_area": 24426,
-    "office_area": 19511,
+    "gba": null,
+    "aboveground_area": 24300,
+    "office_area": 20900,
     "class_review_status": "Согласовать Prime",
-    "review_reason": "STONE предлагает К3 целиком под штаб-квартиру, заявляет A. Кандидат на Prime требует согласования.",
+    "review_reason": "По текущей странице STONE К3: 24 300 м² наземной площади и 20 900 м² офисов. Продажа под штаб-квартиру целиком; Prime требует согласования.",
     "review_sources": [
       "https://stone.ru/commercial/kaluzhskaya3"
     ]
@@ -315,9 +315,11 @@
     "gba": null,
     "gla": null,
     "project_total_area": 33080,
-    "review_reason": "Общая площадь проекта включает медицинский центр. Офисная площадь отдельно не подтверждена.",
+    "project_office_area_min": 19000,
+    "review_reason": "33 080 м² проекта по сайту; отдельно стоящий медцентр входит в площадь. В пресс-релизе девелопера офисы более 19 000 м², точное значение и GLA не указаны.",
     "review_sources": [
-      "https://upside.ru/ofisy/yamskaya/"
+      "https://upside.ru/ofisy/yamskaya/",
+      "https://upside.ru/news/upside-development-v-3-5-raza-uvelichivaet-svoy-portfel-kommercheskoy-nedvizhimosti/"
     ]
   },
   "project:201": {
@@ -900,10 +902,13 @@
   "861:01": {
     "cls": "A",
     "class_review_status": "A",
-    "office_area": 25000,
-    "gba": 50000,
-    "review_reason": "Площади приблизительные по FORMA. Продаются отдельные офисы.",
+    "office_area": 25495,
+    "gba": 49181,
+    "project_total_area": 49181,
+    "project_office_area": 25495,
+    "review_reason": "Точные площади указаны в карточке FORMA. Продаются отдельные офисы.",
     "review_sources": [
+      "https://workplace.forma.ru/flat/1067291",
       "https://workplace.forma.ru/new/forma-poluchila-agr-dlya-delovogo-prostranstva-split"
     ],
     "gla": null
@@ -1225,5 +1230,32 @@
       "https://wwgroup.ru/projects"
     ],
     "address": "Москва, Большой Кисельный переулок, 17/15"
+  },
+  "project:247": {
+    "project_total_area": 57731,
+    "project_office_area": 10292,
+    "project_industrial_office_area": 17293,
+    "review_reason": "По текущей карточке FORMA: общая площадь кластера 57 731 м², классические офисы 10 292 м² и индастриал-офисы 17 293 м². Площади указаны отдельно, класс девелопером не подтверждён.",
+    "review_sources": [
+      "https://workplace.forma.ru/projects/gustav"
+    ]
+  },
+  "129:01": {
+    "gba": 46467,
+    "gla": null,
+    "review_reason": "По презентации MR общая площадь Time Tower 46 467 м². GLA башни отдельно не подтверждена. Общая площадь проекта 230 000 м² включает иные составляющие; сумма двух башен 135 883 м².",
+    "review_sources": [
+      "https://city.mr-group.ru/files/icity-present.pdf#page=4"
+    ]
+  },
+  "877:01": {
+    "latitude": 55.785777,
+    "longitude": 37.585835,
+    "coordinates_status": "geocoded_approx",
+    "review_reason": "Project location from ABOVE Architecture; site 2/2/3 matches. Point is not a surveyed building footprint.",
+    "review_sources": [
+      "https://archi.ru/projects/russia/21578/stone-belorusskaya",
+      "https://stone.ru/commercial/belorusskaya2"
+    ]
   }
 }

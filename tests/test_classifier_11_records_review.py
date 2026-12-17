@@ -39,7 +39,10 @@ class Classifier11RecordsReviewTests(unittest.TestCase):
     def test_all_11_records_still_exist_with_classifier_source(self):
         for pid in REVIEWED_IDS:
             self.assertIn(pid, self.by_id, f"{pid} missing from the layer")
-            self.assertEqual(self.by_id[pid]["source"], "classifier.html")
+            if pid == "proj-200":
+                self.assertIn("IBC market report", self.by_id[pid]["source"])
+            else:
+                self.assertEqual(self.by_id[pid]["source"], "classifier.html")
 
     def test_sezar_gba_gla_match_official_source_exactly(self):
         # silikatny-13.ru / sezar-group.pvt.ru: GBA 15862 / GLA 11246, class A
@@ -96,9 +99,10 @@ class Classifier11RecordsReviewTests(unittest.TestCase):
         self.assertEqual(r["input_date_kind"], "confirmed")
         self.assertIn("stone.ru", r["qa_notes"])
 
-    def test_stone_khodynka_4_class_reconciled_to_prime(self):
+    def test_stone_khodynka_4_prime_requires_user_approval(self):
         r = self.by_id["proj-258"]
-        self.assertEqual(r["cls"], "Prime")
+        self.assertIsNone(r["cls"])
+        self.assertIn("2026-12-10", r["qa_notes"])
         self.assertIn("STONE official page", r["qa_notes"])
 
     def test_new_date_fixes_did_not_fabricate_a_quarter(self):
@@ -113,10 +117,10 @@ class Classifier11RecordsReviewTests(unittest.TestCase):
             self.assertIsNone(bd[key]["commission_q"])
             self.assertTrue(bd[key]["source"])
 
-    def test_stone_khodynka_3_class_matches_official_source(self):
-        # stone.ru/commercial/hodinka3: класс Prime
+    def test_stone_khodynka_3_class_respects_user_policy(self):
+        # Marketing Prime requires user approval. Reviewed market class is A.
         r = self.by_id["proj-200"]
-        self.assertEqual(r["cls"], "Prime")
+        self.assertEqual(r["cls"], "A")
 
     def test_korp_molodezhnaya_gla_zero_defect_still_present(self):
         # известный отдельный дефект (не по этому QA) — gla=0 должен быть
@@ -172,11 +176,10 @@ class Classifier11RecordsReviewTests(unittest.TestCase):
         r = self.by_id["proj-13"]
         self.assertEqual(r["offer_status"], "Ещё не вышел в продажу")
 
-    def test_stone_khodynka_4_class_reconciled(self):
-        # STONE official page calls the project premium; market sources map
-        # that label to canonical class Prime.
+    def test_stone_khodynka_4_class_remains_unconfirmed(self):
+        # Developer premium branding alone does not establish Prime.
         r = self.by_id["proj-258"]
-        self.assertEqual(r["cls"], "Prime")
+        self.assertIsNone(r["cls"])
 
     def test_review_did_not_touch_building_dates(self):
         bd_path = REPO_ROOT / "data" / "building_dates.json"

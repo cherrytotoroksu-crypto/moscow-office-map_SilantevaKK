@@ -1,0 +1,43 @@
+[
+  {
+    "unified_id": "UC-VERIFIED-AFI-GALLERY",
+    "canonical_project_id": "proj-176",
+    "subid": "01",
+    "name": "АФИ Галерея",
+    "project_name": "АФИ Галерея",
+    "developer": "AFI Development",
+    "address": "Москва, площадь Тверская Застава, 4",
+    "latitude": 55.775682,
+    "longitude": 37.581191,
+    "coordinates_status": "unverified",
+    "project_total_area": 22000,
+    "project_office_area": 11000,
+    "status": "Введён",
+    "legacy_ids": ["proj-176"],
+    "source_links": ["https://www.afigallery.ru/", "https://moscow.allbusiness.ru/PressReleasemoscow/PressReleaseShow.asp?id=774915"],
+    "review_reason": "МФК с офисной частью. Координаты приблизительные из карты. Площади комплекса и офисов имеют разный охват.",
+    "needs_review": true
+  },
+  {
+    "unified_id": "UC-VERIFIED-OKTYABRSKOE-POLE",
+    "canonical_project_id": "proj-237",
+    "subid": "01",
+    "name": "Технопарк Октябрьское поле",
+    "project_name": "Технопарк Октябрьское поле",
+    "developer": "РГ-Девелопмент",
+    "address": "Москва, ул. Берзарина, вл. 32/4",
+    "latitude": 55.790762,
+    "longitude": 37.472216,
+    "coordinates_status": "unverified",
+    "gba": 11894,
+    "project_total_area": 11894,
+    "commission_year": 2024,
+    "commission_quarter": 4,
+    "commission_date_kind": "commission_actual",
+    "status": "Введён",
+    "legacy_ids": ["proj-237"],
+    "source_links": ["https://dacorp.pro/civil-construction.html", "https://rg-dev.ru/press/news/2024/1022/", "https://www.mos.ru/upload/documents/docs/410-RP-isad2.pdf"],
+    "review_reason": "Отдельный офисный корпус в составе ЖК; ввод подтверждён сообщением девелопера от ноября 2024 года. Координаты приблизительные из карты.",
+    "needs_review": true
+  }
+]

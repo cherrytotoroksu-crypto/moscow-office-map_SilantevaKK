@@ -39,6 +39,7 @@ BUILDING_DATES_PUBLIC_FIELDS = {
 DATA_ALLOW_PATTERNS = [
     re.compile(r"^site_unified_classifier\.json$"),
     re.compile(r"^project_review_202612\.json$"),
+    re.compile(r"^parser_health\.json$"),
     re.compile(r"^buildings_\d{6}\.json$"),
     re.compile(r"^lots_\d{6}\.json$"),
     re.compile(r"^rent_lots_\d{6}\.json$"),
@@ -76,6 +77,7 @@ ROOT_ALLOW_PATTERNS = [
     re.compile(r"^classifier_legacy.*\.html$"),
     re.compile(r"^codifier\.html$"),
     re.compile(r"^analytics\.html$"),
+    re.compile(r"^market-quality\.html$"),
     re.compile(r"^.+\.md$"),
     re.compile(r"^qa_.+\.json$"),
     re.compile(r"^classifier_audit_baseline.*\.json$"),
@@ -83,6 +85,7 @@ ROOT_ALLOW_PATTERNS = [
     # пути (<link rel="icon" href="favicon.svg">); без этого паттерна файл
     # не копируется в _site/ и вкладка браузера отдаёт 404 на проде.
     re.compile(r"^favicon\.svg$"),
+    re.compile(r"^yandex-logo-ru\.svg$"),
 ]
 ROOT_DENY_NAMES = {"SECURITY_AUDIT.md"}
 
@@ -110,6 +113,15 @@ def build_index_html():
     # ссылка на него в index.html больше не вырезается — иначе получилось бы,
     # что страница доступна по прямому URL, но кнопки на неё нигде нет.
     shutil.copy2(os.path.join(REPO_ROOT, "index.html"), os.path.join(OUT_DIR, "index.html"))
+
+
+def build_map_config():
+    # Tiles API keys used by browsers are visible to visitors. Restrict the
+    # deployment key to the site's HTTP Referer in the Yandex console.
+    config = {"yandexTilesKey": os.environ.get("YANDEX_TILES_API_KEY", "").strip()}
+    payload = json.dumps(config, ensure_ascii=True).replace("<", "\\u003c")
+    with open(os.path.join(OUT_DIR, "map-config.js"), "w", encoding="utf-8") as f:
+        f.write("window.officeMapConfig = Object.freeze(" + payload + ");\n")
 
 
 def build_root_files():
@@ -228,7 +240,12 @@ def main():
         subprocess.run([sys.executable, os.path.join(REPO_ROOT, "scripts", script)], check=True)
     clean_dir(OUT_DIR)
     build_index_html()
+    build_map_config()
     build_data_dir()
+    subprocess.run([sys.executable, os.path.join(REPO_ROOT, "scripts", "build_site_only_pairs.py"),
+                    "--output", os.path.join(OUT_DIR, "data", "site_only_pairs.json")], check=True)
+    subprocess.run([sys.executable, os.path.join(REPO_ROOT, "scripts", "build_market_quality.py"),
+                    "--output", os.path.join(OUT_DIR, "data", "market_quality.json")], check=True)
     build_root_files()
     build_vendor_dir()
     build_robots_txt()

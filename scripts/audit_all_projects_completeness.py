@@ -83,9 +83,22 @@ def source_observations():
             yield "building", path.name, row
     for prefix, channel in (("lots", "sale"), ("rent_lots", "rent")):
         for path in sorted(DATA.glob(f"{prefix}_20*.json")):
+            # A unique name in the same quarter's building snapshot provides
+            # its explicit identity. Never borrow IDs from another quarter.
+            buildings_path = DATA / path.name.replace(prefix + "_", "buildings_", 1)
+            by_name = defaultdict(list)
+            if buildings_path.exists():
+                for building in load(buildings_path):
+                    by_name[building.get("name")].append(building)
             for name in load(path):
                 if norm(name) not in NON_PROJECT_KEYS:
-                    yield channel, path.name, {"name": name}
+                    matches = by_name.get(name, [])
+                    identity = matches[0] if len(matches) == 1 else {}
+                    yield channel, path.name, {
+                        "name": name,
+                        "canonical_project_id": identity.get("canonical_project_id"),
+                        "subid": identity.get("subid"),
+                    }
     for path in sorted(DATA.glob("coworking_20*.json")):
         for row in load(path):
             yield "coworking", path.name, row
@@ -94,16 +107,49 @@ def source_observations():
 def audit():
     layer = load(DATA / "all_projects_layer.json")
     names, addresses = build_indexes(layer)
+    links = load(DATA / "project_identity_crosswalk.json")
+    site = load(DATA / "site_unified_classifier.json")["records"]
+    site_pairs = defaultdict(list)
+    for row in site:
+        pid, sub = row.get("canonical_project_id"), row.get("subid")
+        if pid is not None and sub is not None:
+            site_pairs[(str(pid), str(sub).zfill(2))].append(row)
+    target_links = defaultdict(list)
+    for link in links:
+        if link.get("status") != "matched" or not 0 <= link["layer_index"] < len(layer):
+            continue
+        pid = link.get("canonical_project_id")
+        if pid is not None:
+            target_links[str(pid)].append(link)
+
+    def linked_rows(row):
+        pid, sub = row.get("canonical_project_id"), row.get("subid")
+        if pid is None:
+            return [], None
+        candidates = target_links.get(str(pid), [])
+        exact = [link for link in candidates if sub is not None and link.get("subid") is not None
+                 and str(link["subid"]).zfill(2) == str(sub).zfill(2)]
+        if exact:
+            return unique_rows([layer[link["layer_index"]] for link in exact]), "building"
+        project = [link for link in candidates if link.get("subid") is None]
+        rows = unique_rows([layer[link["layer_index"]] for link in project])
+        return (rows, "project") if len(rows) == 1 else ([], None)
     public = [r for r in layer if r.get("public_visibility") == "public"]
     canonical_public = [r for r in public if not r.get("duplicate_of")]
 
     unmatched, ambiguous = [], []
+    site_only = []
+    linked_by_scope = Counter()
     observed = Counter()
     unique_source_names = defaultdict(set)
     for channel, filename, row in source_observations():
         observed[channel] += 1
         unique_source_names[channel].add(norm(row.get("name") or row.get("bc")))
         matches = match_row(channel, row, names, addresses)
+        if not matches and channel in ("building", "sale", "rent"):
+            matches, scope = linked_rows(row)
+            if matches:
+                linked_by_scope[scope] += 1
         evidence = {
             "channel": channel,
             "source": filename,
@@ -115,6 +161,9 @@ def audit():
         }
         if not matches:
             unmatched.append(evidence)
+            pid, sub = row.get("canonical_project_id"), row.get("subid")
+            if pid is not None and sub is not None and (str(pid), str(sub).zfill(2)) in site_pairs:
+                site_only.append(dict(evidence, canonical_project_id=str(pid), subid=str(sub).zfill(2)))
         elif len(matches) > 1:
             evidence["matched_ids"] = sorted({r["canonical_project_id"] for r in matches})
             ambiguous.append(evidence)
@@ -231,6 +280,8 @@ def audit():
             "duplicate_rows_excluded_from_completeness_denominator": len(public) - len(canonical_public),
         },
         "historical_sources": {
+            "crosswalk_fallback_by_scope": dict(linked_by_scope),
+            "site_only_observations": site_only,
             "observations_by_channel": dict(observed),
             "unique_normalized_names_by_channel": {k: len(v) for k, v in unique_source_names.items()},
             "unmatched_observation_count": len(unmatched),

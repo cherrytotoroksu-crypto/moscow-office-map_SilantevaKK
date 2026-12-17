@@ -1,9 +1,12 @@
 """Transfer only trusted, public lot history between ephemeral GitHub runners."""
 import argparse
 import collections
+import datetime
 import json
 import math
 import os
+import re
+import sqlite3
 from pathlib import Path
 
 import snapshot_history as history
@@ -11,6 +14,73 @@ import snapshot_history as history
 ROOT = Path(__file__).resolve().parents[1]
 PUBLIC = ROOT / 'data' / 'lot_history'
 STATE_FIELDS = ('target', 'lot_id', 'price', 'price_m2', 'missing', 'absent')
+STATUSES = {'ok', 'ok_empty', 'error', 'manual', 'auto_review', 'empty_unverified',
+            'identity_review', 'partial_review'}
+
+
+class InsufficientCoverage(ValueError):
+    """Collection completed but is unsafe to publish as lot history."""
+
+
+def coverage(counts, total, manifest):
+    reliable = sum(counts.get(s, 0) for s in ('ok', 'ok_empty'))
+    previous_counts = (manifest.get('last_run') or {}).get('counts', {})
+    previous_reliable = sum(previous_counts.get(s, 0) for s in ('ok', 'ok_empty'))
+    automatic = total - counts.get('manual', 0)
+    required = max(min(3, automatic), math.ceil(automatic * .8), math.ceil(previous_reliable * .8))
+    return dict(reliable=reliable, total=total, required=required,
+                publishable=bool(total and reliable >= required))
+
+
+def public_label(value):
+    # Registry labels only. Never export raw adapter notes or URLs.
+    value = str(value or '')
+    return value if len(value) <= 160 and re.fullmatch(r'[\w .()/|№—–-]+', value) else ''
+
+
+def public_time(value):
+    try:
+        return datetime.datetime.fromisoformat(value).isoformat()
+    except (TypeError, ValueError):
+        raise ValueError('Invalid collection timestamp') from None
+
+
+def read_health(public=PUBLIC):
+    manifest = read(public / 'index.json', {'version': 1, 'last_run': None})
+    if manifest.get('version') != 1:
+        raise ValueError('Unsupported history version')
+    uri = history.DB.resolve().as_uri() + '?mode=ro'
+    db = sqlite3.connect(uri, uri=True)
+    try:
+        run = db.execute('SELECT id,started,finished FROM runs ORDER BY id DESC LIMIT 1').fetchone()
+        if not run or not run[2]:
+            raise ValueError('A completed collection is required')
+        targets = []
+        for target, project, corpus, site, status, count, detail in db.execute(
+                'SELECT target,project,corpus,site,status,count,detail FROM attempts WHERE run_id=? ORDER BY target',
+                (run[0],)):
+            targets.append(dict(target=public_label(target), project=public_label(project),
+                                corpus=public_label(corpus), site=public_label(site),
+                                status=status if status in STATUSES else 'unknown',
+                                count=max(0, int(count or 0)),
+                                reason=history.failure_reason(detail) if status == 'error' else None))
+        counts = dict(collections.Counter(t['status'] for t in targets))
+        return dict(version=1, started=public_time(run[1]), finished=public_time(run[2]),
+                    counts=counts, coverage=coverage(counts, len(targets), manifest),
+                    published=False, targets=targets)
+    finally:
+        db.close()
+
+
+def publish_with_health(run_key, health_output, public=PUBLIC):
+    health = read_health(public)
+    try:
+        publish(run_key, public)
+    except InsufficientCoverage as exc:
+        print(str(exc))
+    else:
+        health['published'] = True
+    write(health_output, health)
 
 
 def read(path, default):
@@ -63,13 +133,10 @@ def publish(run_key, public=PUBLIC):
                         'SELECT target,project,corpus,site,status,count FROM attempts WHERE run_id=? ORDER BY target',
                         (run_id,))]
         counts = dict(collections.Counter(a['status'] for a in attempts))
-        reliable = sum(counts.get(s, 0) for s in ('ok', 'ok_empty'))
-        previous_counts = (manifest.get('last_run') or {}).get('counts', {})
-        previous_reliable = sum(previous_counts.get(s, 0) for s in ('ok', 'ok_empty'))
-        automatic = len(attempts) - counts.get('manual', 0)
-        minimum = max(min(3, automatic), math.ceil(automatic * .8), math.ceil(previous_reliable * .8))
-        if not attempts or reliable < minimum:
-            raise ValueError(f'Insufficient reliable coverage: {reliable}/{len(attempts)}, required {minimum}')
+        check = coverage(counts, len(attempts), manifest)
+        reliable = check['reliable']
+        if not check['publishable']:
+            raise InsufficientCoverage(f"Insufficient reliable coverage: {reliable}/{len(attempts)}, required {check['required']}")
         previous = read(public / 'state.json', {'lots': []})
         old = {(r['target'], r['lot_id']): r for r in previous['lots']}
         observed = {(t, lot): (area, started) for t, lot, area in db.execute(
@@ -113,8 +180,11 @@ if __name__ == '__main__':
     parser = argparse.ArgumentParser()
     parser.add_argument('action', choices=['seed', 'publish'])
     parser.add_argument('--run-key')
+    parser.add_argument('--health-output', type=Path, help='Write sanitized health even when coverage is insufficient')
     args = parser.parse_args()
     if args.action == 'seed':
         seed()
+    elif args.health_output:
+        publish_with_health(args.run_key, args.health_output)
     else:
         publish(args.run_key)

@@ -1,5 +1,21 @@
 [
   {
+    "layer_project_id": "proj-176",
+    "canonical_name": "AFI GAllery",
+    "project_id": "proj-176",
+    "target_name": "АФИ Галерея",
+    "source": "https://www.afigallery.ru/",
+    "evidence": "Адрес МФК Тверская Застава, 4; не смешивать с коворкингами и объектом на Челомея."
+  },
+  {
+    "layer_project_id": "proj-237",
+    "canonical_name": "Октябрьское поле (бывший — Общественно-деловой центр \"Октябрьское поле\")",
+    "project_id": "proj-237",
+    "target_name": "Технопарк Октябрьское поле",
+    "source": "https://rg-dev.ru/press/news/2024/1022/",
+    "evidence": "Отдельный бизнес-центр по адресу Берзарина, владение 32/4."
+  },
+  {
     "layer_project_id": "proj-147",
     "canonical_name": "Light City (Корпус A)",
     "project_id": "147",

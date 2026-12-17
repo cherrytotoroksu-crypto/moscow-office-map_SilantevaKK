@@ -34,8 +34,8 @@ from unified_building_identity import normalize_label, normalize_address  # noqa
 ROOT = Path(__file__).resolve().parent.parent
 CLASSIFIER_PATH = ROOT / "data" / "unified_classifier_audited_2026-08-27.json"
 REGISTRY_PATH = ROOT / "data" / "all_projects_layer.json"
-OUT_JSON = ROOT / "outputs" / "classifier_registry_mapping_2026-08-30.json"
-OUT_MD = ROOT / "outputs" / "classifier_registry_mapping_2026-08-30_summary.md"
+OUT_JSON = ROOT / "outputs" / "classifier_registry_mapping_current.json"
+OUT_MD = ROOT / "outputs" / "classifier_registry_mapping_current_summary.md"
 
 CORPUS_RE = re.compile(
     r"(?:башня|корпус|корп|к|очередь|оч|блок|литер)\.?\s*([ivx]+|\d+)",

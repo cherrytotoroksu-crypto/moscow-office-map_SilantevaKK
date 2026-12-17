@@ -1,24 +1,24 @@
 # Проверка синхронизации классификатора
 
-Записей классификатора: 924. Связей с реестром карты: 429.
+Записей классификатора: 925. Связей с реестром карты: 429.
 
 ## Связи
 
 | Статус | Количество |
 |---|---:|
-| matched | 424 |
-| unresolved | 4 |
+| matched | 426 |
+| unresolved | 2 |
 | project_only | 1 |
 
 ## Результаты проверок
 
 | Проверка | Количество |
 |---|---:|
+| map_fields_recomputed | 54 |
 | district_layers_overlap | 89 |
-| map_fields_recomputed | 53 |
 | repeated_source_id | 4 |
-| snapshot_field_difference | 20 |
-| link_unresolved | 4 |
+| snapshot_field_difference | 21 |
+| link_unresolved | 2 |
 | link_project_only | 1 |
 
 Пересечения географических слоёв допустимы. География рассчитана по координатам, точность которых проверяется отдельно. Расхождения со срезом могут отражать проверенные исправления. Подробности и исходные значения находятся в JSON-отчёте.
@@ -27,36 +27,34 @@
 
 | Поле | Записей без значения |
 |---|---:|
-| cls | 398 |
-| gba | 341 |
-| gla | 433 |
-| office_area | 905 |
+| cls | 400 |
+| gba | 342 |
+| gla | 436 |
+| office_area | 906 |
 | address | 17 |
 | latitude | 22 |
 | longitude | 22 |
-| commission_year | 562 |
+| commission_year | 563 |
 | developer | 114 |
 | geo_bizFormed | 683 |
-| geo_bizForming | 614 |
+| geo_bizForming | 615 |
 
 ## Проверка полей по источникам
 
 | Поле | Заполнено | Есть проверка с источником | Без проверки поля |
 |---|---:|---:|---:|
-| cls | 526 | 87 | 439 |
-| gba | 583 | 28 | 555 |
-| gla | 491 | 6 | 485 |
+| cls | 525 | 87 | 438 |
+| gba | 583 | 29 | 554 |
+| gla | 489 | 6 | 483 |
 | office_area | 19 | 19 | 0 |
-| project_total_area | 29 | 29 | 0 |
-| project_office_area | 32 | 32 | 0 |
+| project_total_area | 32 | 30 | 2 |
+| project_office_area | 38 | 33 | 5 |
 | project_gla | 4 | 4 | 0 |
 
 ## Несопоставленные записи карты
 
 | Запись | Название | Статус |
 |---|---|---|
-| 180 | AFI GAllery | link_unresolved |
 | 242 | БЦ Сколковский | link_unresolved |
-| 252 | Октябрьское поле (бывший — Общественно-деловой центр "Октябрьское поле") | link_unresolved |
 | 314 | Федерация (Сити) | link_project_only |
 | 417 | Мнёвники от Гранель | link_unresolved |

@@ -194,15 +194,15 @@ def record(db, run_id, t, research, result):
         status = 'manual'
     elif t['site'] == 'auto':
         status = 'auto_review'
+    elif any('выгрузка неполная' in str(n).casefold() or 'сайт заявил' in str(n).casefold()
+             for n in detail):
+        status = 'partial_review'
     elif not eligible and result.get('complete_empty'):
         status = 'ok_empty'
     elif not eligible:
         status = 'empty_unverified'
     elif any(not public_lot_id(identity) for identity in ids) or len(ids) != len(set(ids)):
         status = 'identity_review'
-    elif any('выгрузка неполная' in str(n).casefold() or 'сайт заявил' in str(n).casefold()
-             for n in detail):
-        status = 'partial_review'
     else:
         status = 'ok'
     prev = db.execute('SELECT COUNT(*) FROM lot_state WHERE target=? AND absent=0', (k,)).fetchone()[0]
@@ -284,7 +284,15 @@ def collect_locked(args):
     db.commit()
     counts = Counter()
     groups = defaultdict(list)
-    for i, (target, _) in enumerate(entries):
+    for i, (target, research) in enumerate(entries):
+        if target['site'] == 'auto' and not getattr(args, 'include_auto', False):
+            # Auto-detection never produces trusted history. Keep its target
+            # visible without starting a potentially long browser process.
+            status = record(db, run_id, target, research,
+                            dict(lots=[], notes=['Автоопределение пропущено до ручной проверки']))
+            counts[status] += 1
+            db.commit()
+            continue
         groups[target['site']].append(i)
     with tempfile.TemporaryDirectory(prefix='office-snap-', dir=STORE) as temp:
         with futures.ThreadPoolExecutor(max_workers=args.workers) as pool:
@@ -383,13 +391,19 @@ def retry_failed(args):
         entries = targets()
         indices = {key(t): i for i, (t, _) in enumerate(entries)}
         reconcile_cached(db, run[0], entries)
-        failed = db.execute("SELECT target,raw_json,status FROM attempts WHERE run_id=? AND status IN ('error','identity_review')", (run[0],)).fetchall()
+        failed = db.execute("""SELECT target,raw_json,status FROM attempts WHERE run_id=?
+                              AND status IN ('error','identity_review','partial_review','empty_unverified','auto_review')""",
+                            (run[0],)).fetchall()
         groups = defaultdict(list)
         previous = {}
         for target, raw, status in failed:
             if target not in indices:
                 continue
             i = indices[target]
+            if entries[i][0]['site'] == 'auto' and not getattr(args, 'include_auto', False):
+                continue
+            if status == 'auto_review' and not getattr(args, 'include_auto', False):
+                continue
             if args.site and entries[i][0]['site'] not in args.site:
                 continue
             groups[entries[i][0]['site']].append(i)
@@ -409,7 +423,8 @@ def retry_failed(args):
                         with db:
                             db.execute('INSERT INTO retry_audit(run_id,target,retried,previous) VALUES(?,?,?,?)',
                                        (run[0], k, now(), json.dumps(previous[i], ensure_ascii=False)))
-                            if previous[i][1] == 'identity_review' and results[i].get('error'):
+                            # Preserve a useful review result if a retry fails.
+                            if previous[i][1] != 'error' and results[i].get('error'):
                                 continue
                             db.execute('DELETE FROM attempts WHERE run_id=? AND target=?', (run[0], k))
                             status = record(db, run[0], t, research, results[i])
@@ -451,6 +466,8 @@ if __name__ == '__main__':
         parser.add_argument('--workers', type=int, default=6)
         parser.add_argument('--timeout', type=int, default=90)
         parser.add_argument('--site', action='append', help='Ограничить повторную проверку указанным парсером')
+        parser.add_argument('--include-auto', action='store_true',
+                            help='Запустить автоопределение для ручной проверки (результат не попадает в историю)')
         args = parser.parse_args()
         if args.workers < 1 or args.timeout < 1:
             parser.error('workers и timeout должны быть положительными')

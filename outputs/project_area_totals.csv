@@ -1,0 +1,871 @@
+﻿ID проекта;Проект;Корпусов в реестре;gba — сумма известных;gba — известных корпусов;gba — итог источника;gba — разница;gla — сумма известных;gla — известных корпусов;gla — итог источника;gla — разница;office_area — сумма известных;office_area — известных корпусов;office_area — итог источника;office_area — разница;Проверки
+1;Парк Легенд, А;1;49722.0;1;;;41873.0;1;;;;0;;;office_area:incomplete
+10;Алкон III;1;35865.0;1;;;;0;;;;0;;;"gla:incomplete; office_area:incomplete"
+100;Мангазея на Речном;1;93517.0;1;;;69340.0;1;;;;0;;;office_area:incomplete
+101;Лужники Collection;1;37900.0;1;;;36240.0;1;;;;0;;;office_area:incomplete
+102;Технопарк ПАО Сбербанк;1;266134.0;1;;;46226.0;1;;;;0;;;office_area:incomplete
+103;СберСити;1;90449.0;1;;;74285.0;1;;;;0;;;office_area:incomplete
+104;СберСити;1;90083.0;1;;;73489.0;1;;;;0;;;office_area:incomplete
+105;МФК Сити 20;1;174300.0;1;;;70935.0;1;;;;0;;;office_area:incomplete
+106;AFI Парк Воронцовский;1;;0;;;;0;;;;0;;;"gba:incomplete; gla:incomplete; office_area:incomplete"
+107;Sezar Group, уч. 4;1;72688.0;1;;;71417.0;1;;;;0;;;office_area:incomplete
+108;AFI2B Tagilskaya;1;;0;60700;;;0;;;;0;;;"gba:incomplete; gla:incomplete; office_area:incomplete"
+109;Ahead;1;;0;;;;0;;;;0;;;"gba:incomplete; gla:incomplete; office_area:incomplete"
+11;Пангея;1;18000.0;1;;;9405.0;1;;;;0;;;office_area:incomplete
+110;Ре:Порт;1;48000.0;1;;;23600.0;1;;;;0;;;office_area:incomplete
+111;Неверовского, вл. 10;1;;0;;;;0;;;;0;;;"gba:incomplete; gla:incomplete; office_area:incomplete"
+112;Air;2;;0;;;;0;;;;0;81826;;"gba:incomplete; gla:incomplete; office_area:incomplete"
+113;Aspace Хорошевская;1;41210.0;1;;;31920.0;1;;;;0;;;office_area:incomplete
+114;улица Лобачевского, 138;1;71510.0;1;;;;0;;;;0;;;"gla:incomplete; office_area:incomplete"
+115;Avium;2;;0;;;;0;;;;0;;;"gba:incomplete; gla:incomplete; office_area:incomplete; project_or_building_scope_ambiguous"
+116;2-ой Силикатный проезд;1;70000.0;1;;;56672.0;1;;;;0;;;office_area:incomplete
+117;Bell;1;84790;1;;;;0;;;;0;;;"gla:incomplete; office_area:incomplete"
+118;3-й Силикатный 1к1;1;19000.0;1;;;11000.0;1;;;;0;;;office_area:incomplete
+119;AFI Нагатинская;1;87220.0;1;;;70613.312;1;;;;0;;;office_area:incomplete
+12;Capital Towers;1;243000.0;1;;;8808.0;1;;;;0;;;office_area:incomplete
+120;Edel;1;15255.0;1;;;11877.0;1;;;;0;;;office_area:incomplete
+121;ASPACE Кузнецкий мост;1;4300.0;1;;;3481.28;1;;;;0;;;office_area:incomplete
+122;Fili Centre;1;25749;1;;;;0;;;;0;;;"gla:incomplete; office_area:incomplete"
+123;Coldy на ул. Нижняя Красносельская;1;59400.0;1;;;48090.24000000001;1;;;;0;;;office_area:incomplete
+124;Fili residence;1;11041.0;1;;;7118.0;1;;;;0;;;office_area:incomplete
+125;Ferrum;1;10843.0;1;;;9426.0;1;;;;0;;;office_area:incomplete
+126;Frame;1;69728;1;;;49681;1;;;;0;;;office_area:incomplete
+127;Insolver на Проспекте 60-летия Октября;1;8100.0;1;;;6557.76;1;;;;0;;;office_area:incomplete
+128;Geolog 2;1;29500;1;;;17718;1;;;;0;;;office_area:incomplete
+129;iCITY (Space);2;135883;2;230000;-94117;;0;143000;;;0;136000;;"gba:difference; gla:incomplete; office_area:incomplete"
+13;Земледельческий пер., 20А;1;6300.0;1;;;5508.0;1;;;;0;;;office_area:incomplete
+130;Level Стрелецкая;1;;0;;;;0;;;;0;;;"gba:incomplete; gla:incomplete; office_area:incomplete"
+131;Nexus;1;96487.0;1;;;25102.0;1;;;;0;;;office_area:incomplete
+132;Jenga;1;60368;1;;;;0;;;42707;1;;;gla:incomplete
+133;Regions development на ул. Краснобогатырская;1;50000.0;1;;;40480.0;1;;;;0;;;office_area:incomplete
+134;Jois;2;31659;1;;;22000;1;;;;0;;;"gba:incomplete; gla:incomplete; office_area:incomplete"
+135;Sound;1;8200.0;1;;;6638.72;1;;;;0;;;office_area:incomplete
+136;K-city;1;;0;;;;0;;;;0;;;"gba:incomplete; gla:incomplete; office_area:incomplete"
+137;STONE Вернадского;1;;0;;;;0;;;;0;;;"gba:incomplete; gla:incomplete; office_area:incomplete"
+138;Upside Кунцево;2;36280.3;1;36280;;23225.0;1;;;;0;;;"gba:incomplete; gla:incomplete; office_area:incomplete"
+139;Lakes 2;1;;0;37700;;;0;;;23000;1;;;"gba:incomplete; gla:incomplete"
+14;Lucky;1;5731;1;;;3942;1;;;;0;;;office_area:incomplete
+140;STONE Кутузовская;1;72000.0;1;;;52000.0;1;;;;0;;;office_area:incomplete
+141;Lavin;2;;0;69339;;;0;;;;0;29869;;"gba:incomplete; gla:incomplete; office_area:incomplete"
+142;Stone Мневники 4;1;44000.0;1;;;31000.0;1;;;;0;;;office_area:incomplete
+143;STONE Москва-Сити;1;200000.0;1;;;161920.0;1;;;;0;;;office_area:incomplete
+144;Level Воронцовская;1;45770;1;;;;0;;;26650;1;;;gla:incomplete
+145;STONE Пионерская;1;62500.0;1;;;50600.0;1;;;;0;;;office_area:incomplete
+146;Level Южнопортовая;1;;0;;;;0;;;;0;;;"gba:incomplete; gla:incomplete; office_area:incomplete"
+147;Light City;4;39050;1;174000;;;0;;;24200;1;115800;;"gba:incomplete; gla:incomplete; office_area:incomplete"
+148;STONE Сущевский Вал;1;71000.0;1;;;50500.0;1;;;;0;;;office_area:incomplete
+149;Stories на Мосфильмовской;1;;0;;;2271.0;1;;;;0;;;"gba:incomplete; office_area:incomplete"
+15;Астория II;1;24000.0;1;;;5000.0;1;;;;0;;;office_area:incomplete
+150;Link;2;74679;2;;;48800;2;;;;0;;;office_area:incomplete
+151;Touch АДЦ Коммунарка;1;58450.0;1;;;47321.12;1;;;;0;;;office_area:incomplete
+152;Mind;1;33289;1;;;;0;;;25692;1;;;gla:incomplete
+153;Mount;1;39161;1;;;;0;;;26050;1;;;gla:incomplete
+154;Upside на Ленинградском;1;52000.0;1;;;40248.0;1;;;;0;;;office_area:incomplete
+155;Nevsky Plaza;1;42120;1;;;;0;;;;0;;;"gla:incomplete; office_area:incomplete"
+156;Адмирал;1;96960.0;1;;;65260.0;1;;;;0;;;office_area:incomplete
+157;Академика Опарина, 2;1;39700.0;1;;;30727.8;1;;;;0;;;office_area:incomplete
+158;Солид (бывший — Nice Tower);1;;0;;;;0;;;;0;;;"gba:incomplete; gla:incomplete; office_area:incomplete"
+159;NOON;1;;0;;;;0;;;;0;;;"gba:incomplete; gla:incomplete; office_area:incomplete"
+16;Династия Plaza;1;5100.0;1;;;4080.0;1;;;;0;;;office_area:incomplete
+160;Академика Янгеля, 12;1;;0;;;;0;;;;0;;;"gba:incomplete; gla:incomplete; office_area:incomplete"
+161;Omni tower;1;66800.0;1;;;37950.0;1;;;;0;;;office_area:incomplete
+162;Бевард;1;16000.0;1;;;12953.6;1;;;;0;;;office_area:incomplete
+163;Белорусский жилой и деловой кварталы;1;60227.0;1;;;48759.7792;1;;;;0;;;office_area:incomplete
+164;One Tower;1;;0;294000;;;0;;;72000;1;;;"gba:incomplete; gla:incomplete"
+165;Opus;1;;0;;;;0;;;;0;;;"gba:incomplete; gla:incomplete; office_area:incomplete"
+166;Бульвар Генерала Карбышева;1;9126.0;1;;;7388.4096;1;;;;0;;;office_area:incomplete
+167;БЦ Artel;1;11500.0;1;;;9310.4;1;;;;0;;;office_area:incomplete
+168;Orbital-2;1;50211.0;1;;;40650.8256;1;;;;0;;;office_area:incomplete
+169;Берёзка 10;1;41000.0;1;;;33193.6;1;;;;0;;;office_area:incomplete
+17;D-Stantion;1;3903.0;1;;;3903.0;1;;;;0;;;office_area:incomplete
+170;Plaza Botanica;1;33350;1;;;29500;1;;;;0;;;office_area:incomplete
+171;QOOB;1;;0;21450;;;0;;;;0;;;"gba:incomplete; gla:incomplete; office_area:incomplete"
+172;БЦ MR 2;1;88800.0;1;;;71892.48;1;;;;0;;;office_area:incomplete
+173;Rail.A;1;11590;1;;;;0;;;;0;;;"gla:incomplete; office_area:incomplete"
+174;БЦ Springs;1;163000.0;1;;;131964.8;1;;;;0;;;office_area:incomplete
+175;Solo;1;12900;1;;;;0;;;;0;;;"gla:incomplete; office_area:incomplete"
+176;БЦ «Новые решения»;1;27300.0;1;;;22102.08;1;;;;0;;;office_area:incomplete
+177;STONE Дмитровская;1;;0;;;;0;;;30400;1;;;"gba:incomplete; gla:incomplete"
+178;БЦ А101;1;15700.0;1;;;12710.72;1;;;;0;;;office_area:incomplete
+179;БЦ в Beside;1;;0;;;;0;;;;0;;;"gba:incomplete; gla:incomplete; office_area:incomplete"
+18;Moscow Towers;1;400000.0;1;;;262800.0;1;;;;0;;;office_area:incomplete
+180;STONE Калужская;3;;0;;;;0;;;20900;1;;;"gba:incomplete; gla:incomplete; office_area:incomplete"
+181;STONE Курская;1;;0;17152.8;;;0;;;;0;;;"gba:incomplete; gla:incomplete; office_area:incomplete"
+182;БЦ в Крылатском;1;85000.0;1;;;68816.0;1;;;;0;;;office_area:incomplete
+183;БЦ в Лужниках;1;48000.0;1;;;38860.8;1;;;;0;;;office_area:incomplete
+184;STONE Ленинский;2;;0;;;;0;;;;0;;;"gba:incomplete; gla:incomplete; office_area:incomplete; project_or_building_scope_ambiguous"
+185;STONE Мневники I;1;;0;;;;0;;;;0;;;"gba:incomplete; gla:incomplete; office_area:incomplete"
+186;БЦ в Марьиной Роще;1;74500.0;1;;;60315.2;1;;;;0;;;office_area:incomplete
+187;БЦ в Очаково-Матвеевском;1;73000.0;1;;;59100.8;1;;;;0;;;office_area:incomplete
+188;STONE Мневники II;2;;0;;;;0;;;;0;;;"gba:incomplete; gla:incomplete; office_area:incomplete"
+189;STONE Мневники III;2;;0;;;;0;;;;0;62300;;"gba:incomplete; gla:incomplete; office_area:incomplete"
+19;Парк Легенд В;1;48000.0;1;;;45220.0;1;;;;0;;;office_area:incomplete
+190;БЦ в Филях;1;129420.0;1;;;98400.0;1;;;;0;;;office_area:incomplete
+191;БЦ в Южном порту;1;50000.0;1;;;40480.0;1;;;;0;;;office_area:incomplete
+192;STONE Римская;2;;0;;;;0;;;;0;49500;;"gba:incomplete; gla:incomplete; office_area:incomplete"
+193;БЦ Жуков проезд, 19;1;41677.0;1;;;24865.0;1;;;;0;;;office_area:incomplete
+194;STONE Савеловская;2;;0;;;;0;68300;;;0;68300;;"gba:incomplete; gla:incomplete; office_area:incomplete"
+195;БЦ ЛСР;1;13500.0;1;;;10929.6;1;;;;0;;;office_area:incomplete
+196;STONE Ходынка I;3;;0;;;;0;;;;0;65100;;"gba:incomplete; gla:incomplete; office_area:incomplete"
+197;STONE Ходынка II;3;;0;;;;0;;;;0;;;"gba:incomplete; gla:incomplete; office_area:incomplete"
+198;БЦ Монс;1;54921.0;1;;;44464.0416;1;;;;0;;;office_area:incomplete
+199;БЦ на Авиамоторной;1;60000.0;1;;;48576.0;1;;;;0;;;office_area:incomplete
+2;TESLA;1;35852.2;1;;;30059.0;1;;;;0;;;office_area:incomplete
+20;Stone Towers B, С;1;65300.0;1;;;40455.0;1;;;;0;;;office_area:incomplete
+200;Stone Ходынка 3;1;76600.0;1;;;48000.0;1;;;;0;;;office_area:incomplete
+201;Taller;2;;0;;;;0;;;;0;;;"gba:incomplete; gla:incomplete; office_area:incomplete"
+202;БЦ на Духовской;1;;0;;;;0;;;;0;;;"gba:incomplete; gla:incomplete; office_area:incomplete"
+203;БЦ на Курской;1;81000.0;1;;;65577.6;1;;;;0;;;office_area:incomplete
+204;Top Tower;1;155000;1;;;;0;;;97500;1;;;gla:incomplete
+205;Twist;1;;0;;;;0;;;;0;;;"gba:incomplete; gla:incomplete; office_area:incomplete"
+206;БЦ на Текстильщиков;1;7676.0;1;;;6214.4896;1;;;;0;;;office_area:incomplete
+207;БЦ на Трифоновской улице;1;33000.0;1;;;26716.8;1;;;;0;;;office_area:incomplete
+208;Upside Ямская;1;;0;33080;;;0;;;;0;;;"gba:incomplete; gla:incomplete; office_area:incomplete"
+209;Valtri;1;35187;1;;;;0;;;;0;;;"gla:incomplete; office_area:incomplete"
+21;Ботаника;1;36800.0;1;;;29340.7;1;;;;0;;;office_area:incomplete
+210;БЦ на ул. Малахитовой;1;8500.0;1;;;6579.0;1;;;;0;;;office_area:incomplete
+211;БЦ на ул. Нижегородская;1;28600.0;1;;;14300.0;1;;;;0;;;office_area:incomplete
+212;БЦ WEST PIER;1;7993.0;1;;;5944.0;1;;;;0;;;office_area:incomplete
+213;БЦ на ул. Угличская;1;7197.5;1;;;5827.096;1;;;;0;;;office_area:incomplete
+214;Минто (бывший — Workplace Волоколамское);1;61696;1;;;;0;;;42637;1;;;gla:incomplete
+215;Риф;1;10000;1;;;;0;;;;0;;;"gla:incomplete; office_area:incomplete"
+216;А101 Прокшино;4;42000.0;1;;;22565.0;1;;;;0;;;"gba:incomplete; gla:incomplete; office_area:incomplete; project_or_building_scope_ambiguous"
+217;БЦ у ВДНХ;1;80000.0;1;;;64768.0;1;;;;0;;;office_area:incomplete
+218;БЦ у Океании;1;41500.0;1;;;34975.0;1;;;;0;;;office_area:incomplete
+219;Варшавское, 37;1;214000.0;1;;;165636.0;1;;;;0;;;office_area:incomplete
+22;Сколково парк;1;70666.66666666667;1;;;29280.0;1;;;;0;;;office_area:incomplete
+220;Башня Рябов;1;21000;1;;;;0;;;;0;;;"gla:incomplete; office_area:incomplete"
+221;Бизнес-парк Переделкино;3;12886;1;;;;0;;;;0;;;"gba:incomplete; gla:incomplete; office_area:incomplete"
+222;Вперед;1;73079.0;1;;;59164.7584;1;;;;0;;;office_area:incomplete
+223;Георгиевский, 3/2;1;;0;;;;0;;;;0;;;"gba:incomplete; gla:incomplete; office_area:incomplete"
+224;БЦ «Варшавская»;1;71700.0;1;;;39653.0;1;;;;0;;;office_area:incomplete
+225;ГК Север на Савеловской;1;15000.0;1;;;12144.0;1;;;;0;;;office_area:incomplete
+226;БЦ на ул. Эдварда Грига;1;;0;;;;0;;;;0;;;"gba:incomplete; gla:incomplete; office_area:incomplete"
+227;БЦ Сколковский;1;8500.0;1;;;6579.0;1;;;;0;;;office_area:incomplete
+228;Гульден;1;223000.0;1;;;77721.6;1;;;;0;;;office_area:incomplete
+229;Деловой квартал у Курского вокзала;1;102000.0;1;;;82579.2;1;;;;0;;;office_area:incomplete
+23;Технопарк ЗИЛ, фаза I;1;;0;;;;0;;;;0;;;"gba:incomplete; gla:incomplete; office_area:incomplete"
+230;ВАРСТ;1;;0;;;;0;;;;0;;;"gba:incomplete; gla:incomplete; office_area:incomplete"
+231;Дом Правды;1;16000.0;1;;;12953.6;1;;;;0;;;office_area:incomplete
+232;Дом Солнца БЦ в Коммунарке;1;59660.0;1;;;48300.736;1;;;;0;;;office_area:incomplete
+233;Дом Чкалов;1;;0;;;;0;;;;0;;;"gba:incomplete; gla:incomplete; office_area:incomplete"
+234;МФК Юг;1;30430.0;1;;;24399.0;1;;;;0;;;office_area:incomplete
+235;Донстрой в Сити;1;236550.0;1;;;191510.88;1;;;;0;;;office_area:incomplete
+236;МФК Строгино;1;;0;40000;;;0;;;;0;;;"gba:incomplete; gla:incomplete; office_area:incomplete"
+237;На Берзарина;1;11894.0;1;;;7372.0;1;;;;0;;;office_area:incomplete
+238;Зорге, вл. 21–23;1;;0;;;;0;;;;0;;;"gba:incomplete; gla:incomplete; office_area:incomplete"
+239;Кватра инвест АДЦ Коммунарка;1;60400.0;1;;;48899.84;1;;;;0;;;office_area:incomplete
+24;Останкино фаза 3;1;22250.0;1;;;15515.0;1;;;;0;;;office_area:incomplete
+240;Ольховая SKY;1;22750.0;1;;;18113.0;1;;;;0;;;office_area:incomplete
+241;Родина Парк;1;24000;1;;;;0;;;;0;;;"gla:incomplete; office_area:incomplete"
+242;Киевский грузовой двор;1;262000.0;1;;;212115.2;1;;;;0;;;office_area:incomplete
+243;Красносельский жилой и деловой квартал;1;113760.0;1;;;92100.096;1;;;;0;;;office_area:incomplete
+244;Рублево Бизнес-Парк;2;;0;105355;;;0;;;;0;62000;;"gba:incomplete; gla:incomplete; office_area:incomplete"
+245;Сити-4;2;85000;2;;;73307;2;;;;0;;;office_area:incomplete
+246;Крост АДЦ Коммунарка;1;190000.0;1;;;153824.0;1;;;;0;;;office_area:incomplete
+247;Технопарк Густав;1;;0;57731;;;0;;;;0;10292;;"gba:incomplete; gla:incomplete; office_area:incomplete"
+248;КРТ Теплый стан;1;;0;;;;0;;;;0;;;"gba:incomplete; gla:incomplete; office_area:incomplete"
+249;Цетлин;1;;0;;;;0;;;;0;;;"gba:incomplete; gla:incomplete; office_area:incomplete"
+25;Ньютон Плаза 2;1;15000.0;1;;;10200.0;1;;;;0;;;office_area:incomplete
+250;Эйлер;1;18845;1;;;;0;;;7299;1;;;gla:incomplete
+251;KORP. Молодежная;1;;0;;;;0;;;;0;;;"gba:incomplete; gla:incomplete; office_area:incomplete"
+252;Бизнес-парк Раменки (бывший — Огни);1;;0;;;;0;;;;0;;;"gba:incomplete; gla:incomplete; office_area:incomplete"
+253;Upside Останкино;2;;0;42874;;;0;;;;0;;;"gba:incomplete; gla:incomplete; office_area:incomplete"
+254;Upside Tech Сколково;3;75855.0;3;;;61972.0;3;;;;0;;;office_area:incomplete
+255;Крутицкая, 1;1;;0;;;;0;;;;0;;;"gba:incomplete; gla:incomplete; office_area:incomplete"
+256;Лобачевского, 118/6;1;27693.0;1;;;22420.2528;1;;;;0;;;office_area:incomplete
+257;Ломоносов-2;1;60000.0;1;;;48576.0;1;;;;0;;;office_area:incomplete
+258;STONE SKY Ходынка IV;2;;0;;;;0;;;;0;94000;;"gba:incomplete; gla:incomplete; office_area:incomplete"
+259;Aurus;1;393264.0;1;;;22000.0;1;;;;0;;;office_area:incomplete
+26;Лофт-квартал в Сколково, 1 к;1;84000.0;1;;;7219.0;1;;;;0;;;office_area:incomplete
+260;Север.Сити;1;208330.0;1;;;186009.0;1;;;;0;;;office_area:incomplete
+261;Set;2;;0;130873;;;0;;;;0;75000;;"gba:incomplete; gla:incomplete; office_area:incomplete"
+262;Emotion;1;;0;77700;;;0;;;9800;1;;;"gba:incomplete; gla:incomplete"
+263;Cityzen;2;;0;120572;;;0;;;44167;1;69139;;"gba:incomplete; gla:incomplete; office_area:incomplete; project_or_building_scope_ambiguous"
+264;Энтузиаст;3;;0;43800;;;0;;;;0;;;"gba:incomplete; gla:incomplete; office_area:incomplete"
+265;Руновский 14;1;;0;;;;0;;;;0;;;"gba:incomplete; gla:incomplete; office_area:incomplete"
+266;Ликова;1;53293.0;1;;;32138.0;1;;;;0;;;office_area:incomplete
+267;Level Нижегородская;1;;0;;;;0;;;;0;;;"gba:incomplete; gla:incomplete; office_area:incomplete"
+268;Sezar Tower;1;179502.0;1;;;126895.0;1;;;;0;;;office_area:incomplete
+269;DIUS;1;;0;;;;0;;;;0;;;"gba:incomplete; gla:incomplete; office_area:incomplete"
+27;White Sea;1;7410.0;1;;;6250.0;1;;;;0;;;office_area:incomplete
+270;Мануфактура XIX;1;;0;;;;0;;;;0;;;"gba:incomplete; gla:incomplete; office_area:incomplete"
+271;Мангазея на Вятской улице;1;52350.0;1;;;42382.56;1;;;;0;;;office_area:incomplete
+272;CHALET Пятницкая 40;2;;0;;;;0;;;;0;;;"gba:incomplete; gla:incomplete; office_area:incomplete"
+273;Плэйн;1;17049;1;;;;0;;;12144;1;;;gla:incomplete
+274;Останкино (К6);5;111504;4;;;88750.79999999999;4;;;;0;;;"gba:incomplete; gla:incomplete; office_area:incomplete"
+275;Квартал Lucky;1;34067.0;1;;;25284.0;1;;;;0;;;office_area:incomplete
+276;Dream Riva;1;18500.0;1;;;16782.0;1;;;;0;;;office_area:incomplete
+277;Деловой Дуэт;2;;0;;;5999;1;;;;0;;;"gba:incomplete; gla:incomplete; office_area:incomplete; project_or_building_scope_ambiguous"
+278;Бизнес-хаб «Потапово»;3;5811.7;2;;;;0;;;;0;;;"gba:incomplete; gla:incomplete; office_area:incomplete; project_or_building_scope_ambiguous"
+279;River Park Коломенское;4;;0;;;;0;;;;0;;;"02:source_field_conflicts; 03:source_field_conflicts; gba:incomplete; gla:building_conflict; gla:incomplete; office_area:incomplete"
+28;ГБУ Мосгоргеотрест;1;8647.0;1;;;6232.0;1;;;;0;;;office_area:incomplete
+280;Поле;2;;0;209647.78;;;0;;;;0;119078;;"gba:incomplete; gla:incomplete; office_area:incomplete"
+281;Международная, 11;1;;0;;;;0;;;;0;;;"gba:incomplete; gla:incomplete; office_area:incomplete"
+282;Бадаевский;2;18858;2;;;15266;2;;;;0;;;office_area:incomplete
+283;STONE Tower E;1;;0;;;;0;;;;0;;;"gba:incomplete; gla:incomplete; office_area:incomplete"
+284;Мираполис;1;;0;;;;0;;;;0;;;"gba:incomplete; gla:incomplete; office_area:incomplete"
+285;Porta Forma;1;43337.0;1;;;27127.0;1;;;;0;;;office_area:incomplete
+286;БЦ «Север»;1;77315;1;;;56676;1;;;54005;1;;;
+287;БЦ «Северный Порт»;1;;0;;;;0;;;;0;;;"gba:incomplete; gla:incomplete; office_area:incomplete"
+288;БЦ «РЕ:ПОРТ»;1;48000;1;;;;0;;;23000;1;;;gla:incomplete
+289;STONE Савеловская 2;2;;0;;;;0;;;14735;1;45000;;"gba:incomplete; gla:incomplete; office_area:incomplete"
+29;Роскосмос;1;270000.0;1;;;218592.0;1;;;;0;;;office_area:incomplete
+290;МФК в Гольяново;1;78810.0;1;;;63804.576;1;;;;0;;;office_area:incomplete
+291;МФК в Люблино;1;172000.0;1;;;139251.2;1;;;;0;;;office_area:incomplete
+292;МФК в Марьино;1;74480.0;1;;;60299.00800000001;1;;;;0;;;office_area:incomplete
+293;МФК в Отрадном;1;150000.0;1;;;121440.0;1;;;;0;;;office_area:incomplete
+294;МФК на Тушинской улице;1;122400.0;1;;;94737.59999999999;1;;;;0;;;office_area:incomplete
+295;МФК на ул. Удальцова;1;14505.0;1;;;11743.248;1;;;;0;;;office_area:incomplete
+296;МФК Крёкшино;1;;0;;;;0;;;;0;;;"gba:incomplete; gla:incomplete; office_area:incomplete"
+297;Нагорный проезд, вл. 3;1;27000.0;1;;;21859.2;1;;;;0;;;office_area:incomplete
+298;Неверовского, вл. 9;1;61000.0;1;;;49385.6;1;;;;0;;;office_area:incomplete
+299;Нижние Мневники, 20;1;;0;;;;0;;;;0;;;"gba:incomplete; gla:incomplete; office_area:incomplete"
+3;DM Tower;1;41319.0;1;;;27125.0;1;;;;0;;;office_area:incomplete
+30;Slava;1;132270.0;1;;;101510.0;1;;;;0;;;office_area:incomplete
+300;Новослободская, 55, стр. 1;1;5500.0;1;;;4452.8;1;;;;0;;;office_area:incomplete
+301;Новоясеневский, 5-13;1;40000.0;1;;;30960.0;1;;;;0;;;office_area:incomplete
+302;Новые решения;1;37000.0;1;;;29955.2;1;;;;0;;;office_area:incomplete
+303;Огородный проезд;1;44050.0;1;;;34094.7;1;;;;0;;;office_area:incomplete
+304;Основа АДЦ Коммунарка;1;43220.0;1;;;34990.912;1;;;;0;;;office_area:incomplete
+305;Очаковское, 40;1;19900.0;1;;;16111.04;1;;;;0;;;office_area:incomplete
+306;Павелецкий грузовой двор;1;239850.0;1;;;194182.56;1;;;;0;;;office_area:incomplete
+307;пер. Вознесенский,6/3;1;400.0;1;;;323.84;1;;;;0;;;office_area:incomplete
+308;Пролетарский проспект, вл. 20;1;22880.0;1;;;17709.12;1;;;;0;;;office_area:incomplete
+309;Промышленный проезд, вл. 7;1;28045.0;1;;;22705.232;1;;;;0;;;office_area:incomplete
+31;Штаб-квартира Яндекса;1;162000.0;1;;;100000.0;1;;;;0;;;office_area:incomplete
+310;Раздельная, 10С1;1;3600.0;1;;;2914.56;1;;;;0;;;office_area:incomplete
+311;Расцветай АДЦ Коммунарка;1;72080.0;1;;;58355.96800000001;1;;;;0;;;office_area:incomplete
+312;Рижский грузовой двор;1;440000.0;1;;;356224.0;1;;;;0;;;office_area:incomplete
+313;Савеловский грузовой двор;1;110000.0;1;;;89056.0;1;;;;0;;;office_area:incomplete
+314;Сакко и Ванцетти;1;25000.0;1;;;20240.0;1;;;;0;;;office_area:incomplete
+315;Самолет АДЦ Коммунарка;1;299000.0;1;;;242070.4;1;;;;0;;;office_area:incomplete
+316;Сберсити;1;297875.0;1;;;179504.0;1;;;;0;;;office_area:incomplete
+317;Светлый проезд, вл. 4;1;28750.0;1;;;23276.0;1;;;;0;;;office_area:incomplete
+318;Спелое солнце АДЦ Коммунарка;1;65010.0;1;;;52632.09600000001;1;;;;0;;;office_area:incomplete
+319;Старые Сосёнки, квартал 30;1;70000.0;1;;;56672.0;1;;;;0;;;office_area:incomplete
+32;Рублево БП;1;105355.0;1;;;62000.0;1;;;;0;;;office_area:incomplete
+320;Страна Заречная;1;51500.0;1;;;41694.4;1;;;;0;;;office_area:incomplete
+321;Сумма Элементов ул. Лобачевского 138;1;;0;;;;0;;;;0;;;"gba:incomplete; gla:incomplete; office_area:incomplete"
+322;Территория регбийного стадиона «Фили»;1;;0;;;;0;;;;0;;;"gba:incomplete; gla:incomplete; office_area:incomplete"
+323;Техногород;1;487000.0;1;;;282147.325;1;;;;0;;;office_area:incomplete
+324;Технопарк Ижорский;1;;0;;;;0;;;;0;;;"gba:incomplete; gla:incomplete; office_area:incomplete"
+325;Технопарк Электрозавод;1;250000.0;1;;;202400.0;1;;;;0;;;office_area:incomplete
+326;Технополис Москва;1;72038.0;1;;;42833.0;1;;;;0;;;office_area:incomplete
+327;Технополис Москва;1;53692.9;1;;;40269.675;1;;;;0;;;office_area:incomplete
+328;ТПУ «Суворовская»;1;74152.0;1;;;57393.648;1;;;;0;;;office_area:incomplete
+329;улица Бутырский Вал, 5с2;1;132000.0;1;;;106867.2;1;;;;0;;;office_area:incomplete
+33;Dubinin'SKY;1;106000.0;1;;;68975.0;1;;;;0;;;office_area:incomplete
+330;Фабрика Станиславского Space 1;1;2000.0;1;;;2000.0;1;;;;0;;;office_area:incomplete
+331;Шант билдинг;1;;0;;;;0;;;;0;;;"gba:incomplete; gla:incomplete; office_area:incomplete"
+332;Магистральная 12;1;18746.0;1;;;11834.0;1;;;;0;;;office_area:incomplete
+333;Silica;1;15862.0;1;;;11246.0;1;;;;0;;;office_area:incomplete
+334;Раменки;1;22874.0;1;;;18518.7904;1;;;;0;;;office_area:incomplete
+335;Вернадский;1;45000.0;1;;;36432.0;1;;;;0;;;office_area:incomplete
+336;Техногород;1;275879.1;1;;;100102.7337376;1;;;;0;;;office_area:incomplete
+337;MR в Сокольниках;1;95000.0;1;;;72805.0;1;;;;0;;;office_area:incomplete
+338;Гранард в Крылатском;1;190000.0;1;;;153824.0;1;;;;0;;;office_area:incomplete
+339;пр-д Духовской, 17/4;1;;0;;;;0;;;;0;;;"gba:incomplete; gla:incomplete; office_area:incomplete"
+34;МФК Сидней Сити;1;70000.0;1;;;44448.0;1;;;;0;;;office_area:incomplete
+340;Сумма элементов Вавилова;1;45000.0;1;;;36432.0;1;;;;0;;;office_area:incomplete
+341;Сумма элементов Академика Пилюгина, д. 24;1;;0;;;;0;;;;0;;;"gba:incomplete; gla:incomplete; office_area:incomplete"
+342;Мангазея Северный порт;1;120000.0;1;;;97152.0;1;;;;0;;;office_area:incomplete
+343;Триумфальная арка;1;29790.0;1;;;22590.0;1;;;;0;;;office_area:incomplete
+344;Береговой Эмуна развитие;1;142202.0;1;;;111075.0;1;;;;0;;;office_area:incomplete
+345;Техногород;1;85390.0;1;;;69131.744;1;;;;0;;;office_area:incomplete
+346;Донстрой в Раменках;1;81500.0;1;;;65982.4;1;;;;0;;;office_area:incomplete
+347;MR Марьина Роща;1;293013.0;1;;;216970.0;1;;;;0;;;office_area:incomplete
+348;Кристалл;1;15000.0;1;;;12144.0;1;;;;0;;;office_area:incomplete
+349;пр-т Волгоградский, 32;1;144350.0;1;;;116865.76;1;;;;0;;;office_area:incomplete
+35;Здание УК ФРТ;1;;0;;;35000.0;1;;;;0;;;"gba:incomplete; office_area:incomplete"
+350;ул. Складочная, 5;1;35100.0;1;;;28416.96;1;;;;0;;;office_area:incomplete
+351;Мангазея Крылатское;1;;0;;;;0;;;;0;;;"gba:incomplete; gla:incomplete; office_area:incomplete"
+352;Мичуринский проспект, вл. 45;1;;0;;;;0;;;;0;;;"gba:incomplete; gla:incomplete; office_area:incomplete"
+353;Родина Серебрякова, вл. 2;1;72000.0;1;;;58291.2;1;;;;0;;;office_area:incomplete
+354;БЦ «Шелепиха»;1;17974.73;1;;;14572.8;1;;;;0;;;office_area:incomplete
+355;БЦ на месте экспоцентра в Сити;1;250000.0;1;;;202400.0;1;;;;0;;;office_area:incomplete
+356;Талалихина, 41;1;107570.0;1;;;87088.672;1;;;;0;;;office_area:incomplete
+357;5-й Донской, 21Б;1;26770.0;1;;;21672.992;1;;;;0;;;office_area:incomplete
+358;пр-кт Мира, 82-92;1;134000.0;1;;;108486.4;1;;;;0;;;office_area:incomplete
+359;Фабрициуса, 19А;1;12300.0;1;;;9958.08;1;;;;0;;;office_area:incomplete
+36;БП Переделкино;1;43200.0;1;;;26617.0;1;;;;0;;;office_area:incomplete
+360;КРТ Федосьино;1;39580.0;1;;;32043.968;1;;;;0;;;office_area:incomplete
+361;Сущевский Вал, 31;1;80000.0;1;;;64768.0;1;;;;0;;;office_area:incomplete
+362;БЦ на Приречной ул;1;15527.0;1;;;12570.6592;1;;;;0;;;office_area:incomplete
+363;Диапазон;1;40000.0;1;;;32384.0;1;;;;0;;;office_area:incomplete
+364;Стекло;1;83794.0;1;;;67839.62240000001;1;;;;0;;;office_area:incomplete
+365;1-й Троицкий переулок, вл. 12/2с;1;6264.0;1;;;5071.3344;1;;;;0;;;office_area:incomplete
+366;Большая Садовая улица, 3с10;1;47000.0;1;;;38051.2;1;;;;0;;;office_area:incomplete
+367;Волгоградский проспект, 177;1;37300.0;1;;;30198.08;1;;;;0;;;office_area:incomplete
+368;Каминский;1;;0;;;;0;;;;0;;;"gba:incomplete; gla:incomplete; office_area:incomplete"
+369;Сити-2 лот 5 Центринвест;1;42841.0;1;;;34684.0736;1;;;;0;;;office_area:incomplete
+37;Север;1;79990.0;1;;;64759.904;1;;;;0;;;office_area:incomplete
+370;Мастерс;1;6000.0;1;;;4390.32;1;;;;0;;;office_area:incomplete
+371;Крт Серп и Молот;1;58640.6;1;;;47475.42976;1;;;;0;;;office_area:incomplete
+372;Феномен города;1;341000.0;1;;;276073.6;1;;;;0;;;office_area:incomplete
+373;МЦК Ростокино;1;150000.0;1;;;68000.0;1;;;;0;;;office_area:incomplete
+374;МФК у метро Университет;1;84000.0;1;;;68006.40000000001;1;;;;0;;;office_area:incomplete
+375;2-я Магистральная, 18;1;35000.0;1;;;28336.0;1;;;;0;;;office_area:incomplete
+376;Симоновский;1;28000.0;1;;;22668.8;1;;;;0;;;office_area:incomplete
+377;проезд Добролюбова, 13;1;114000.0;1;;;92294.40000000001;1;;;;0;;;office_area:incomplete
+378;БЦ у авиапарка;1;250000.0;1;;;202400.0;1;;;;0;;;office_area:incomplete
+379;КРТ Дербеневская набережная;1;14200.0;1;;;11496.32;1;;;;0;;;office_area:incomplete
+38;БЦ ЦМТ Фаза 4;1;75000.0;1;;;60720.0;1;;;;0;;;office_area:incomplete
+380;Мневники Центр Инвест;1;;0;;;;0;;;;0;;;"gba:incomplete; gla:incomplete; office_area:incomplete"
+381;Сельскохозяйственная, 30/1;1;28000.0;1;;;22668.8;1;;;;0;;;office_area:incomplete
+382;Академика Комарова, 1Д;1;21500.0;1;;;17406.4;1;;;;0;;;office_area:incomplete
+383;Среда Варшавская;1;49000.0;1;;;25000.0;1;;;;0;;;office_area:incomplete
+384;Дженга Сити-2;1;;0;;;;0;;;;0;;;"gba:incomplete; gla:incomplete; office_area:incomplete"
+385;улица Кульнева, 6;1;56400.0;1;;;45661.44;1;;;;0;;;office_area:incomplete
+386;пр-кт Ленинградский, 47;1;98300.0;1;;;79583.68000000001;1;;;;0;;;office_area:incomplete
+387;Avium 2 очередь;1;;0;;;;0;;;;0;;;"gba:incomplete; gla:incomplete; office_area:incomplete"
+388;4-я Магистральная, 4 стр. 11;1;;0;;;;0;;;;0;;;"gba:incomplete; gla:incomplete; office_area:incomplete"
+389;"Кинотеатр ""Октябрь""";1;56400.0;1;;;30000.0;1;;;;0;;;office_area:incomplete
+39;Лофт-квартал Сколково, 3-10 к;1;84000.0;1;;;25000.0;1;;;;0;;;office_area:incomplete
+390;Шипиловский пр-д, вл. 55;1;55760.0;1;;;45143.296;1;;;;0;;;office_area:incomplete
+391;Электролитный проезд, вл. 1, к. 5;1;20000.0;1;;;16192.0;1;;;;0;;;office_area:incomplete
+392;Солнце;1;234000.0;1;;;189446.4;1;;;;0;;;office_area:incomplete
+393;Нижний Журавлёв переулок, вл8;1;20000.0;1;;;16192.0;1;;;;0;;;office_area:incomplete
+394;офисный центр в Мневниковской пойме;1;33000.0;1;;;26716.8;1;;;;0;;;office_area:incomplete
+395;ул. Лобачевского;1;27700.0;1;;;22425.92;1;;;;0;;;office_area:incomplete
+396;А101 АДЦ Коммунарка;1;41010.0;1;;;33201.696;1;;;;0;;;office_area:incomplete
+397;Порт Савеловск;1;187000.0;1;;;151395.2;1;;;;0;;;office_area:incomplete
+398;Полбина 21;1;27000.0;1;;;21859.2;1;;;;0;;;office_area:incomplete
+399;БЦ в промзоне Южное Медведково;1;50000.0;1;;;40480.0;1;;;;0;;;office_area:incomplete
+4;Orbital;1;27271.2;1;;;24034.0;1;;;;0;;;office_area:incomplete
+40;Lakes;1;55378.0;1;;;18278;1;;;;0;;;office_area:incomplete
+400;MR Group на Верейской;1;250000.0;1;;;202400.0;1;;;;0;;;office_area:incomplete
+401;Нагатинская ул., вл. 34 стр. 2;1;16353.0;1;;;9617.0;1;;;;0;;;office_area:incomplete
+402;Новаторов ул., вл. 15;1;10413.0;1;;;7529.0;1;;;;0;;;office_area:incomplete
+403;Рябиновая ул., вл. 38А;1;33570.0;1;;;23256.0;1;;;;0;;;office_area:incomplete
+404;Текстильщиков 8-я ул., вл. 8;1;18018.0;1;;;13417.0;1;;;;0;;;office_area:incomplete
+405;Дениса Давыдова ул., вл. 4;1;8177.0;1;;;5049.0;1;;;;0;;;office_area:incomplete
+406;пр-т Вернадского, 97;1;21200.0;1;;;17163.52;1;;;;0;;;office_area:incomplete
+407;ТПУ Ильинское;1;72440.0;1;;;58647.42400000001;1;;;;0;;;office_area:incomplete
+408;ТПУ Народное Ополчение;1;44400.0;1;;;35946.24;1;;;;0;;;office_area:incomplete
+409;ТПУ Остров Мечты;1;60000.0;1;;;48576.0;1;;;;0;;;office_area:incomplete
+41;Останкино, Фаза IV;1;22250.0;1;;;18013.6;1;;;;0;;;office_area:incomplete
+410;ТПУ Кленовый бульвар;1;54372.0;1;;;44019.57120000001;1;;;;0;;;office_area:incomplete
+411;Расцветай Магистральная 9ас4;1;;0;;;;0;;;;0;;;"gba:incomplete; gla:incomplete; office_area:incomplete"
+412;Огородный проезд, 6-12;1;42300.0;1;;;34246.08;1;;;;0;;;office_area:incomplete
+413;Профсоюзная, 4-12;1;24000.0;1;;;19430.4;1;;;;0;;;office_area:incomplete
+414;Кунцево, 59 км МКАД;1;35000.0;1;;;17100.0;1;;;;0;;;office_area:incomplete
+415;Хорошевское ш., 38;1;9957.0;1;;;8061.1872;1;;;;0;;;office_area:incomplete
+416;Электроника на Пресне;1;8500.0;1;;;6881.6;1;;;;0;;;office_area:incomplete
+417;КРТ Троекурово Пионер;1;177250.0;1;;;143501.6;1;;;;0;;;office_area:incomplete
+418;Сити девелопмент АДЦ Коммунарка;1;69880.0;1;;;49000.0;1;;;;0;;;office_area:incomplete
+419;А101 на Эдварда Грига;1;12082.6;1;;;9782.072960000001;1;;;;0;;;office_area:incomplete
+42;Технопарк ЗИЛ;1;92928.0;1;;;59100.0;1;;;;0;;;office_area:incomplete
+420;Riva;1;22751.0;1;;;22751.0;1;;;;0;;;office_area:incomplete
+421;Тверская, 24;1;11136.7872;1;;;9207.0;1;;;;0;;;office_area:incomplete
+422;Сокольники БЦ;1;2212.0;1;;;;0;;;;0;;;"gla:incomplete; office_area:incomplete"
+423;ФизтехСити;1;32800.0;1;;;19300.0;1;;;;0;;;office_area:incomplete
+424;Смирновская, 10;1;1800.0;1;;;1800.0;1;;;;0;;;office_area:incomplete
+425;1-й Магистральный проезд, 12;1;51840.0;1;;;51840.0;1;;;;0;;;office_area:incomplete
+426;з/у Силикатный проезд, 13;1;99700.0;1;;;70500.0;1;;;;0;;;office_area:incomplete
+427;2-й Силикатный пр-д, вл.13;1;211000.0;1;;;12000.0;1;;;;0;;;office_area:incomplete
+428;2-й Силикатный проезд, вл. 9;1;;0;;;;0;;;;0;;;"gba:incomplete; gla:incomplete; office_area:incomplete"
+429;Технопарк Плеханово;1;45976.0;1;;;21382.0;1;;;;0;;;office_area:incomplete
+43;БЦ Серебряный Фонтан;1;21402.53;1;;;18717.0;1;;;;0;;;office_area:incomplete
+430;2-я Магистральная, 7А;1;28000.0;1;;;28000.0;1;;;;0;;;office_area:incomplete
+431;Алкон Север, Алкон 4;1;22274.0;1;;;;0;;;;0;;;"gla:incomplete; office_area:incomplete"
+432;3-й Добрынинский пер., земельный участок 4/2;1;14000.0;1;;;14000.0;1;;;;0;;;office_area:incomplete
+433;Офис Газпромабанка;1;21500.0;1;;;;0;;;;0;;;"gla:incomplete; office_area:incomplete"
+434;Беломорская, 40;1;125000.0;1;;;25000.0;1;;;;0;;;office_area:incomplete
+435;Большой Якиманке, вл. 2;1;;0;;;;0;;;;0;;;"gba:incomplete; gla:incomplete; office_area:incomplete"
+436;Верейская улица, вл. 5/1;1;70000.0;1;;;12000.0;1;;;;0;;;office_area:incomplete
+437;Верхняя Сыромятническая ул., вл.7, стр.1;1;17500.0;1;;;17500.0;1;;;;0;;;office_area:incomplete
+438;Гаврикова улица, 11с3;1;13655.0;1;;;2040.0;1;;;;0;;;office_area:incomplete
+439;БЦ на Делегацкой;1;;0;;;;0;;;;0;;;"gba:incomplete; gla:incomplete; office_area:incomplete"
+44;Невский Плаза;1;17000.0;1;;;13158.0;1;;;;0;;;office_area:incomplete
+440;Павелецкая Сити;1;24700.0;1;;;24700.0;1;;;;0;;;office_area:incomplete
+441;Круглый БЦ на Павелецкой;1;;0;;;;0;;;;0;;;"gba:incomplete; gla:incomplete; office_area:incomplete"
+442;"ЗУ ""Лобачевского, 110 к1""";1;49590.0;1;;;;0;;;;0;;;"gla:incomplete; office_area:incomplete"
+443;Калошин пер., вл.6-8, стр.17;1;1859.0;1;;;1859.0;1;;;;0;;;office_area:incomplete
+444;Комсомольский проспект, вл. 1;1;800.0;1;;;800.0;1;;;;0;;;office_area:incomplete
+445;Ленинградское шоссе, 63Ас3;1;32055.0;1;;;32055.0;1;;;;0;;;office_area:incomplete
+446;Северный порт. Береговые кварталы;1;;0;;;26800.0;1;;;;0;;;"gba:incomplete; office_area:incomplete"
+447;Лужнецкая наб., вл. 6, стр. 1;1;34484.0;1;;;;0;;;;0;;;"gla:incomplete; office_area:incomplete"
+448;Малая Сухаревская площадь, дом 5;1;;0;;;;0;;;;0;;;"gba:incomplete; gla:incomplete; office_area:incomplete"
+449;Павловская, 18с2;1;4250.0;1;;;;0;;;;0;;;"gla:incomplete; office_area:incomplete"
+45;Obsidian;1;9872.0;1;;;5398.0;1;;;;0;;;office_area:incomplete
+450;Переведеновский переулок, 13, строения 11, 12;1;12000.0;1;;;;0;;;;0;;;"gla:incomplete; office_area:incomplete"
+451;деревня Пыхтино;1;;0;;;;0;;;;0;;;"gba:incomplete; gla:incomplete; office_area:incomplete"
+452;деревня Ликова;1;;0;;;;0;;;;0;;;"gba:incomplete; gla:incomplete; office_area:incomplete"
+453;Прокшино;1;30000.0;1;;;;0;;;;0;;;"gla:incomplete; office_area:incomplete"
+454;КРТ на проезде Черепановых;1;26100.0;1;;;;0;;;;0;;;"gla:incomplete; office_area:incomplete"
+455;Синельниковская улица;1;8000.0;1;;;;0;;;;0;;;"gla:incomplete; office_area:incomplete"
+456;Складочная улица, 6к2;1;;0;;;;0;;;;0;;;"gba:incomplete; gla:incomplete; office_area:incomplete"
+457;Сходненский тупик, вл.16-20;1;220641.0;1;;;;0;;;;0;;;"gla:incomplete; office_area:incomplete"
+458;Сходненский тупик. вл. 1;1;183291.0;1;;;;0;;;;0;;;"gla:incomplete; office_area:incomplete"
+459;Скайбург;1;72700.0;1;;;;0;;;;0;;;"gla:incomplete; office_area:incomplete"
+46;На Полесском;1;49762.0;1;;;37300.0;1;;;;0;;;office_area:incomplete
+460;"Территория спортивного комплекса ""Лужники""";1;166000.0;1;;;48000.0;1;;;;0;;;office_area:incomplete
+461;МФК на Тушинской;1;114570.0;1;;;;0;;;;0;;;"gla:incomplete; office_area:incomplete"
+462;ул. Молдавская, участок 1;1;36000.0;1;;;21000.0;1;;;;0;;;office_area:incomplete
+463;ул. Перовская, вл. 66Е;1;23170.0;1;;;;0;;;;0;;;"gla:incomplete; office_area:incomplete"
+464;з/у Алексея Свиридова, 5А;1;20000.0;1;;;20000.0;1;;;;0;;;office_area:incomplete
+465;улица Вавилова, 21;1;190000.0;1;;;190000.0;1;;;;0;;;office_area:incomplete
+466;Crosswall Park Pobedy;1;27000.0;1;;;;0;;;;0;;;"gla:incomplete; office_area:incomplete"
+467;Нижние Мневники;1;33500.0;1;;;;0;;;;0;;;"gla:incomplete; office_area:incomplete"
+468;улица Подольская, владение 22;1;50000.0;1;;;14000.0;1;;;;0;;;office_area:incomplete
+469;улица Радио;1;7535.0;1;;;7535.0;1;;;;0;;;office_area:incomplete
+47;Рябушинский;1;7000.0;1;;;5395.0;1;;;;0;;;office_area:incomplete
+470;КРТ Огродный проезд;1;26290.0;1;;;;0;;;;0;;;"gla:incomplete; office_area:incomplete"
+471;улица Серёгина, 5;1;120000.0;1;;;;0;;;;0;;;"gla:incomplete; office_area:incomplete"
+472;улица Улофа Пальме, вл. 5;1;50000.0;1;;;;0;;;;0;;;"gla:incomplete; office_area:incomplete"
+473;Дом-самолет;1;12110.0;1;;;12110.0;1;;;;0;;;office_area:incomplete
+474;Ходынская улица, вл. 2, стр. 9;1;;0;;;;0;;;;0;;;"gba:incomplete; gla:incomplete; office_area:incomplete"
+475;Застройка завода Медведково;1;;0;;;;0;;;;0;;;"gba:incomplete; gla:incomplete; office_area:incomplete"
+476;з/у Энтузиастов, 12;1;43500.0;1;;;37300.0;1;;;;0;;;office_area:incomplete
+477;шоссе Энтузиастов, вл. 12;1;43500.0;1;;;37300.0;1;;;;0;;;office_area:incomplete
+478;КРТ на магистральных улицах;1;41.2;1;;;;0;;;;0;;;"gla:incomplete; office_area:incomplete"
+479;Технопарк Ростех;1;26946.0;1;;;;0;;;;0;;;"gla:incomplete; office_area:incomplete"
+48;СберСити;1;40358.0;1;;;30459.0;1;;;;0;;;office_area:incomplete
+480;БЦ на Космонавта Волкова;1;68000.0;1;;;;0;;;;0;;;"gla:incomplete; office_area:incomplete"
+481;кржижановского;1;;0;;;;0;;;;0;;;"gba:incomplete; gla:incomplete; office_area:incomplete"
+482;сколково;1;;0;;;;0;;;;0;;;"gba:incomplete; gla:incomplete; office_area:incomplete"
+483;корабельная;1;;0;;;;0;;;;0;;;"gba:incomplete; gla:incomplete; office_area:incomplete"
+484;МФК Новатэк;1;103000.0;1;;;59500.0;1;;;;0;;;office_area:incomplete
+485;Лофт-квартал в Сколково;1;84000.0;1;;;52331.0;1;;;;0;;;office_area:incomplete
+486;Останкино 2;1;44500.0;1;;;36027.2;1;;;;0;;;office_area:incomplete
+487;Эталон/Андропова;1;34465.0;1;;;27902.864;1;;;;0;;;office_area:incomplete
+488;STONE Towers;1;44200;1;;;33300;1;;;;0;;;office_area:incomplete
+489;Lomonosov Cluster;1;64970.0;1;;;18400.0;1;;;;0;;;office_area:incomplete
+49;СберСити;1;27723.0;1;;;20631.0;1;;;;0;;;office_area:incomplete
+490;ЗИЛ В;1;11154.0;1;;;11000.0;1;;;;0;;;office_area:incomplete
+491;STONE Towers;1;10000;1;;;8775;1;;;;0;;;office_area:incomplete
+492;Lucky, bldg 2;1;4469.6;1;;;3477.0;1;;;;0;;;office_area:incomplete
+493;AFI square;1;94515.0;1;;;78462.0;1;;;;0;;;office_area:incomplete
+494;Comcity Bravo;1;103000.0;1;;;61600.0;1;;;;0;;;office_area:incomplete
+495;Останкино фаза 1;1;44500.0;1;;;36027.2;1;;;;0;;;office_area:incomplete
+496;Овчинниковская наб;1;22946.0;1;;;17526.0;1;;;;0;;;office_area:incomplete
+497;Jazz;1;21766.4;1;;;13382.96;1;;;;0;;;office_area:incomplete
+498;Prime Time;1;23240.0;1;;;12929.0;1;;;;0;;;office_area:incomplete
+499;Trend Line;1;13840.0;1;;;11494.0;1;;;;0;;;office_area:incomplete
+5;Останкино бизнес-парк, 4 корпус;1;22378.0;1;;;18429.0;1;;;;0;;;office_area:incomplete
+50;СберСити;1;24723.0;1;;;18113.0;1;;;;0;;;office_area:incomplete
+500;Новорязанская ул., 8A, стр. 2;1;3052.0;1;;;3052.0;1;;;;0;;;office_area:incomplete
+501;4-ая Магистральная, вл. 7;1;115000.0;1;;;;0;;;;0;;;"gla:incomplete; office_area:incomplete"
+502;2-ая Магистральная, вл. 3, 16;1;25000.0;1;;;;0;;;;0;;;"gla:incomplete; office_area:incomplete"
+503;Орбитал;1;19736.0;1;;;;0;;;;0;;;"gla:incomplete; office_area:incomplete"
+504;KR Properties;1;25000.0;1;;;;0;;;;0;;;"gla:incomplete; office_area:incomplete"
+505;2-й Силикатный, 8;1;20000.0;1;;;;0;;;;0;;;"gla:incomplete; office_area:incomplete"
+506;1-я Магистральная, вл. 29;1;38860.8;1;;;38860.8;1;;;;0;;;office_area:incomplete
+507;Red Town;1;96862.0;1;;;60000.0;1;;;;0;;;office_area:incomplete
+508;Арма стр. 20;1;55695.0;1;;;42875.0;1;;;;0;;;office_area:incomplete
+509;Останкино фаза 1;1;44500.0;1;;;36027.2;1;;;;0;;;office_area:incomplete
+51;Бизнес-центр Клевер парк;1;21366.0;1;;;16951.0;1;;;;0;;;office_area:incomplete
+510;Останкино фаза 2;1;44500.0;1;;;32499.0;1;;;;0;;;office_area:incomplete
+511;Абсолют Союз;1;36000.0;1;;;30500.0;1;;;;0;;;office_area:incomplete
+512;Лофт-квартал в Сколково, 1-2 к;1;84000.0;1;;;20250.0;1;;;;0;;;office_area:incomplete
+513;Останкино фаза 4;1;22250.0;1;;;18013.6;1;;;;0;;;office_area:incomplete
+514;Klever Park;1;18600.0;1;;;16000.0;1;;;;0;;;office_area:incomplete
+515;Stone Пресня;1;15000.0;1;;;14000.0;1;;;;0;;;office_area:incomplete
+516;Южный Речной Порт;1;10630.0;1;;;8606.048;1;;;;0;;;office_area:incomplete
+517;Национальный космический центр;1;256150.0;1;;;200000.0;1;;;;0;;;office_area:incomplete
+518;Общественно-деловой комплекс;1;;0;;;;0;;;;0;;;"gba:incomplete; gla:incomplete; office_area:incomplete"
+519;Деловой Центр м. Университет;1;;0;;;;0;;;;0;;;"gba:incomplete; gla:incomplete; office_area:incomplete"
+52;Берников;1;15927.0;1;;;12111.0;1;;;;0;;;office_area:incomplete
+520;Офисный центр Новая Ипатовка;1;;0;;;50000.0;1;;;;0;;;"gba:incomplete; office_area:incomplete"
+521;ТПУ Минская;1;300000.0;1;;;150000.0;1;;;;0;;;office_area:incomplete
+522;Ростех-Сити;1;263000.0;1;;;82000.0;1;;;;0;;;office_area:incomplete
+523;Capital Towers;1;233063.0;1;;;8775.0;1;;;;0;;;office_area:incomplete
+524;Многофункциональный комплекс ЗИЛ;1;202000.0;1;;;174000.0;1;;;;0;;;office_area:incomplete
+525;БЦ на Войковской;1;200000.0;1;;;;0;;;;0;;;"gla:incomplete; office_area:incomplete"
+526;ЗИЛАРТ GRAND;1;187706.0;1;;;17843.0;1;;;;0;;;office_area:incomplete
+527;МФК на Малой Юшуньской;1;185000.0;1;;;31500.0;1;;;;0;;;office_area:incomplete
+528;ул. Ермакова Роща, 7;1;180000.0;1;;;;0;;;;0;;;"gla:incomplete; office_area:incomplete"
+529;ТПУ Петрово-Разумовская;1;174000.0;1;;;;0;;;;0;;;"gla:incomplete; office_area:incomplete"
+53;БЦ на Люсиновской;1;13000.0;1;;;10524.8;1;;;;0;;;office_area:incomplete
+530;Офисно-спортивный комплекс;1;170000.0;1;;;150000.0;1;;;;0;;;office_area:incomplete
+531;Авиапарк Офисы;1;160000.0;1;;;;0;;;;0;;;"gla:incomplete; office_area:incomplete"
+532;Деловой Квартал Light City;1;152800.0;1;;;115800.0;1;;;;0;;;office_area:incomplete
+533;Фили;1;151010.0;1;;;120365.0;1;;;;0;;;office_area:incomplete
+534;iCITY;1;119429.0;1;;;46467.0;1;;;;0;;;office_area:incomplete
+535;SLAVA;1;94595.0;1;;;79235.0;1;;;;0;;;office_area:incomplete
+536;Технопарк ЗИЛ А;1;84360.0;1;;;61936.0;1;;;;0;;;office_area:incomplete
+537;Общественно-деловой комплекс на Молдавской;1;81000.0;1;;;;0;;;;0;;;"gla:incomplete; office_area:incomplete"
+538;БЦ на Дубнинской;1;80000.0;1;;;;0;;;;0;;;"gla:incomplete; office_area:incomplete"
+539;Медиацентр НТВ;1;76574.0;1;;;50000.0;1;;;;0;;;office_area:incomplete
+54;Stone Towers D;1;47000.0;1;;;33000.0;1;;;;0;;;office_area:incomplete
+540;БЦ Смольный;1;76250.0;1;;;46850.0;1;;;;0;;;office_area:incomplete
+541;Link;1;74679.0;1;;;48600.0;1;;;;0;;;office_area:incomplete
+542;STONE Ленинский;1;70000.0;1;;;42000.0;1;;;;0;;;office_area:incomplete
+543;Деловой комплекс Шмитовский 34;1;70000.0;1;;;26408.0;1;;;;0;;;office_area:incomplete
+544;МФК Центральный Телеграф;1;64824.0;1;;;28121.0;1;;;;0;;;office_area:incomplete
+545;БЦ на Нагатинской набережной;1;64000.0;1;;;30000.0;1;;;;0;;;office_area:incomplete
+546;Офисный комплекс Кожуховский;1;62700.0;1;;;39896.0;1;;;;0;;;office_area:incomplete
+547;Мангазея на Тульской;1;62393.0;1;;;32708.0;1;;;;0;;;office_area:incomplete
+548;ТПУ Рязанская;1;58353.0;1;;;;0;;;;0;;;"gla:incomplete; office_area:incomplete"
+549;МФК АРМА;1;55000.0;1;;;32818.0;1;;;;0;;;office_area:incomplete
+55;Инград Лужники;1;30000.0;1;;;24288.0;1;;;;0;;;office_area:incomplete
+550;Деловой Центр Ликова;1;53500.0;1;;;37000.0;1;;;;0;;;office_area:incomplete
+551;GloraX Business Римская;1;52900.0;1;;;37000.0;1;;;;0;;;office_area:incomplete
+552;Деловое пространство в Савеловском районе;1;52350.0;1;;;;0;;;;0;;;"gla:incomplete; office_area:incomplete"
+553;МФК Миклухо-Маклая;1;48422.0;1;;;26342.0;1;;;;0;;;office_area:incomplete
+554;Мануфактура Строгино;1;45000.0;1;;;38000.0;1;;;;0;;;office_area:incomplete
+555;Многофункциональный офисный комплекс;1;43500.0;1;;;37300.0;1;;;;0;;;office_area:incomplete
+556;Бизнес-квартал Прокшино;1;42300.0;1;;;22565.0;1;;;;0;;;office_area:incomplete
+557;Kobzon City;1;42139.0;1;;;34299.0;1;;;;0;;;office_area:incomplete
+558;Бизнес-квартал Прокшино;1;42000.0;1;;;22700.0;1;;;;0;;;office_area:incomplete
+559;Парк Легенд;1;12509.0;1;;;11305.0;1;;;;0;;;office_area:incomplete
+56;Рассвет к.1;1;18600.0;1;;;14659.0;1;;;;0;;;office_area:incomplete
+560;STONE Ходынка 1;1;41600.0;1;;;34700.0;1;;;;0;;;office_area:incomplete
+561;Fly Tower;1;41319.0;1;;;31800.0;1;;;;0;;;office_area:incomplete
+562;STONE Towers;1;40000.0;1;;;33000.0;1;;;;0;;;office_area:incomplete
+563;КРТ на Дубининской;1;39181.0;1;;;;0;;;;0;;;"gla:incomplete; office_area:incomplete"
+564;Офисный комплекс на Зацепа 21;1;38450.0;1;;;;0;;;;0;;;"gla:incomplete; office_area:incomplete"
+565;Botanica Plaza;1;36800.0;1;;;28500.0;1;;;;0;;;office_area:incomplete
+566;GRANARD Белорусская;1;34300.0;1;;;24523.0;1;;;;0;;;office_area:incomplete
+567;Родина Переделкино;1;27500;1;;;;0;;;;0;;;"gla:incomplete; office_area:incomplete"
+568;Бизнес-квартал Прокшино;1;30380.0;1;;;24500.0;1;;;;0;;;office_area:incomplete
+569;Парк Легенд;1;12671.0;1;;;11305.0;1;;;;0;;;office_area:incomplete
+57;БЦ Рябовская Мануфактура;1;18000.0;1;;;14572.8;1;;;;0;;;office_area:incomplete
+570;Технопарк ЗИЛ Б;1;29482.0;1;;;24200.0;1;;;;0;;;office_area:incomplete
+573;БЦ на 2-ой Магистральной, 7А;1;28000.0;1;;;;0;;;;0;;;"gla:incomplete; office_area:incomplete"
+574;Деловой центр от West Wind Group;1;27000.0;1;;;;0;;;;0;;;"gla:incomplete; office_area:incomplete"
+575;Корпоративный центр Сибур;1;24956.8;1;;;18000.0;1;;;;0;;;office_area:incomplete
+576;STONE Ходынка 1;1;26400.0;1;;;18400.0;1;;;;0;;;office_area:incomplete
+579;МФК Электролитный;1;25262.0;1;;;7209.0;1;;;;0;;;office_area:incomplete
+58;БЦ Ходынский;1;16277.0;1;;;12572.0;1;;;;0;;;office_area:incomplete
+580;Северный порт;1;23900.0;1;;;15746.0;1;;;;0;;;office_area:incomplete
+581;Капитолий;1;23670.0;1;;;22256.0;1;;;;0;;;office_area:incomplete
+582;OSTANKINO BUSINESS PARK;1;23174.0;1;;;15514.0;1;;;;0;;;office_area:incomplete
+583;Башня Рябов;1;22700.0;1;;;14700.0;1;;;;0;;;office_area:incomplete
+584;OSTANKINO BUSINESS PARK;1;22250.0;1;;;17102.0;1;;;;0;;;office_area:incomplete
+585;Фактория;1;1826.0;1;;;1776.09;1;;;;0;;;office_area:incomplete
+586;STONE Ходынка 1;1;17800.0;1;;;12000.0;1;;;;0;;;office_area:incomplete
+587;Kobzon City;1;17700.0;1;;;13900.0;1;;;;0;;;office_area:incomplete
+588;GEOLOG;1;17072.0;1;;;13554.0;1;;;;0;;;office_area:incomplete
+589;Деловой Квартал Сколково Парк 5;1;14965.0;1;;;14775.0;1;;;;0;;;office_area:incomplete
+59;МФК Strogino;1;28390.0;1;;;13390.0;1;;;;0;;;office_area:incomplete
+590;Деловой Квартал Сколково Парк 1;1;14690.0;1;;;13549.0;1;;;;0;;;office_area:incomplete
+591;Деловой Квартал Сколково Парк 3;1;14670.0;1;;;13773.0;1;;;;0;;;office_area:incomplete
+592;Деловой Квартал Сколково Парк 2;1;14589.0;1;;;13594.0;1;;;;0;;;office_area:incomplete
+593;Деловой Квартал Сколково Парк 4;1;14261.0;1;;;13484.0;1;;;;0;;;office_area:incomplete
+594;LUNAR;1;13431.0;1;;;9941.78;1;;;;0;;;office_area:incomplete
+595;Деловой Квартал Сколково Парк 6;1;;0;;;13414.22;1;;;;0;;;"gba:incomplete; office_area:incomplete"
+596;Gate 1;1;12780.0;1;;;7200.0;1;;;;0;;;office_area:incomplete
+597;Парк Легенд;1;13362.0;1;;;11305.0;1;;;;0;;;office_area:incomplete
+598;Лофт Квартал Сколково;1;11300.0;1;;;7800.0;1;;;;0;;;office_area:incomplete
+599;Лофт Квартал Сколково;1;11100.0;1;;;7000.0;1;;;;0;;;office_area:incomplete
+6;"Кластер ""Ломоносов""";1;64970.0;1;;;18400.0;1;;;;0;;;office_area:incomplete
+60;Гагаринский;1;10648.0;1;;;8296.0;1;;;;0;;;office_area:incomplete
+600;QOOB;1;10835.0;1;;;7675.0;1;;;;0;;;office_area:incomplete
+602;Лофт Квартал Сколково;1;10800.0;1;;;7500.0;1;;;;0;;;office_area:incomplete
+603;Лофт Квартал Сколково;1;10800.0;1;;;7800.0;1;;;;0;;;office_area:incomplete
+604;БЦ на Колпачном пер., 9Ас1;1;10342.0;1;;;6800.0;1;;;;0;;;office_area:incomplete
+605;БЦ «Обсидиан»;1;10734;1;;;6541.0;1;;;;0;;;office_area:incomplete
+606;Лофт Квартал Сколково;1;9700.0;1;;;4650.0;1;;;;0;;;office_area:incomplete
+607;Лофт Квартал Сколково;1;8600.0;1;;;7000.0;1;;;;0;;;office_area:incomplete
+608;Лофт Квартал Сколково;1;7700.0;1;;;4900.0;1;;;;0;;;office_area:incomplete
+609;Лофт Квартал Сколково;1;6700.0;1;;;3600.0;1;;;;0;;;office_area:incomplete
+61;СберСити;1;40685.0;1;;;32938.576;1;;;;0;;;office_area:incomplete
+610;БЦ на Кржижановского;1;6590.0;1;;;4792.0;1;;;;0;;;office_area:incomplete
+611;Лофт Квартал Сколково;1;5600.0;1;;;3700.0;1;;;;0;;;office_area:incomplete
+612;БЦ на Ленинградском пр-кте, 37А;1;5087.0;1;;;;0;;;;0;;;"gla:incomplete; office_area:incomplete"
+613;Большевик 2;1;4736.0;1;;;4736.0;1;;;;0;;;office_area:incomplete
+614;Деловой квартал ЮПорт;1;4709.0;1;;;2803.0;1;;;;0;;;office_area:incomplete
+615;Деловой квартал ЮПорт;1;4517.0;1;;;3986.0;1;;;;0;;;office_area:incomplete
+616;Деловой квартал ЮПорт;1;3545.0;1;;;2378.0;1;;;;0;;;office_area:incomplete
+617;Нега;1;3127.0;1;;;2888.0;1;;;;0;;;office_area:incomplete
+618;Деловой квартал ЮПорт;1;3056.0;1;;;1995.0;1;;;;0;;;office_area:incomplete
+619;Деловой квартал ЮПорт;1;2444.0;1;;;1906.0;1;;;;0;;;office_area:incomplete
+62;STONE Ходынка 1;1;86800.0;1;;;65100.0;1;;;;0;;;office_area:incomplete
+620;Деловой квартал ЮПорт;1;2112.0;1;;;1513.0;1;;;;0;;;office_area:incomplete
+621;БЦ на ул. Гончарная д.20/1c2;1;5893.0;1;;;4400.0;1;;;;0;;;office_area:incomplete
+622;Парк Легенд;1;12867.0;1;;;11305.0;1;;;;0;;;office_area:incomplete
+623;Лофт Квартал Сколково;1;1400.0;1;;;1100.0;1;;;;0;;;office_area:incomplete
+624;Прайм Тайм;1;12929.0;1;;;;0;;;;0;;;"gla:incomplete; office_area:incomplete"
+625;Королёв;1;17200.0;1;;;;0;;;;0;;;"gla:incomplete; office_area:incomplete"
+626;Plaza Technopark;1;32138;1;;;23358;1;;;;0;;;office_area:incomplete
+627;STONE Towers, Tower A;1;13900.0;1;;;9000.0;1;;;;0;;;office_area:incomplete
+628;MYPRIORITY Пресня;1;100700;1;;;65000;1;;;;0;;;office_area:incomplete
+629;1-й Южнопортовый пр-д;1;53400;1;;;43232.64;1;;;;0;;;office_area:incomplete
+63;AFI Галерея;1;21998.0;1;;;8216.0;1;;;;0;;;office_area:incomplete
+630;ул. Наметкина, 10А;1;47700;1;;;38617.92;1;;;;0;;;office_area:incomplete
+631;Дмитровское шоссе, 49к1;1;27230;1;;;22045.408000000003;1;;;;0;;;office_area:incomplete
+632;Авиамоторная улица, 24;1;8700;1;;;7043.52;1;;;;0;;;office_area:incomplete
+633;МФК на Верхней Сыромятнической;1;90280;1;;;73090.688;1;;;;0;;;office_area:incomplete
+634;БЦ Павелецкая от Гранель;1;20800;1;;;;0;;;;0;;;"gla:incomplete; office_area:incomplete"
+635;Империя;1;203191.0;1;;;121497.0;1;;;;0;;;office_area:incomplete
+636;Федерация;1;112000.0;1;;;;0;;;;0;;;"gla:incomplete; office_area:incomplete"
+637;Балчуг;1;3086.0;1;;;3086.0;1;;;;0;;;office_area:incomplete
+638;Арма;1;50000.0;1;;;42500.0;1;;;;0;;;office_area:incomplete
+639;Меркурий Сити Тауэр;1;173960.0;1;;;;0;;;;0;;;"gla:incomplete; office_area:incomplete"
+64;МФК Сатирикон;1;9796.0;1;;;8075.0;1;;;;0;;;office_area:incomplete
+640;WeWork Роза;1;;0;;;;0;;;;0;;;"gba:incomplete; gla:incomplete; office_area:incomplete"
+641;WeWork Белая площадь;1;;0;;;;0;;;;0;;;"gba:incomplete; gla:incomplete; office_area:incomplete"
+642;WeWork Аркус;1;;0;;;;0;;;;0;;;"gba:incomplete; gla:incomplete; office_area:incomplete"
+643;WeWork Якиманка;1;;0;;;;0;;;;0;;;"gba:incomplete; gla:incomplete; office_area:incomplete"
+644;Регус;1;;0;;;;0;;;;0;;;"gba:incomplete; gla:incomplete; office_area:incomplete"
+645;Мой Кабинет;1;;0;;;;0;;;;0;;;"gba:incomplete; gla:incomplete; office_area:incomplete"
+646;Apollax Технопарк;1;;0;;;;0;;;;0;;;"gba:incomplete; gla:incomplete; office_area:incomplete"
+647;BusinessClub;1;;0;;;;0;;;;0;;;"gba:incomplete; gla:incomplete; office_area:incomplete"
+648;BusinessClub;1;;0;;;;0;;;;0;;;"gba:incomplete; gla:incomplete; office_area:incomplete"
+649;BusinessClub;1;;0;;;;0;;;;0;;;"gba:incomplete; gla:incomplete; office_area:incomplete"
+65;FRAME WORKPLACE;1;69000.0;1;;;46000.0;1;;;;0;;;office_area:incomplete
+650;Рабочая Станция;1;;0;;;;0;;;;0;;;"gba:incomplete; gla:incomplete; office_area:incomplete"
+651;Балчуг Плаза - KW;1;;0;;;;0;;;;0;;;"gba:incomplete; gla:incomplete; office_area:incomplete"
+652;Signature Столешников;1;;0;;;;0;;;;0;;;"gba:incomplete; gla:incomplete; office_area:incomplete"
+653;Регус Проспект Мира;1;;0;;;;0;;;;0;;;"gba:incomplete; gla:incomplete; office_area:incomplete"
+654;Ключ Сретенка;1;;0;;;;0;;;;0;;;"gba:incomplete; gla:incomplete; office_area:incomplete"
+655;Apollax Space;1;;0;;;;0;;;;0;;;"gba:incomplete; gla:incomplete; office_area:incomplete"
+656;BusinessClub Газетный;1;;0;;;;0;;;;0;;;"gba:incomplete; gla:incomplete; office_area:incomplete"
+657;BusinessClub Porta;1;;0;;;;0;;;;0;;;"gba:incomplete; gla:incomplete; office_area:incomplete"
+658;BusinessClub Ходынка;1;;0;;;;0;;;;0;;;"gba:incomplete; gla:incomplete; office_area:incomplete"
+659;Speace Jet Тимура Фрунзе;1;;0;;;;0;;;;0;;;"gba:incomplete; gla:incomplete; office_area:incomplete"
+66;МФК Мануфактура;1;45000.0;1;;;38000.0;1;;;;0;;;office_area:incomplete
+660;Speace Jet Белая площадь;1;;0;;;;0;;;;0;;;"gba:incomplete; gla:incomplete; office_area:incomplete"
+661;Speace Jet Аркус;1;;0;;;;0;;;;0;;;"gba:incomplete; gla:incomplete; office_area:incomplete"
+662;Speace Jet Якиманка;1;;0;;;;0;;;;0;;;"gba:incomplete; gla:incomplete; office_area:incomplete"
+663;СODE Novo 2;1;;0;;;;0;;;;0;;;"gba:incomplete; gla:incomplete; office_area:incomplete"
+664;Smart Yard;1;;0;;;;0;;;;0;;;"gba:incomplete; gla:incomplete; office_area:incomplete"
+665;Порта;1;;0;;;;0;;;;0;;;"gba:incomplete; gla:incomplete; office_area:incomplete"
+666;AFI Gallery 4 эт;1;;0;;;;0;;;;0;;;"gba:incomplete; gla:incomplete; office_area:incomplete"
+667;AFI Gallery 7 эт;1;;0;;;;0;;;;0;;;"gba:incomplete; gla:incomplete; office_area:incomplete"
+668;Multispace Галерея Актер;1;;0;;;;0;;;;0;;;"gba:incomplete; gla:incomplete; office_area:incomplete"
+669;Атмосфера;1;;0;;;;0;;;;0;;;"gba:incomplete; gla:incomplete; office_area:incomplete"
+67;МФК Тушинская;1;;0;;;105000.0;1;;;;0;;;"gba:incomplete; office_area:incomplete"
+670;Атмосфера;1;;0;;;;0;;;;0;;;"gba:incomplete; gla:incomplete; office_area:incomplete"
+671;Атмосфера;1;;0;;;;0;;;;0;;;"gba:incomplete; gla:incomplete; office_area:incomplete"
+672;Flexity;1;;0;;;;0;;;;0;;;"gba:incomplete; gla:incomplete; office_area:incomplete"
+673;Flexity Solo;1;;0;;;;0;;;;0;;;"gba:incomplete; gla:incomplete; office_area:incomplete"
+674;SOK;1;;0;;;;0;;;;0;;;"gba:incomplete; gla:incomplete; office_area:incomplete"
+675;SOK;1;;0;;;;0;;;;0;;;"gba:incomplete; gla:incomplete; office_area:incomplete"
+676;SOK;1;;0;;;;0;;;;0;;;"gba:incomplete; gla:incomplete; office_area:incomplete"
+677;SOK;1;;0;;;;0;;;;0;;;"gba:incomplete; gla:incomplete; office_area:incomplete"
+678;SOK;1;;0;;;;0;;;;0;;;"gba:incomplete; gla:incomplete; office_area:incomplete"
+679;Space 1;1;;0;;;;0;;;;0;;;"gba:incomplete; gla:incomplete; office_area:incomplete"
+68;Империя-2;1;203191.0;1;;;84972.0;1;;;;0;;;office_area:incomplete
+680;Apollax Space;1;;0;;;;0;;;;0;;;"gba:incomplete; gla:incomplete; office_area:incomplete"
+681;Apollax Space;1;;0;;;;0;;;;0;;;"gba:incomplete; gla:incomplete; office_area:incomplete"
+682;Apollax Space;1;;0;;;;0;;;;0;;;"gba:incomplete; gla:incomplete; office_area:incomplete"
+683;Apollax Space;1;;0;;;;0;;;;0;;;"gba:incomplete; gla:incomplete; office_area:incomplete"
+684;Grow up;1;;0;;;;0;;;;0;;;"gba:incomplete; gla:incomplete; office_area:incomplete"
+685;Газетный;1;;0;;;;0;;;;0;;;"gba:incomplete; gla:incomplete; office_area:incomplete"
+686;Ходынка;1;;0;;;;0;;;;0;;;"gba:incomplete; gla:incomplete; office_area:incomplete"
+687;Apollax Space;1;;0;;;;0;;;;0;;;"gba:incomplete; gla:incomplete; office_area:incomplete"
+688;Space 1;1;;0;;;;0;;;;0;;;"gba:incomplete; gla:incomplete; office_area:incomplete"
+689;Space Балчуг;1;;0;;;;0;;;;0;;;"gba:incomplete; gla:incomplete; office_area:incomplete"
+69;РостехСити2;1;126000.0;1;;;82000.0;1;;;;0;;;office_area:incomplete
+690;Multispace Porta;1;;0;;;;0;;;;0;;;"gba:incomplete; gla:incomplete; office_area:incomplete"
+691;SOK Арена Парк 2;1;;0;;;;0;;;;0;;;"gba:incomplete; gla:incomplete; office_area:incomplete"
+692;SOK Арена Парк;1;;0;;;;0;;;;0;;;"gba:incomplete; gla:incomplete; office_area:incomplete"
+693;Manufaqtury Поклонка;1;;0;;;;0;;;;0;;;"gba:incomplete; gla:incomplete; office_area:incomplete"
+694;Онегин PMG;1;;0;;;;0;;;;0;;;"gba:incomplete; gla:incomplete; office_area:incomplete"
+695;Регус;1;;0;;;;0;;;;0;;;"gba:incomplete; gla:incomplete; office_area:incomplete"
+696;Регус;1;;0;;;;0;;;;0;;;"gba:incomplete; gla:incomplete; office_area:incomplete"
+697;Ключ Остоженка;1;;0;;;;0;;;;0;;;"gba:incomplete; gla:incomplete; office_area:incomplete"
+698;Ключ Арма;1;;0;;;;0;;;;0;;;"gba:incomplete; gla:incomplete; office_area:incomplete"
+699;Ключ Сретенка;1;;0;;;;0;;;;0;;;"gba:incomplete; gla:incomplete; office_area:incomplete"
+7;Останкино бизнес-парк, 5 корпус;1;22376.0;1;;;16281.0;1;;;;0;;;office_area:incomplete
+70;МФК Slava;1;110000.0;1;;;80000.0;1;;;;0;;;office_area:incomplete
+700;Практик на Пролетарской;1;;0;;;;0;;;;0;;;"gba:incomplete; gla:incomplete; office_area:incomplete"
+701;Ключ на Кузнецком мосту;1;;0;;;;0;;;;0;;;"gba:incomplete; gla:incomplete; office_area:incomplete"
+702;Space 1;1;;0;;;;0;;;;0;;;"gba:incomplete; gla:incomplete; office_area:incomplete"
+703;Meeting point;1;;0;;;;0;;;;0;;;"gba:incomplete; gla:incomplete; office_area:incomplete"
+704;Meeting point;1;;0;;;;0;;;;0;;;"gba:incomplete; gla:incomplete; office_area:incomplete"
+705;Officeless;1;;0;;;;0;;;;0;;;"gba:incomplete; gla:incomplete; office_area:incomplete"
+706;Officeless;1;;0;;;;0;;;;0;;;"gba:incomplete; gla:incomplete; office_area:incomplete"
+707;Space 1;1;;0;;;;0;;;;0;;;"gba:incomplete; gla:incomplete; office_area:incomplete"
+708;Space 1;1;;0;;;;0;;;;0;;;"gba:incomplete; gla:incomplete; office_area:incomplete"
+709;Space 1;1;;0;;;;0;;;;0;;;"gba:incomplete; gla:incomplete; office_area:incomplete"
+71;МФК Ямского Поля;1;;0;;;70000.0;1;;;;0;;;"gba:incomplete; office_area:incomplete"
+710;Speace  Jet Белая площадь;1;;0;;;;0;;;;0;;;"gba:incomplete; gla:incomplete; office_area:incomplete"
+711;Space Вивальди;1;;0;;;;0;;;;0;;;"gba:incomplete; gla:incomplete; office_area:incomplete"
+712;Space  Jet Тимура Фрунзе;1;;0;;;;0;;;;0;;;"gba:incomplete; gla:incomplete; office_area:incomplete"
+713;Refolio Достоевский;1;;0;;;;0;;;;0;;;"gba:incomplete; gla:incomplete; office_area:incomplete"
+714;СODE Якиманка;1;;0;;;;0;;;;0;;;"gba:incomplete; gla:incomplete; office_area:incomplete"
+715;СODE Савеловская;1;;0;;;;0;;;;0;;;"gba:incomplete; gla:incomplete; office_area:incomplete"
+716;СODE Novo;1;;0;;;;0;;;;0;;;"gba:incomplete; gla:incomplete; office_area:incomplete"
+717;СODE Delegat;1;;0;;;;0;;;;0;;;"gba:incomplete; gla:incomplete; office_area:incomplete"
+718;Multispace Динамо;1;;0;;;;0;;;;0;;;"gba:incomplete; gla:incomplete; office_area:incomplete"
+719;Multispace Павелецкая;1;;0;;;;0;;;;0;;;"gba:incomplete; gla:incomplete; office_area:incomplete"
+72;МФК Верейская;1;60000.0;1;;;29000.0;1;;;;0;;;office_area:incomplete
+720;Multispace Дубинин;1;;0;;;;0;;;;0;;;"gba:incomplete; gla:incomplete; office_area:incomplete"
+721;Multispace Актер;1;;0;;;;0;;;;0;;;"gba:incomplete; gla:incomplete; office_area:incomplete"
+722;SOK Арена Парк 2;1;;0;;;;0;;;;0;;;"gba:incomplete; gla:incomplete; office_area:incomplete"
+723;SOK Арена Парк;1;;0;;;;0;;;;0;;;"gba:incomplete; gla:incomplete; office_area:incomplete"
+724;SOK Земляной Вал;1;;0;;;;0;;;;0;;;"gba:incomplete; gla:incomplete; office_area:incomplete"
+725;SOK Сады Пекина;1;;0;;;;0;;;;0;;;"gba:incomplete; gla:incomplete; office_area:incomplete"
+726;SOK Сити;1;;0;;;;0;;;;0;;;"gba:incomplete; gla:incomplete; office_area:incomplete"
+727;AFI GAllery;1;22000;1;;;8215;1;;;;0;;;office_area:incomplete
+728;Deworkacy Савинский;1;;0;;;;0;;;;0;;;"gba:incomplete; gla:incomplete; office_area:incomplete"
+729;Apollax Space;1;;0;;;;0;;;;0;;;"gba:incomplete; gla:incomplete; office_area:incomplete"
+73;Stone Мневники;1;33800.0;1;;;28500.0;1;;;;0;;;office_area:incomplete
+730;Apollax Space;1;;0;;;;0;;;;0;;;"gba:incomplete; gla:incomplete; office_area:incomplete"
+731;Apollax Space;1;;0;;;;0;;;;0;;;"gba:incomplete; gla:incomplete; office_area:incomplete"
+732;Apollax Space;1;;0;;;;0;;;;0;;;"gba:incomplete; gla:incomplete; office_area:incomplete"
+733;Apollax Space;1;;0;;;;0;;;;0;;;"gba:incomplete; gla:incomplete; office_area:incomplete"
+734;Workki Зубовский;1;;0;;;;0;;;;0;;;"gba:incomplete; gla:incomplete; office_area:incomplete"
+735;Workki Сити;1;;0;;;;0;;;;0;;;"gba:incomplete; gla:incomplete; office_area:incomplete"
+736;Workki Нео Гео;1;;0;;;;0;;;;0;;;"gba:incomplete; gla:incomplete; office_area:incomplete"
+737;Workki ФОК;1;;0;;;;0;;;;0;;;"gba:incomplete; gla:incomplete; office_area:incomplete"
+738;Workki Комсомольская;1;;0;;;;0;;;;0;;;"gba:incomplete; gla:incomplete; office_area:incomplete"
+739;Workki Тульский;1;;0;;;;0;;;;0;;;"gba:incomplete; gla:incomplete; office_area:incomplete"
+74;Мангазея;1;30000.0;1;;;24288.0;1;;;;0;;;office_area:incomplete
+740;F2;1;;0;;;;0;;;;0;;;"gba:incomplete; gla:incomplete; office_area:incomplete"
+741;Рабочая Станция;1;;0;;;;0;;;;0;;;"gba:incomplete; gla:incomplete; office_area:incomplete"
+742;Регус;1;;0;;;;0;;;;0;;;"gba:incomplete; gla:incomplete; office_area:incomplete"
+743;Smart Yard;1;;0;;;;0;;;;0;;;"gba:incomplete; gla:incomplete; office_area:incomplete"
+744;Регус;1;;0;;;;0;;;;0;;;"gba:incomplete; gla:incomplete; office_area:incomplete"
+745;Регус;1;;0;;;;0;;;;0;;;"gba:incomplete; gla:incomplete; office_area:incomplete"
+746;Регус;1;;0;;;;0;;;;0;;;"gba:incomplete; gla:incomplete; office_area:incomplete"
+747;Регус;1;;0;;;;0;;;;0;;;"gba:incomplete; gla:incomplete; office_area:incomplete"
+748;F2 - Федерация;1;;0;;;;0;;;;0;;;"gba:incomplete; gla:incomplete; office_area:incomplete"
+749;Регус;1;;0;;;;0;;;;0;;;"gba:incomplete; gla:incomplete; office_area:incomplete"
+75;Строгино Сити;1;42800.0;1;;;14390.0;1;;;;0;;;office_area:incomplete
+750;Коворкинг СОЛЬ;1;;0;;;;0;;;;0;;;"gba:incomplete; gla:incomplete; office_area:incomplete"
+751;KW Балчуг;1;;0;;;;0;;;;0;;;"gba:incomplete; gla:incomplete; office_area:incomplete"
+752;KW Павелецкая;1;;0;;;;0;;;;0;;;"gba:incomplete; gla:incomplete; office_area:incomplete"
+753;KW Симонов;1;;0;;;;0;;;;0;;;"gba:incomplete; gla:incomplete; office_area:incomplete"
+754;F2;1;;0;;;;0;;;;0;;;"gba:incomplete; gla:incomplete; office_area:incomplete"
+755;Flexity;1;;0;;;;0;;;;0;;;"gba:incomplete; gla:incomplete; office_area:incomplete"
+756;Flexity;1;;0;;;;0;;;;0;;;"gba:incomplete; gla:incomplete; office_area:incomplete"
+757;Flexity;1;;0;;;;0;;;;0;;;"gba:incomplete; gla:incomplete; office_area:incomplete"
+758;Flexity SOLO/Flexity;1;;0;;;;0;;;;0;;;"gba:incomplete; gla:incomplete; office_area:incomplete"
+759;Flexity SOLO/Flexity;1;;0;;;;0;;;;0;;;"gba:incomplete; gla:incomplete; office_area:incomplete"
+76;Мещерский Лес;1;39161;1;;;26050;1;;;;0;;;office_area:incomplete
+760;Flexity SOLO/Flexity;1;;0;;;;0;;;;0;;;"gba:incomplete; gla:incomplete; office_area:incomplete"
+761;БЦ Сколково;1;8500;1;;;8500;1;;;;0;;;office_area:incomplete
+762;STONE Towers;1;85262.0;1;;;;0;;;;0;;;"gla:incomplete; office_area:incomplete"
+763;Бизнес-центр SEZAR;1;15862.0;1;;;11246.0;1;;;;0;;;office_area:incomplete
+764;Slava;1;132279.8;1;;;101460.0;1;;;;0;;;office_area:incomplete
+765;Прайм Лайф Варшавская (ЭОН);2;;0;;;;0;;;;0;;;"gba:incomplete; gla:incomplete; office_area:incomplete"
+766;Обсидиан;1;9872.0;1;;;5398.0;1;;;;0;;;office_area:incomplete
+767;Парк Легенд класс А;1;43320.0;1;;;;0;;;;0;;;"gla:incomplete; office_area:incomplete"
+768;Парк Легенд класс В+;1;48000.0;1;;;48000;1;;;;0;;;office_area:incomplete
+769;Sydney City;1;75105;1;;;;0;;;;0;;;"gla:incomplete; office_area:incomplete"
+77;Парк Победы;1;237000.0;1;;;95000.0;1;;;;0;;;office_area:incomplete
+770;Офисно-торговый центр Нагатинская;1;228742;1;;;;0;;;;0;;;"gla:incomplete; office_area:incomplete"
+771;Федерация;1;;0;;;;0;;;;0;;;"gba:incomplete; gla:incomplete; office_area:incomplete"
+772;Башня на набережной;1;;0;;;;0;;;;0;;;"gba:incomplete; gla:incomplete; office_area:incomplete"
+773;Никольская;1;;0;;;;0;;;;0;;;"gba:incomplete; gla:incomplete; office_area:incomplete"
+774;Цветной бульвар;1;;0;;;;0;;;;0;;;"gba:incomplete; gla:incomplete; office_area:incomplete"
+775;Новослободская;1;;0;;;;0;;;;0;;;"gba:incomplete; gla:incomplete; office_area:incomplete"
+776;Технопарк;1;;0;;;;0;;;;0;;;"gba:incomplete; gla:incomplete; office_area:incomplete"
+777;Бригантина;1;;0;;;;0;;;;0;;;"gba:incomplete; gla:incomplete; office_area:incomplete"
+778;Кузнецкий Мост;1;;0;;;;0;;;;0;;;"gba:incomplete; gla:incomplete; office_area:incomplete"
+779;Балчуг;1;;0;;;;0;;;;0;;;"gba:incomplete; gla:incomplete; office_area:incomplete"
+78;Галс Багратион;1;196000.0;1;;;129968.0;1;;;;0;;;office_area:incomplete
+780;Симонов;1;;0;;;;0;;;;0;;;"gba:incomplete; gla:incomplete; office_area:incomplete"
+781;Арма;1;;0;;;;0;;;;0;;;"gba:incomplete; gla:incomplete; office_area:incomplete"
+782;Новосущевский;1;;0;;;;0;;;;0;;;"gba:incomplete; gla:incomplete; office_area:incomplete"
+783;Риверсайд Тауэрс;1;;0;;;;0;;;;0;;;"gba:incomplete; gla:incomplete; office_area:incomplete"
+784;Садовая Плаза;1;;0;;;;0;;;;0;;;"gba:incomplete; gla:incomplete; office_area:incomplete"
+785;Павелецкая Плаза;1;;0;;;;0;;;;0;;;"gba:incomplete; gla:incomplete; office_area:incomplete"
+786;Павелецкая Плаза;1;;0;;;;0;;;;0;;;"gba:incomplete; gla:incomplete; office_area:incomplete"
+787;Black&White;1;;0;;;;0;;;;0;;;"gba:incomplete; gla:incomplete; office_area:incomplete"
+788;Долгоруковская 21;1;;0;;;;0;;;;0;;;"gba:incomplete; gla:incomplete; office_area:incomplete"
+789;МФК Савеловский сити;1;;0;;;;0;;;;0;;;"gba:incomplete; gla:incomplete; office_area:incomplete"
+79;Штаб-квартира Мосинжпроекта;1;46000.0;1;;;36800.0;1;;;;0;;;office_area:incomplete
+790;Зубовский 17;1;;0;;;;0;;;;0;;;"gba:incomplete; gla:incomplete; office_area:incomplete"
+791;Остоженка;1;;0;;;;0;;;;0;;;"gba:incomplete; gla:incomplete; office_area:incomplete"
+792;Сретенка;1;;0;;;;0;;;;0;;;"gba:incomplete; gla:incomplete; office_area:incomplete"
+793;КМ19;1;;0;;;;0;;;;0;;;"gba:incomplete; gla:incomplete; office_area:incomplete"
+794;Авион;1;;0;;;;0;;;;0;;;"gba:incomplete; gla:incomplete; office_area:incomplete"
+795;Капитолий Вернадского;1;;0;;;;0;;;;0;;;"gba:incomplete; gla:incomplete; office_area:incomplete"
+796;Композиторская;1;;0;;;;0;;;;0;;;"gba:incomplete; gla:incomplete; office_area:incomplete"
+797;Меркурий;1;;0;;;;0;;;;0;;;"gba:incomplete; gla:incomplete; office_area:incomplete"
+798;Citydel;1;;0;;;;0;;;;0;;;"gba:incomplete; gla:incomplete; office_area:incomplete"
+799;Workki Комсомольская;1;;0;;;;0;;;;0;;;"gba:incomplete; gla:incomplete; office_area:incomplete"
+8;"МГУ, Кластер ""Образовательный""";1;15870.0;1;;;15000.0;1;;;;0;;;office_area:incomplete
+80;Бережковская;1;400000.0;1;;;323840.0;1;;;;0;;;office_area:incomplete
+800;Нео Гео;1;;0;;;;0;;;;0;;;"gba:incomplete; gla:incomplete; office_area:incomplete"
+801;На Тульской;1;;0;;;;0;;;;0;;;"gba:incomplete; gla:incomplete; office_area:incomplete"
+802;Галерея Актер;1;;0;;;;0;;;;0;;;"gba:incomplete; gla:incomplete; office_area:incomplete"
+803;Милютинский;1;;0;;;;0;;;;0;;;"gba:incomplete; gla:incomplete; office_area:incomplete"
+804;Даниловская Мануфактура;1;;0;;;;0;;;;0;;;"gba:incomplete; gla:incomplete; office_area:incomplete"
+805;Гостиница Москва;1;;0;;;;0;;;;0;;;"gba:incomplete; gla:incomplete; office_area:incomplete"
+806;SOK Земляной Вал;1;;0;;;;0;;;;0;;;"gba:incomplete; gla:incomplete; office_area:incomplete"
+807;SOK Сады Пекина;1;;0;;;;0;;;;0;;;"gba:incomplete; gla:incomplete; office_area:incomplete"
+808;Refolio Достоевский;1;;0;;;;0;;;;0;;;"gba:incomplete; gla:incomplete; office_area:incomplete"
+809;Deworkacy Савинский;1;;0;;;;0;;;;0;;;"gba:incomplete; gla:incomplete; office_area:incomplete"
+81;БЦ Ермакова Роща;1;150000.0;1;;;116100.0;1;;;;0;;;office_area:incomplete
+810;Фили Град;1;;0;;;;0;;;;0;;;"gba:incomplete; gla:incomplete; office_area:incomplete"
+811;ул. Воронцовская, д. 49/28;1;;0;;;;0;;;;0;;;"gba:incomplete; gla:incomplete; office_area:incomplete"
+812;Парк Горького;1;;0;;;;0;;;;0;;;"gba:incomplete; gla:incomplete; office_area:incomplete"
+813;White Stone;1;;0;;;;0;;;;0;;;"gba:incomplete; gla:incomplete; office_area:incomplete"
+814;Проспект Мира, 40;1;;0;;;;0;;;;0;;;"gba:incomplete; gla:incomplete; office_area:incomplete"
+815;Signature Столешников, 11;1;;0;;;;0;;;;0;;;"gba:incomplete; gla:incomplete; office_area:incomplete"
+816;на Басманной;1;;0;;;;0;;;;0;;;"gba:incomplete; gla:incomplete; office_area:incomplete"
+817;Фабрика Станиславского;1;;0;;;;0;;;;0;;;"gba:incomplete; gla:incomplete; office_area:incomplete"
+818;Большая Якиманка 26;1;;0;;;;0;;;;0;;;"gba:incomplete; gla:incomplete; office_area:incomplete"
+819;Poklonka Place;1;;0;;;;0;;;;0;;;"gba:incomplete; gla:incomplete; office_area:incomplete"
+82;Вернадского 39;1;66500.0;1;;;36813.0;1;;;;0;;;office_area:incomplete
+820;Ролл Холл;1;;0;;;;0;;;;0;;;"gba:incomplete; gla:incomplete; office_area:incomplete"
+821;Аркус 3;1;;0;;;;0;;;;0;;;"gba:incomplete; gla:incomplete; office_area:incomplete"
+822;ФОК;1;;0;;;;0;;;;0;;;"gba:incomplete; gla:incomplete; office_area:incomplete"
+823;ВТБ Арена стр 8;1;;0;;;;0;;;;0;;;"gba:incomplete; gla:incomplete; office_area:incomplete"
+824;SOK Рыбаков Тауэр;1;;0;;;;0;;;;0;;;"gba:incomplete; gla:incomplete; office_area:incomplete"
+825;SOK Арена Парк;1;;0;;;;0;;;;0;;;"gba:incomplete; gla:incomplete; office_area:incomplete"
+826;Вивальди;1;;0;;;;0;;;;0;;;"gba:incomplete; gla:incomplete; office_area:incomplete"
+827;Дубинин Скай;1;105748;1;;;;0;;;;0;;;"gla:incomplete; office_area:incomplete"
+828;Газетный 17;1;;0;;;;0;;;;0;;;"gba:incomplete; gla:incomplete; office_area:incomplete"
+829;Кадашевская наб., 6;1;;0;;;;0;;;;0;;;"gba:incomplete; gla:incomplete; office_area:incomplete"
+83;Stone Белорусская;1;34300.0;1;;;26400.0;1;;;;0;;;office_area:incomplete
+830;1-й Щемиловский 16с2;1;4000;1;;;;0;;;;0;;;"gla:incomplete; office_area:incomplete"
+831;1 шипковский пер. 5;1;3378;1;;;;0;;;;0;;;"gla:incomplete; office_area:incomplete"
+832;GrowUp на Павелецкой;1;;0;;;;0;;;;0;;;"gba:incomplete; gla:incomplete; office_area:incomplete"
+833;SOK Арена Парк 2;1;;0;;;;0;;;;0;;;"gba:incomplete; gla:incomplete; office_area:incomplete"
+834;SOK Арена Парк;1;8600;1;;;;0;;;;0;;;"gla:incomplete; office_area:incomplete"
+835;SOK Сити;1;;0;;;;0;;;;0;;;"gba:incomplete; gla:incomplete; office_area:incomplete"
+836;Авиаконструктора Микояна;1;9840;1;;;;0;;;;0;;;"gla:incomplete; office_area:incomplete"
+837;Арбат;1;23500;1;;;;0;;;;0;;;"gla:incomplete; office_area:incomplete"
+838;Белая Площадь;1;74000;1;;;;0;;;;0;;;"gla:incomplete; office_area:incomplete"
+839;Белая Площадь площадка закрыта;1;74000;1;;;;0;;;;0;;;"gla:incomplete; office_area:incomplete"
+84;БЦ Капитолий;1;22000.0;1;;;17028.0;1;;;;0;;;office_area:incomplete
+840;БЦ Известия;1;37000;1;;;;0;;;;0;;;"gla:incomplete; office_area:incomplete"
+841;Вивальди Плаза;1;100609;1;;;69000;1;;;;0;;;office_area:incomplete
+842;Газетный;1;9618;1;;;8120;1;;;;0;;;office_area:incomplete
+843;Гринвуд;1;130000;1;;;;0;;;;0;;;"gla:incomplete; office_area:incomplete"
+844;Домников;1;132000;1;;;;0;;;;0;;;"gla:incomplete; office_area:incomplete"
+845;Заречная 2/1;1;;0;;;;0;;;;0;;;"gba:incomplete; gla:incomplete; office_area:incomplete"
+846;Квартал Вэст;1;136000;1;;;;0;;;;0;;;"gla:incomplete; office_area:incomplete"
+847;Красная Роза;1;137000;1;;;;0;;;;0;;;"gla:incomplete; office_area:incomplete"
+848;Лужники;1;;0;;;;0;;;;0;;;"gba:incomplete; gla:incomplete; office_area:incomplete"
+849;Овчинниковский;1;30000;1;;;;0;;;;0;;;"gla:incomplete; office_area:incomplete"
+85;Сити-2;1;470000.0;1;;;85000.0;1;;;;0;;;office_area:incomplete
+850;Онегин;1;;0;;;9600;1;;;;0;;;"gba:incomplete; office_area:incomplete"
+851;Останкино;1;22250;1;;;;0;;;;0;;;"gla:incomplete; office_area:incomplete"
+852;Полянка;1;6286;1;;;;0;;;;0;;;"gla:incomplete; office_area:incomplete"
+853;Порта;1;43125;1;;;;0;;;;0;;;"gla:incomplete; office_area:incomplete"
+854;Пр. Мира , 40;1;8000;1;;;;0;;;;0;;;"gla:incomplete; office_area:incomplete"
+855;РТС Волгоградский;1;16000;1;;;;0;;;;0;;;"gla:incomplete; office_area:incomplete"
+856;Сириус Парк;1;85000;1;;;;0;;;;0;;;"gla:incomplete; office_area:incomplete"
+857;Смоленский Пассаж 1;1;63770;1;;;22390;1;;;;0;;;office_area:incomplete
+858;Сретенский б-р, 5;1;;0;;;;0;;;;0;;;"gba:incomplete; gla:incomplete; office_area:incomplete"
+859;ТЦ РИО на Ленинском;1;75000;1;;;;0;;;;0;;;"gla:incomplete; office_area:incomplete"
+86;Офис на ул. Менжинского;1;;0;;;;0;;;;0;;;"gba:incomplete; gla:incomplete; office_area:incomplete"
+860;Ходынка;1;;0;;;;0;;;;0;;;"gba:incomplete; gla:incomplete; office_area:incomplete"
+861;Сплит;1;50000;1;;;;0;;;25000;1;25495;-495;"gla:incomplete; office_area:difference"
+864;Риплейс (Страна.Офисы, Рижская);1;;0;;;;0;;;;0;;;"gba:incomplete; gla:incomplete; office_area:incomplete"
+865;Лужнецкий (Sminex);1;59550;1;;;;0;;;;0;;;"gla:incomplete; office_area:incomplete"
+866;Норд Гейт;1;;0;;;;0;;;;0;97085;;"gba:incomplete; gla:incomplete; office_area:incomplete"
+867;STONE Парк Победы;2;;0;;;;0;;;;0;39200;;"gba:incomplete; gla:incomplete; office_area:incomplete"
+868;STONE Кунцевская;2;;0;;;;0;;;;0;;;"gba:incomplete; gla:incomplete; office_area:incomplete"
+869;Башня Слава;1;;0;125000;;;0;;;;0;69500;;"gba:incomplete; gla:incomplete; office_area:incomplete"
+87;"Технопарк ""Алкон Север""";1;22275.0;1;;;5178.0;1;;;;0;;;office_area:incomplete
+877;STONE Белорусская 2;1;11490;1;;;;0;;;;0;;;"gla:incomplete; office_area:incomplete"
+88;Офисно-складской комплекс на 60-летия Октября;1;;0;;;;0;;;;0;;;"gba:incomplete; gla:incomplete; office_area:incomplete"
+89;Офисный комплекс на Даниловской наб;1;16000.0;1;;;16000.0;1;;;;0;;;office_area:incomplete
+9;Б. Тульская ул., 19;1;16160.0;1;;;11000.0;1;;;;0;;;office_area:incomplete
+90;MYPRIORITY Мневники;1;6420.0;1;;;5425.0;1;;;;0;;;office_area:incomplete
+91;MYPRIORITY Дубровка;1;47500.0;1;;;38456.0;1;;;;0;;;office_area:incomplete
+92;г. Москва, Тюменская ул., вл. 5;1;82990.0;1;;;67188.704;1;;;;0;;;office_area:incomplete
+93;Офисный комплекс в Мневниковской пойме;1;170000.0;1;;;150000.0;1;;;;0;;;office_area:incomplete
+94;Поклонная, 5;1;65000.0;1;;;52624.0;1;;;;0;;;office_area:incomplete
+95;Бумажный пр-д, 2/2;1;17900.0;1;;;14491.84;1;;;;0;;;office_area:incomplete
+96;Нижняя Масловка, 3;1;;0;;;;0;;;;0;;;"gba:incomplete; gla:incomplete; office_area:incomplete"
+97;Звенигородская от Гранель;1;;0;107236;;;0;;;;0;70500;;"gba:incomplete; gla:incomplete; office_area:incomplete"
+98;Наметкина, 14;1;50000.0;1;;;40480.0;1;;;;0;;;office_area:incomplete
+99;Станколит;1;65000.0;1;;;52624.0;1;;;;0;;;office_area:incomplete
+proj-176;АФИ Галерея;1;;0;22000;;;0;;;;0;11000;;"gba:incomplete; gla:incomplete; office_area:incomplete"
+proj-237;Технопарк Октябрьское поле;1;11894;1;11894;0;;0;;;;0;;;"gla:incomplete; office_area:incomplete"
+proj-add-granard-olimpiyskiy-20260925;GRANARD Олимпийский;1;74152;1;;;58000;1;;;;0;58000;;office_area:incomplete
+proj-add-krekshino-20260917;МФК Крёкшино;1;11378;1;;;8564;1;;;;0;8564;;office_area:incomplete
+proj-add-luzhnetskaya-sminex-20260925;Лужнецкая наб. (Sminex);1;;0;;;;0;;;;0;;;"gba:incomplete; gla:incomplete; office_area:incomplete"
+proj-add-mozhayskiy-val-7-20260925;Можайский Вал, вл. 7;1;41000;1;;;;0;;;;0;;;"gla:incomplete; office_area:incomplete"
+proj-add-prime-life-varshavskaya-20260917;Прайм Лайф Варшавская;1;121000;1;;;65000;1;;;;0;65000;;office_area:incomplete

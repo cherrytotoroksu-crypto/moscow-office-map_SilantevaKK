@@ -1804,10 +1804,10 @@
     "layer_project_id": "proj-176",
     "layer_building_id": "cwhost-hist-4b033613e3-bld",
     "layer_subid": "01",
-    "canonical_project_id": null,
+    "canonical_project_id": "proj-176",
     "subid": null,
-    "status": "unresolved",
-    "evidence": null
+    "status": "matched",
+    "evidence": "documented_override"
   },
   {
     "layer_index": 181,
@@ -2524,10 +2524,10 @@
     "layer_project_id": "proj-237",
     "layer_building_id": null,
     "layer_subid": "01",
-    "canonical_project_id": null,
+    "canonical_project_id": "proj-237",
     "subid": null,
-    "status": "unresolved",
-    "evidence": null
+    "status": "matched",
+    "evidence": "documented_override"
   },
   {
     "layer_index": 253,
@@ -4204,7 +4204,7 @@
     "layer_project_id": "proj-add-split-20260917",
     "layer_building_id": null,
     "layer_subid": "01",
-    "canonical_project_id": "proj-add-split-20260917",
+    "canonical_project_id": "861",
     "subid": null,
     "status": "matched",
     "evidence": "project_name_and_registry"

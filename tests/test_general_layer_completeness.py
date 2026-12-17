@@ -20,7 +20,7 @@ from build_all_projects_layer import load_classifier
 
 REGISTRY_PATH = REPO_ROOT / "data" / "all_projects_layer.json"
 CLASSIFIER_PATH = REPO_ROOT / "data" / "unified_classifier_audited_2026-08-27.json"
-MAPPING_PATH = REPO_ROOT / "outputs" / "classifier_registry_mapping_2026-08-30.json"
+MAPPING_PATH = REPO_ROOT / "outputs" / "classifier_registry_mapping_current.json"
 CLASSIFIER_HTML_PATH = REPO_ROOT / "classifier.html"
 
 

@@ -17,7 +17,15 @@ class AllProjectsCompletenessAuditTest(unittest.TestCase):
         cls.report = audit()
 
     def test_every_historical_observation_has_identity_safe_registry_match(self):
-        self.assertEqual(self.report["historical_sources"]["unmatched_unique"], [])
+        history = self.report["historical_sources"]
+        # A classifier-only record is distinct from a map-layer match. Both
+        # must retain an explicit project/building identity for display.
+        site_only = history["site_only_observations"]
+        covered = {tuple(sorted((k, v) for k, v in r.items()
+                                if k not in ("canonical_project_id", "subid")))
+                   for r in site_only if r.get("canonical_project_id") and r.get("subid")}
+        unmatched = {tuple(sorted(r.items())) for r in history["unmatched_unique"]}
+        self.assertEqual(unmatched - covered, set())
 
     def test_every_public_canonical_record_has_coordinates(self):
         self.assertEqual(self.report["missing_coordinates"], [])

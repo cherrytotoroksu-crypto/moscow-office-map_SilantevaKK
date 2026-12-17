@@ -1,0 +1,79 @@
+{
+  "counts": {
+    "site_records": 925,
+    "projects": 870,
+    "layer": 429,
+    "links": 429,
+    "q4_buildings": 113,
+    "q4_lots": 4263
+  },
+  "issue_counts": {
+    "site_unresolved": 1,
+    "link_unresolved": 2,
+    "link_project_only": 1
+  },
+  "issues": [
+    {
+      "kind": "site_unresolved",
+      "name": "Митьково грузовой двор"
+    },
+    {
+      "kind": "link_unresolved",
+      "index": 242,
+      "name": "БЦ Сколковский"
+    },
+    {
+      "kind": "link_project_only",
+      "index": 314,
+      "name": "Федерация (Сити)"
+    },
+    {
+      "kind": "link_unresolved",
+      "index": 417,
+      "name": "Мнёвники от Гранель"
+    }
+  ],
+  "baseline_comparison": {
+    "baseline": "HEAD",
+    "removed_pairs": [],
+    "added_pairs": [
+      [
+        "proj-176",
+        "01"
+      ],
+      [
+        "proj-237",
+        "01"
+      ]
+    ],
+    "renamed_pairs": [],
+    "changed_links": [
+      {
+        "layer_index": 180,
+        "before": [
+          null,
+          null,
+          "unresolved"
+        ],
+        "after": [
+          "proj-176",
+          null,
+          "matched"
+        ]
+      },
+      {
+        "layer_index": 252,
+        "before": [
+          null,
+          null,
+          "unresolved"
+        ],
+        "after": [
+          "proj-237",
+          null,
+          "matched"
+        ]
+      }
+    ]
+  }
+}

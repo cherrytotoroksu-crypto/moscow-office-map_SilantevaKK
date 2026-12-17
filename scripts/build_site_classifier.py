@@ -5,6 +5,8 @@ from collections import Counter, defaultdict
 from pathlib import Path
 from recompute_geo import compute_geo
 from classifier_timeline import attach_timeline
+from audit_project_areas import build_project_area_summaries
+from classifier_project_identity import canonicalize_project_rows
 
 ROOT = Path(__file__).resolve().parents[1]
 DATA = ROOT / "data"
@@ -21,8 +23,9 @@ def load(name):
 
 
 def build():
-    audited = load("unified_classifier_audited_2026-08-27.json")["records"]
-    q4 = load("buildings_202612.json")
+    audited = canonicalize_project_rows(load("unified_classifier_audited_2026-08-27.json")["records"]
+                                        + load("classifier_verified_projects.json"))
+    q4 = canonicalize_project_rows(load("buildings_202612.json"))
     by_pair = {}
     source_groups = defaultdict(list)
     names = defaultdict(Counter)
@@ -133,6 +136,41 @@ def build():
         if pid not in names:
             names[pid][pname] += 1
 
+    # Preserve the scope of existing map areas when joining them to the
+    # classifier. Project areas must never become individual building areas.
+    layer_rows = load("all_projects_layer.json")
+    for link in load("project_identity_crosswalk.json"):
+        if link.get("status") != "matched" or not link.get("canonical_project_id"):
+            continue
+        i = link.get("layer_index")
+        if not isinstance(i, int) or not 0 <= i < len(layer_rows):
+            continue
+        source = layer_rows[i]
+        if (source.get("canonical_project_id") != link.get("layer_project_id")
+                or source.get("canonical_building_id") != link.get("layer_building_id")
+                or source.get("subid") != link.get("layer_subid")):
+            continue
+        value = source.get("office_area")
+        if not isinstance(value, (int, float)) or isinstance(value, bool) or value <= 0:
+            continue
+        pid = str(link["canonical_project_id"])
+        scope = source.get("area_scope")
+        sub = str(link.get("subid") or "")
+        for (row_pid, row_sub), entry in by_pair.items():
+            if row_pid != pid or (scope == "building" and row_sub != sub):
+                continue
+            entry.setdefault("legacy_area_candidates", []).append({
+                "field": "office_area", "value": value, "scope": scope,
+                "source": source.get("source"), "layer_project_id": source.get("canonical_project_id")})
+            # Only manually reviewed entries can fill an empty value. Existing
+            # source reviews take precedence over this older map record.
+            if source.get("source") != "manual_web_verification":
+                continue
+            field = "project_office_area" if scope == "project" else "office_area" if scope == "building" else None
+            if field and entry.get(field) is None:
+                entry[field] = value
+                entry.setdefault("area_lineage", {})[field] = "all_projects_layer:manual_web_verification"
+
     records = []
     for (pid, sub), row in by_pair.items():
         row["canonical_project_id"], row["subid"] = pid, sub
@@ -144,15 +182,15 @@ def build():
         records.append(row)
     records.extend(pending)
     attach_timeline(records)
+    fields = {"ao": "geo_ao", "raion": "geo_raion", "zone": "geo_zone",
+              "submarket": "geo_submarket", "bizFormed": "geo_bizFormed",
+              "bizForming": "geo_bizForming"}
     for row in records:
         lat, lng = row.get("latitude"), row.get("longitude")
         if not (isinstance(lat, (int, float)) and isinstance(lng, (int, float))
                 and 55.3 <= lat <= 56.2 and 36.8 <= lng <= 38.2):
             continue
         geo = compute_geo(lat, lng)
-        fields = {"ao": "geo_ao", "raion": "geo_raion", "zone": "geo_zone",
-                  "submarket": "geo_submarket", "bizFormed": "geo_bizFormed",
-                  "bizForming": "geo_bizForming"}
         previous = {}
         for src, dst in fields.items():
             value = geo[src] or None
@@ -191,6 +229,15 @@ def build():
         if review:
             row["previous_source_values"] = {k: row.get(k) for k in ("cls", "gba", "gla")}
             row.update(review)
+            if "latitude" in review or "longitude" in review:
+                lat, lng = row.get("latitude"), row.get("longitude")
+                if (isinstance(lat, (int, float)) and isinstance(lng, (int, float))
+                        and 55.3 <= lat <= 56.2 and 36.8 <= lng <= 38.2):
+                    geo = compute_geo(lat, lng)
+                    for src, dst in fields.items():
+                        row[dst] = geo[src] or None
+                    row["geo_source"] = "Координаты и границы карты"
+                    row["geo_review_status"] = "Координаты требуют проверки"
             row["reviewed_fields"] = [k for k in ("cls", "gba", "gla", "office_area", "gia", "aboveground_area", "useful_area",
                 "project_total_area", "project_aboveground_area", "project_office_area", "project_gla") if k in review]
             row["needs_review"] = True
@@ -242,7 +289,8 @@ def build():
             if scope == "building" and (not link.get("subid") or str(row.get("subid")) != str(link["subid"])):
                 continue
             row.setdefault("registry_timeline", []).append(timeline)
-    return {"schema_version": 1, "review_count": len(pending), "records": records, "layer_links": links}
+    return {"schema_version": 1, "review_count": len(pending), "records": records, "layer_links": links,
+            "project_area_summaries": build_project_area_summaries(records)}
 
 
 if __name__ == "__main__":

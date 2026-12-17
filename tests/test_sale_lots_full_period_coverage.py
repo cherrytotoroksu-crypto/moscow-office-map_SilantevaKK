@@ -23,6 +23,7 @@ DATA = REPO_ROOT / "data"
 REGISTRY_PATH = DATA / "all_projects_layer.json"
 
 CLASS_LABELS = {"A", "A+", "B", "B+"}
+REVIEW_QUEUE = REPO_ROOT / "scripts" / "sale_lot_review_queue.json"
 
 # outputs/unified_codifier_review_queue_2026-08-18.md: упомянут во внешнем
 # аудите продажных кандидатов, но строка не найдена ни в одном файле
@@ -40,6 +41,7 @@ class SaleLotsFullPeriodCoverageTest(unittest.TestCase):
         cls.registry_aliases = set()
         for r in cls.registry:
             cls.registry_aliases |= set(r.get("aliases") or [])
+        cls.review_queue = json.loads(REVIEW_QUEUE.read_text(encoding="utf-8"))
 
         cls.lot_keys_by_file = {}
         for path in sorted(DATA.glob("lots_20*.json")):
@@ -61,11 +63,35 @@ class SaleLotsFullPeriodCoverageTest(unittest.TestCase):
                 continue
             if key in self.registry_names or key in self.registry_aliases:
                 continue
+            if key in self.review_queue:
+                # The queue records unresolved historical names and current
+                # crosswalk candidates without silently merging corpora.
+                self.assertEqual(self.review_queue[key]["files"], self.lot_keys_by_file[key])
+                continue
             unaccounted.append(key)
         self.assertEqual(
             unaccounted, [],
             f"Новые несовпадающие ключи lots_*.json, не в реестре и не в review_queue: {unaccounted}",
         )
+
+    def test_review_candidates_have_current_crosswalk_evidence(self):
+        buildings = json.loads((DATA / "buildings_202612.json").read_text(encoding="utf-8"))
+        links = json.loads((DATA / "project_identity_crosswalk.json").read_text(encoding="utf-8"))
+        for name, entry in self.review_queue.items():
+            self.assertIn(name, self.lot_keys_by_file)
+            self.assertIn(entry["status"], {"unresolved", "q4_crosswalk_candidate"})
+            if entry["status"] == "unresolved":
+                self.assertIsNone(entry["candidate"])
+                continue
+            candidate = entry["candidate"]
+            pairs = {(str(b["canonical_project_id"]), str(b["subid"]).zfill(2))
+                     for b in buildings if b["name"] == name}
+            matches = [self.registry[l["layer_index"]] for l in links
+                       if l["status"] == "matched" and
+                       (str(l["canonical_project_id"]), str(l["subid"]).zfill(2)) in pairs]
+            self.assertTrue(any(r["canonical_project_id"] == candidate["project_id"]
+                                and r.get("canonical_building_id") == candidate["building_id"]
+                                for r in matches), name)
 
     def test_non_project_artifacts_never_in_registry(self):
         artifacts = CLASS_LABELS | NON_PROJECT_SALE_LOT_ARTIFACTS

@@ -22,8 +22,10 @@ def attach_timeline(records):
                     continue
                 row["previous_commission"] = {
                     "year": row.get("commission_year"), "quarter": row.get("commission_quarter")}
+                previous_year = row.get("commission_year")
                 row["commission_year"] = event["year"]
-                row["commission_quarter"] = event["quarter"]
+                if event["quarter"] is not None or previous_year != event["year"]:
+                    row["commission_quarter"] = event["quarter"]
                 row["commission_date_kind"] = event["kind"]
     return records
 

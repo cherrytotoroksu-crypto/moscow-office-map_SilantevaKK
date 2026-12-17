@@ -34,19 +34,20 @@ jobs:
       - name: Verify history transfer
         run: |
           python -m unittest discover -s tests -p test_git_snapshot.py
+          python -m unittest discover -s tests -p test_parser_health_export.py
           python -m unittest discover -s tests -p test_public_parser_registry.py
       - name: Restore trusted state and collect
         run: |
           python lot_scraper/git_snapshot.py seed
           python -u lot_scraper/snapshot_history.py collect --workers 4 --timeout 90
-      - name: Export public history
-        run: python lot_scraper/git_snapshot.py publish --run-key "$GITHUB_RUN_ID"
+      - name: Export public history and parser health
+        run: python lot_scraper/git_snapshot.py publish --run-key "$GITHUB_RUN_ID" --health-output data/parser_health.json
       - name: Commit and push history
         run: |
           set -euo pipefail
           git config user.name "office-lot-collector[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add -- data/lot_history
+          git add -- data/lot_history data/parser_health.json
           if git diff --cached --quiet; then exit 0; fi
           git commit -m "Update office lot history (run $GITHUB_RUN_ID)"
           git fetch origin main

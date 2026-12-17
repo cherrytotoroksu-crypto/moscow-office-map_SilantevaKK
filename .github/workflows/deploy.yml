@@ -36,6 +36,8 @@ jobs:
           python-version: '3.x'
       - name: Build public site (excludes classifier.html, QA docs, raw sources)
         run: python scripts/build_public_site.py
+        env:
+          YANDEX_TILES_API_KEY: ${{ secrets.YANDEX_TILES_API_KEY }}
       - name: Setup Pages
         uses: actions/configure-pages@v5
       - name: Upload artifact

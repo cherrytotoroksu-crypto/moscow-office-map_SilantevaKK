@@ -305,6 +305,10 @@ const COLS = [
   { key:"project_total_area", label:"Общая площадь проекта, м²", numeric:true },
   { key:"project_aboveground_area", label:"Наземная площадь проекта, м²", numeric:true },
   { key:"project_office_area", label:"Офисная площадь проекта, м²", numeric:true },
+  { key:"sum_gba", label:"Сумма GBA корпусов, м²", numeric:true },
+  { key:"sum_gla", label:"Сумма GLA корпусов, м²", numeric:true },
+  { key:"sum_office_area", label:"Сумма офисов корпусов, м²", numeric:true },
+  { key:"area_coverage", label:"Полнота сумм корпусов" },
   { key:"status", label:"Статус" },
   { key:"commission", label:"Ввод" },
   { key:"timeline", label:"Старт продаж, стройка и ввод" },
@@ -526,6 +530,9 @@ function cellHtml(r, col, idx) {
     case "cls": return `<td class="${confColor(r.confidence)||''}">${esc(r.cls) || '<span class="muted">—</span>'}</td>`;
     case "gba": return `<td class="num ${confColor(r.confidence)||''}">${fmtNum(r.gba)}</td>`;
     case "gla": return `<td class="num ${confColor(r.confidence)||''}">${fmtNum(r.gla)}</td>`;
+    case "sum_gba":
+    case "sum_gla":
+    case "sum_office_area": return `<td class="num">${fmtNum(r[col.key])}</td>`;
     case "status": return `<td>${esc(r.status) || '<span class="muted">—</span>'}</td>`;
     case "commission": return `<td>${esc(commissionLabel(r)) || '<span class="muted">—</span>'}</td>`;
     case "timeline": return `<td>${esc(timelineLabel(r)) || '<span class="muted">—</span>'}</td>`;
@@ -623,7 +630,18 @@ fetch(DATA_URL, { cache: "no-cache" })
         canonical_name: r.canonical_name, address: r.address,
         latitude: r.latitude, longitude: r.longitude, gba: r.gba, gla: r.gla, office_area: r.office_area,
       }));
-      if (members.length === 1) return { ...first, name: first.project_name || first.name, corpora };
+      const summary = (d.project_area_summaries || {})[String(first.canonical_project_id)] || {};
+      const areaFields = {
+        sum_gba: summary.gba?.sum_known ?? null,
+        sum_gla: summary.gla?.sum_known ?? null,
+        sum_office_area: summary.office_area?.sum_known ?? null,
+        area_coverage: ['gba','gla','office_area'].map(k => {
+          const m = summary[k];
+          const labels = { conflict:'конфликт', scope_check_required:'сверить охват', incomplete:'неполно', no_reported_total:'нет итога проекта', consistent:'сходится' };
+          return m ? k + ': ' + m.known_count + '/' + m.building_count + ' · ' + (labels[m.status] || m.status) : '';
+        }).filter(Boolean).join(' / ')
+      };
+      if (members.length === 1) return { ...first, ...areaFields, name: first.project_name || first.name, corpora };
       const confidence = unique("confidence").sort((a, b) => (confidenceRank[String(a).toLowerCase()] ?? -1) - (confidenceRank[String(b).toLowerCase()] ?? -1))[0];
       const links = [...new Set(members.flatMap(r => r.source_links || []))];
       const legacy = [...new Set(members.flatMap(r => r.legacy_ids || []))];
@@ -636,7 +654,7 @@ fetch(DATA_URL, { cache: "no-cache" })
         return values.length ? values.reduce((s, v) => s + v, 0) / values.length : null;
       };
       return {
-        ...first,
+        ...first, ...areaFields,
         project_no: members.find(r => r.project_no != null)?.project_no ?? first.project_no,
         canonical_no: members.find(r => r.canonical_no != null)?.canonical_no ?? first.canonical_no,
         name: first.project_name || first.name,

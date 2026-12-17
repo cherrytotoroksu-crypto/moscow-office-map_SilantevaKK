@@ -1,26 +1,26 @@
 {
-  "records": 924,
+  "records": 925,
   "links": 429,
   "link_statuses": {
-    "matched": 424,
-    "unresolved": 4,
+    "matched": 426,
+    "unresolved": 2,
     "project_only": 1
   },
   "field_reviews": {
     "cls": {
-      "populated": 526,
+      "populated": 525,
       "reviewed_with_sources": 87,
-      "without_field_review": 439
+      "without_field_review": 438
     },
     "gba": {
       "populated": 583,
-      "reviewed_with_sources": 28,
-      "without_field_review": 555
+      "reviewed_with_sources": 29,
+      "without_field_review": 554
     },
     "gla": {
-      "populated": 491,
+      "populated": 489,
       "reviewed_with_sources": 6,
-      "without_field_review": 485
+      "without_field_review": 483
     },
     "office_area": {
       "populated": 19,
@@ -28,14 +28,14 @@
       "without_field_review": 0
     },
     "project_total_area": {
-      "populated": 29,
-      "reviewed_with_sources": 29,
-      "without_field_review": 0
+      "populated": 32,
+      "reviewed_with_sources": 30,
+      "without_field_review": 2
     },
     "project_office_area": {
-      "populated": 32,
-      "reviewed_with_sources": 32,
-      "without_field_review": 0
+      "populated": 38,
+      "reviewed_with_sources": 33,
+      "without_field_review": 5
     },
     "project_gla": {
       "populated": 4,
@@ -44,32 +44,53 @@
     }
   },
   "coordinate_statuses": {
-    "Координаты требуют проверки": 833,
+    "Координаты требуют проверки": 834,
     "По точным координатам": 69,
     "Нет координат": 22
   },
   "issue_counts": {
+    "map_fields_recomputed": 54,
     "district_layers_overlap": 89,
-    "map_fields_recomputed": 53,
     "repeated_source_id": 4,
-    "snapshot_field_difference": 20,
-    "link_unresolved": 4,
+    "snapshot_field_difference": 21,
+    "link_unresolved": 2,
     "link_project_only": 1
   },
   "missing_fields": {
-    "cls": 398,
-    "gba": 341,
-    "gla": 433,
-    "office_area": 905,
+    "cls": 400,
+    "gba": 342,
+    "gla": 436,
+    "office_area": 906,
     "address": 17,
     "latitude": 22,
     "longitude": 22,
-    "commission_year": 562,
+    "commission_year": 563,
     "developer": 114,
     "geo_bizFormed": 683,
-    "geo_bizForming": 614
+    "geo_bizForming": 615
   },
   "issues": [
+    {
+      "kind": "map_fields_recomputed",
+      "key": "proj-176:01",
+      "previous": {
+        "geo_ao": null,
+        "geo_raion": null,
+        "geo_zone": null,
+        "geo_submarket": null,
+        "geo_bizFormed": null
+      }
+    },
+    {
+      "kind": "map_fields_recomputed",
+      "key": "proj-237:01",
+      "previous": {
+        "geo_ao": null,
+        "geo_raion": null,
+        "geo_zone": null,
+        "geo_submarket": null
+      }
+    },
     {
       "kind": "district_layers_overlap",
       "key": "12:01",
@@ -984,14 +1005,6 @@
       "forming": "Ходынка"
     },
     {
-      "kind": "map_fields_recomputed",
-      "key": "861:01",
-      "previous": {
-        "geo_ao": null,
-        "geo_raion": null
-      }
-    },
-    {
       "kind": "repeated_source_id",
       "key": "221:01",
       "names": [
@@ -1083,6 +1096,14 @@
       "snapshot": 39000,
       "classifier": 39050,
       "reviewed": true
+    },
+    {
+      "kind": "snapshot_field_difference",
+      "key": "147:01",
+      "field": "year",
+      "snapshot": 2027,
+      "classifier": 2028,
+      "reviewed": false
     },
     {
       "kind": "snapshot_field_difference",
@@ -1198,20 +1219,8 @@
     },
     {
       "kind": "link_unresolved",
-      "key": 180,
-      "name": "AFI GAllery",
-      "project": null
-    },
-    {
-      "kind": "link_unresolved",
       "key": 242,
       "name": "БЦ Сколковский",
-      "project": null
-    },
-    {
-      "kind": "link_unresolved",
-      "key": 252,
-      "name": "Октябрьское поле (бывший — Общественно-деловой центр \"Октябрьское поле\")",
       "project": null
     },
     {

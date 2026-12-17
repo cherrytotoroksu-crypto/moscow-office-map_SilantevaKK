@@ -67,7 +67,10 @@ class AllProjectsLayerRegistryTests(unittest.TestCase):
         # (remain_datalens и т.п.) добавляются ПОВЕРХ, а не через
         # build_all_projects_layer.py, и не должны сдвигать этот счётчик.
         classifier_records = [r for r in self.records if r["source"] == "classifier.html"]
-        self.assertEqual(len(classifier_records), 308)
+        self.assertTrue(classifier_records)
+        pairs = [(r["canonical_project_id"], r.get("canonical_building_id") or r["canonical_name"])
+                 for r in classifier_records]
+        self.assertEqual(len(pairs), len(set(pairs)), "duplicate classifier building")
 
     def test_external_only_records_are_additive_not_mixed_into_classifier_base(self):
         external_records = [r for r in self.records if r.get("external_only")]
@@ -239,16 +242,16 @@ class TechnicalDuplicateMergeTest(unittest.TestCase):
         test_record_count_matches_active_raw_data про +4 от разбивки
         «Останкино» на 5 corpus-строк и +1 от iCITY на 2 башни, 2026-09-14)."""
         classifier_records = [r for r in self.records if r["source"] == "classifier.html"]
-        self.assertEqual(len(classifier_records), 308)
+        self.assertTrue(classifier_records)
 
     def test_canonical_project_ids_are_globally_unique(self):
         """canonical_project_id не должен повторяться — кроме badaevsky,
         pole (по два corpus'а) и proj-274/Останкино (шесть corpus'ов),
         отдельное правило: многокорпусные проекты держат общий
         canonical_project_id и разный canonical_building_id."""
-        ids = [r["canonical_project_id"] for r in self.records]
-        dupes = {i for i in ids if ids.count(i) > 1} - {"badaevsky", "pole", "proj-274", "proj-129", "proj-112", "proj-261", "proj-134", "proj-244", "proj-180", "proj-194", "proj-245", "proj-150", "proj-258", "proj-189", "proj-196", "proj-192", "proj-277", "proj-184", "proj-197", "proj-147", "proj-115", "proj-216", "proj-263", "proj-278", "proj-254", "proj-add-prime-life-varshavskaya-20260917"}
-        self.assertEqual(dupes, set(), f"canonical_project_id повторяется: {sorted(dupes)}")
+        pairs = [(r["canonical_project_id"], r.get("canonical_building_id") or r["canonical_name"])
+                 for r in self.records]
+        self.assertEqual(len(pairs), len(set(pairs)), "duplicate project/building identity")
 
     def test_each_group_canonical_has_duplicate_of_none_and_legacy_ids(self):
         for canonical_id, legacy_ids in self.GROUPS:

@@ -398,6 +398,10 @@ const CODIFIER_COLUMNS = [
   // memory) — пусто, а не 0/GLA, там где не подтверждено отдельно.
   {key:'reg_project_gba', label:'Общая площадь проекта (реестр), м²', type:'number', visible:true},
   {key:'reg_project_office_area', label:'Площадь офисов проекта (реестр), м²', type:'number', visible:true},
+  {key:'sum_project_gba', label:'Сумма GBA корпусов, м²', type:'number', visible:true},
+  {key:'sum_project_gla', label:'Сумма GLA корпусов, м²', type:'number', visible:true},
+  {key:'sum_project_office', label:'Сумма офисов корпусов, м²', type:'number', visible:true},
+  {key:'area_coverage', label:'Полнота сумм корпусов', type:'text', visible:true},
   {key:'reg_corpus_gba', label:'Общая площадь корпуса (реестр), м²', type:'number', visible:true},
   {key:'reg_corpus_office_area', label:'Площадь офисов корпуса (реестр), м²', type:'number', visible:true},
   {key:'status', label:'Статус', type:'text', visible:true},
@@ -1074,6 +1078,15 @@ async function loadCodifier() {
     r.reg_corpus_office_area = r.reviewed_fields ? (r.office_area ?? null) : (r.office_area ?? (reg ? reg.office_area : null));
     r.reg_project_gba = r.project_total_area ?? null;
     r.reg_project_office_area = r.project_office_area ?? null;
+    const areaSummary = (classifierData.project_area_summaries || {})[String(r.canonical_project_id)] || {};
+    r.sum_project_gba = areaSummary.gba?.sum_known ?? null;
+    r.sum_project_gla = areaSummary.gla?.sum_known ?? null;
+    r.sum_project_office = areaSummary.office_area?.sum_known ?? null;
+    r.area_coverage = ['gba', 'gla', 'office_area'].map(k => {
+      const m = areaSummary[k];
+      const labels = { conflict:'конфликт', scope_check_required:'сверить охват', incomplete:'неполно', no_reported_total:'нет итога проекта', consistent:'сходится' };
+      return m ? k + ': ' + m.known_count + '/' + m.building_count + ' · ' + (labels[m.status] || m.status) : '';
+    }).filter(Boolean).join(' / ');
 
     // "Название проекта" (project_name) теперь ЗАПЕЧЕНО в самом файле
     // data/unified_classifier_audited_2026-08-27.json (scripts/bake_project_names.py,

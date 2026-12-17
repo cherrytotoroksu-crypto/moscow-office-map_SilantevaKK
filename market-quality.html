@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; object-src 'none'; base-uri 'self';">
+<meta name="robots" content="noindex, nofollow">
+<title>Качество данных и Q4</title>
+<link rel="icon" href="favicon.svg">
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f4f5f7;color:#18243b;font:14px/1.5 "Segoe UI",Arial,sans-serif}
+header{background:#17243d;color:white;border-bottom:3px solid #a6093d;padding:16px 24px;display:flex;gap:20px;align-items:center;flex-wrap:wrap}
+header a{color:#d8e1f3}h1{font-size:21px;margin:0}main{max-width:1450px;margin:auto;padding:20px}
+section{background:white;border:1px solid #dfe3e9;border-radius:8px;padding:16px;margin-bottom:16px}
+h2{font-size:18px;margin:0 0 10px}.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px;margin-bottom:16px}
+.card{background:white;border:1px solid #dfe3e9;border-top:3px solid #a6093d;border-radius:7px;padding:12px}
+.card strong{display:block;font-size:23px}.muted{color:#5d6878;font-size:13px}.controls{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}
+input,select,button{font:inherit;padding:7px;border:1px solid #c9cfd9;border-radius:4px;background:white;color:inherit}
+input{min-width:190px;flex:1}button{cursor:pointer}button:disabled{opacity:.5;cursor:default}
+.scroll{overflow:auto;max-height:520px}table{width:100%;border-collapse:collapse;white-space:nowrap;font-size:13px}
+th,td{text-align:left;padding:8px;border-bottom:1px solid #e1e4ea}th{position:sticky;top:0;background:#eaf0f8;z-index:1}
+.error{color:#a6093d;font-weight:600}.review{color:#795400}.notice{border-left:3px solid #a6093d;padding:6px 12px;background:#fff7f9}
+@media(max-width:600px){main{padding:10px}section{padding:10px}header{padding:12px}}
+</style>
+</head>
+<body>
+<header><h1>Качество данных и Q4</h1><a href="index.html">Карта</a><a href="codifier.html">Онлайн-таблицы</a><a href="lot-history.html">История лотов</a></header>
+<main>
+<p id="loadStatus" role="status">Загрузка отчёта…</p>
+<div id="report" hidden>
+  <div id="cards" class="cards"></div>
+  <section><h2>Сравнение Q3 и Q4 2026</h2>
+    <p class="muted">Состав квартальных срезов. Цена взвешена по площади строк с известной полной ценой.</p>
+    <div class="controls"><select id="group" aria-label="Группировка"><option value="total">Весь рынок</option><option value="classes">По классам</option><option value="projects">По проектам</option></select><button id="exportComparison">Скачать CSV</button></div>
+    <div class="scroll"><table><thead><tr><th>Группа</th><th>Лоты Q3</th><th>Лоты Q4</th><th>м² Q3</th><th>м² Q4</th><th>Δ площади</th><th>Цена/м² Q3</th><th>Цена/м² Q4</th><th>Δ цены</th></tr></thead><tbody id="comparison"></tbody></table></div>
+    <p id="pricedCoverage" class="muted"></p>
+    <p id="matchNote" class="notice"></p>
+    <div id="notes" class="muted"></div>
+  </section>
+  <section><h2>Состояние парсеров</h2><p id="health" class="muted"></p>
+    <div class="controls"><input id="targetSearch" placeholder="Проект, корпус или парсер" aria-label="Поиск парсера"><select id="targetStatus" aria-label="Статус парсера"><option value="">Все статусы</option></select></div>
+    <div class="scroll"><table><thead><tr><th>Проект</th><th>Корпус</th><th>Парсер</th><th>Статус</th><th>Причина</th><th>Строк</th></tr></thead><tbody id="targets"></tbody></table></div>
+  </section>
+  <section><h2>Проверки классификатора и карты</h2>
+    <div class="controls"><input id="issueSearch" placeholder="Проект, ID или проверка" aria-label="Поиск проверок"><select id="severity" aria-label="Уровень"><option value="">Все уровни</option><option value="error">Ошибки</option><option value="review">На проверку</option></select></div>
+    <p id="issueCount" class="muted"></p>
+    <div class="scroll"><table><thead><tr><th>Уровень</th><th>Проект</th><th>ID проекта</th><th>SubID</th><th>Проверка</th><th>Строк</th></tr></thead><tbody id="issues"></tbody></table></div>
+    <div class="controls"><button id="prev">Назад</button><button id="next">Далее</button><span id="page" class="muted"></span></div>
+  </section>
+</div>
+</main>
+<script>
+const $ = id => document.getElementById(id);
+const fmt = n => typeof n === 'number' && Number.isFinite(n) ? Math.round(n).toLocaleString('ru-RU') : '—';
+const row = (values, cls) => {
+  const tr = document.createElement('tr');
+  if (cls) tr.className = cls;
+  for (const value of values) { const td = document.createElement('td'); td.textContent = value ?? '—'; tr.appendChild(td); }
+  return tr;
+};
+const matches = (obj, query) => Object.values(obj).join(' ').toLocaleLowerCase('ru').includes(query.trim().toLocaleLowerCase('ru'));
+const statusNames = {ok:'Свежая выгрузка',ok_empty:'Подтверждённое отсутствие',error:'Ошибка',manual:'Ручной источник',
+  empty_unverified:'Пусто, не проверено',identity_review:'Проверить ID',partial_review:'Неполная выгрузка',auto_review:'Проверить автоопределение'};
+const reasons = {timeout:'Таймаут',connection:'Соединение',http:'HTTP',other:'Другая ошибка'};
+const issueNames = {
+  coordinates_missing:'Нет координат',coordinates_outside_check:'Координаты вне контрольной области',
+  site_unresolved:'Не определён ID',link_unresolved:'Связь не подтверждена',link_project_only:'Подтверждён только проект',
+  class_requires_approval:'Класс требует согласования',lot_area_missing:'Нет площади лота',lot_total_missing:'Нет полной цены',
+  lot_price_inconsistent:'Цена за м² расходится с полной ценой',lot_duplicate_id:'Повтор ID лота',
+  'gba:incomplete':'Не все общие площади известны','gla:incomplete':'Не все GLA известны',
+  'office_area:incomplete':'Не все офисные площади известны','gba:difference':'Проверить охват общей площади',
+  'office_area:difference':'Проверить охват офисной площади','gla:building_conflict':'Конфликт GLA корпуса',
+  project_or_building_scope_ambiguous:'Неясен охват площади'
+};
+function issueName(kind) {
+  const q=/^(Q[34]):(.+)$/.exec(kind);
+  return q?q[1]+' · '+(issueNames[q[2]]||q[2]):issueNames[kind]||kind;
+}
+let report, page = 0;
+const pageSize = 100;
+function card(label, value) {
+  const el = document.createElement('div'); el.className='card';
+  const title=document.createElement('span'); title.textContent=label;
+  const number=document.createElement('strong'); number.textContent=value;
+  el.append(title,number); $('cards').appendChild(el);
+}
+function comparisonRows() {
+  const c=report.comparison, group=$('group').value;
+  const a=group==='total'?{'Весь рынок':c.Q3.totals}:c.Q3[group];
+  const b=group==='total'?{'Весь рынок':c.Q4.totals}:c.Q4[group];
+  const delta=(x,y)=>typeof x==='number' && x>0 && typeof y==='number' ? (y/x-1)*100 : null;
+  return [...new Set([...Object.keys(a),...Object.keys(b)])].sort().map(key=>{
+    const x=a[key], y=b[key];
+    return [group==='projects'?key:'',y?.name || x?.name || key,x?.lots,y?.lots,x?.area,y?.area,
+      delta(x?.area,y?.area),x?.weighted_price,y?.weighted_price,delta(x?.weighted_price,y?.weighted_price)];
+  });
+}
+function compare() {
+  const body=$('comparison'); body.replaceChildren();
+  const percent=n=>typeof n==='number'?(n>0?'+':'')+n.toFixed(1)+'%':'—';
+  for (const [id,name,l3,l4,a3,a4,da,p3,p4,dp] of comparisonRows()) {
+    body.appendChild(row([id?id+' · '+name:name,fmt(l3),fmt(l4),fmt(a3),fmt(a4),percent(da),fmt(p3),fmt(p4),percent(dp)]));
+  }
+}
+function exportComparison() {
+  const cell=v=>{
+    let s=String(v??'');
+    if(typeof v==='string' && /^[=+\-@\t\r]/.test(s)) s="'"+s;
+    return '"'+s.replace(/"/g,'""')+'"';
+  };
+  const rows=[['ID проекта','Группа','Лоты Q3','Лоты Q4','м² Q3','м² Q4','Δ площади %','Цена/м² Q3','Цена/м² Q4','Δ цены %'],...comparisonRows()];
+  const blob=new Blob(['\ufeff'+rows.map(r=>r.map(cell).join(';')).join('\r\n')],{type:'text/csv;charset=utf-8'});
+  const url=URL.createObjectURL(blob), a=document.createElement('a');
+  a.href=url;a.download='office-Q3-Q4-'+$('group').value+'.csv';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);
+}
+function targets() {
+  const body=$('targets'); body.replaceChildren();
+  const q=$('targetSearch').value, status=$('targetStatus').value;
+  const found=report.history.targets.filter(t=>matches(t,q) && (!status || t.status===status));
+  for (const t of found) body.appendChild(row([t.project,t.corpus,t.site,statusNames[t.status]||t.status,reasons[t.reason]||'—',fmt(t.count)]));
+}
+function issues() {
+  const q=$('issueSearch').value, sev=$('severity').value;
+  const list=report.findings.filter(f=>matches(f,q) && (!sev || f.severity===sev));
+  const pages=Math.max(1,Math.ceil(list.length/pageSize)); page=Math.min(page,pages-1);
+  const body=$('issues'); body.replaceChildren();
+  for (const f of list.slice(page*pageSize,(page+1)*pageSize))
+    body.appendChild(row([f.severity==='error'?'Ошибка':'На проверку',f.name,f.project_id,f.subid,issueName(f.kind),fmt(f.count)],f.severity));
+  $('issueCount').textContent='Найдено проверок — '+fmt(list.length);
+  $('page').textContent='Страница '+(page+1)+' из '+pages;
+  $('prev').disabled=page===0; $('next').disabled=page>=pages-1;
+}
+fetch('data/market_quality.json').then(r=>{if(!r.ok) throw Error(r.status); return r.json();}).then(data=>{
+  report=data; $('loadStatus').hidden=true; $('report').hidden=false;
+  card('Ошибки',fmt(data.counts.error||0)); card('На проверку',fmt(data.counts.review||0));
+  card('Проекты с лотами Q4',fmt(data.comparison.Q4.totals.projects));
+  card('Лоты Q4',fmt(data.comparison.Q4.totals.lots));
+  const m=data.comparison.matching;
+  const coverage=q=>{const t=data.comparison[q].totals;return t.area?Math.round(t.priced_area/t.area*100)+'%':'—';};
+  $('pricedCoverage').textContent='Доля площади с полной ценой — Q3: '+coverage('Q3')+', Q4: '+coverage('Q4')+'.';
+  $('matchNote').textContent='Точных совпадений ID лотов — '+fmt(m.exact_id_matches)+'. '+m.note+
+    (data.comparison.Q3.totals.unique_identified_lots===0?' В Q3 нет уникальных ID лотов.':'');
+  for (const note of data.notes) {const p=document.createElement('p');p.textContent=note;$('notes').appendChild(p);}
+  const h=data.history;
+  $('health').textContent=h.state==='no_runs'?'Публичных запусков пока нет. Состояние парсеров неизвестно.':
+    'Последний запуск — '+h.last_run+'. '+Object.entries(h.counts).map(([k,v])=>(statusNames[k]||k)+': '+v).join(' · ')+
+    (h.published===false?' · История лотов не обновлена из-за недостаточного покрытия.':'');
+  for (const s of [...new Set(h.targets.map(t=>t.status))].sort()) {
+    const o=document.createElement('option');o.value=s;o.textContent=statusNames[s]||s;$('targetStatus').appendChild(o);
+  }
+  $('group').addEventListener('change',compare); $('targetSearch').addEventListener('input',targets);
+  $('exportComparison').addEventListener('click',exportComparison);
+  $('targetStatus').addEventListener('change',targets);
+  for (const id of ['issueSearch','severity']) $(id).addEventListener(id==='issueSearch'?'input':'change',()=>{page=0;issues();});
+  $('prev').onclick=()=>{page=Math.max(0,page-1);issues();}; $('next').onclick=()=>{page++;issues();};
+  compare(); targets(); issues();
+}).catch(()=>{$('loadStatus').textContent='Отчёт не загрузился. Пересоберите data/market_quality.json и откройте страницу через сервер.';});
+</script>
+</body>
+</html>

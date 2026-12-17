@@ -1,5 +1,6 @@
 """Link map records to the classifier at project and building grain."""
 import json
+from classifier_project_identity import canonicalize_project_rows
 import re
 from collections import defaultdict
 from pathlib import Path
@@ -56,6 +57,11 @@ def first_tower_match(code, rows):
 
 
 def build(layer, audited, q4):
+    existing = {r.get("unified_id") for r in audited}
+    audited = list(audited) + [r for r in load("classifier_verified_projects")
+                               if r.get("unified_id") not in existing]
+    audited = canonicalize_project_rows(audited)
+    q4 = canonicalize_project_rows(q4)
     by_pid = defaultdict(list)
     by_legacy = defaultdict(set)
     by_name = defaultdict(set)

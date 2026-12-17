@@ -248,5 +248,55 @@
     "label": "Плановый ввод JOIS MAST",
     "qualifier": "По инвестиционной презентации",
     "source": "https://jois.moscow/images/investments/zpif.pdf"
+  },
+  {
+    "project_id": "147",
+    "subid": "01",
+    "kind": "commission_planned",
+    "year": 2028,
+    "quarter": 1,
+    "label": "Light City / A",
+    "qualifier": "Developer planned commissioning, replaces Q4 2026 snapshot year 2027",
+    "source": "https://lightcity.moscow/news/11"
+  },
+  {
+    "project_id": "159",
+    "subid": "01",
+    "kind": "construction_start",
+    "year": 2025,
+    "quarter": 1,
+    "label": "NOON construction start",
+    "qualifier": "Developer reports construction started Q1 2025; September 2026 was planned, not confirmed actual",
+    "source": "https://d-a.ru/news/sozdavaya-ofisy-s-umom-kak-perevesti-kontseptsiyu-v-yarkuyu-arkhitekturu/"
+  },
+  {
+    "project_id": "196",
+    "subid": "03",
+    "kind": "sales_start",
+    "year": 2023,
+    "quarter": 4,
+    "label": "STONE Khodynka 1 club tower sales",
+    "qualifier": "13-storey club tower, announced 13.12.2023",
+    "source": "https://stone.ru/presscenter/start-prodazh-klubnyj-korpus-stone-hodynka"
+  },
+  {
+    "project_id": "258",
+    "subid": "01",
+    "kind": "commission_planned",
+    "year": 2032,
+    "quarter": null,
+    "label": "STONE SKY Khodynka F1 planned readiness",
+    "qualifier": "Developer gives year only",
+    "source": "https://stone.ru/catalog/offices/sky-hodinka/f1-2500"
+  },
+  {
+    "project_id": "258",
+    "subid": "02",
+    "kind": "commission_planned",
+    "year": 2032,
+    "quarter": null,
+    "label": "STONE SKY Khodynka F2 planned readiness",
+    "qualifier": "Developer gives year only",
+    "source": "https://stone.ru/catalog/offices/sky-hodinka/f2-605"
   }
 ]

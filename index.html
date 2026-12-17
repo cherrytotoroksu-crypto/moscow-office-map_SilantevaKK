@@ -14,7 +14,7 @@
       addEventListener это не убрать. CSP всё равно ограничивает домены-источники
       скриптов/стилей/тайлов и запрещает <object>/плагины.
   -->
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: https://*.basemaps.cartocdn.com https://*.tile.openstreetmap.org https://server.arcgisonline.com https://api.maptiler.com; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self';">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: https://*.basemaps.cartocdn.com https://tile.openstreetmap.org https://server.arcgisonline.com https://api.maptiler.com https://tiles.api-maps.yandex.ru; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self';">
   <meta name="referrer" content="strict-origin-when-cross-origin">
   <!-- По просьбе пользователя: сайт должен быть сложно найти без точной ссылки —
        не должен индексироваться поисковиками (сама ссылка при этом продолжает
@@ -706,6 +706,7 @@
   <a class="upload-btn" href="classifier.html" target="_blank" rel="noopener" style="margin-top:4px; background:var(--nf-navy); display:flex; align-items:center; justify-content:center; gap:6px; text-decoration:none;"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><rect x="3" y="4" width="18" height="16" rx="1.5" stroke="#ffffff" stroke-width="2"/><line x1="3" y1="9" x2="21" y2="9" stroke="#ffffff" stroke-width="2"/><line x1="9" y1="9" x2="9" y2="20" stroke="#ffffff" stroke-width="2"/></svg>Классификатор зданий</a>
   <a class="upload-btn" href="codifier.html" target="_blank" rel="noopener" style="margin-top:4px; background:#2E4066; display:flex; align-items:center; justify-content:center; gap:6px; text-decoration:none;"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><rect x="3" y="4" width="7" height="16" rx="1" stroke="#ffffff" stroke-width="2"/><rect x="14" y="4" width="7" height="7" rx="1" stroke="#ffffff" stroke-width="2"/><rect x="14" y="14" width="7" height="6" rx="1" stroke="#ffffff" stroke-width="2"/></svg>Онлайн-таблицы</a>
   <a class="upload-btn" href="analytics.html" target="_blank" rel="noopener" style="margin-top:4px; background:var(--nf-red); display:flex; align-items:center; justify-content:center; gap:6px; text-decoration:none;"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M4 20V10M12 20V4M20 20v-7" stroke="#ffffff" stroke-width="2" stroke-linecap="round"/></svg>Конструктор аналитики</a>
+  <a class="upload-btn" href="market-quality.html" target="_blank" rel="noopener" style="margin-top:4px; background:var(--nf-navy); text-decoration:none;">Качество данных и Q4</a>
   <div id="drawStatus" style="font-size:11px;color:#777;margin-top:5px;"></div>
 
   <hr>
@@ -719,9 +720,16 @@
 
   <hr>
   <h3>Подложка</h3>
-  <label class="radio-row"><input type="radio" name="basemap" value="carto" checked> CARTO (светлая)</label>
+  <label class="radio-row"><input type="radio" name="basemap" value="yandex"> Яндекс Карты</label>
+  <div id="yandexKeyPanel" hidden style="margin:6px 0">
+    <label for="yandexTilesKey">Ключ Tiles API</label>
+    <input id="yandexTilesKey" type="password" autocomplete="off" spellcheck="false" style="width:100%">
+    <button type="button" id="enableYandex" class="btn">Подключить</button>
+    <a href="https://yandex.ru/maps-api/console" target="_blank" rel="noopener noreferrer">Получить ключ</a>
+  </div>
+  <label class="radio-row"><input type="radio" name="basemap" value="osm" checked> OpenStreetMap</label>
+  <label class="radio-row"><input type="radio" name="basemap" value="carto"> CARTO (светлая)</label>
   <label class="radio-row"><input type="radio" name="basemap" value="maptiler"> MapTiler (светлая)</label>
-  <label class="radio-row"><input type="radio" name="basemap" value="osm"> OSM</label>
   <label class="radio-row"><input type="radio" name="basemap" value="satellite"> Спутник</label>
   <div id="basemapStatus" role="status" aria-live="polite" style="font-size:12px;color:#666;margin-top:6px"></div>
   <button type="button" id="retryBasemap" class="btn" hidden>Повторить загрузку подложки</button>
@@ -898,6 +906,7 @@
 
 <script src="vendor/leaflet/leaflet.js"></script>
 <script src="vendor/leaflet.markercluster/leaflet.markercluster.js"></script>
+<script src="map-config.js"></script>
 <script>
 // ============================================================
 //  ЛЕНИВАЯ ЗАГРУЗКА ТЯЖЁЛЫХ БИБЛИОТЕК
@@ -1162,19 +1171,48 @@ map.createPane('externalBcPane');
 map.getPane('externalBcPane').style.zIndex = 350;
 
 const basemaps = {
+  yandex: L.tileLayer('', { maxZoom: 20, attribution: '<a href="https://yandex.ru/legal/maps_api/ru/" target="_blank" rel="noopener noreferrer">Условия Яндекс Карт</a>' }),
   carto: L.tileLayer('https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png',
     { attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> &copy; <a href="https://carto.com/attributions">CARTO</a>', subdomains: 'abcd', maxZoom: 19 }),
-  osm: L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',
-    { attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>', maxZoom: 19 }),
+  osm: L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',
+    { attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a> · <a href="https://www.openstreetmap.org/fixthemap">Сообщить об ошибке</a>', maxZoom: 19 }),
   satellite: L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}',
     { attribution: 'Tiles &copy; Esri', maxZoom: 19 }),
   maptiler: L.tileLayer('https://api.maptiler.com/maps/streets-v2/{z}/{x}/{y}.png?key=9QNNh0Z3LZcI0sY7H9fB',
     { attribution: '&copy; MapTiler &copy; OpenStreetMap contributors', maxZoom: 20 })
 };
-// All providers use Leaflet's default EPSG:3857 XYZ tile grid. Geographic
-// overlays remain in latitude/longitude and are projected by Leaflet.
-let activeBasemap = 'carto';
-let requestedBasemap = 'carto';
+// Use Web Mercator so the tiles align with Leaflet's geographic overlays.
+const yandexKeyPanel = document.getElementById('yandexKeyPanel');
+const yandexKeyInput = document.getElementById('yandexTilesKey');
+const yandexStorageKey = 'officeMapYandexTilesKey';
+let yandexTilesKey = window.officeMapConfig?.yandexTilesKey || '';
+try { yandexTilesKey = yandexTilesKey || sessionStorage.getItem(yandexStorageKey) || ''; } catch {}
+basemaps.yandex.getTileUrl = function(coords) {
+  const params = new URLSearchParams({
+    x: coords.x, y: coords.y, z: coords.z, lang: 'ru_RU',
+    l: 'map', projection: 'web_mercator', maptype: 'map', apikey: yandexTilesKey
+  });
+  return 'https://tiles.api-maps.yandex.ru/v1/tiles/?' + params.toString();
+};
+const yandexLogo = L.control({ position: 'bottomleft' });
+yandexLogo.onAdd = function() {
+  const link = L.DomUtil.create('a');
+  link.href = 'https://yandex.ru/maps/';
+  link.target = '_blank';
+  link.rel = 'noopener noreferrer';
+  link.setAttribute('aria-label', 'Открыть Яндекс Карты');
+  link.style.margin = '0';
+  const img = document.createElement('img');
+  img.src = 'yandex-logo-ru.svg';
+  img.alt = 'Яндекс Карты';
+  img.style.display = 'block';
+  link.appendChild(img);
+  L.DomEvent.disableClickPropagation(link);
+  return link;
+};
+const DEFAULT_BASEMAP = yandexTilesKey ? 'yandex' : 'osm';
+let activeBasemap = DEFAULT_BASEMAP;
+let requestedBasemap = DEFAULT_BASEMAP;
 let tileHealth = { loaded: 0, failed: 0 };
 let tileHealthTimer;
 const basemapStatus = document.getElementById('basemapStatus');
@@ -1184,6 +1222,9 @@ function selectBasemap(key, fallback = false) {
   clearTimeout(tileHealthTimer);
   if (!fallback) requestedBasemap = key;
   activeBasemap = key;
+  yandexLogo.remove();
+  if (key === 'yandex') yandexLogo.addTo(map);
+  yandexKeyPanel.hidden = key !== 'yandex';
   tileHealth = { loaded: 0, failed: 0 };
   Object.values(basemaps).forEach(layer => map.removeLayer(layer));
   const radio = document.querySelector('input[name="basemap"][value="' + key + '"]');
@@ -1207,7 +1248,7 @@ for (const [key, layer] of Object.entries(basemaps)) {
       if (key !== activeBasemap) return;
       const { loaded, failed } = tileHealth;
       if (failed >= 3 && failed > loaded) {
-        const order = ['carto', 'osm', 'maptiler'];
+        const order = ['osm', 'satellite', 'maptiler'];
         const tried = new Set([requestedBasemap, key]);
         const next = order.find(k => !tried.has(k) && !basemapFallbackTried.has(k));
         if (next) {
@@ -1226,11 +1267,28 @@ for (const [key, layer] of Object.entries(basemaps)) {
 }
 const basemapFallbackTried = new Set();
 function chooseBasemap(key) {
+  if (key === 'yandex' && !yandexTilesKey) {
+    yandexKeyPanel.hidden = false;
+    const radio = document.querySelector('input[name="basemap"][value="' + activeBasemap + '"]');
+    if (radio) radio.checked = true;
+    basemapStatus.textContent = 'Для подложки Яндекса нужен ключ Tiles API.';
+    yandexKeyInput.focus();
+    return;
+  }
   basemapFallbackTried.clear();
   selectBasemap(key);
 }
+document.getElementById('enableYandex').addEventListener('click', () => {
+  const key = yandexKeyInput.value.trim();
+  if (!key) { yandexKeyInput.focus(); return; }
+  yandexTilesKey = key;
+  try { sessionStorage.setItem(yandexStorageKey, key); } catch {}
+  yandexKeyInput.value = '';
+  chooseBasemap('yandex');
+  syncURL();
+});
 retryBasemap.addEventListener('click', () => chooseBasemap(requestedBasemap));
-chooseBasemap('carto');
+chooseBasemap(DEFAULT_BASEMAP);
 
 // ============================================================
 //  ЦВЕТА
@@ -2287,25 +2345,33 @@ function groupShowCorpus(gid, i, el) {
   const pop = g.marker.getPopup(); if (pop && pop._container) { pop._updateLayout(); pop._updatePosition(); }  // update() пересобрал бы функцию-контент
 }
 
+function validBuildingCoords(b) {
+  return b && b.lat != null && b.lng != null && b.lat !== '' && b.lng !== '' &&
+    Number.isFinite(+b.lat) && Number.isFinite(+b.lng) &&
+    +b.lat >= -90 && +b.lat <= 90 && +b.lng >= -180 && +b.lng <= 180;
+}
+function buildingMarkerGroupKey(b, idx) {
+  const pid = b.canonical_project_id ?? b.project_id ?? b.id;
+  const project = pid != null && pid !== '' ? 'p|' + pid : 'solo|' + idx;
+  return project + '|' + Number(b.lat) + '|' + Number(b.lng);
+}
 function renderBuildings() {
   if (buildingsLayer) map.removeLayer(buildingsLayer);
   const clustered = document.getElementById('ovCluster').checked;
   const showChanges = document.getElementById('ovChanges').checked && changesData;
-  buildingsLayer = clustered
-    ? L.markerClusterGroup({
-        maxClusterRadius: 50,
-        spiderfyOnMaxZoom: true,
-        showCoverageOnHover: false,
-        disableClusteringAtZoom: 15
-      })
-    : L.layerGroup();
+  // Even with clustering disabled, coincident points must remain selectable.
+  buildingsLayer = L.markerClusterGroup({
+    maxClusterRadius: clustered ? 50 : 1,
+    spiderfyOnMaxZoom: true,
+    showCoverageOnHover: false
+  });
   buildingMarkers = {};
   const items = [];
   const filteredSet = new Set(getFilteredBuildings());
   buildingsData.forEach((b, idx) => {
     const bCoworkings = coworkingsInBuilding(b);
     if (!filteredSet.has(b)) return;
-    if (!isFinite(b.lat) || !isFinite(b.lng)) return;
+    if (!validBuildingCoords(b)) return;
     const rentLots = rentLotsData[b.name] || rentLotsData[b.name_orig] || [];
     const hasRent = rentLots.length > 0;
     // Цвет точки всегда по классу здания; цены/ставки показывает только градиент по районам.
@@ -2404,12 +2470,10 @@ function renderBuildings() {
       `<div style="margin-top:8px;">${btns}</div>`;
     item.html = html; item.nLots = nLots;
   });
-  // Один маркер на проект, даже если его корпуса стоят в разных точках.
-  // Корпуса и их лоты остаются отдельными карточками внутри карточки проекта.
+  // Объединяем только корпуса одного проекта в одной точке.
   const groups = new Map();
   items.forEach(it => {
-    const pid = it.b.canonical_project_id ?? it.b.project_id ?? it.b.id;
-    const key = pid != null && pid !== '' ? `p|${pid}` : `solo|${it.idx}`;
+    const key = buildingMarkerGroupKey(it.b, it.idx);
     if (!groups.has(key)) groups.set(key, []);
     groups.get(key).push(it);
   });
@@ -3318,10 +3382,17 @@ function fpRadius(gla) {
   return Math.max(4, Math.min(16, 4 + Math.sqrt(gla) / 30));
 }
 
+function validFutureCoords(p) {
+  return p && typeof p.lat === 'number' && typeof p.lng === 'number' &&
+    Number.isFinite(p.lat) && Number.isFinite(p.lng) &&
+    p.lat >= -90 && p.lat <= 90 && p.lng >= -180 && p.lng <= 180;
+}
+
 // project_status/confidence в data/all_projects_layer.json используют
 // другой словарь значений, чем старый свод future_projects.json — карта
 // и попапы завязаны на русские ярлыки старого свода, поэтому переводим.
 const APL_STATUS_MAP = {
+  'Проектируется': 'Проектный',
   'Строится': 'Строящийся',
   'Введён': 'Сданный',
   'Заморожен': 'Замороженный',
@@ -3351,9 +3422,12 @@ function mapAllProjectsLayerRecord(r, links) {
     address: review ? value('address') : (identity?.project_address || r.address),
     developer: value('developer'),
     gba: value('gba'),
+    office_area: value('office_area'),
     gla: !review && r.entity_grain === 'project' ? (identity?.project_gla ?? r.gla) : value('gla'),
     project_gla: identity?.project_gla ?? null,
     project_gba: identity?.project_gba ?? null,
+    project_office_area: identity?.project_office_area ?? null,
+    area_summary: identity?.area_summary ?? null,
     area_scope: r.area_scope,
     cls: value('cls'),
     commission_quarter: r.input_quarter,
@@ -3363,7 +3437,7 @@ function mapAllProjectsLayerRecord(r, links) {
     lng: value('longitude'),
     verification_status: r.verification_status,
     confidence: APL_CONFIDENCE_MAP[r.confidence] || 'Низкий',
-    sources: [],
+    sources: identity?.project_sources || [],
     conflicts: null,
     merged_rows: r.source_count,
     source_sheets: r.source,
@@ -3383,13 +3457,20 @@ function groupClassifierProjects(rows) {
     if (!groups.has(key)) groups.set(key, []);
     groups.get(key).push(p);
   });
-  return [...groups.values()].map(members => {
+  return [...groups.values()].map(group => {
+    const seen = new Set();
+    const members = group.filter(p => {
+      if (!p.subid) return true;
+      if (seen.has(String(p.subid))) return false;
+      seen.add(String(p.subid));
+      return true;
+    });
     if (members.length === 1) return { ...members[0], corpora: members };
     const first = members[0];
     const uniqueValues = field => [...new Set(members.map(p => p[field]).filter(v => v != null && v !== ''))];
     const buildings = members.filter(p => p.entity_grain === 'building');
     const details = buildings.length ? buildings : members;
-    const coords = details.filter(p => p.lat != null && p.lng != null && Number.isFinite(+p.lat) && Number.isFinite(+p.lng));
+    const coords = details.filter(p => validFutureCoords(p));
     const projectArea = field => {
       const values = uniqueValues(field);
       return values.length === 1 ? values[0] : null;
@@ -3400,13 +3481,50 @@ function groupClassifierProjects(rows) {
       address: uniqueValues('address').length > 1 ? 'Адреса указаны по корпусам' : first.address,
       lat: coords.length ? coords.reduce((s, p) => s + +p.lat, 0) / coords.length : null,
       lng: coords.length ? coords.reduce((s, p) => s + +p.lng, 0) / coords.length : null,
-      gba: projectArea('project_gba'),
-      gla: projectArea('project_gla'),
+      project_gba: projectArea('project_gba'),
+      project_gla: projectArea('project_gla'),
       market_channel: [...new Set(members.flatMap(p => p.market_channel || []))],
       needs_review: members.some(p => p.needs_review),
       corpora: details,
     };
   });
+}
+
+// Only add exact classifier pairs reported by the coverage audit. A project
+// already represented in the registry already receives all its corpora.
+function siteOnlyProjectRows(records, pairs, existingProjects) {
+  const existing = new Set(existingProjects.map(p => String(p.project_no ?? p.id)));
+  const byPair = new Map(records.map(r => [JSON.stringify([
+    String(r.canonical_project_id), String(r.subid).padStart(2, '0')
+  ]), r]));
+  const added = new Set();
+  const rows = [];
+  for (const pair of pairs || []) {
+    if (pair.canonical_project_id == null || pair.subid == null) continue;
+    const pid = String(pair.canonical_project_id);
+    const sub = String(pair.subid).padStart(2, '0');
+    const key = JSON.stringify([pid, sub]);
+    if (existing.has(pid) || added.has(key)) continue;
+    const r = byPair.get(key);
+    if (!r) continue;
+    added.add(key);
+    rows.push({
+      id: pid, project_no: pid, subid: sub, site_only: true, canonical_building_id: r.canonical_building_id,
+      project_name: r.project_name, name: r.name || r.project_name,
+      canonical_name: r.canonical_name, tower_label: r.tower_label,
+      address: r.address, developer: r.developer, cls: r.cls,
+      gba: r.gba, gla: r.gla, office_area: r.office_area,
+      project_gba: r.project_total_area, project_gla: r.project_gla,
+      project_office_area: r.project_office_area,
+      lat: r.latitude ?? null, lng: r.longitude ?? null,
+      commission_year: r.commission_year, commission_quarter: r.commission_quarter,
+      status: APL_STATUS_MAP[r.status] || 'Не определён',
+      confidence: 'Низкий', needs_review: true, sources: r.source_links || [],
+      market_channel: r.market_channel || [], entity_grain: r.entity_grain,
+      review_notes: r.review_reason || 'Запись классификатора вне основного реестра'
+    });
+  }
+  return groupClassifierProjects(rows);
 }
 
 // Сопоставление кандидата из устаревшего свода с реестром — по нормализованному
@@ -3427,13 +3545,14 @@ async function loadFutureProjects() {
   if (futureLoaded) return;
   const st = document.getElementById('fpStatus');
   try {
-    const [layer, unified] = await Promise.all([fetch('data/all_projects_layer.json', { cache: 'no-cache' }).then(r => {
+    const [layer, unified, siteOnlyPairs] = await Promise.all([fetch('data/all_projects_layer.json', { cache: 'no-cache' }).then(r => {
       if (!r.ok) throw new Error(`HTTP ${r.status}`);
       return r.json();
     }), fetch('data/site_unified_classifier.json', { cache: 'no-cache' }).then(r => {
       if (!r.ok) throw new Error(`HTTP ${r.status}`);
       return r.json();
-    })]);
+    }), fetch('data/site_only_pairs.json', { cache: 'no-cache' })
+      .then(r => r.ok ? r.json() : []).catch(() => [])]);
     const buildings = new Map((unified.records || []).map(r => [
       JSON.stringify([r.canonical_project_id, r.subid]), r
     ]));
@@ -3454,16 +3573,40 @@ async function loadFutureProjects() {
       return [layerIdentityKey(l.layer_project_id, l.layer_building_id, l.layer_subid),
         { ...l, canonical_building_id: review?.canonical_building_id ?? null, review,
           project_name: projectValue(l.canonical_project_id, 'project_name'),
+          project_sources: [...new Set((projectRows.get(String(l.canonical_project_id)) || [])
+            .flatMap(r => r.source_links || []).filter(u => /^https?:\/\//i.test(u)))],
           project_address: projectValue(l.canonical_project_id, 'address'),
-          project_gba: projectValue(l.canonical_project_id, 'project_gba'),
+          project_gba: projectValue(l.canonical_project_id, 'project_total_area'),
+          project_office_area: projectValue(l.canonical_project_id, 'project_office_area'),
+          area_summary: (unified.project_area_summaries || {})[String(l.canonical_project_id)] ?? null,
           project_gla: projectValue(l.canonical_project_id, 'project_gla') }];
     }));
     // duplicate_of отмечает записи, уже представленные другой канонической
     // строкой того же проекта — на карте не дублируем.
     const live = layer.filter(r => !r.duplicate_of);
     const registryRows = groupClassifierProjects(live.map(r => mapAllProjectsLayerRecord(r, links)));
-    const registryProjects = registryRows.filter(r => r.lat != null && r.lng != null);
-    const registryNoCoords = registryRows.filter(r => r.lat == null || r.lng == null);
+    registryRows.push(...siteOnlyProjectRows(unified.records || [], siteOnlyPairs, registryRows));
+    // The map layer may contain only a project-level row. Use the classifier's
+    // explicit project/SubID pairs to expose its linked buildings.
+    for (const project of registryRows) {
+      if (project.site_only) continue;
+      const members = projectRows.get(String(project.project_no)) || [];
+      if (!members.length) continue;
+      project.name = project.project_name || project.name;
+      project.corpora = members.map(r => ({
+        subid: r.subid, canonical_building_id: r.canonical_building_id,
+        tower_label: r.tower_label, name: r.name, canonical_name: r.canonical_name,
+        address: r.address, lat: r.latitude, lng: r.longitude,
+        gba: r.gba, gla: r.gla, office_area: r.office_area
+      }));
+      if (!project.area_summary) project.area_summary = unified.project_area_summaries?.[String(project.project_no)] ?? null;
+      if (project.lat == null || project.lng == null) {
+        const located = project.corpora.find(c => validFutureCoords(c));
+        if (located) { project.lat = located.lat; project.lng = located.lng; }
+      }
+    }
+    const registryProjects = registryRows.filter(validFutureCoords);
+    const registryNoCoords = registryRows.filter(r => !validFutureCoords(r));
 
     // Устаревший свод (705 записей) шире реестра по охвату — многие проекты
     // (особенно старые «сданные» без канала продажи/аренды) в реестр не
@@ -3657,6 +3800,13 @@ async function loadFutureProjects() {
         registryNameKeys.add(normalizeNameKey(r.raw_name));
         for (const a of r.aliases || []) registryNameKeys.add(normalizeNameKey(a));
         if (r.latitude != null && r.longitude != null) registryCoords.push([r.latitude, r.longitude]);
+      }
+      for (const r of registryRows) {
+        for (const c of r.corpora || [r]) {
+          registryNameKeys.add(normalizeNameKey(c.name));
+          registryNameKeys.add(normalizeNameKey(c.project_name));
+          if (validFutureCoords(c)) registryCoords.push([c.lat, c.lng]);
+        }
       }
       const isNearRegistry = (lat, lng) => {
         if (lat == null || lng == null) return false;
@@ -3887,8 +4037,14 @@ function fpPopupHtml(p) {
     ['Источник координат', p.coordinates_source || p.coord_fix_source],
     ['Совпавшая запись', [p.matched_existing_id, p.matched_existing_name].filter(Boolean).join(' — ') || null],
     ['Девелопер', p.developer],
-    ['Общая площадь, кв.м', p.gba != null ? fmt(Math.round(p.gba)) : null],
-    ['GLA, кв.м', p.gla != null ? fmt(Math.round(p.gla)) : null],
+    ['Общая площадь проекта, кв.м', p.project_gba != null ? fmt(Math.round(p.project_gba)) : (p.legacy_supplement && p.gba != null ? fmt(Math.round(p.gba)) : null)],
+    ['GLA проекта, кв.м', p.project_gla != null ? fmt(Math.round(p.project_gla)) : (p.legacy_supplement && p.gla != null ? fmt(Math.round(p.gla)) : null)],
+    ['Офисная площадь проекта, кв.м', p.project_office_area != null ? fmt(Math.round(p.project_office_area)) : null],
+    ...[['gba','GBA'], ['gla','GLA'], ['office_area','Офисы']].map(([key, label]) => {
+      const m = p.area_summary?.[key];
+      return ['Сумма корпусов · ' + label, m && m.sum_known != null
+        ? fmt(Math.round(m.sum_known)) + ' м² (' + m.known_count + '/' + m.building_count + ')' : null];
+    }),
     ['Класс', p.cls],
     ['Ввод', [p.commission_quarter ? 'Q' + p.commission_quarter : null, p.commission_year].filter(Boolean).join(' ') || null],
     ['Статус', p.status],
@@ -3904,12 +4060,14 @@ function fpPopupHtml(p) {
     ['Примечание проверки', p.review_notes],
     ['Конфликты', p.conflicts],
   ];
-  const corpusDetails = (p.corpora || []).map(c => {
+  const corpusDetails = (p.corpora || []).map((c, i) => {
     const label = [c.subid, c.tower_label || c.canonical_name || c.name].filter(Boolean).join(' — ');
-    return `<tr><td style="padding:3px 6px;border-bottom:1px solid #eee;">${escapeHtml(label || 'Корпус')}</td><td style="padding:3px 6px;border-bottom:1px solid #eee;">${escapeHtml(c.address || '—')}</td><td style="padding:3px 6px;border-bottom:1px solid #eee;">${coordsCell(c)}</td></tr>`;
+    const title = escapeHtml(label || 'Корпус');
+    const button = `<button type="button" data-fp-corpus="${i}" style="cursor:pointer;color:var(--nf-red);text-align:left;">${title}</button>`;
+    return `<tr><td style="padding:3px 6px;border-bottom:1px solid #eee;">${button}</td><td style="padding:3px 6px;border-bottom:1px solid #eee;">${escapeHtml(c.address || '—')}</td><td style="padding:3px 6px;border-bottom:1px solid #eee;">${coordsCell(c)}</td><td>GBA ${c.gba != null ? fmt(Math.round(c.gba)) : '—'} · GLA ${c.gla != null ? fmt(Math.round(c.gla)) : '—'} · Офисы ${c.office_area != null ? fmt(Math.round(c.office_area)) : '—'}</td></tr>`;
   }).join('');
-  const corpusTable = (p.corpora || []).length > 1
-    ? `<details style="margin:7px 0"><summary style="cursor:pointer">Корпуса проекта (${p.corpora.length})</summary><table style="width:100%;font-size:10px;margin-top:4px"><thead><tr><th>Корпус</th><th>Адрес</th><th>Координаты</th></tr></thead><tbody>${corpusDetails}</tbody></table></details>`
+  const corpusTable = (p.corpora || []).length > 0
+    ? `<details style="margin:7px 0"><summary style="cursor:pointer">Корпуса проекта (${p.corpora.length})</summary><table style="width:100%;font-size:10px;margin-top:4px"><thead><tr><th>Корпус</th><th>Адрес</th><th>Координаты</th><th>Площади, м²</th></tr></thead><tbody>${corpusDetails}</tbody></table></details>`
     : '';
   return `<b>${escapeHtml(p.name || 'Проект')}</b>` + legacyBadge + enrichedBadge + warningBadge + corpusTable +
     rows.map(([l, v]) =>
@@ -3923,7 +4081,12 @@ function renderFuture() {
   if (!projectsMode || !futureData) { document.getElementById('fpStats').textContent = ''; return; }
 
   const rows = getFilteredFuture();
-  futureLayer = L.layerGroup();
+  // Keep clustering active at the maximum zoom so coincident points can
+  // spiderfy into individually clickable markers.
+  futureLayer = L.markerClusterGroup({
+    maxClusterRadius: 38, spiderfyOnMaxZoom: true,
+    showCoverageOnHover: false, zoomToBoundsOnClick: true
+  });
   rows.forEach(p => {
     // Точность геометрии и уверенность — не просто текст в карточке, а видимая
     // на карте разница: у centroid/approximate ИЛИ низкого доверия —
@@ -3933,18 +4096,45 @@ function renderFuture() {
     const lowConfidence = (p.confidence || 'Низкий') === 'Низкий';
     const approx = ['centroid', 'approximate', 'geocoded_approx', 'unknown'].includes(p.geometry_quality) || lowConfidence;
     const fillOpacity = p.confidence === 'Высокий' ? 0.9 : (p.confidence === 'Средний' ? 0.75 : 0.45);
-    const marker = L.circleMarker([p.lat, p.lng], {
-      radius: fpRadius(p.gla),
-      fillColor: fpStatusColor(p.status),
-      color: approx ? '#374151' : '#fff',
-      weight: approx ? 1.5 : 1,
-      dashArray: approx ? '2,3' : null,
-      opacity: 1, fillOpacity,
+    const markers = [];
+    const makeMarker = (position, corpus, index) => {
+      const radius = fpRadius(corpus?.gla ?? p.gla);
+      const size = Math.ceil(radius * 2 + 4);
+      const border = approx ? '1.5px dashed #374151' : '1px solid #fff';
+      const icon = L.divIcon({
+        className: 'future-point-icon', iconSize: [size, size], iconAnchor: [size / 2, size / 2],
+        html: `<span style="display:block;box-sizing:border-box;width:${size}px;height:${size}px;border-radius:50%;border:${border};background:${fpStatusColor(p.status)};opacity:${fillOpacity};"></span>`
+      });
+      const label = corpus ? [corpus.subid, corpus.tower_label || corpus.name].filter(Boolean).join(' — ') : '';
+      const title = [p.name, label, lowConfidence ? 'Требует проверки' : ''].filter(Boolean).join(' · ');
+      const marker = L.marker([position.lat, position.lng], { icon, title, keyboard: true });
+      const heading = label ? `<div style="font-weight:600;margin-bottom:5px;">Корпус ${escapeHtml(label)}</div>` : '';
+      marker.bindPopup(heading + '<div data-fp-selection></div>' + fpPopupHtml(p), { maxWidth: 360, minWidth: 280 });
+      marker.bindTooltip(escapeHtml(title), { direction: 'top' });
+      marker.on('popupopen', e => {
+        e.popup.getElement()?.querySelectorAll('[data-fp-corpus]').forEach(button => {
+          button.onclick = () => {
+            const target = markers[Number(button.dataset.fpCorpus)];
+            if (!target) {
+              const c = p.corpora?.[Number(button.dataset.fpCorpus)];
+              const panel = e.popup.getElement()?.querySelector('[data-fp-selection]');
+              if (c && panel) {
+                panel.textContent = [c.subid, c.tower_label || c.name, c.address, 'Нет координат корпуса']
+                  .filter(Boolean).join(' · ');
+              }
+              return;
+            }
+            futureLayer.zoomToShowLayer(target, () => target.openPopup());
+          };
+        });
+      });
+      futureLayer.addLayer(marker);
+      if (index != null) markers[index] = marker;
+    };
+    (p.corpora || []).forEach((c, i) => {
+      if (validFutureCoords(c)) makeMarker(c, c, i);
     });
-    marker.bindPopup(fpPopupHtml(p), { maxWidth: 340, minWidth: 280 });
-    const tooltipText = (p.name || '') + (lowConfidence ? ' ⚠ требует проверки' : '');
-    marker.bindTooltip(tooltipText, { direction: 'top' });
-    futureLayer.addLayer(marker);
+    if (!markers.some(Boolean) && validFutureCoords(p)) makeMarker(p, null, null);
   });
   futureLayer.addTo(map);
 
@@ -5260,7 +5450,7 @@ document.querySelectorAll('input[name="basemap"]').forEach(r => {
 // ============================================================
 function flyToBuilding(idx) {
   const b = buildingsData[idx];
-  if (!b || !isFinite(b.lat) || !isFinite(b.lng)) return;
+  if (!validBuildingCoords(b)) return;
   document.getElementById('mapSearchResults').classList.remove('open');
   document.getElementById('mapSearch').value = b.name;
   // включить слой зданий, если выключен
@@ -5273,9 +5463,19 @@ function flyToBuilding(idx) {
   map.once('moveend', () => {
     const m = buildingMarkers[idx];
     if (!m) return;
+    const openSelected = () => {
+      m.openPopup();
+      for (const [gid, group] of Object.entries(buildingGroups)) {
+        if (group.marker !== m) continue;
+        const index = group.list.findIndex(item => item.idx === idx);
+        const wrap = m.getPopup()?.getElement()?.querySelector('.grp-wrap');
+        if (index >= 0 && wrap) groupShowCorpus(gid, index, wrap);
+        break;
+      }
+    };
     if (buildingsLayer && buildingsLayer.zoomToShowLayer)
-      buildingsLayer.zoomToShowLayer(m, () => m.openPopup());
-    else m.openPopup();
+      buildingsLayer.zoomToShowLayer(m, openSelected);
+    else openSelected();
   });
 }
 function flyToCoworking(idx) {
