@@ -22,6 +22,24 @@ def load(name):
     return json.loads((DATA / name).read_text(encoding="utf-8"))
 
 
+def apply_reviewed_display_names(records, rules):
+    """Keep the original label while showing a verified office project name."""
+    for rule in rules:
+        if not rule.get("display_name"):
+            continue
+        project = [r for r in records if str(r.get("canonical_project_id")) == rule["project_id"]]
+        building = [r for r in project if str(r.get("subid")) == rule.get("display_subid")
+                    and r.get("name") == rule["target_name"]]
+        if len(building) != 1:
+            raise ValueError("Reviewed display name target changed: " + rule["project_id"])
+        for row in project:
+            row["project_name"] = rule["display_name"]
+        row = building[0]
+        row["name_aliases"] = list(dict.fromkeys([*(row.get("name_aliases") or []), row["name"]]))
+        row["name"] = rule["display_name"]
+        row["display_name_source"] = rule["source"]
+
+
 def build():
     audited = canonicalize_project_rows(load("unified_classifier_audited_2026-08-27.json")["records"]
                                         + load("classifier_verified_projects.json"))
@@ -252,6 +270,7 @@ def build():
             row["needs_review"] = True
             note = "GLA превышает GBA. Проверить единицы и границы учёта площади"
             row["review_reason"] = " · ".join(filter(None, (row.get("review_reason"), note)))
+    apply_reviewed_display_names(records, load("classifier_layer_identity_overrides.json"))
     records.sort(key=lambda r: (r.get("canonical_project_id") is None,
                                 int(r["canonical_project_id"]) if str(r.get("canonical_project_id") or "").isdigit() else 0,
                                 str(r.get("canonical_project_id")), str(r.get("subid")), str(r.get("name"))))

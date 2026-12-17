@@ -115,6 +115,8 @@ add('forma', 863, '01', 'Изофабрика (Forma Workplace)', 'Корпус 
     forma_project=2526, developer='Forma', research_only=True)
 add('manual_csv', 864, '01', 'Риплейс (Страна.Офисы, Рижская)', 'Башня А', 'https://strana.com/msk/offices/premium/', manual_file='strana/riplace.csv', manual_expected=29, developer='Страна Девелопмент',
     manual_note='внесено вручную со снимка каталога 10.11.2026 (strana.com закрыт для скриптов): сверить')
+add('afi_vorontsovsky', 106, '01', 'AFI Парк Воронцовский', 'Офисный корпус', 'https://afi-development.com/project/bc-afi-park')
+
 add('sminex_manual', 865, '01', 'Лужнецкий (Sminex)', 'Лужнецкий', 'https://www.sminex.com/podbor-nedvizhimosti?type=commercial&profiles=office', sminex_project='Лужнецкий', developer='Sminex')
 add('sminex_cards', 270, '01', 'Мануфактура XIX', 'Мануфактура XIX', 'https://www.sminex.com/manufaktura/office', sminex_project='Мануфактура XIX')
 
@@ -227,6 +229,6 @@ for sub, section, tower in (('01', 'Башня А', 'А'), ('02', 'Башня Б
         enthusiast_tower=tower, shared_section=tower == 'СТ', developer='СЗ «Объект Гарант»')
 
 # Новый офисный корпус в составе проекта «Тишинский бульвар»; ID локальный, корпус не отдельный проект.
-add('sminex_manual', 873, '01', 'Тишинский бульвар', 'Офисный особняк К5С2',
+add('sminex_tishinskiy', 873, '01', 'Тишинский бульвар', 'Офисный особняк К5С2',
     'https://sminex.com/tishinskiy-b/office-mansion/podbor-nedvizhimosti-visual',
-    sminex_project='Тишинский бульвар', sminex_live=True, sminex_expected_lots=13, developer='Sminex')
+    sminex_project='Тишинский бульвар', developer='Sminex')

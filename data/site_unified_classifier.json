@@ -5275,7 +5275,7 @@
     {
       "unified_id": "UC-OBJ-0153",
       "source_id": "OBJ-0153",
-      "name": "MYPRIORITY Мневники",
+      "name": "БЦ Мнёвники от Гранель",
       "address": "г. Москва, ул. Народного Ополчения, 34",
       "developer": "Гранель",
       "gba": 6420.0,
@@ -5313,7 +5313,7 @@
       "geo_bizForming": null,
       "canonical_project_id": "90",
       "subid": "01",
-      "project_name": "MYPRIORITY Мневники",
+      "project_name": "БЦ Мнёвники от Гранель",
       "registry_project_id": "OBJ-0153",
       "building_parts": [
         "MYPRIORITY Мневники"
@@ -5335,7 +5335,11 @@
       },
       "canonical_building_id": "90:01",
       "geo_source": "Координаты и границы карты",
-      "geo_review_status": "Координаты требуют проверки"
+      "geo_review_status": "Координаты требуют проверки",
+      "name_aliases": [
+        "MYPRIORITY Мневники"
+      ],
+      "display_name_source": "https://granelle.ru/business-centers/bc-mnevniki/"
     },
     {
       "unified_id": "UC-OBJ-0154",

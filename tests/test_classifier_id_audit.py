@@ -5,9 +5,20 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
 from audit_classifier_ids import audit, key
+from build_site_classifier import apply_reviewed_display_names
 
 
 class ClassifierIdAuditTests(unittest.TestCase):
+    def test_reviewed_display_name_preserves_original(self):
+        rows = [dict(canonical_project_id="90", subid="01", name="Old")]
+        rule = dict(project_id="90", display_subid="01", target_name="Old",
+                    display_name="New", source="https://example.com/")
+        apply_reviewed_display_names(rows, [rule])
+        self.assertEqual(rows[0]["name"], "New")
+        self.assertEqual(rows[0]["name_aliases"], ["Old"])
+        with self.assertRaises(ValueError):
+            apply_reviewed_display_names(rows, [rule])
+
     def test_split_alias_preserves_building(self):
         self.assertEqual(key("proj-add-split-20260917", "01"), key("861", 1))
 
