@@ -1,1 +1,1 @@
-{"version":1,"months":[],"last_run":null}
+{"version":1,"months":["2026-12"],"last_run":{"key":"49974319125","started":"2026-12-17T04:18:30+00:00","finished":"2026-12-17T04:22:53+00:00","counts":{"auto_review":11,"ok":90,"manual_error":10,"empty_unverified":4,"manual":5,"ok_empty":6,"error":7,"partial_review":1},"coverage":{"reliable":96,"total":134}}}
