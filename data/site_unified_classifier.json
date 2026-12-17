@@ -5675,7 +5675,7 @@
       "gla": null,
       "cls": "A",
       "commission_year": 2029,
-      "commission_quarter": null,
+      "commission_quarter": 2,
       "status": "Строится",
       "latitude": 55.767798,
       "longitude": 37.510502,
@@ -5700,7 +5700,9 @@
         "https://abd-architects.ru/architecture/biznes-centr-my-priority-presnya",
         "https://cre.ru/news/101199",
         "https://t.me/stroi_news/6086",
-        "https://t.me/stroi_news/6446"
+        "https://t.me/stroi_news/6446",
+        "https://granelle.ru/press/news/nachalis-prodazhi-v-biznes-centre-klassa-a-zvenigorodskaya-ot-granel-v-horoshevo-mnyovnikah/",
+        "https://granelle.ru/business-centers/bc-zvenigorodskaya/"
       ],
       "verification_status": "Проверено",
       "confidence": "Высокий",
@@ -5732,6 +5734,43 @@
       "snapshot_status": "Ранее в Q4",
       "sale_scheme_todo": "ДКПБВ",
       "canonical_building_id": "97:01",
+      "reviewed_timeline": [
+        {
+          "project_id": "97",
+          "subid": "01",
+          "kind": "sales_start",
+          "year": 2026,
+          "quarter": 1,
+          "label": "Открытие продаж",
+          "qualifier": "Новость девелопера от 20.03.2026",
+          "source": "https://granelle.ru/press/news/nachalis-prodazhi-v-biznes-centre-klassa-a-zvenigorodskaya-ot-granel-v-horoshevo-mnyovnikah/"
+        },
+        {
+          "project_id": "97",
+          "subid": "01",
+          "kind": "commission_planned",
+          "year": 2029,
+          "quarter": 4,
+          "label": "Прежний план ввода",
+          "qualifier": "План в новости от 20.03.2026",
+          "source": "https://granelle.ru/press/news/nachalis-prodazhi-v-biznes-centre-klassa-a-zvenigorodskaya-ot-granel-v-horoshevo-mnyovnikah/"
+        },
+        {
+          "project_id": "97",
+          "subid": "01",
+          "kind": "commission_planned",
+          "year": 2029,
+          "quarter": 2,
+          "label": "Плановый ввод",
+          "qualifier": "Текущий срок на странице проекта",
+          "source": "https://granelle.ru/business-centers/bc-zvenigorodskaya/"
+        }
+      ],
+      "previous_commission": {
+        "year": 2029,
+        "quarter": 4
+      },
+      "commission_date_kind": "commission_planned",
       "geo_source": "Координаты и границы карты",
       "geo_review_status": "Координаты требуют проверки",
       "previous_source_values": {
@@ -7025,7 +7064,10 @@
       "layer_source": "classifier.html",
       "layer_source_date": "2026-07-31",
       "layer_qa_notes": "offer_status и geometry_quality — производные значения (эвристика конвертации), не подтверждены отдельно; см. scripts/build_all_projects_layer.py. entity_role=office_project assigned 2026-08-22; source: user decision to keep coworking_site and host_building as distinct public entities; rule: scripts/all_projects_entity_roles.py. Input year rechecked 2026-08-23: official AVIUM site (https://avium.ru/) and CIAN listing (https://www.cian.ru/biznes-centr-avium-moskva-326010/) both state completion in 2028; quarter not specified.",
-      "source_links": [],
+      "source_links": [
+        "https://avium.ru/news/start-prodazh-v-biznes-tsentre-avium/",
+        "https://avium.ru/news/bts-avium-mosgosstroynadzor-soobshchaet-o-nachale-aktivnogo-stroitelstva/"
+      ],
       "verification_status": "Сверить конфликты",
       "confidence": "Низкий",
       "entity_type": "office_project_candidate",
@@ -7052,6 +7094,38 @@
       "data_as_of": null,
       "data_source": "Аудированный классификатор",
       "canonical_building_id": "115:01",
+      "reviewed_timeline": [
+        {
+          "project_id": "115",
+          "subid": null,
+          "kind": "sales_start",
+          "year": 2025,
+          "quarter": 2,
+          "label": "Старт продаж первой очереди",
+          "qualifier": "12.05.2025, по сообщению девелопера",
+          "source": "https://avium.ru/news/start-prodazh-v-biznes-tsentre-avium/"
+        },
+        {
+          "project_id": "115",
+          "subid": null,
+          "kind": "construction_milestone",
+          "year": 2025,
+          "quarter": 3,
+          "label": "Активные работы первой очереди",
+          "qualifier": "О начале работ сообщено 23.09.2025",
+          "source": "https://avium.ru/news/bts-avium-mosgosstroynadzor-soobshchaet-o-nachale-aktivnogo-stroitelstva/"
+        },
+        {
+          "project_id": "115",
+          "subid": null,
+          "kind": "commission_planned",
+          "year": 2028,
+          "quarter": null,
+          "label": "План завершения первой очереди",
+          "qualifier": "По сообщению от 12.05.2025, квартал не указан",
+          "source": "https://avium.ru/news/start-prodazh-v-biznes-tsentre-avium/"
+        }
+      ],
       "geo_source": "Координаты и границы карты",
       "geo_review_status": "По точным координатам",
       "registry_timeline": [
@@ -7097,7 +7171,9 @@
       "layer_source_date": null,
       "layer_qa_notes": null,
       "source_links": [
-        "https://avium.moscow/"
+        "https://avium.moscow/",
+        "https://avium.ru/news/start-prodazh-v-biznes-tsentre-avium/",
+        "https://avium.ru/news/bts-avium-mosgosstroynadzor-soobshchaet-o-nachale-aktivnogo-stroitelstva/"
       ],
       "verification_status": "Создано 2026-10-05 (решение пользователя 2026-10-05 («унифицируй»)): запись башни/корпуса приведена в соответствие со строкой карты buildings_202606.json (115/02)",
       "confidence": "Средний",
@@ -7129,6 +7205,38 @@
       "snapshot_status": "Ранее в Q4",
       "sale_scheme_todo": "ДДУ",
       "canonical_building_id": "115:02",
+      "reviewed_timeline": [
+        {
+          "project_id": "115",
+          "subid": null,
+          "kind": "sales_start",
+          "year": 2025,
+          "quarter": 2,
+          "label": "Старт продаж первой очереди",
+          "qualifier": "12.05.2025, по сообщению девелопера",
+          "source": "https://avium.ru/news/start-prodazh-v-biznes-tsentre-avium/"
+        },
+        {
+          "project_id": "115",
+          "subid": null,
+          "kind": "construction_milestone",
+          "year": 2025,
+          "quarter": 3,
+          "label": "Активные работы первой очереди",
+          "qualifier": "О начале работ сообщено 23.09.2025",
+          "source": "https://avium.ru/news/bts-avium-mosgosstroynadzor-soobshchaet-o-nachale-aktivnogo-stroitelstva/"
+        },
+        {
+          "project_id": "115",
+          "subid": null,
+          "kind": "commission_planned",
+          "year": 2028,
+          "quarter": null,
+          "label": "План завершения первой очереди",
+          "qualifier": "По сообщению от 12.05.2025, квартал не указан",
+          "source": "https://avium.ru/news/start-prodazh-v-biznes-tsentre-avium/"
+        }
+      ],
       "geo_source": "Координаты и границы карты",
       "geo_review_status": "Координаты требуют проверки",
       "previous_source_values": {
@@ -9941,7 +10049,8 @@
       "source_links": [
         "https://lightcity.space/",
         "https://www.constructorgroup.ru/proekty/light-city/",
-        "https://lightcity.moscow/news/11"
+        "https://lightcity.moscow/news/11",
+        "https://lightcity.moscow/news/5"
       ],
       "verification_status": "Сверить конфликты",
       "confidence": "Низкий",
@@ -9983,6 +10092,26 @@
           "label": "Light City / A",
           "qualifier": "Developer planned commissioning, replaces Q4 2026 snapshot year 2027",
           "source": "https://lightcity.moscow/news/11"
+        },
+        {
+          "project_id": "147",
+          "subid": null,
+          "kind": "sales_start",
+          "year": 2025,
+          "quarter": 1,
+          "label": "Объявление старта продаж",
+          "qualifier": "Новость проекта от 20.01.2025",
+          "source": "https://lightcity.moscow/news/5"
+        },
+        {
+          "project_id": "147",
+          "subid": null,
+          "kind": "construction_milestone",
+          "year": 2025,
+          "quarter": 1,
+          "label": "Работы на площадке",
+          "qualifier": "К 20.01.2025 подрядчик уже приступил к работам",
+          "source": "https://lightcity.moscow/news/5"
         }
       ],
       "previous_commission": {
@@ -10054,7 +10183,9 @@
       "layer_source": null,
       "layer_source_date": null,
       "layer_qa_notes": null,
-      "source_links": [],
+      "source_links": [
+        "https://lightcity.moscow/news/5"
+      ],
       "verification_status": "Создано 2026-10-05 (решение пользователя 2026-10-05 («унифицируй»)): запись башни/корпуса приведена в соответствие со строкой карты buildings_202606.json (147/02)",
       "confidence": "Средний",
       "entity_type": "office_project_candidate",
@@ -10079,6 +10210,28 @@
       "data_as_of": null,
       "data_source": "Аудированный классификатор",
       "canonical_building_id": "147:02",
+      "reviewed_timeline": [
+        {
+          "project_id": "147",
+          "subid": null,
+          "kind": "sales_start",
+          "year": 2025,
+          "quarter": 1,
+          "label": "Объявление старта продаж",
+          "qualifier": "Новость проекта от 20.01.2025",
+          "source": "https://lightcity.moscow/news/5"
+        },
+        {
+          "project_id": "147",
+          "subid": null,
+          "kind": "construction_milestone",
+          "year": 2025,
+          "quarter": 1,
+          "label": "Работы на площадке",
+          "qualifier": "К 20.01.2025 подрядчик уже приступил к работам",
+          "source": "https://lightcity.moscow/news/5"
+        }
+      ],
       "geo_source": "Координаты и границы карты",
       "geo_review_status": "По точным координатам",
       "registry_timeline": [
@@ -10123,7 +10276,9 @@
       "layer_source": null,
       "layer_source_date": null,
       "layer_qa_notes": null,
-      "source_links": [],
+      "source_links": [
+        "https://lightcity.moscow/news/5"
+      ],
       "verification_status": "Создано 2026-10-05 (решение пользователя 2026-10-05 («унифицируй»)): запись башни/корпуса приведена в соответствие со строкой карты buildings_202606.json (147/03)",
       "confidence": "Средний",
       "entity_type": "office_project_candidate",
@@ -10148,6 +10303,28 @@
       "data_as_of": null,
       "data_source": "Аудированный классификатор",
       "canonical_building_id": "147:03",
+      "reviewed_timeline": [
+        {
+          "project_id": "147",
+          "subid": null,
+          "kind": "sales_start",
+          "year": 2025,
+          "quarter": 1,
+          "label": "Объявление старта продаж",
+          "qualifier": "Новость проекта от 20.01.2025",
+          "source": "https://lightcity.moscow/news/5"
+        },
+        {
+          "project_id": "147",
+          "subid": null,
+          "kind": "construction_milestone",
+          "year": 2025,
+          "quarter": 1,
+          "label": "Работы на площадке",
+          "qualifier": "К 20.01.2025 подрядчик уже приступил к работам",
+          "source": "https://lightcity.moscow/news/5"
+        }
+      ],
       "geo_source": "Координаты и границы карты",
       "geo_review_status": "По точным координатам",
       "registry_timeline": [
@@ -10192,7 +10369,9 @@
       "layer_source": null,
       "layer_source_date": null,
       "layer_qa_notes": null,
-      "source_links": [],
+      "source_links": [
+        "https://lightcity.moscow/news/5"
+      ],
       "verification_status": "Создано 2026-10-05 (решение пользователя 2026-10-05 («унифицируй»)): запись башни/корпуса приведена в соответствие со строкой карты buildings_202606.json (147/04)",
       "confidence": "Средний",
       "entity_type": "office_project_candidate",
@@ -10217,6 +10396,28 @@
       "data_as_of": null,
       "data_source": "Аудированный классификатор",
       "canonical_building_id": "147:04",
+      "reviewed_timeline": [
+        {
+          "project_id": "147",
+          "subid": null,
+          "kind": "sales_start",
+          "year": 2025,
+          "quarter": 1,
+          "label": "Объявление старта продаж",
+          "qualifier": "Новость проекта от 20.01.2025",
+          "source": "https://lightcity.moscow/news/5"
+        },
+        {
+          "project_id": "147",
+          "subid": null,
+          "kind": "construction_milestone",
+          "year": 2025,
+          "quarter": 1,
+          "label": "Работы на площадке",
+          "qualifier": "К 20.01.2025 подрядчик уже приступил к работам",
+          "source": "https://lightcity.moscow/news/5"
+        }
+      ],
       "geo_source": "Координаты и границы карты",
       "geo_review_status": "По точным координатам",
       "registry_timeline": [
@@ -57305,6 +57506,29 @@
       "snapshot_status": "Снимок / прайс",
       "sale_scheme_todo": "ДКПБВ",
       "canonical_building_id": "869:01",
+      "reviewed_timeline": [
+        {
+          "project_id": "869",
+          "subid": "01",
+          "kind": "commission_planned",
+          "year": 2031,
+          "quarter": null,
+          "label": "Плановый ввод Башни Слава",
+          "qualifier": "Пресс-релиз MR от 26.11.2026",
+          "source": "https://www.vedomosti.ru/press_releases/2026/11/26/kaskadnaya-arhitektura-s-panoramnim-ostekleniem-dopolnit-vizualnii-kod-raiona-vblizi-belorusskoi"
+        }
+      ],
+      "source_links": [
+        "https://dvizhenie.ru/media/10137/v-tverskom-raione-startovali-prodazhi-ofisov-v-novoi-bashne-slava",
+        "https://www.vedomosti.ru/press_releases/2026/11/26/kaskadnaya-arhitektura-s-panoramnim-ostekleniem-dopolnit-vizualnii-kod-raiona-vblizi-belorusskoi"
+      ],
+      "previous_commission": {
+        "year": null,
+        "quarter": null
+      },
+      "commission_year": 2031,
+      "commission_quarter": null,
+      "commission_date_kind": "commission_planned",
       "previous_source_values": {
         "cls": null,
         "gba": null,
@@ -57323,9 +57547,6 @@
         "gla",
         "project_total_area",
         "project_office_area"
-      ],
-      "source_links": [
-        "https://dvizhenie.ru/media/10137/v-tverskom-raione-startovali-prodazhi-ofisov-v-novoi-bashne-slava"
       ]
     },
     {

@@ -3531,6 +3531,7 @@ function siteOnlyProjectRows(records, pairs, existingProjects) {
       project_gba: r.project_total_area, project_gla: r.project_gla,
       project_office_area: r.project_office_area,
       project_office_area_approximate: !!r.project_office_area_approximate,
+      reviewed_timeline: r.reviewed_timeline || [],
       lat: r.latitude ?? null, lng: r.longitude ?? null,
       commission_year: r.commission_year, commission_quarter: r.commission_quarter,
       status: APL_STATUS_MAP[r.status] || 'Не определён',
@@ -3614,7 +3615,7 @@ async function loadFutureProjects() {
         subid: r.subid, canonical_building_id: r.canonical_building_id,
         tower_label: r.tower_label, name: r.name, canonical_name: r.canonical_name,
         address: r.address, lat: r.latitude, lng: r.longitude,
-        gba: r.gba, gla: r.gla, office_area: r.office_area
+        gba: r.gba, gla: r.gla, office_area: r.office_area, reviewed_timeline: r.reviewed_timeline || []
       }));
       if (!project.area_summary) project.area_summary = unified.project_area_summaries?.[String(project.project_no)] ?? null;
       if (project.lat == null || project.lng == null) {
@@ -4086,7 +4087,18 @@ function fpPopupHtml(p) {
   const corpusTable = (p.corpora || []).length > 0
     ? `<details style="margin:7px 0"><summary style="cursor:pointer">Корпуса проекта (${p.corpora.length})</summary><table style="width:100%;font-size:10px;margin-top:4px"><thead><tr><th>Корпус</th><th>Адрес</th><th>Координаты</th><th>Площади, м²</th></tr></thead><tbody>${corpusDetails}</tbody></table></details>`
     : '';
-  return `<b>${escapeHtml(p.name || 'Проект')}</b>` + legacyBadge + enrichedBadge + warningBadge + corpusTable +
+  const timeline = new Map();
+  for (const c of p.corpora || [p]) for (const e of c.reviewed_timeline || []) {
+    const key = JSON.stringify([e.project_id, e.subid, e.kind, e.year, e.quarter, e.source]);
+    if (timeline.has(key)) continue;
+    const period = [e.quarter ? 'Q' + e.quarter : null, e.year].filter(Boolean).join(' ');
+    const scope = e.subid ? 'Корпус ' + e.subid : 'Проект';
+    const label = escapeHtml([scope, e.label, period, e.qualifier].filter(Boolean).join(' · '));
+    const source = /^https?:\/\//i.test(e.source || '') ? ` <a href="${escapeHtml(e.source)}" target="_blank" rel="noopener noreferrer">Источник</a>` : '';
+    timeline.set(key, `<li>${label}${source}</li>`);
+  }
+  const timelineHtml = timeline.size ? `<details style="margin:7px 0"><summary style="cursor:pointer">Проверенные даты</summary><ul>${[...timeline.values()].join('')}</ul></details>` : '';
+  return `<b>${escapeHtml(p.name || 'Проект')}</b>` + legacyBadge + enrichedBadge + warningBadge + corpusTable + timelineHtml +
     rows.map(([l, v]) =>
       `<div class="prow"><span class="plabel">${l}</span><span class="pval">${l === 'Координаты' ? v : (v == null || v === '' ? '—' : escapeHtml(String(v)))}</span></div>`
     ).join('') +

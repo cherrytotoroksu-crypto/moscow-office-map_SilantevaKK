@@ -298,5 +298,95 @@
     "label": "STONE SKY Khodynka F2 planned readiness",
     "qualifier": "Developer gives year only",
     "source": "https://stone.ru/catalog/offices/sky-hodinka/f2-605"
+  },
+  {
+    "project_id": "97",
+    "subid": "01",
+    "kind": "sales_start",
+    "year": 2026,
+    "quarter": 1,
+    "label": "Открытие продаж",
+    "qualifier": "Новость девелопера от 20.03.2026",
+    "source": "https://granelle.ru/press/news/nachalis-prodazhi-v-biznes-centre-klassa-a-zvenigorodskaya-ot-granel-v-horoshevo-mnyovnikah/"
+  },
+  {
+    "project_id": "97",
+    "subid": "01",
+    "kind": "commission_planned",
+    "year": 2029,
+    "quarter": 4,
+    "label": "Прежний план ввода",
+    "qualifier": "План в новости от 20.03.2026",
+    "source": "https://granelle.ru/press/news/nachalis-prodazhi-v-biznes-centre-klassa-a-zvenigorodskaya-ot-granel-v-horoshevo-mnyovnikah/"
+  },
+  {
+    "project_id": "97",
+    "subid": "01",
+    "kind": "commission_planned",
+    "year": 2029,
+    "quarter": 2,
+    "label": "Плановый ввод",
+    "qualifier": "Текущий срок на странице проекта",
+    "source": "https://granelle.ru/business-centers/bc-zvenigorodskaya/"
+  },
+  {
+    "project_id": "147",
+    "subid": null,
+    "kind": "sales_start",
+    "year": 2025,
+    "quarter": 1,
+    "label": "Объявление старта продаж",
+    "qualifier": "Новость проекта от 20.01.2025",
+    "source": "https://lightcity.moscow/news/5"
+  },
+  {
+    "project_id": "147",
+    "subid": null,
+    "kind": "construction_milestone",
+    "year": 2025,
+    "quarter": 1,
+    "label": "Работы на площадке",
+    "qualifier": "К 20.01.2025 подрядчик уже приступил к работам",
+    "source": "https://lightcity.moscow/news/5"
+  },
+  {
+    "project_id": "115",
+    "subid": null,
+    "kind": "sales_start",
+    "year": 2025,
+    "quarter": 2,
+    "label": "Старт продаж первой очереди",
+    "qualifier": "12.05.2025, по сообщению девелопера",
+    "source": "https://avium.ru/news/start-prodazh-v-biznes-tsentre-avium/"
+  },
+  {
+    "project_id": "115",
+    "subid": null,
+    "kind": "construction_milestone",
+    "year": 2025,
+    "quarter": 3,
+    "label": "Активные работы первой очереди",
+    "qualifier": "О начале работ сообщено 23.09.2025",
+    "source": "https://avium.ru/news/bts-avium-mosgosstroynadzor-soobshchaet-o-nachale-aktivnogo-stroitelstva/"
+  },
+  {
+    "project_id": "115",
+    "subid": null,
+    "kind": "commission_planned",
+    "year": 2028,
+    "quarter": null,
+    "label": "План завершения первой очереди",
+    "qualifier": "По сообщению от 12.05.2025, квартал не указан",
+    "source": "https://avium.ru/news/start-prodazh-v-biznes-tsentre-avium/"
+  },
+  {
+    "project_id": "869",
+    "subid": "01",
+    "kind": "commission_planned",
+    "year": 2031,
+    "quarter": null,
+    "label": "Плановый ввод Башни Слава",
+    "qualifier": "Пресс-релиз MR от 26.11.2026",
+    "source": "https://www.vedomosti.ru/press_releases/2026/11/26/kaskadnaya-arhitektura-s-panoramnim-ostekleniem-dopolnit-vizualnii-kod-raiona-vblizi-belorusskoi"
   }
 ]

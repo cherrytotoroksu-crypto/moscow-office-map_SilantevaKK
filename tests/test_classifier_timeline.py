@@ -26,6 +26,13 @@ class TimelineTests(unittest.TestCase):
         self.assertEqual(row["commission_year"], 2025)
         self.assertTrue(all(e["source"].startswith("https://") for e in row["reviewed_timeline"]))
 
+    def test_zvenigorodskaya_keeps_previous_and_current_plans(self):
+        row = dict(canonical_project_id="97", subid="01", commission_year=2029)
+        attach_timeline([row])
+        plans = [e["quarter"] for e in row["reviewed_timeline"] if e["kind"] == "commission_planned"]
+        self.assertEqual(plans, [4, 2])
+        self.assertEqual((row["commission_year"], row["commission_quarter"]), (2029, 2))
+
     def test_layer_review_is_idempotent(self):
         review = json.loads((ROOT / "data/classifier_layer_date_reviews.json").read_text(encoding="utf-8"))[0]
         row = dict(canonical_project_id=review["layer_project_id"], canonical_name=review["canonical_name"],
