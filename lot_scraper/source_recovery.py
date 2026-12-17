@@ -1,4 +1,4 @@
-"""Transfer verified public STONE selections between jobs in the same workflow."""
+"""Transfer verified public selections between jobs in the same workflow."""
 import argparse
 import concurrent.futures as futures
 from collections import defaultdict
@@ -9,17 +9,20 @@ import tempfile
 import snapshot_history as history
 from core import FIELDS
 
+RECOVERY_SITES = {'stone', 'upside_business', 'glincom'}
+
 
 def export(path):
     entries = history.targets()
     groups = defaultdict(list)
     for i, (target, _) in enumerate(entries):
-        if target['site'] == 'stone':
+        if target['site'] in RECOVERY_SITES:
             groups[history.collection_group(target)].append(i)
     output = {}
     with tempfile.TemporaryDirectory(prefix='stone-recovery-') as tmp:
         with futures.ThreadPoolExecutor(max_workers=2) as pool:
-            jobs = {pool.submit(history.run_group, group, Path(tmp) / str(n), 90): group
+            jobs = {pool.submit(history.run_group, group, Path(tmp) / str(n),
+                                240 if entries[group[0]][0]['site'] == 'glincom' else 90): group
                     for n, group in enumerate(groups.values())}
             for job in futures.as_completed(jobs):
                 try:
@@ -41,12 +44,12 @@ def export(path):
                         complete_empty=bool(result.get('complete_empty')))
     path.parent.mkdir(parents=True, exist_ok=True)
     path.write_text(json.dumps(output, ensure_ascii=False), encoding='utf-8')
-    print('STONE recovery exported', len(output), 'targets')
+    print('Source recovery exported', len(output), 'targets')
 
 
 def merge(path):
     data = json.loads(path.read_text(encoding='utf-8'))
-    entries = {history.key(t): (t, research) for t, research in history.targets() if t['site'] == 'stone'}
+    entries = {history.key(t): (t, research) for t, research in history.targets() if t['site'] in RECOVERY_SITES}
     with history.collection_lock():
         db = history.connect()
         try:
@@ -73,7 +76,7 @@ def merge(path):
                     recovered += 1
                 db.execute('RELEASE recovery')
             db.commit()
-            print('STONE recovery merged', recovered, 'targets')
+            print('Source recovery merged', recovered, 'targets')
         finally:
             db.close()
 

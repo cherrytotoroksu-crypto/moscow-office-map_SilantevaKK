@@ -60,7 +60,7 @@ def run(t):
     bad = 0
     for rid, frag in frags.items():
         d = parse_detail(frag)
-        if not (d['area'] and d['number']):
+        if not (d['area'] and d['number'] and d['status']):
             bad += 1
             continue
         if d['status'] and 'продаж' not in d['status'].lower():
@@ -70,6 +70,7 @@ def run(t):
     r.notes.append(f'на странице {total} помещений, не продано {len(frags)}')
     if bad:
         r.notes.append(f'не разобраны данные у {bad} помещений')
+        r.notes.append('выгрузка неполная: отсутствуют данные или статус помещений')
         if bad == len(frags):
             r.error = 'данные помещений не получены (вёрстка могла измениться)'
     return r

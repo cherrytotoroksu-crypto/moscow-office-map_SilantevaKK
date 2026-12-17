@@ -8,15 +8,32 @@ PER = 100
 
 def _load():
     if 'all' not in _cache:
-        rows, page = [], 1
-        while True:
+        rows, seen, page, expected = [], set(), 1, None
+        while page <= 500:
             d = get('https://upside-business.ru/local/app/api/flats/list.php?RENT=N&STATUS=AVAILABLE&sort_field=PROPERTY_REAL_PRICE'
                     f'&sort_type=asc&filter=1&page={page}&per_page={PER}', timeout=15, retries=1,
                    headers={'Accept': 'application/json'}).json()
-            rows += d.get('FLATS', [])
-            if len(d.get('FLATS', [])) < PER or len(rows) >= num(d.get('COUNT_FILTERED') or 0):
+            batch = d.get('FLATS')
+            total = num(d.get('COUNT_FILTERED'))
+            if not isinstance(batch, list) or total is None or total < 0 or int(total) != total:
+                raise ValueError('Upside Business: отсутствует число лотов каталога')
+            if expected is not None and total != expected:
+                raise ValueError('Upside Business: число лотов изменилось во время выгрузки')
+            expected = total
+            for row in batch:
+                p = row.get('PROPERTIES') or {}
+                identity = (str(p.get('BUILDING') or ''), str(p.get('NUM_PRINT') or p.get('NUM') or ''))
+                if not all(identity) or identity in seen:
+                    raise ValueError('Upside Business: отсутствующий или повторяющийся номер лота')
+                seen.add(identity)
+                rows.append(row)
+            if len(rows) == total:
                 break
+            if not batch or len(rows) > total:
+                raise ValueError('Upside Business: выгрузка неполная')
             page += 1
+        else:
+            raise ValueError('Upside Business: превышен предел страниц')
         _cache['all'] = (rows, d.get('COUNT_FILTERED'), d.get('COUNT_ALL'))
     return _cache['all']
 
