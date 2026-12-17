@@ -156,7 +156,7 @@ def connect(path=DB):
     # Older snapshots may have treated saved MR catalog files or autodetection as live.
     # Keep the raw attempts, but remove their derived observations and events.
     with db:
-        rows = db.execute("SELECT run_id,target,site FROM attempts WHERE site IN ('mr_api','mr_manual','auto') AND status NOT IN ('manual','auto_review','error')").fetchall()
+        rows = db.execute("SELECT run_id,target,site FROM attempts WHERE site IN ('mr_api','mr_manual','auto') AND status NOT IN ('manual','manual_error','auto_review','error')").fetchall()
         for run_id, target, site in rows:
             db.execute('DELETE FROM observations WHERE run_id=? AND target=?', (run_id, target))
             db.execute('DELETE FROM events WHERE run_id=? AND target=?', (run_id, target))
@@ -178,6 +178,14 @@ def public_lot_id(value):
     return bool(re.fullmatch(r'[\w.@ /№+–—-]{1,120}', value or ''))
 
 
+def identity_issues(ids):
+    normalized = [str(i or '').strip().casefold() for i in ids]
+    valid = [i for i in normalized if public_lot_id(i)]
+    return dict(missing=sum(not i for i in normalized),
+                invalid=sum(bool(i) and not public_lot_id(i) for i in normalized),
+                duplicates=len(valid) - len(set(valid)))
+
+
 def record(db, run_id, t, research, result):
     k = key(t)
     lots = result.get('lots') or []
@@ -189,7 +197,7 @@ def record(db, run_id, t, research, result):
         ids[0] = '@building'
     detail = list(result.get('notes') or [])
     if result.get('error'):
-        status = 'error'
+        status = 'manual_error' if research or t['site'] in MANUAL else 'error'
         detail.append(str(result['error']))
     elif research or t['site'] in MANUAL or result.get('stale'):
         status = 'manual'
@@ -204,6 +212,7 @@ def record(db, run_id, t, research, result):
         status = 'empty_unverified'
     elif any(not public_lot_id(identity) for identity in ids) or len(ids) != len(set(ids)):
         status = 'identity_review'
+        detail.append('Проверка ID: ' + json.dumps(identity_issues(ids), ensure_ascii=False))
     else:
         status = 'ok'
     prev = db.execute('SELECT COUNT(*) FROM lot_state WHERE target=? AND absent=0', (k,)).fetchone()[0]
@@ -344,6 +353,7 @@ def report():
     path = STORE / 'latest_attempts.csv'
     labels = {'ok': 'Свежая выгрузка', 'ok_empty': 'Подтверждённое отсутствие',
               'error': 'Ошибка', 'manual': 'Ручной или сохранённый источник',
+              'manual_error': 'Ошибка ручного источника',
               'empty_unverified': 'Пусто, требуется проверка', 'identity_review': 'Проверить ID лотов',
               'partial_review': 'Проверить полноту', 'auto_review': 'Проверить автоопределение'}
     with path.open('w', encoding='utf-8-sig', newline='') as f:

@@ -89,6 +89,23 @@ class ParserHealthExportTests(unittest.TestCase):
         self.assertEqual(report['targets'][0]['reason'], 'timeout')
         self.assertNotIn('secret', json.dumps(report))
 
+    def test_manual_failures_do_not_inflate_automatic_denominator(self):
+        coverage = export.coverage({'ok': 4, 'error': 1, 'manual_error': 5}, 10, {})
+        self.assertEqual(coverage['required'], 4)
+        self.assertTrue(coverage['publishable'])
+        self.assertFalse(export.coverage({'manual_error': 5}, 5, {})['publishable'])
+
+    def test_identity_diagnostics_do_not_export_lot_payload(self):
+        self.run_collection(['identity_review'])
+        db = history.connect()
+        raw = {'lots': [{'lot_id': None, 'status': 'В продаже', 'private': 'secret'}]}
+        db.execute('UPDATE attempts SET raw_json=?', (json.dumps(raw),))
+        db.commit()
+        db.close()
+        report = export.read_health(self.public)
+        self.assertEqual(report['targets'][0]['identity_issues']['missing'], 1)
+        self.assertNotIn('secret', json.dumps(report))
+
 
 if __name__ == '__main__':
     unittest.main()

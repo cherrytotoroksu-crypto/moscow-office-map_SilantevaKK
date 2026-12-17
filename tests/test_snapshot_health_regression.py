@@ -29,6 +29,17 @@ class SnapshotHealthTests(unittest.TestCase):
         for unsafe in ('https://example.com', 'a\nb', 'x' * 121):
             self.assertFalse(history.public_lot_id(unsafe))
 
+    def test_manual_source_failure_remains_visible_and_never_updates_history(self):
+        run = self.db.execute('INSERT INTO runs(started) VALUES(?)', (history.now(),)).lastrowid
+        target = dict(self.target, site='mr_api')
+        status = history.record(self.db, run, target, False, dict(error='missing file', lots=[]))
+        self.assertEqual(status, 'manual_error')
+        self.assertEqual(self.db.execute('SELECT COUNT(*) FROM lot_state').fetchone()[0], 0)
+
+    def test_identity_diagnostics_separate_missing_invalid_and_duplicate(self):
+        self.assertEqual(history.identity_issues([None, 'A', 'a', 'https://example.com']),
+                         dict(missing=1, invalid=1, duplicates=1))
+
     def test_partial_empty_cannot_trigger_disappearance(self):
         lots = [dict(lot_id=str(i), status='В продаже') for i in range(5)]
         self.assertEqual(self.record(lots=lots), 'ok')

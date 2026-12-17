@@ -60,6 +60,7 @@ const row = (values, cls) => {
 };
 const matches = (obj, query) => Object.values(obj).join(' ').toLocaleLowerCase('ru').includes(query.trim().toLocaleLowerCase('ru'));
 const statusNames = {ok:'Свежая выгрузка',ok_empty:'Подтверждённое отсутствие',error:'Ошибка',manual:'Ручной источник',
+  manual_error:'Ошибка ручного источника',
   empty_unverified:'Пусто, не проверено',identity_review:'Проверить ID',partial_review:'Неполная выгрузка',auto_review:'Проверить автоопределение'};
 const reasons = {timeout:'Таймаут',connection:'Соединение',http:'HTTP',other:'Другая ошибка'};
 const issueNames = {
@@ -117,7 +118,11 @@ function targets() {
   const body=$('targets'); body.replaceChildren();
   const q=$('targetSearch').value, status=$('targetStatus').value;
   const found=report.history.targets.filter(t=>matches(t,q) && (!status || t.status===status));
-  for (const t of found) body.appendChild(row([t.project,t.corpus,t.site,statusNames[t.status]||t.status,reasons[t.reason]||'—',fmt(t.count)]));
+  for (const t of found) {
+    const i=t.identity_issues;
+    const reason=i ? `Нет ID: ${i.missing}, неверный формат: ${i.invalid}, повторы: ${i.duplicates}` : (reasons[t.reason]||'—');
+    body.appendChild(row([t.project,t.corpus,t.site,statusNames[t.status]||t.status,reason,fmt(t.count)]));
+  }
 }
 function issues() {
   const q=$('issueSearch').value, sev=$('severity').value;

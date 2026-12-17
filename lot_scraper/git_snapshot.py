@@ -14,7 +14,7 @@ import snapshot_history as history
 ROOT = Path(__file__).resolve().parents[1]
 PUBLIC = ROOT / 'data' / 'lot_history'
 STATE_FIELDS = ('target', 'lot_id', 'price', 'price_m2', 'missing', 'absent')
-STATUSES = {'ok', 'ok_empty', 'error', 'manual', 'auto_review', 'empty_unverified',
+STATUSES = {'ok', 'ok_empty', 'error', 'manual', 'manual_error', 'auto_review', 'empty_unverified',
             'identity_review', 'partial_review'}
 
 
@@ -26,10 +26,10 @@ def coverage(counts, total, manifest):
     reliable = sum(counts.get(s, 0) for s in ('ok', 'ok_empty'))
     previous_counts = (manifest.get('last_run') or {}).get('counts', {})
     previous_reliable = sum(previous_counts.get(s, 0) for s in ('ok', 'ok_empty'))
-    automatic = total - counts.get('manual', 0)
+    automatic = total - counts.get('manual', 0) - counts.get('manual_error', 0)
     required = max(min(3, automatic), math.ceil(automatic * .8), math.ceil(previous_reliable * .8))
     return dict(reliable=reliable, total=total, required=required,
-                publishable=bool(total and reliable >= required))
+                publishable=bool(automatic and reliable >= required))
 
 
 def public_label(value):
@@ -56,14 +56,20 @@ def read_health(public=PUBLIC):
         if not run or not run[2]:
             raise ValueError('A completed collection is required')
         targets = []
-        for target, project, corpus, site, status, count, detail in db.execute(
-                'SELECT target,project,corpus,site,status,count,detail FROM attempts WHERE run_id=? ORDER BY target',
+        for target, project, corpus, site, status, count, detail, raw in db.execute(
+                'SELECT target,project,corpus,site,status,count,detail,raw_json FROM attempts WHERE run_id=? ORDER BY target',
                 (run[0],)):
+            issues = None
+            if status == 'identity_review':
+                lots = json.loads(raw or '{}').get('lots') or []
+                issues = history.identity_issues([r.get('lot_id') for r in lots
+                         if str(r.get('status') or '').strip().casefold() == 'в продаже'])
             targets.append(dict(target=public_label(target), project=public_label(project),
                                 corpus=public_label(corpus), site=public_label(site),
                                 status=status if status in STATUSES else 'unknown',
                                 count=max(0, int(count or 0)),
-                                reason=history.failure_reason(detail) if status == 'error' else None))
+                                reason=history.failure_reason(detail) if status in ('error', 'manual_error') else None,
+                                identity_issues=issues))
         counts = dict(collections.Counter(t['status'] for t in targets))
         return dict(version=1, started=public_time(run[1]), finished=public_time(run[2]),
                     counts=counts, coverage=coverage(counts, len(targets), manifest),

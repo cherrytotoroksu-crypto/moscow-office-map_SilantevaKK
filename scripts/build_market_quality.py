@@ -168,7 +168,7 @@ def geo_findings(records):
 
 def history_health(manifest, health=None):
     if health and health.get("finished"):
-        targets = [{k: t.get(k) for k in ("target", "project", "corpus", "site", "status", "count", "reason")}
+        targets = [{k: t.get(k) for k in ("target", "project", "corpus", "site", "status", "count", "reason", "identity_issues")}
                    for t in health.get("targets", [])]
         return dict(state="available", last_run=health.get("started") or health["finished"],
                     counts=health.get("counts") or {}, coverage=health.get("coverage"),
