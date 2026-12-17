@@ -6,6 +6,33 @@ from bs4 import BeautifulSoup
 from core import get, num, Result
 
 
+def parse_catalog(data):
+    rows = data.get('data')
+    count = data.get('count')
+    if not isinstance(rows, list) or type(count) is not int or count < 0 or count != len(rows):
+        raise ValueError('Twist: каталог не подтверждает полноту выгрузки')
+    offices, seen = [], set()
+    for row in rows:
+        if not isinstance(row, dict):
+            raise ValueError('Twist: некорректная карточка каталога')
+        sold = str(row.get('sold') or '').strip().casefold()
+        if sold in {'y', 'yes', 'true', '1'}:
+            continue
+        if sold not in {'', 'n', 'no', 'false', '0'}:
+            raise ValueError('Twist: неизвестный статус продажи')
+        kind = str(row.get('type') or '').strip().casefold()
+        if not kind:
+            raise ValueError('Twist: не указан тип помещения')
+        if not kind.startswith('офис'):
+            continue
+        number = str(row.get('num') or '').strip()
+        if not number or number.casefold() in seen or not num(row.get('sq')):
+            raise ValueError('Twist: отсутствует или повторяется номер либо площадь офиса')
+        seen.add(number.casefold())
+        offices.append(row)
+    return offices
+
+
 def run(t):
     r = Result(t)
     try:
@@ -14,7 +41,11 @@ def run(t):
     except Exception as e:                           # noqa: BLE001
         r.error = str(e)
         return r
-    data = d.get('data', []) or []
+    try:
+        data = parse_catalog(d)
+    except (ValueError, AttributeError) as e:
+        r.error = str(e)
+        return r
     if not data and d.get('count') == 0:
         try:
             home = get('https://twist-office.ru/', timeout=12, retries=1).text
@@ -33,10 +64,8 @@ def run(t):
             return r
         r.complete_empty = True
     for x in data:
-        if x.get('sold'):
-            continue
         r.add(lot_id=x.get('num'), lot_name=x.get('type') or 'Офис', area=num(x.get('sq')), floor=num(x.get('floor')),
               finish=x.get('finishing') or None, status='В продаже', price_total=num(x.get('real_price')), url=t['url'])
-    if d.get('count') is not None and d['count'] != len(d.get('data', [])):
-        r.notes.append(f"сайт заявил {d['count']}, получено {len(d.get('data', []))}")
+    if not data and d.get('count', 0) > 0:
+        r.notes.append('В каталоге нет свободных офисов среди опубликованных карточек')
     return r

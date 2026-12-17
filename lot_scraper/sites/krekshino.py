@@ -28,7 +28,7 @@ def parse_page(html):
     metadata = {'Общая площадь корпуса': gross}
     if 'объект введен в эксплуатацию' in text:
         metadata.update({'Введен / не введен': 'Введен', 'Фаза проекта': 'сдан'})
-    return dict(lot_name='МФК целиком', area=area, status='По запросу', record_type='Здание',
+    return dict(lot_id='МФК целиком', lot_name='МФК целиком', area=area, status='По запросу', record_type='Здание',
                 object_metadata=json.dumps(metadata, ensure_ascii=False),
                 flags='Продаваемая площадь здания, включая неофисные помещения, цена по запросу')
 

@@ -1,8 +1,9 @@
 """workplace.forma.ru: каталог грузится POST-ом на manager.forma.ru/api/v2/marketplace (JSON, без куки), 21 лот на странице, page=1..countPage.
-Страница списка с &page=N на сервере всегда отдаёт первые 21 лот, поэтому читаем API напрямую. Фильтр floor.min=2 — как у сайта по умолчанию: первый этаж там розница, в Q3 офисов на 1 этаже нет (кроме 1 лота Lakes 2).
+Серверный список возвращает первые 21 лот даже при page=N. Для следующих
+порций используем поддерживаемый сайтом фильтр area_min и сортировку по площади.
 price — цена, которую показывает сайт; «Выгодная цена N%» (benefits.cash) — акция при полной оплате, идёт в пометки.
 Забронированные (status=reserve) берём, но помечаем."""
-import time, threading, requests
+import time, threading, requests, json, re
 from core import HEAD, num, terr, Result
 from finishes import forma_finish
 
@@ -14,6 +15,37 @@ NETWORK_COOLDOWN = 60
 MAX_PAGES = 40
 API = 'https://manager.forma.ru/api/v2/marketplace'
 LIMIT = 21
+
+
+def _catalog_page(project, page, min_area=None):
+    """Read the public server-rendered catalogue, including its pagination."""
+    url = 'https://workplace.forma.ru/list'
+    last = None
+    for attempt in range(2):
+        try:
+            params = {'projects': str(project), 'page': page}
+            if min_area is not None:
+                params['area_min'] = str(min_area)
+            response = requests.get(url, params=params,
+                                    headers=HEAD, timeout=(8, 25))
+            response.raise_for_status()
+            match = re.search(r'<script\b[^>]*\bid=["\']__NEXT_DATA__["\'][^>]*>(.*?)</script>',
+                              response.text, re.S | re.I)
+            if not match:
+                raise ValueError('нет __NEXT_DATA__')
+            catalog = json.loads(match.group(1))['props']['pageProps']['initialState']['catalog']
+            pagination = catalog['pagination']
+            if int(pagination['currentPage']) != page:
+                raise ValueError(f"сайт вернул страницу {pagination['currentPage']} вместо {page}")
+            flats = catalog['flats']
+            if any(str((flat.get('block') or {}).get('id')) != str(project) for flat in flats):
+                raise ValueError('в каталоге лоты другого проекта')
+            return {'flats': flats, 'total': catalog['total'], 'countPage': pagination['countPage']}
+        except (requests.RequestException, ValueError, KeyError, TypeError) as exc:
+            last = exc
+            if attempt == 0:
+                time.sleep(1)
+    raise RuntimeError(f'FORMA каталог (projects={project}, page={page}): {last}') from last
 
 
 def _post(project, page):
@@ -59,19 +91,35 @@ def _load(project):
     if project in _cache:
         return _cache[project]
     flats, seen, notes, total = [], set(), [], 0
-    page, pages = 1, 1
-    while page <= min(pages, MAX_PAGES):
-        d = _post(project, page)
-        total, pages = d.get('total') or total, d.get('countPage') or 1
+    page, min_area = 1, None
+    while page <= MAX_PAGES:
+        d = _catalog_page(project, 1, min_area)
+        if page == 1:
+            total = d.get('total') or 0
         new = [x for x in d.get('flats', []) if x['id'] not in seen]
         if not new:
             notes.append(f'страница {page} пустая или повторяет предыдущие')
             break
         seen.update(x['id'] for x in new)
         flats += new
+        if len(flats) >= total:
+            break
+        try:
+            next_area = max(float(x['area']) for x in new)
+        except (KeyError, TypeError, ValueError):
+            notes.append('нет площади для продолжения выгрузки')
+            break
+        if min_area is not None and next_area <= min_area:
+            notes.append('слишком много лотов с одинаковой площадью')
+            break
+        # Include the boundary again so equal-area lots are not silently skipped.
+        min_area = next_area
         page += 1
-    _cache[project] = (flats, total, notes)
-    return _cache[project]
+    if len(flats) == total and not notes:
+        _cache[project] = (flats, total, notes)
+    elif page > MAX_PAGES:
+        notes.append(f'достигнут предел {MAX_PAGES} порций')
+    return flats, total, notes
 
 
 def _terrace(x):

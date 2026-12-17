@@ -4174,10 +4174,10 @@
     "layer_project_id": "proj-293",
     "layer_building_id": null,
     "layer_subid": "01",
-    "canonical_project_id": null,
+    "canonical_project_id": "90",
     "subid": null,
-    "status": "unresolved",
-    "evidence": null
+    "status": "matched",
+    "evidence": "documented_override"
   },
   {
     "layer_index": 418,

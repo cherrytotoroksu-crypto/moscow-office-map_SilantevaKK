@@ -87,7 +87,7 @@ _stone(194, '01', 'STONE Савеловская', 'Башня 1', 'catalog/offic
 _stone(200, '01', 'STONE Ходынка 3', 'Офисное здание J (целиком)', 'catalog/offices/hodinka3/j',
        '7211', 'J', stone_whole='J', stone_offices_only=True)
 _stone(877, '01', 'STONE Белорусская 2', 'Здание целиком', 'commercial/belorusskaya2', '7215', '',
-       stone_project_scan=True, stone_offices_only=True, developer='STONE')
+       stone_whole='Белорусская 2', developer='STONE')
 
 # --- Upside Останкино: Hydra commerce
 _UO = 'https://upside-ostankino.ru'

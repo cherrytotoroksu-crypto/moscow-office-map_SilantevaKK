@@ -176,5 +176,14 @@
     "target_name": "STONE Савеловская 2 (C2)",
     "source": "https://stone.ru/commercial/savelovskaya2",
     "evidence": "Reviewed project/building identity. Null subid denotes project-level association only."
+  },
+  {
+    "layer_project_id": "proj-293",
+    "canonical_name": "Мнёвники от Гранель",
+    "project_id": "90",
+    "subid": null,
+    "target_name": "MYPRIORITY Мневники",
+    "source": "https://granelle.ru/business-centers/bc-mnevniki/",
+    "evidence": "БЦ в составе MYPRIORITY Мневники: совпадают адрес Народного Ополчения 34, девелопер и площади 6418/6420 м². Связь на уровне проекта."
   }
 ]

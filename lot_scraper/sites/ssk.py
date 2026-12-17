@@ -11,20 +11,23 @@ API = 'https://apiv2.sskuban.ru/api/v2/objects/filter_objects'
 
 def _post(body):
     last = None
-    for attempt in range(3):
+    for attempt in range(2):
         try:
             response = requests.post(API, json=body, headers={**HEAD, 'Accept': 'application/json',
-                                     'Origin': 'https://sskuban.ru'}, timeout=30)
+                                     'Origin': 'https://sskuban.ru'}, timeout=15)
             response.raise_for_status()
             payload = response.json().get('data')
             if not isinstance(payload, dict) or not isinstance(payload.get('data'), list):
                 raise ValueError('ССК: изменился формат списка офисов')
             return payload
-        except (requests.RequestException, ValueError) as exc:
+        except requests.RequestException as exc:
             last = str(exc)
-            if attempt < 2:
+            status = getattr(getattr(exc, 'response', None), 'status_code', None)
+            if status is not None and status != 429 and status < 500:
+                raise RuntimeError(f'ССК: HTTP {status}') from exc
+            if attempt == 0:
                 time.sleep(attempt + 1)
-    raise RuntimeError(last)
+    raise RuntimeError(f'ССК: {last}')
 
 
 def _load(target):

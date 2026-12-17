@@ -5320,6 +5320,19 @@
       ],
       "data_as_of": null,
       "data_source": "Аудированный классификатор",
+      "legacy_area_candidates": [
+        {
+          "field": "office_area",
+          "value": 5425,
+          "scope": "project",
+          "source": "manual_web_verification",
+          "layer_project_id": "proj-293"
+        }
+      ],
+      "project_office_area": 5425,
+      "area_lineage": {
+        "project_office_area": "all_projects_layer:manual_web_verification"
+      },
       "canonical_building_id": "90:01",
       "geo_source": "Координаты и границы карты",
       "geo_review_status": "Координаты требуют проверки"
@@ -82396,7 +82409,9 @@
         "sum_known": null,
         "known_count": 0,
         "building_count": 1,
-        "reported_values": [],
+        "reported_values": [
+          5425
+        ],
         "status": "incomplete",
         "difference": null
       }

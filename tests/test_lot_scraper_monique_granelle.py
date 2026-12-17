@@ -84,29 +84,33 @@ class CommercialFinishTests(unittest.TestCase):
         self.assertEqual(rows[0]['finish_scope'], 'building')
 
     def test_granelle_project_filter_finish_and_price(self):
-        html = '<h1>' + TARGET['granelle_name'] + '</h1>Найдено 1 объектов' + granelle_card()
-        html += granelle_card(99, 'Другой проект', 'Чистовая отделка') + granelle_card()
-        with patch.object(granelle, 'get', return_value=Mock(text=html)):
+        rows = [dict(id=71118, project=TARGET['granelle_name'], project_slug='mini',
+                     status=1, type='nonresidential_premise', area=36.75, floor=1,
+                     current_price=29021739, price_per_meter=789707, finish_type='without_finish'),
+                dict(id=99, project='Другой проект')]
+        with patch.object(granelle, 'fetch_catalog', return_value=rows):
             result = granelle.run(TARGET)
         self.assertIsNone(result.error)
         self.assertEqual(len(result.lots), 1)
         row = result.lots[0]
         self.assertEqual(row['lot_id'], '71118')
         self.assertEqual(row['finish'], 'Без отделки')
-        self.assertIn('Без отделки', row['finish_evidence'])
-        self.assertTrue(row['finish_source'].endswith('/71118'))
+        self.assertEqual('without_finish', row['finish_evidence'])
+        self.assertTrue(row['finish_source'].rstrip('/').endswith('/71118'))
         self.assertEqual(row['area'], 36.75)
         self.assertEqual(row['price_total'], 29_021_739)
 
     def test_granelle_incomplete_project_is_error(self):
-        html = '<h1>' + TARGET['granelle_name'] + '</h1>Найдено 2 объектов' + granelle_card()
-        with patch.object(granelle, 'get', return_value=Mock(text=html)):
+        data = dict(count=2, next=None, results=[dict(id=71118)])
+        with patch.object(granelle, 'get', return_value=Mock(json=lambda: data)):
             result = granelle.run(TARGET)
-        self.assertIn('получено 1 из 2', result.error)
+        self.assertIn('неполный каталог', result.error)
 
     def test_granelle_conflicting_card_does_not_get_finish(self):
-        html = granelle_card(finish='Без отделки</div><div>Чистовая отделка')
-        with patch.object(granelle, 'get', return_value=Mock(text=html)):
+        row = dict(id=71118, project=TARGET['granelle_name'], project_slug='mini',
+                   status=1, type='nonresidential_premise', area=36.75,
+                   finish_type='Без отделки или Чистовая отделка')
+        with patch.object(granelle, 'fetch_catalog', return_value=[row]):
             result = granelle.run(TARGET)
         self.assertIsNone(result.lots[0]['finish'])
         self.assertIn('Чистовая отделка', result.lots[0]['finish_evidence'])

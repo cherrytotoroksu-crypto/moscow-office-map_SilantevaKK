@@ -26,7 +26,11 @@ class ClassifierIdAuditTests(unittest.TestCase):
     def test_unresolved_links_are_explicit(self):
         report = audit()
         self.assertEqual({i["index"] for i in report["issues"] if i["kind"] == "link_unresolved"},
-                         {242, 417})
+                         {242})
+        root = Path(__file__).resolve().parents[1]
+        links = json.loads((root / "data/project_identity_crosswalk.json").read_text(encoding="utf-8"))
+        self.assertEqual(links[417]["canonical_project_id"], "90")
+        self.assertEqual(links[417]["evidence"], "documented_override")
         self.assertEqual({i["index"] for i in report["issues"] if i["kind"] == "link_project_only"}, {314})
         for issue in report["issues"]:
             if issue["kind"] in {"link_unresolved", "link_project_only"}:

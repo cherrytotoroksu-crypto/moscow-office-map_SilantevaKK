@@ -1,5 +1,6 @@
 """upside-business.ru (Upside Кунцево): GET /local/app/api/flats/list.php (Bitrix, JSON, без куки).
-Берём продажу (RENT=N) со статусом AVAILABLE; корпус — PROPERTIES.BUILDING (korpus-1/korpus-2)."""
+Проверяем полный каталог, затем отбираем продажу (RENT=N) со статусом AVAILABLE.
+Корпус — PROPERTIES.BUILDING (korpus-1/korpus-2)."""
 from core import get, num, terr, Result
 
 _cache = {}
@@ -10,12 +11,14 @@ def _load():
     if 'all' not in _cache:
         rows, seen, page, expected = [], set(), 1, None
         while page <= 500:
-            d = get('https://upside-business.ru/local/app/api/flats/list.php?RENT=N&STATUS=AVAILABLE&sort_field=PROPERTY_REAL_PRICE'
+            d = get('https://upside-business.ru/local/app/api/flats/list.php?sort_field=PROPERTY_REAL_PRICE'
                     f'&sort_type=asc&filter=1&page={page}&per_page={PER}', timeout=15, retries=1,
                    headers={'Accept': 'application/json'}).json()
             batch = d.get('FLATS')
             total = num(d.get('COUNT_FILTERED'))
-            if not isinstance(batch, list) or total is None or total < 0 or int(total) != total:
+            all_count = num(d.get('COUNT_ALL'))
+            if (not isinstance(batch, list) or total is None or total < 0 or int(total) != total
+                    or all_count != total):
                 raise ValueError('Upside Business: отсутствует число лотов каталога')
             if expected is not None and total != expected:
                 raise ValueError('Upside Business: число лотов изменилось во время выгрузки')
@@ -45,14 +48,19 @@ def run(t):
     except Exception as e:                           # noqa: BLE001
         r.error = str(e)
         return r
-    for x in rows:
-        p = x.get('PROPERTIES') or {}
-        if p.get('BUILDING') != t['ub_building'] or p.get('SOLD') == 'Y' or p.get('STATUS') != 'AVAILABLE':
+    building_rows = [x.get('PROPERTIES') or {} for x in rows
+                     if (x.get('PROPERTIES') or {}).get('BUILDING') == t['ub_building']]
+    for p in building_rows:
+        if p.get('RENT') != 'N' or p.get('SOLD') != 'N' or p.get('STATUS') != 'AVAILABLE':
             continue
         terrace = terr(p.get('TERRACE_SIZE'))
         r.add(lot_id=p.get('NUM_PRINT') or p.get('NUM'), lot_name='Офис', area=num(p.get('SQ')), floor=num(p.get('FLOOR')),
               finish=p.get('FINISHING') or None, status='В продаже', price_total=num(p.get('PRICE') or p.get('REAL_PRICE')),
               price_m2=num(p.get('PRICE_SQM')), url=t['url'], terrace=terrace,
               terrace_evidence='Площадь из поля TERRACE_SIZE. Лоджия хранится в LOGGIA_SIZE' if terrace else None)
-    r.notes.append(f'на сайте всего {total_all}, в продаже и не в аренду {filtered}')
+    # An absent building or unknown flags cannot establish that it has no offers.
+    r.complete_empty = bool(building_rows and not r.lots and all(
+        p.get('RENT') in ('Y', 'N') and p.get('SOLD') in ('Y', 'N')
+        and p.get('STATUS') in ('AVAILABLE', 'SOLD', 'RESERVED') for p in building_rows))
+    r.notes.append(f'полный каталог: {total_all}; по корпусу {len(building_rows)}; в продаже {len(r.lots)}')
     return r

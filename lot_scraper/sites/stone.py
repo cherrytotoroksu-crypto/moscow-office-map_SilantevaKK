@@ -137,6 +137,23 @@ def _whole_offer(page, target):
                 flags='цена по запросу' if by_request or price_text.casefold() == 'цена по запросу' else None)
 
 
+def _whole_project_offer(page, target):
+    """Project landing page with an explicit whole-building sales offer."""
+    soup = BeautifulSoup(page, 'lxml')
+    for node in soup.select('script, style, nav, footer'):
+        node.decompose()
+    text = ' '.join(' '.join(soup.stripped_strings).split())
+    if not re.search(r'\bSTONE\s+Белорусская\s*2\b', text, re.I) or not re.search(
+            r'на старте продаж в формате отдельно стоящего здания', text, re.I):
+        raise ValueError('STONE: нет подтверждения продажи здания целиком')
+    area = re.search(r'([\d\s.,]+)\s*м²\s+Полезная площадь', text, re.I)
+    if not area or not num(area[1]):
+        raise ValueError('STONE: не найдена полезная площадь здания')
+    return dict(lot_id=None, lot_name='Офисное здание', area=num(area[1]),
+                status='В продаже', record_type='Здание', url=target['url'],
+                flags='Продажа здания целиком; площадь полезная; цена не опубликована')
+
+
 def _terrace_fields(lot):
     terrace = terr(lot.get('terrace'))
     summer_area = terr(num(lot.get('area_summer_premises')))
@@ -171,6 +188,9 @@ def _finish_fields(lot, source):
 def run(t):
     r = Result(t)
     try:
+        if t.get('stone_whole') and t.get('url', '').rstrip('/') == 'https://stone.ru/commercial/belorusskaya2':
+            r.add(**_whole_project_offer(get(t['url']).content, t))
+            return r
         if t.get('stone_whole'):
             r.add(**_whole_offer(get(t['url']).content, t))
             return r
