@@ -29,14 +29,19 @@
   },
   "289:02": {
     "cls": "A",
+    "address": "Москва, ул. Сущёвский Вал, вл. 31с1",
+    "latitude": null,
+    "longitude": null,
+    "coordinates_status": "not_geocoded",
     "gba": null,
     "gla": null,
     "aboveground_area": 17730,
     "useful_area": 15135,
     "office_area": 14735,
-    "review_reason": "STONE отдельно указывает наземную, полезную и офисную площади башни C2. GLA не обозначена.",
+    "review_reason": "STONE отдельно указывает площади башни C2. Общий адрес проекта — Сущёвский Вал, вл. 31с1. Точная точка C2 и GLA не подтверждены.",
     "review_sources": [
-      "https://stone.ru/commercial/savelovskaya2c2"
+      "https://stone.ru/commercial/savelovskaya2c2",
+      "https://stonebrokers.ru/project/project-7?projectProperty=hasOffices&sellType=isForSell"
     ]
   },
   "181:01": {
@@ -1191,9 +1196,10 @@
   },
   "279:02": {
     "cls": null,
+    "resolved_source_fields": ["gla"],
     "address": "Москва, ул. Корабельная, д. 7",
     "class_review_status": "Класс здания требует проверки",
-    "review_reason": "Разрешение на ввод корпуса 7 связывает Корабельную, 7 со строительным адресом Речников, зу 7/8. В декларации есть офисные помещения и ФОК. Класс офисов не подтверждён.",
+    "review_reason": "АЕОН указывает корпус 7 как многофункциональный центр с фитнес-клубом и бассейном, Корабельная, 7. Значения GLA 7207 и 7206 не подтверждены как офисная площадь корпуса. GLA и класс оставлены пустыми.",
     "review_sources": [
       "https://river-park.ru/upload/iblock/6ee/hegoxt0wji8r3r4v6m5n805pl5t4qyiy/MFTS_RV.PDF",
       "https://aeondevelopment.ru/news/finalnye-korpusa-river-parka-kolomenskoe-poluchili-razresheniya-na-vvod-v-ekspluatatsiyu/",
@@ -1205,9 +1211,9 @@
   "279:03": {
     "cls": null,
     "address": "Москва, ул. Корабельная, д. 2",
-    "resolved_source_fields": ["address"],
+    "resolved_source_fields": ["address", "cls"],
     "class_review_status": "Класс здания требует проверки",
-    "review_reason": "Разрешение на ввод корпуса 12 связывает адрес Корабельная, 2 со строительным адресом Речников, зу 7/3. Корабельная, 3А не подтверждена. Класс офисов в документах не указан.",
+    "review_reason": "АЕОН указывает корпус 12 как офисно-деловой центр по адресу Корабельная, 2. Корабельная, 3А не подтверждена. Класс A/B не подтверждён официальной публикацией, оставлен пустым.",
     "review_sources": [
       "https://river-park.ru/upload/iblock/5a4/qo4ccwhrnltet52onyl4pabjqwfgbnp5/RV-7_3-_77_05_013108_2026.pdf",
       "https://river-park.ru/upload/iblock/4da/gbrjgy32o29n9ob72wxc5i7h743iqqor/ODTS-u-reki-_River-Park-Kolomenskiy_-_K.12_.pdf",
@@ -1321,11 +1327,16 @@
   },
   "289:01": {
     "cls": "A",
+    "address": "Москва, ул. Сущёвский Вал, вл. 31с1",
+    "latitude": null,
+    "longitude": null,
+    "coordinates_status": "not_geocoded",
     "gla": null,
     "gba": null,
-    "review_reason": "Официальный сайт подтверждает башни C1 и C2. C2 имеет SubID 02, C1 закреплена за 01 после отделения ошибочной записи Митьково.",
+    "review_reason": "STONE подтверждает башни C1 и C2. Общий адрес проекта — Сущёвский Вал, вл. 31с1. Двинцев, 3 относится к другому проекту STONE Савеловская. Точки башен отдельно не подтверждены.",
     "review_sources": [
-      "https://stone.ru/commercial/savelovskaya2"
+      "https://stone.ru/commercial/savelovskaya2",
+      "https://stonebrokers.ru/project/project-7?projectProperty=hasOffices&sellType=isForSell"
     ]
   },
   "368:01": {

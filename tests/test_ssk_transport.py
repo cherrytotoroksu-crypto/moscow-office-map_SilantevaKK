@@ -11,7 +11,7 @@ class SSKTransportTests(unittest.TestCase):
     def test_timeout_is_bounded(self):
         with patch.object(ssk.requests, 'post', side_effect=ssk.requests.ReadTimeout('timed out')) as post, \
              patch.object(ssk.time, 'sleep'):
-            with self.assertRaisesRegex(RuntimeError, 'timed out'):
+            with self.assertRaisesRegex(ssk.SSKTransportError, 'тайм-аут ожидания ответа'):
                 ssk._post({})
         self.assertEqual(post.call_count, 2)
         self.assertEqual(post.call_args.kwargs['timeout'], 15)

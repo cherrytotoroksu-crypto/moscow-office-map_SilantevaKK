@@ -55,20 +55,23 @@ def build():
         # These entries may describe an existing project's phase, but lack
         # evidence identifying a distinct office building. Keep them for review.
         uncertain = {
-            "387": ("Avium 2 очередь", "115", "Вторая очередь Avium не подтверждена как офисный корпус. В разрешении первая очередь включает две башни."),
-            "568": ("Бизнес-квартал Прокшино (Башня 3) (3-я оч.)", "216", "Вероятный дубль третьей очереди Прокшино. Площади и адрес корпуса требуют сверки."),
+            "387": ("Avium 2 очередь", "115", "Опубликован проект второй очереди Avium на том же участке. Отдельный офисный корпус, состав и продажи требуют подтверждения. Первая очередь включает две башни."),
         }
         candidate = uncertain.get(pid)
         if candidate and row.get("name") == candidate[0]:
+            links = list(row.get("source_links") or [])
+            if pid == "387":
+                links.extend(["https://rnrf.ru/news/18751-proekt-vtoroy-ocheredi-bc-avium-u-stancii-mck-zorge/",
+                              "https://avium.ru/news/start-prodazh-v-biznes-tsentre-avium/"])
             pending.append(dict(row, canonical_project_id=None, source_project_id=pid, source_subid=sub,
-                                candidate_project_id=candidate[1], subid=None, canonical_building_id=None,
-                                needs_review=True, gba=None, gla=None, office_area=None, cls=None,
-                                latitude=None, longitude=None, review_reason=candidate[2]))
+                                source_links=list(dict.fromkeys(links)),
+                            candidate_project_id=candidate[1], subid=None, canonical_building_id=None,
+                            needs_review=True, gba=None, gla=None, office_area=None, cls=None,
+                            latitude=None, longitude=None, review_reason=candidate[2]))
             continue
         if pid == "289" and row.get("project_name") == "Митьково грузовой двор":
-            pending.append(dict(row, canonical_project_id=None, source_project_id=pid, source_subid=sub, subid=None,
-                                canonical_building_id=None, needs_review=True, gba=None, gla=None, cls=None,
-                                review_reason="ID 289 конфликтует с STONE Савеловская 2. Площадь офисного здания не подтверждена."))
+            # The old source ID collides with STONE. Preserve it as a source
+            # reference only; the verified office project has its own ID.
             continue
         names[pid][row.get("project_name") or row.get("name")] += 1
         pair = pid, sub
@@ -80,6 +83,37 @@ def build():
             entry["building_parts"].append(row["name"])
         if row.get("needs_review"):
             entry["needs_review"] = True
+
+    # The developer confirms the third phase belongs to project 216.
+    # Its physical building correspondence remains unverified.
+    prokshino_alias = [r for r in audited if str(r.get("canonical_project_id")) == "568"
+                      and r.get("name") == "Бизнес-квартал Прокшино (Башня 3) (3-я оч.)"]
+    if prokshino_alias:
+        target = by_pair.get(("216", "04"))
+        source = "https://a101.ru/mass-media/a101-nachala-prodavat-ofisy-v-tretej-ocheredi-prok/"
+        review = load("site_source_reviews.json").get("216:04", {})
+        if (not target or target.get("project_name") != "А101 Прокшино"
+                or source not in (review.get("review_sources") or [])):
+            raise ValueError("Verified Prokshino third-phase link changed")
+        for alias in prokshino_alias:
+            target.setdefault("verified_project_aliases", []).append({
+                "project_id": "568", "subid": str(alias.get("subid")),
+                "name": alias["name"], "source": source, "scope": "project",
+            })
+        # Remove the duplicate from the public pair index and its group.
+        for alias in prokshino_alias:
+            pair = ("568", str(alias.get("subid")))
+            by_pair.pop(pair, None)
+            source_groups.pop(pair, None)
+
+    mitkovo = by_pair.get(("878", "01"))
+    if not mitkovo or mitkovo.get("project_name") != "КОД Сокольники — офисный центр":
+        raise ValueError("Verified Mitkovo office project changed")
+    mitkovo["verified_project_aliases"] = [{
+        "source_id": "OBJ-0306", "project_id": "289", "subid": "01",
+        "name": "Митьково грузовой двор", "scope": "project",
+        "source": "https://n-era.com/media/28",
+    }]
 
     for pair, group in source_groups.items():
         if len(group) < 2:
@@ -269,7 +303,14 @@ def build():
                     row["source_field_conflicts"] = remaining
                 else:
                     row.pop("source_field_conflicts", None)
-            if "latitude" in review or "longitude" in review:
+            if ("latitude" in review and "longitude" in review
+                    and review["latitude"] is None and review["longitude"] is None):
+                row["previous_geo_fields"] = {dst: row.get(dst) for dst in fields.values()}
+                for dst in fields.values():
+                    row[dst] = None
+                row["geo_source"] = None
+                row["geo_review_status"] = "Координаты не подтверждены"
+            elif "latitude" in review or "longitude" in review:
                 lat, lng = row.get("latitude"), row.get("longitude")
                 if (isinstance(lat, (int, float)) and isinstance(lng, (int, float))
                         and 55.3 <= lat <= 56.2 and 36.8 <= lng <= 38.2):

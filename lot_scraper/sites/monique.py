@@ -10,6 +10,84 @@ from finishes import finish_fields, normalize_finish
 MORE = re.compile(r'(показать|загрузить)\s+ещ', re.I)
 CARD_SELECTOR = '[class$="Realty__Commercial__Item__wrapper"], a.Monique__Realty__Commercial__Item'
 
+KORP_PROJECT = '6c794e12-457e-499b-a35a-bc6433474b72'
+KORP_MOLODEZHNAYA = '2aba5b11-40fa-4365-a539-ff5a43983f39'
+KORP_ENDPOINT = '/api/commercial/filter/real-estates'
+
+
+def korp_molodezhnaya_pages(fetch_page):
+    """Read the scoped sale catalog, rejecting mixed projects and broken pagination."""
+    filters = [
+        {'id': 'status', 'type': 'system', 'filter_type': 'select', 'value': ['free']},
+        {'id': 'complex_id', 'type': 'system', 'filter_type': 'select', 'value': [KORP_MOLODEZHNAYA]},
+        {'id': 'offer_type', 'type': 'system', 'filter_type': 'select', 'value': ['sale']},
+    ]
+    rows, seen = [], set()
+    for offset in range(0, 1600, 16):
+        page = fetch_page({'project_id': KORP_PROJECT, 'filters': filters,
+                           'order_by': None, 'limit': 16, 'offset': offset})
+        if not isinstance(page, list) or len(page) > 16:
+            raise ValueError('Некорректная страница каталога KORP')
+        for item in page:
+            if not isinstance(item, dict):
+                raise ValueError('Некорректный лот KORP')
+            name = re.sub(r'[\W_]+', '', str(item.get('complex_name') or '').casefold().replace('ё', 'е'))
+            if (item.get('complex_id') != KORP_MOLODEZHNAYA or name != 'корпмолодежная'
+                    or item.get('building_number') != 'К2' or item.get('status') != 'free'
+                    or 'sale' not in (item.get('offer_types') or [])):
+                raise ValueError('Не подтверждена принадлежность лота башне К2 КОРП.Молодёжная')
+            uid = item.get('id')
+            if not uid or uid in seen:
+                raise ValueError('Повтор или отсутствие ID при пагинации KORP')
+            seen.add(uid)
+            rows.append(item)
+        if len(page) < 16:
+            return rows
+    raise ValueError('Превышен предел пагинации KORP')
+
+
+def run_korp_molodezhnaya(t):
+    from playwright.sync_api import sync_playwright
+    result = Result(t)
+    proxy = os.environ.get('HTTPS_PROXY') or os.environ.get('https_proxy')
+    try:
+        with sync_playwright() as p:
+            browser = p.chromium.launch(proxy={'server': proxy} if proxy else None)
+            try:
+                page = browser.new_page()
+                page.goto(t['url'], wait_until='commit', timeout=65000)
+                def fetch(payload):
+                    return page.evaluate("""async ({path, payload}) => {
+                      const response = await fetch(path, {method: 'POST',
+                        headers: {'Content-Type': 'application/json'}, body: JSON.stringify(payload)});
+                      if (!response.ok) throw new Error('HTTP ' + response.status);
+                      return await response.json();
+                    }""", {'path': KORP_ENDPOINT, 'payload': payload})
+                rows = korp_molodezhnaya_pages(fetch)
+            finally:
+                browser.close()
+        numbers = set()
+        for item in rows:
+            if item.get('purpose') != 'office':
+                continue
+            number, area, price = item.get('number'), num(item.get('total_area')), num(item.get('price'))
+            if not number or number in numbers or not area or not price:
+                raise ValueError('Неоднозначный номер, площадь или цена офиса KORP')
+            numbers.add(number)
+            finish = {}
+            if item.get('finishing_type') == 'finished':
+                finish = finish_fields('Готовая отделка', t['url'])
+                finish['finish_evidence'] = 'finishing_type=finished'
+            result.add(lot_id=number, lot_name='Офис', area=area, floor=item.get('floor_number'),
+                       status='В продаже', price_total=price, price_m2=round(price / area),
+                       source_building_code=item['building_number'],
+                       flags='Корпус источника: ' + item['building_number'], url=t['url'], **finish)
+        if not rows:
+            result.error = 'Пустой каталог KORP.Молодёжная требует проверки'
+    except Exception as exc:  # noqa: BLE001
+        result.error = f'{type(exc).__name__}: {str(exc)[:120]}'
+    return result
+
 
 def _squash(text):
     t = text.replace('\xa0', ' ').replace('&nbsp;', ' ')

@@ -70,7 +70,7 @@ class SiteSourceReviewTests(unittest.TestCase):
         self.assertTrue(row["previous_source_field_conflicts"])
 
     def test_unconfirmed_phase_duplicates_are_not_counted_as_projects(self):
-        for old, candidate in (("387", "115"), ("568", "216")):
+        for old, candidate in (("387", "115"),):
             self.assertNotIn(old + ":01", self.by_id)
             pending = [r for r in self.rows if r.get("source_project_id") == old]
             self.assertTrue(pending)

@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "review_count": 3,
+  "review_count": 1,
   "records": [
     {
       "unified_id": "UC-VERIFIED-AFI-GALLERY",
@@ -17635,6 +17635,15 @@
       ],
       "data_as_of": "2026-12-13",
       "data_source": "Q4 2026",
+      "verified_project_aliases": [
+        {
+          "project_id": "568",
+          "subid": "01",
+          "name": "Бизнес-квартал Прокшино (Башня 3) (3-я оч.)",
+          "source": "https://a101.ru/mass-media/a101-nachala-prodavat-ofisy-v-tretej-ocheredi-prok/",
+          "scope": "project"
+        }
+      ],
       "zone": "за МКАД",
       "submarket": "Новая Москва",
       "snapshot_status": "Ранее в Q4",
@@ -24438,7 +24447,7 @@
       "entity_type": "office_project_candidate",
       "classification_note": "2026-10-05: единый проект River Park Коломенское = ID проекта 279 (all_projects_layer proj-279; UC-OBJ-ADD-001 — здание 12, SubID 03). Иерархия: проект 279 → корпуса 7, 12, 14 → секции. Площади: GBA 26000 — значение повторяется в обеих секциях корпуса, это масштаб корпуса, а не секции (не суммировать); GLA секции не подтверждена как офисная площадь секции/корпуса, не суммировалась. Ввод: разрешение от 03.04.2026 (корпус 7) по указанию пользователя (официальные документы river-park.ru/info/docs); сайт недоступен из среды выполнения 2026-10-05 (таймаут), повторная проверка документов не выполнена — статус «Сданный», 2026 Q2 внесён по этим датам. Координата — общая centroid-точка группы корпусов у ул. Речников, не точная координата корпуса/секции. Адрес «зу» — номер земельного участка ЖК; округ/район/зона/субрынок (Южный/Нагатинский Затон/ТТК-МКАД/ТТК-МКАД Юг) — по слою и кодировщику. | 2026-10-05: ключ корпуса River Park — проект 279, SubID по возрастанию номера корпуса: 01 корпус 4, 02 корпус 7, 03 корпус 12, 04 корпус 14 (решение пользователя 2026-10-05 (SubID по возрастанию номера корпуса)). Секции корпуса несут тот же ключ корпуса и различаются названием записи.",
       "needs_review": true,
-      "review_reason": "Разрешение на ввод корпуса 7 связывает Корабельную, 7 со строительным адресом Речников, зу 7/8. В декларации есть офисные помещения и ФОК. Класс офисов не подтверждён.",
+      "review_reason": "АЕОН указывает корпус 7 как многофункциональный центр с фитнес-клубом и бассейном, Корабельная, 7. Значения GLA 7207 и 7206 не подтверждены как офисная площадь корпуса. GLA и класс оставлены пустыми.",
       "canonical_no": 583,
       "geo_ao": "Южный",
       "geo_raion": "Нагатинский Затон",
@@ -24456,12 +24465,6 @@
       ],
       "data_as_of": "2026-12-13",
       "data_source": "Q4 2026",
-      "source_field_conflicts": {
-        "gla": [
-          7207.0,
-          7206.0
-        ]
-      },
       "zone": "ТТК-МКАД",
       "submarket": "ТТК-МКАД Юг",
       "snapshot_status": "Ранее в Q4",
@@ -24474,12 +24477,21 @@
         "gba": 26000,
         "gla": 7207
       },
+      "resolved_source_fields": [
+        "gla"
+      ],
       "class_review_status": "Класс здания требует проверки",
       "review_sources": [
         "https://river-park.ru/upload/iblock/6ee/hegoxt0wji8r3r4v6m5n805pl5t4qyiy/MFTS_RV.PDF",
         "https://aeondevelopment.ru/news/finalnye-korpusa-river-parka-kolomenskoe-poluchili-razresheniya-na-vvod-v-ekspluatatsiyu/",
         "https://river-park.ru/info/docs/"
       ],
+      "previous_source_field_conflicts": {
+        "gla": [
+          7207.0,
+          7206.0
+        ]
+      },
       "reviewed_fields": [
         "cls",
         "address",
@@ -24536,7 +24548,7 @@
       "entity_type": "office_project_candidate",
       "classification_note": "2026-10-05: единый проект River Park Коломенское = ID проекта 279 (all_projects_layer proj-279; UC-OBJ-ADD-001 — здание 12, SubID 03). Иерархия: проект 279 → корпуса 7, 12, 14 → секции. Корпус 12 — то же здание, что UC-OBJ-ADD-001 (279/03, GBA 10800, РНВ); ключ 279/03 закреплён за ADD-001, запись 0753 сохранена без удаления (дубль источника). GLA 8050→8243.8: офисный блок здания 12 по разрешению на ввод (зафиксировано в UC-OBJ-ADD-001 / слое 2026-09-26); GBA 10800 относится ко всему корпусу 12 (обе секции), не к секции. Ввод: разрешение от 03.04.2026 (корпус 12) по указанию пользователя (официальные документы river-park.ru/info/docs); сайт недоступен из среды выполнения 2026-10-05 (таймаут), повторная проверка документов не выполнена — статус «Сданный», 2026 Q2 внесён по этим датам. Координата — общая centroid-точка группы корпусов у ул. Речников, не точная координата корпуса/секции. Адрес «зу» — номер земельного участка ЖК; округ/район/зона/субрынок (Южный/Нагатинский Затон/ТТК-МКАД/ТТК-МКАД Юг) — по слою и кодировщику. | 2026-10-05: ключ корпуса River Park — проект 279, SubID по возрастанию номера корпуса: 01 корпус 4, 02 корпус 7, 03 корпус 12, 04 корпус 14 (решение пользователя 2026-10-05 (SubID по возрастанию номера корпуса)). Секции корпуса несут тот же ключ корпуса и различаются названием записи.",
       "needs_review": true,
-      "review_reason": "Разрешение на ввод корпуса 12 связывает адрес Корабельная, 2 со строительным адресом Речников, зу 7/3. Корабельная, 3А не подтверждена. Класс офисов в документах не указан.",
+      "review_reason": "АЕОН указывает корпус 12 как офисно-деловой центр по адресу Корабельная, 2. Корабельная, 3А не подтверждена. Класс A/B не подтверждён официальной публикацией, оставлен пустым.",
       "canonical_no": 580,
       "geo_ao": "Южный",
       "geo_raion": "Нагатинский Затон",
@@ -24554,12 +24566,6 @@
       ],
       "data_as_of": "2026-12-13",
       "data_source": "Q4 2026",
-      "source_field_conflicts": {
-        "cls": [
-          "A",
-          "B"
-        ]
-      },
       "zone": "ТТК-МКАД",
       "submarket": "ТТК-МКАД Юг",
       "snapshot_status": "Ранее в Q4",
@@ -24573,7 +24579,8 @@
         "gla": 8050
       },
       "resolved_source_fields": [
-        "address"
+        "address",
+        "cls"
       ],
       "class_review_status": "Класс здания требует проверки",
       "review_sources": [
@@ -24583,6 +24590,10 @@
         "https://river-park.ru/info/docs/"
       ],
       "previous_source_field_conflicts": {
+        "cls": [
+          "A",
+          "B"
+        ],
         "address": [
           "ул. Речников, зу 7/3",
           "ул. Корабельная, 3А"
@@ -25711,11 +25722,11 @@
         "STONE Савеловская 2"
       ],
       "needs_review": true,
-      "review_reason": "Официальный сайт подтверждает башни C1 и C2. C2 имеет SubID 02, C1 закреплена за 01 после отделения ошибочной записи Митьково.",
+      "review_reason": "STONE подтверждает башни C1 и C2. Общий адрес проекта — Сущёвский Вал, вл. 31с1. Двинцев, 3 относится к другому проекту STONE Савеловская. Точки башен отдельно не подтверждены.",
       "name": "STONE Савеловская 2",
       "project_name": "STONE Савеловская 2",
       "tower_label": "Башня C1",
-      "address": "Москва, ул. Двинцев, вл. 3",
+      "address": "Москва, ул. Сущёвский Вал, вл. 31с1",
       "developer": "STONE",
       "cls": "A",
       "gba": null,
@@ -25725,13 +25736,13 @@
       "submarket": "ТТК-МКАД Север",
       "commission_year": 2030,
       "commission_quarter": null,
-      "coordinates_status": "unverified",
-      "latitude": 55.796557,
-      "longitude": 37.594872,
+      "coordinates_status": "not_geocoded",
+      "latitude": null,
+      "longitude": null,
       "geo_bizFormed": null,
-      "geo_bizForming": "Савеловский деловой район",
-      "geo_zone": "ТТК-МКАД",
-      "geo_submarket": "ТТК-МКАД Север",
+      "geo_bizForming": null,
+      "geo_zone": null,
+      "geo_submarket": null,
       "canonical_project_id": "289",
       "subid": "01",
       "data_as_of": "2026-12-13",
@@ -25781,16 +25792,21 @@
       ],
       "source_links": [
         "https://stone.ru/commercial/savelovskaya2",
+        "https://stonebrokers.ru/project/project-7?projectProperty=hasOffices&sellType=isForSell",
         "https://stone.ru/media/smi-o-nas/kommersant-v-stone-savelovskaya-2-startovali-prodazhi"
       ],
-      "geo_ao": "Северо-Восточный",
-      "geo_raion": "Марьина Роща",
+      "geo_ao": null,
+      "geo_raion": null,
       "previous_geo_fields": {
-        "geo_ao": null,
-        "geo_raion": null
+        "geo_ao": "Северо-Восточный",
+        "geo_raion": "Марьина Роща",
+        "geo_zone": "ТТК-МКАД",
+        "geo_submarket": "ТТК-МКАД Север",
+        "geo_bizFormed": null,
+        "geo_bizForming": "Савеловский деловой район"
       },
-      "geo_source": "Координаты и границы карты",
-      "geo_review_status": "Координаты требуют проверки",
+      "geo_source": null,
+      "geo_review_status": "Координаты не подтверждены",
       "previous_source_values": {
         "cls": "A",
         "gba": 22250,
@@ -25798,10 +25814,12 @@
       },
       "project_aboveground_area": 59300,
       "review_sources": [
-        "https://stone.ru/commercial/savelovskaya2"
+        "https://stone.ru/commercial/savelovskaya2",
+        "https://stonebrokers.ru/project/project-7?projectProperty=hasOffices&sellType=isForSell"
       ],
       "reviewed_fields": [
         "cls",
+        "address",
         "gba",
         "gla",
         "project_aboveground_area",
@@ -25812,7 +25830,7 @@
       "unified_id": "UC-OBJ-ADD-380",
       "source_id": "stone-savelovskaya2-c2",
       "name": "STONE Савеловская 2 (C2)",
-      "address": "Москва, Складочная ул., з/у 31",
+      "address": "Москва, ул. Сущёвский Вал, вл. 31с1",
       "developer": "STONE",
       "gba": null,
       "gla": null,
@@ -25838,6 +25856,7 @@
       "layer_qa_notes": "Наземная площадь 17 730 м², офисная площадь 14 735 м², готовность 2030 г.; класс A. Официальная страница STONE.",
       "source_links": [
         "https://stone.ru/commercial/savelovskaya2c2",
+        "https://stonebrokers.ru/project/project-7?projectProperty=hasOffices&sellType=isForSell",
         "https://stone.ru/commercial/savelovskaya2",
         "https://stone.ru/media/smi-o-nas/kommersant-v-stone-savelovskaya-2-startovali-prodazhi"
       ],
@@ -25846,7 +25865,7 @@
       "entity_type": "office_project_candidate",
       "classification_note": "Наземная площадь 17 730 м², офисная площадь 14 735 м², готовность 2030 г.; класс A. Официальная страница STONE.",
       "needs_review": true,
-      "review_reason": "STONE отдельно указывает наземную, полезную и офисную площади башни C2. GLA не обозначена.",
+      "review_reason": "STONE отдельно указывает площади башни C2. Общий адрес проекта — Сущёвский Вал, вл. 31с1. Точная точка C2 и GLA не подтверждены.",
       "canonical_no": null,
       "subid": "02",
       "tower_label": "C2",
@@ -25908,13 +25927,25 @@
       "project_aboveground_area": 59300,
       "review_sources": [
         "https://stone.ru/commercial/savelovskaya2c2",
+        "https://stonebrokers.ru/project/project-7?projectProperty=hasOffices&sellType=isForSell",
         "https://stone.ru/commercial/savelovskaya2"
       ],
       "aboveground_area": 17730,
       "useful_area": 15135,
       "office_area": 14735,
+      "previous_geo_fields": {
+        "geo_ao": null,
+        "geo_raion": null,
+        "geo_zone": null,
+        "geo_submarket": null,
+        "geo_bizFormed": null,
+        "geo_bizForming": null
+      },
+      "geo_source": null,
+      "geo_review_status": "Координаты не подтверждены",
       "reviewed_fields": [
         "cls",
+        "address",
         "gba",
         "gla",
         "office_area",
@@ -57909,6 +57940,46 @@
       ]
     },
     {
+      "unified_id": "UC-VERIFIED-KOD-SOKOLNIKI-OFFICE",
+      "canonical_project_id": "878",
+      "subid": "01",
+      "name": "КОД Сокольники — офисный центр",
+      "project_name": "КОД Сокольники — офисный центр",
+      "developer": "Новая Эра",
+      "address": "Москва, Митьковский грузовой двор, район Сокольники",
+      "status": "Анонсированный",
+      "cls": "A",
+      "project_total_area": 74500,
+      "project_area_scope": "Площадь делового квартала с офисами и торговой галереей. Площадь только офисов и GLA не названы.",
+      "legacy_ids": [
+        "OBJ-0306"
+      ],
+      "source_links": [
+        "https://n-era.com/media/28",
+        "https://n-era.com/media/20",
+        "https://kod-sokolniki.ru/news/novaya-era-postroit-v-sokolnikakh-krupnyy-zhiloy-kvartal",
+        "https://www.mskagency.ru/materials/3512559"
+      ],
+      "review_reason": "Девелопер анонсировал отдельный офисный центр 74 500 м² с паркингом и сообщил о продаже на более позднем этапе. Дата старта продаж, GLA и точные координаты не подтверждены. Старый ID 289 занят STONE Савеловская 2.",
+      "needs_review": true,
+      "building_parts": [
+        "КОД Сокольники — офисный центр"
+      ],
+      "data_as_of": null,
+      "data_source": "Аудированный классификатор",
+      "verified_project_aliases": [
+        {
+          "source_id": "OBJ-0306",
+          "project_id": "289",
+          "subid": "01",
+          "name": "Митьково грузовой двор",
+          "scope": "project",
+          "source": "https://n-era.com/media/28"
+        }
+      ],
+      "canonical_building_id": "878:01"
+    },
+    {
       "unified_id": "UC-OBJ-0441",
       "source_id": "OBJ-0441",
       "name": "Avium 2 очередь",
@@ -57931,13 +58002,16 @@
       "layer_source": null,
       "layer_source_date": null,
       "layer_qa_notes": null,
-      "source_links": [],
+      "source_links": [
+        "https://rnrf.ru/news/18751-proekt-vtoroy-ocheredi-bc-avium-u-stancii-mck-zorge/",
+        "https://avium.ru/news/start-prodazh-v-biznes-tsentre-avium/"
+      ],
       "verification_status": "Нужно найти: общая площадь, GLA, год ввода",
       "confidence": "Низкий",
       "entity_type": "office_project_candidate",
       "classification_note": null,
       "needs_review": true,
-      "review_reason": "Вторая очередь Avium не подтверждена как офисный корпус. В разрешении первая очередь включает две башни.",
+      "review_reason": "Опубликован проект второй очереди Avium на том же участке. Отдельный офисный корпус, состав и продажи требуют подтверждения. Первая очередь включает две башни.",
       "canonical_no": 136,
       "geo_ao": "Северо-Западный",
       "geo_raion": "Хорошёво-Мнёвники",
@@ -57953,100 +58027,6 @@
       "candidate_project_id": "115",
       "canonical_building_id": null,
       "office_area": null
-    },
-    {
-      "unified_id": "UC-OBJ-0710",
-      "source_id": "OBJ-0710",
-      "name": "Бизнес-квартал Прокшино (Башня 3) (3-я оч.)",
-      "address": "БК Прокшино, пос. Сосенское, 5",
-      "developer": "А101",
-      "gba": null,
-      "gla": null,
-      "cls": null,
-      "commission_year": null,
-      "commission_quarter": null,
-      "status": "Строящийся",
-      "latitude": null,
-      "longitude": null,
-      "coordinates_status": "approximate",
-      "legacy_ids": [],
-      "quarter_offer_refs": [],
-      "market_channel": [],
-      "layer_status": null,
-      "layer_offer_status": null,
-      "layer_source": null,
-      "layer_source_date": null,
-      "layer_qa_notes": null,
-      "source_links": [],
-      "verification_status": "Нужно найти: год ввода, координаты Координаты приняты 2026-09 приблизительно: Яндекс.Карты дал точку 'Бизнес-квартал Прокшино' (квартал №35) на весь комплекс, без разбивки по башням 1/2/3 - три записи НЕ объединены (проект в списке запрещённых к слиянию), просто все получили одну и ту же точку общего квартала.",
-      "confidence": "Низкий",
-      "entity_type": "office_project_candidate",
-      "classification_note": null,
-      "needs_review": true,
-      "review_reason": "Вероятный дубль третьей очереди Прокшино. Площади и адрес корпуса требуют сверки.",
-      "canonical_no": 257,
-      "geo_ao": "Новомосковский",
-      "geo_raion": "Сосенское",
-      "geo_zone": "за МКАД",
-      "geo_submarket": "Новая Москва",
-      "geo_bizFormed": null,
-      "geo_bizForming": "Новая Москва",
-      "canonical_project_id": null,
-      "subid": null,
-      "project_name": "Бизнес-квартал Прокшино",
-      "source_project_id": "568",
-      "source_subid": "01",
-      "candidate_project_id": "216",
-      "canonical_building_id": null,
-      "office_area": null
-    },
-    {
-      "unified_id": "UC-OBJ-0306",
-      "source_id": "OBJ-0306",
-      "name": "Митьково грузовой двор",
-      "address": "Митьково грузовой двор",
-      "developer": "Новая эра",
-      "gba": null,
-      "gla": null,
-      "cls": null,
-      "commission_year": null,
-      "commission_quarter": null,
-      "status": "Проектный",
-      "latitude": 55.785341,
-      "longitude": 37.672495,
-      "coordinates_status": "unverified",
-      "legacy_ids": [],
-      "quarter_offer_refs": [],
-      "market_channel": [],
-      "layer_status": null,
-      "layer_offer_status": null,
-      "layer_source": null,
-      "layer_source_date": null,
-      "layer_qa_notes": null,
-      "source_links": [
-        "https://t.me/stroi_news/8006"
-      ],
-      "verification_status": "Проверено по открытым источникам, значение не найдено: год ввода; Сверить конфликты",
-      "confidence": "Низкий",
-      "entity_type": "office_project_candidate",
-      "classification_note": null,
-      "needs_review": true,
-      "review_reason": "ID 289 конфликтует с STONE Савеловская 2. Площадь офисного здания не подтверждена.",
-      "canonical_no": 465,
-      "geo_ao": "Восточный",
-      "geo_raion": "Сокольники",
-      "geo_zone": "ТТК-МКАД",
-      "geo_submarket": "ТТК-МКАД Восток",
-      "geo_bizFormed": null,
-      "geo_bizForming": null,
-      "canonical_project_id": null,
-      "subid": null,
-      "project_name": "Митьково грузовой двор",
-      "source_project_id": "289",
-      "source_subid": "01",
-      "canonical_building_id": null,
-      "geo_source": "Координаты и границы карты",
-      "geo_review_status": "Координаты требуют проверки"
     }
   ],
   "layer_links": [
@@ -66132,7 +66112,7 @@
         "known_count": 0,
         "building_count": 4,
         "reported_values": [],
-        "status": "conflict",
+        "status": "incomplete",
         "difference": null
       },
       "office_area": {
@@ -82971,6 +82951,34 @@
         "building_count": 1,
         "reported_values": [],
         "status": "no_reported_total",
+        "difference": null
+      },
+      "gla": {
+        "sum_known": null,
+        "known_count": 0,
+        "building_count": 1,
+        "reported_values": [],
+        "status": "incomplete",
+        "difference": null
+      },
+      "office_area": {
+        "sum_known": null,
+        "known_count": 0,
+        "building_count": 1,
+        "reported_values": [],
+        "status": "incomplete",
+        "difference": null
+      }
+    },
+    "878": {
+      "gba": {
+        "sum_known": null,
+        "known_count": 0,
+        "building_count": 1,
+        "reported_values": [
+          74500
+        ],
+        "status": "incomplete",
         "difference": null
       },
       "gla": {

@@ -13,24 +13,53 @@ class SSKTransportError(RuntimeError):
     pass
 
 
+def _transport_reason(exc):
+    """Describe transport failures without exposing proxy URLs or credentials."""
+    status = getattr(getattr(exc, 'response', None), 'status_code', None)
+    if status:
+        return f'HTTP {status}'
+    if isinstance(exc, requests.exceptions.ConnectTimeout):
+        return 'тайм-аут подключения'
+    if isinstance(exc, requests.exceptions.Timeout):
+        return 'тайм-аут ожидания ответа'
+    if 'handshake' in str(exc).lower() and 'tim' in str(exc).lower():
+        return 'тайм-аут TLS-рукопожатия'
+    if isinstance(exc, requests.exceptions.SSLError):
+        return 'ошибка TLS'
+    if isinstance(exc, requests.exceptions.ProxyError):
+        return 'ошибка прокси'
+    if isinstance(exc, requests.exceptions.ConnectionError):
+        return 'ошибка соединения без HTTP-ответа'
+    return 'транспортная ошибка без HTTP-ответа'
+
+
 def _post(body):
     last = None
     for attempt in range(2):
         try:
             response = requests.post(API, json=body, headers={**HEAD, 'Accept': 'application/json',
                                      'Origin': 'https://sskuban.ru'}, timeout=15)
+            if not response.status_code:
+                raise requests.ConnectionError('Нет HTTP-ответа')
             response.raise_for_status()
-            payload = response.json().get('data')
-            if not isinstance(payload, dict) or not isinstance(payload.get('data'), list):
-                raise ValueError('ССК: изменился формат списка офисов')
-            return payload
         except requests.RequestException as exc:
-            last = str(exc)
+            last = _transport_reason(exc)
             status = getattr(getattr(exc, 'response', None), 'status_code', None)
-            if status is not None and status != 429 and status < 500:
-                raise SSKTransportError(f'ССК: HTTP {status}') from exc
+            if status and status != 429 and status < 500:
+                raise SSKTransportError(f'ССК: API каталога, {last}') from exc
             if attempt == 0:
                 time.sleep(attempt + 1)
+            continue
+        try:
+            document = response.json()
+        except ValueError as exc:
+            raise ValueError('ССК: API вернул ответ без корректного JSON') from exc
+        if not isinstance(document, dict):
+            raise ValueError('ССК: изменился формат ответа API')
+        payload = document.get('data')
+        if not isinstance(payload, dict) or not isinstance(payload.get('data'), list):
+            raise ValueError('ССК: изменился формат списка офисов')
+        return payload
     raise SSKTransportError(f'ССК: API каталога недоступен после двух попыток: {last}')
 
 

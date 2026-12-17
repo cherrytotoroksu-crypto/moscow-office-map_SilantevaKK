@@ -39,5 +39,27 @@
     "source_links": ["https://dacorp.pro/civil-construction.html", "https://rg-dev.ru/press/news/2024/1022/", "https://www.mos.ru/upload/documents/docs/410-RP-isad2.pdf"],
     "review_reason": "Отдельный офисный корпус в составе ЖК; ввод подтверждён сообщением девелопера от ноября 2024 года. Координаты приблизительные из карты.",
     "needs_review": true
+  },
+  {
+    "unified_id": "UC-VERIFIED-KOD-SOKOLNIKI-OFFICE",
+    "canonical_project_id": "878",
+    "subid": "01",
+    "name": "КОД Сокольники — офисный центр",
+    "project_name": "КОД Сокольники — офисный центр",
+    "developer": "Новая Эра",
+    "address": "Москва, Митьковский грузовой двор, район Сокольники",
+    "status": "Анонсированный",
+    "cls": "A",
+    "project_total_area": 74500,
+    "project_area_scope": "Площадь делового квартала с офисами и торговой галереей. Площадь только офисов и GLA не названы.",
+    "legacy_ids": ["OBJ-0306"],
+    "source_links": [
+      "https://n-era.com/media/28",
+      "https://n-era.com/media/20",
+      "https://kod-sokolniki.ru/news/novaya-era-postroit-v-sokolnikakh-krupnyy-zhiloy-kvartal",
+      "https://www.mskagency.ru/materials/3512559"
+    ],
+    "review_reason": "Девелопер анонсировал отдельный офисный центр 74 500 м² с паркингом и сообщил о продаже на более позднем этапе. Дата старта продаж, GLA и точные координаты не подтверждены. Старый ID 289 занят STONE Савеловская 2.",
+    "needs_review": true
   }
 ]
