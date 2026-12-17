@@ -3,13 +3,49 @@ from core import get, num, Result
 from finishes import from_fields
 
 _cache = {}
+PAGE_SIZE = 500
+MAX_PAGES = 100
 
 
 def _load(slug):
     if slug not in _cache:
-        url = f'https://a101.ru/api/commercial/?deal=sell&order=actual_price&project={slug}&limit=500&offset=0'
-        _cache[slug] = get(url, timeout=40, headers={'Accept': 'application/json',
-                                                     'Referer': 'https://a101.ru/commercial/'}).json()
+        rows, seen_pages, seen_ids, total = [], set(), set(), None
+        for page in range(MAX_PAGES):
+            offset = len(rows)
+            url = (f'https://a101.ru/api/commercial/?deal=sell&order=actual_price&project={slug}'
+                   f'&limit={PAGE_SIZE}&offset={offset}')
+            data = get(url, timeout=40, headers={'Accept': 'application/json',
+                                                'Referer': 'https://a101.ru/commercial/'}).json()
+            batch = data.get('results')
+            if not isinstance(batch, list):
+                raise RuntimeError('A101: отсутствует список лотов')
+            if data.get('count') is not None:
+                if total is not None and total != data['count']:
+                    raise RuntimeError('A101: количество лотов изменилось во время выгрузки')
+                total = data['count']
+            fingerprint = tuple(str(x.get('id') or x.get('article') or repr(x)) for x in batch)
+            if batch and fingerprint in seen_pages:
+                raise RuntimeError('A101: API повторяет страницу, выгрузка неполная')
+            seen_pages.add(fingerprint)
+            for item in batch:
+                identity = (('id', str(item['id'])) if item.get('id') is not None else
+                            ('article', str(item.get('building')), str(item['article'])) if item.get('article') else None)
+                if identity is not None:
+                    if identity in seen_ids:
+                        raise RuntimeError('A101: повторяющиеся ID лотов, выгрузка неполная')
+                    seen_ids.add(identity)
+            rows.extend(batch)
+            if total is not None and len(rows) >= total:
+                if len(rows) != total:
+                    raise RuntimeError('A101: количество строк превышает заявленное')
+                break
+            if not batch or (total is None and len(batch) < PAGE_SIZE and not data.get('next')):
+                if total is not None and len(rows) < total:
+                    raise RuntimeError(f'A101: получено {len(rows)} из {total} лотов')
+                break
+        else:
+            raise RuntimeError('A101: превышен предел страниц, выгрузка неполная')
+        _cache[slug] = dict(data, results=rows, count=total)
     return _cache[slug]
 
 
