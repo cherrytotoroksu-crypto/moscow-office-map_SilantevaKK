@@ -751,16 +751,22 @@
     "gba": null
   },
   "154:01": {
-    "project_total_area": 62600,
-    "project_gla": 40500,
-    "project_gla_approximate": true,
+    "project_total_area": 62635,
+    "project_gla": 40578,
+    "project_gla_approximate": false,
     "project_area_scope": "Предварительная концепция двух корпусов, параметры могут измениться.",
-    "review_reason": "Upside указывает 62 600 м² общей площади. По публикации о концепции арендопригодная площадь составляет около 40 500 м². В декабре сообщалось о предварительном бронировании. Открытые продажи планируются на январь 2027.",
+    "review_reason": "На участке планируются два корпуса. По публикации 15 декабря открыто бронирование, договоры планируют подписывать в феврале 2027. Восьмиэтажный корпус предлагается целиком, 24-этажный отдельными офисами. Площадь около 40 500 м² арендопригодной, около 62 600 м² общей. Деление площади по корпусам не подтверждено. Значения GBA и GLA отдельных корпусов не опубликованы, поле 01 представляет проект до уточнения состава. Точные значения 62 635 и 40 578 м² взяты из экспертной таблицы будущих проектов; публичная публикация округляет площади.",
     "review_sources": [
-      "https://upside.ru/news/evgeniya-borzova-nazvala-chetyre-kriteriya-vybora-ofisa-dlya-investitsiy-v-2027-godu/",
       "https://rnrf.ru/news/39825-upside-development-predstavila-koncepciyu-ofisnogo-kompleksa-na-leningradskom-prospekte/",
+      "https://rnrf.ru/news/39984-ofisnyy-proekt-na-leningradke-vyshel-v-bronirovanie/",
+      "https://upside.ru/news/evgeniya-borzova-nazvala-chetyre-kriteriya-vybora-ofisa-dlya-investitsiy-v-2027-godu/",
       "https://upside.ru/news/upside-development-anonsirovala-novyy-bts/"
-    ]
+    ],
+    "name_aliases": [
+      "Апсайд Ленинградский"
+    ],
+    "gba": null,
+    "gla": null
   },
   "561:01": {
     "cls": null,
@@ -1196,7 +1202,9 @@
   },
   "279:02": {
     "cls": null,
-    "resolved_source_fields": ["gla"],
+    "resolved_source_fields": [
+      "gla"
+    ],
     "address": "Москва, ул. Корабельная, д. 7",
     "class_review_status": "Класс здания требует проверки",
     "review_reason": "АЕОН указывает корпус 7 как многофункциональный центр с фитнес-клубом и бассейном, Корабельная, 7. Значения GLA 7207 и 7206 не подтверждены как офисная площадь корпуса. GLA и класс оставлены пустыми.",
@@ -1211,7 +1219,10 @@
   "279:03": {
     "cls": null,
     "address": "Москва, ул. Корабельная, д. 2",
-    "resolved_source_fields": ["address", "cls"],
+    "resolved_source_fields": [
+      "address",
+      "cls"
+    ],
     "class_review_status": "Класс здания требует проверки",
     "review_reason": "АЕОН указывает корпус 12 как офисно-деловой центр по адресу Корабельная, 2. Корабельная, 3А не подтверждена. Класс A/B не подтверждён официальной публикацией, оставлен пустым.",
     "review_sources": [
@@ -1507,6 +1518,19 @@
       "https://stone-s3.storage.yandexcloud.net/STONE_ot_etazha_do_bashni_czelikom_7365b589fe.pdf#page=26",
       "https://www.kommersant.ru/doc/8232088",
       "https://stone.ru/commercial/mnevniki2"
+    ]
+  },
+  "873:01": {
+    "cls": "A",
+    "class_review_status": "По рабочей таблице",
+    "gba": 2880,
+    "project_total_area": 2880,
+    "project_office_area": 2142,
+    "review_reason": "Офисный особняк в составе жилого квартала. По презентации 2 880 м² общей и 2 142 м² офисной площади. Sminex сообщил о продаже 13 офисов 4 декабря. Координаты приблизительные.",
+    "review_sources": [
+      "https://www.sminex.com/tishinskiy-b/novosti/edinstvennoe-kamernoe-predlozhenie-na-tishinke-sminex-vyvel-v-prodazhu-13-ofisov-v-klubnom-osobniake",
+      "https://crm0408.storage.yandexcloud.net/building/3066/a4d3a367-aea6-4a1d-88d7-1b41c52684f8-0.5314166600680084.pdf",
+      "https://archi.ru/projects/russia/18279/zhk-tishinskii-bulvar"
     ]
   }
 }

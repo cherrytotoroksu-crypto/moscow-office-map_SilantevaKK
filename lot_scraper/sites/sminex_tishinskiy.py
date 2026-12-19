@@ -1,11 +1,9 @@
 """Офисы особняка на Тишинском бульваре по публичным карточкам Sminex."""
 from collections import Counter
-from concurrent.futures import ThreadPoolExecutor
 import re
-import xml.etree.ElementTree as ET
 
 from core import Result, get
-from sites.sminex_cards import SITEMAP, _card_key, parse_card, sitemap_root
+from sites.sminex_cards import SITEMAP, _card_key, fetch_cards, parse_card, sitemap_root
 
 PROJECT = 'Тишинский бульвар'
 
@@ -43,18 +41,19 @@ def run(target):
             lot = parse_card(page.content, url, PROJECT)
             return lot, 'в продаже' if lot else 'закрытая карточка'
         except Exception as exc:  # noqa: BLE001
-            return None, str(exc)
+            return None, f'{type(exc).__name__}: {exc}'
 
     counts = Counter()
-    with ThreadPoolExecutor(max_workers=4) as pool:
-        for lot, status in pool.map(fetch, urls):
-            counts[status] += 1
-            if lot:
-                result.add(**lot)
+    for lot, status in fetch_cards(fetch, urls, 4):
+        counts[status] += 1
+        if lot:
+            result.add(**lot)
     result.notes.append(f'Sminex: проверено карточек карты сайта {len(urls)}')
     result.notes.extend(f'{status}: {count}' for status, count in counts.items())
     if any(status not in ('в продаже', 'закрытая карточка') for status in counts):
         result.notes.append('выгрузка неполная: часть карточек Sminex требует проверки')
+        result.error = 'Sminex: часть карточек не проверена, снимок нельзя считать полным'
+        return result
     if not result.lots:
         result.error = 'Sminex: нет подтверждённых свободных офисов'
     return result

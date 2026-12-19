@@ -13,8 +13,13 @@
     "project_total_area": 22000,
     "project_office_area": 11000,
     "status": "Введён",
-    "legacy_ids": ["proj-176"],
-    "source_links": ["https://www.afigallery.ru/", "https://moscow.allbusiness.ru/PressReleasemoscow/PressReleaseShow.asp?id=774915"],
+    "legacy_ids": [
+      "proj-176"
+    ],
+    "source_links": [
+      "https://www.afigallery.ru/",
+      "https://moscow.allbusiness.ru/PressReleasemoscow/PressReleaseShow.asp?id=774915"
+    ],
     "review_reason": "МФК с офисной частью. Координаты приблизительные из карты. Площади комплекса и офисов имеют разный охват.",
     "needs_review": true
   },
@@ -35,8 +40,14 @@
     "commission_quarter": 4,
     "commission_date_kind": "commission_actual",
     "status": "Введён",
-    "legacy_ids": ["proj-237"],
-    "source_links": ["https://dacorp.pro/civil-construction.html", "https://rg-dev.ru/press/news/2024/1022/", "https://www.mos.ru/upload/documents/docs/410-RP-isad2.pdf"],
+    "legacy_ids": [
+      "proj-237"
+    ],
+    "source_links": [
+      "https://dacorp.pro/civil-construction.html",
+      "https://rg-dev.ru/press/news/2024/1022/",
+      "https://www.mos.ru/upload/documents/docs/410-RP-isad2.pdf"
+    ],
     "review_reason": "Отдельный офисный корпус в составе ЖК; ввод подтверждён сообщением девелопера от ноября 2024 года. Координаты приблизительные из карты.",
     "needs_review": true
   },
@@ -52,7 +63,9 @@
     "cls": "A",
     "project_total_area": 74500,
     "project_area_scope": "Площадь делового квартала с офисами и торговой галереей. Площадь только офисов и GLA не названы.",
-    "legacy_ids": ["OBJ-0306"],
+    "legacy_ids": [
+      "OBJ-0306"
+    ],
     "source_links": [
       "https://n-era.com/media/28",
       "https://n-era.com/media/20",
@@ -61,5 +74,30 @@
     ],
     "review_reason": "Девелопер анонсировал отдельный офисный центр 74 500 м² с паркингом и сообщил о продаже на более позднем этапе. Дата старта продаж, GLA и точные координаты не подтверждены. Старый ID 289 занят STONE Савеловская 2.",
     "needs_review": true
+  },
+  {
+    "unified_id": "UC-VERIFIED-TISHINSKY-OFFICE",
+    "canonical_project_id": "873",
+    "subid": "01",
+    "name": "Тишинский бульвар (офисный особняк)",
+    "project_name": "Тишинский бульвар",
+    "tower_label": "Офисный особняк",
+    "developer": "Sminex",
+    "address": "Москва, Электрический переулок, д. 1",
+    "latitude": 55.771622,
+    "longitude": 37.574773,
+    "coordinates_status": "unverified",
+    "gba": 2880,
+    "project_total_area": 2880,
+    "project_office_area": 2142,
+    "cls": "A",
+    "status": "Продаётся",
+    "source_links": [
+      "https://www.sminex.com/tishinskiy-b/novosti/edinstvennoe-kamernoe-predlozhenie-na-tishinke-sminex-vyvel-v-prodazhu-13-ofisov-v-klubnom-osobniake",
+      "https://crm0408.storage.yandexcloud.net/building/3066/a4d3a367-aea6-4a1d-88d7-1b41c52684f8-0.5314166600680084.pdf",
+      "https://archi.ru/projects/russia/18279/zhk-tishinskii-bulvar"
+    ],
+    "needs_review": true,
+    "review_reason": "Отдельный офисный особняк в жилом квартале. Общая и офисная площади по презентации; координаты относятся к кварталу. Класс A указан в рабочем своде, независимо не подтверждён."
   }
 ]

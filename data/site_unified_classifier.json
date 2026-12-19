@@ -11052,8 +11052,8 @@
       "name": "Upside Гранде",
       "address": "Ленинградский проспект, вл. 37, корп. 3",
       "developer": "Upside Development",
-      "gba": 52000.0,
-      "gla": 40248.0,
+      "gba": null,
+      "gla": null,
       "cls": "A",
       "commission_year": null,
       "commission_quarter": null,
@@ -11070,8 +11070,9 @@
       "layer_source_date": null,
       "layer_qa_notes": null,
       "source_links": [
-        "https://upside.ru/news/evgeniya-borzova-nazvala-chetyre-kriteriya-vybora-ofisa-dlya-investitsiy-v-2027-godu/",
         "https://rnrf.ru/news/39825-upside-development-predstavila-koncepciyu-ofisnogo-kompleksa-na-leningradskom-prospekte/",
+        "https://rnrf.ru/news/39984-ofisnyy-proekt-na-leningradke-vyshel-v-bronirovanie/",
+        "https://upside.ru/news/evgeniya-borzova-nazvala-chetyre-kriteriya-vybora-ofisa-dlya-investitsiy-v-2027-godu/",
         "https://upside.ru/news/upside-development-anonsirovala-novyy-bts/",
         "https://www.upside.ru/news/upside-development-priobrel-uchastok-pod-stroitelstvo-biznes-tsentra-klassa-a-na-leningradskom-prosp/",
         "https://cre.ru/news/100878"
@@ -11081,7 +11082,7 @@
       "entity_type": "office_project_candidate",
       "classification_note": null,
       "needs_review": true,
-      "review_reason": "Upside указывает 62 600 м² общей площади. По публикации о концепции арендопригодная площадь составляет около 40 500 м². В декабре сообщалось о предварительном бронировании. Открытые продажи планируются на январь 2027.",
+      "review_reason": "На участке планируются два корпуса. По публикации 15 декабря открыто бронирование, договоры планируют подписывать в феврале 2027. Восьмиэтажный корпус предлагается целиком, 24-этажный отдельными офисами. Площадь около 40 500 м² арендопригодной, около 62 600 м² общей. Деление площади по корпусам не подтверждено. Значения GBA и GLA отдельных корпусов не опубликованы, поле 01 представляет проект до уточнения состава. Точные значения 62 635 и 40 578 м² взяты из экспертной таблицы будущих проектов; публичная публикация округляет площади.",
       "canonical_no": 229,
       "geo_ao": "Северный",
       "geo_raion": "Хорошёвский",
@@ -11106,8 +11107,8 @@
           "year": 2030,
           "quarter": 2,
           "label": "Плановый ввод Upside Гранде",
-          "qualifier": "План девелопера озвучен 10.12.2026. Старт продаж запланирован на январь 2027, фактический старт не подтверждён.",
-          "source": "https://upside.ru/news/evgeniya-borzova-nazvala-chetyre-kriteriya-vybora-ofisa-dlya-investitsiy-v-2027-godu/"
+          "qualifier": "По публикации 15.12.2026 ввод запланирован на II квартал 2030. Открыто бронирование, подписание договоров планируется в феврале 2027.",
+          "source": "https://rnrf.ru/news/39984-ofisnyy-proekt-na-leningradke-vyshel-v-bronirovanie/"
         }
       ],
       "geo_source": "Координаты и границы карты",
@@ -11117,22 +11118,26 @@
         "gba": 52000.0,
         "gla": 40248.0
       },
-      "project_total_area": 62600,
-      "project_gla": 40500,
-      "project_gla_approximate": true,
+      "project_total_area": 62635,
+      "project_gla": 40578,
+      "project_gla_approximate": false,
       "project_area_scope": "Предварительная концепция двух корпусов, параметры могут измениться.",
       "review_sources": [
-        "https://upside.ru/news/evgeniya-borzova-nazvala-chetyre-kriteriya-vybora-ofisa-dlya-investitsiy-v-2027-godu/",
         "https://rnrf.ru/news/39825-upside-development-predstavila-koncepciyu-ofisnogo-kompleksa-na-leningradskom-prospekte/",
+        "https://rnrf.ru/news/39984-ofisnyy-proekt-na-leningradke-vyshel-v-bronirovanie/",
+        "https://upside.ru/news/evgeniya-borzova-nazvala-chetyre-kriteriya-vybora-ofisa-dlya-investitsiy-v-2027-godu/",
         "https://upside.ru/news/upside-development-anonsirovala-novyy-bts/"
       ],
+      "name_aliases": [
+        "Апсайд Ленинградский",
+        "Upside на Ленинградском"
+      ],
       "reviewed_fields": [
+        "gba",
+        "gla",
         "project_total_area",
         "project_gla",
         "project_gla_approximate"
-      ],
-      "name_aliases": [
-        "Upside на Ленинградском"
       ],
       "display_name_source": "https://upside.ru/news/evgeniya-borzova-nazvala-chetyre-kriteriya-vybora-ofisa-dlya-investitsiy-v-2027-godu/"
     },
@@ -57855,6 +57860,80 @@
       ]
     },
     {
+      "unified_id": "UC-VERIFIED-TISHINSKY-OFFICE",
+      "canonical_project_id": "873",
+      "subid": "01",
+      "name": "Тишинский бульвар (офисный особняк)",
+      "project_name": "Тишинский бульвар",
+      "tower_label": "Офисный особняк",
+      "developer": "Sminex",
+      "address": "Москва, Электрический переулок, д. 1",
+      "latitude": 55.771622,
+      "longitude": 37.574773,
+      "coordinates_status": "unverified",
+      "gba": 2880,
+      "project_total_area": 2880,
+      "project_office_area": 2142,
+      "cls": "A",
+      "status": "Продаётся",
+      "source_links": [
+        "https://www.sminex.com/tishinskiy-b/novosti/edinstvennoe-kamernoe-predlozhenie-na-tishinke-sminex-vyvel-v-prodazhu-13-ofisov-v-klubnom-osobniake",
+        "https://crm0408.storage.yandexcloud.net/building/3066/a4d3a367-aea6-4a1d-88d7-1b41c52684f8-0.5314166600680084.pdf",
+        "https://archi.ru/projects/russia/18279/zhk-tishinskii-bulvar"
+      ],
+      "needs_review": true,
+      "review_reason": "Офисный особняк в составе жилого квартала. По презентации 2 880 м² общей и 2 142 м² офисной площади. Sminex сообщил о продаже 13 офисов 4 декабря. Координаты приблизительные.",
+      "building_parts": [
+        "Тишинский бульвар (офисный особняк)"
+      ],
+      "data_as_of": null,
+      "data_source": "Аудированный классификатор",
+      "canonical_building_id": "873:01",
+      "reviewed_timeline": [
+        {
+          "project_id": "873",
+          "subid": "01",
+          "kind": "sales_announcement",
+          "year": 2026,
+          "quarter": 4,
+          "label": "Объявлена продажа офисов Тишинского бульвара",
+          "qualifier": "Sminex сообщил о выводе 13 офисов 04.12.2026.",
+          "source": "https://www.sminex.com/tishinskiy-b/novosti/edinstvennoe-kamernoe-predlozhenie-na-tishinke-sminex-vyvel-v-prodazhu-13-ofisov-v-klubnom-osobniake"
+        }
+      ],
+      "geo_ao": "Центральный",
+      "geo_raion": "Пресненский",
+      "geo_zone": "СК-ТТК",
+      "geo_submarket": "ТТК Север",
+      "geo_bizFormed": "Белорусский",
+      "previous_geo_fields": {
+        "geo_ao": null,
+        "geo_raion": null,
+        "geo_zone": null,
+        "geo_submarket": null,
+        "geo_bizFormed": null
+      },
+      "geo_source": "Координаты и границы карты",
+      "geo_review_status": "Координаты требуют проверки",
+      "previous_source_values": {
+        "cls": "A",
+        "gba": 2880,
+        "gla": null
+      },
+      "class_review_status": "По рабочей таблице",
+      "review_sources": [
+        "https://www.sminex.com/tishinskiy-b/novosti/edinstvennoe-kamernoe-predlozhenie-na-tishinke-sminex-vyvel-v-prodazhu-13-ofisov-v-klubnom-osobniake",
+        "https://crm0408.storage.yandexcloud.net/building/3066/a4d3a367-aea6-4a1d-88d7-1b41c52684f8-0.5314166600680084.pdf",
+        "https://archi.ru/projects/russia/18279/zhk-tishinskii-bulvar"
+      ],
+      "reviewed_fields": [
+        "cls",
+        "gba",
+        "project_total_area",
+        "project_office_area"
+      ]
+    },
+    {
       "unified_id": "UC-OBJ-ADD-381",
       "source_id": "proj-877",
       "name": "STONE Белорусская 2",
@@ -62439,25 +62518,24 @@
     },
     "154": {
       "gba": {
-        "sum_known": 52000.0,
-        "known_count": 1,
+        "sum_known": null,
+        "known_count": 0,
         "building_count": 1,
         "reported_values": [
-          62600
+          62635
         ],
-        "status": "scope_check_required",
-        "difference": -10600.0
+        "status": "incomplete",
+        "difference": null
       },
       "gla": {
-        "sum_known": 40248.0,
-        "known_count": 1,
+        "sum_known": null,
+        "known_count": 0,
         "building_count": 1,
         "reported_values": [
-          40500
+          40578
         ],
-        "status": "scope_check_required",
-        "difference": -252.0,
-        "approximate": true
+        "status": "incomplete",
+        "difference": null
       },
       "office_area": {
         "sum_known": null,
@@ -82940,6 +83018,36 @@
         "known_count": 0,
         "building_count": 1,
         "reported_values": [],
+        "status": "incomplete",
+        "difference": null
+      }
+    },
+    "873": {
+      "gba": {
+        "sum_known": 2880,
+        "known_count": 1,
+        "building_count": 1,
+        "reported_values": [
+          2880
+        ],
+        "status": "consistent",
+        "difference": 0
+      },
+      "gla": {
+        "sum_known": null,
+        "known_count": 0,
+        "building_count": 1,
+        "reported_values": [],
+        "status": "incomplete",
+        "difference": null
+      },
+      "office_area": {
+        "sum_known": null,
+        "known_count": 0,
+        "building_count": 1,
+        "reported_values": [
+          2142
+        ],
         "status": "incomplete",
         "difference": null
       }

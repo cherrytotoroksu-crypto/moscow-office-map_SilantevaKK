@@ -173,5 +173,19 @@
     "evidence_url": "https://t.me/stone_developer/9408",
     "checked": "2026-12-10",
     "note": "В API STONE snapshot 02.12.2026 нет опубликованных карточек лотов; официальная страница описывает продажу отдельно стоящего здания целиком, цена по запросу. Не включать 11 490 м² в подтвержденный объём предложения без отдельной карточки/подтверждения на дату среза. Класс Prime не присвоен по правилу пользователя."
+  },
+  {
+    "project_id": 154,
+    "sub_id": "01",
+    "project": "Upside Гранде",
+    "corpus": "Проект на Ленинградском",
+    "developer": "Upside Development",
+    "status": "Предбронирование, открытые продажи не подтверждены",
+    "launch_date": null,
+    "booking_announcement_date": "2026-12-15",
+    "url": "https://upside.ru/podbor-nedvizhimosti/ofisy/",
+    "evidence_url": "https://rnrf.ru/news/39984-ofisnyy-proekt-na-leningradke-vyshel-v-bronirovanie/",
+    "checked": "2026-12-20",
+    "note": "Два планируемых корпуса. Цена 580–750 тыс. руб./м² опубликована в новости, индивидуальные карточки не подтверждены. Проверка каталога в research_targets; в объём продажи не включать."
   }
 ]

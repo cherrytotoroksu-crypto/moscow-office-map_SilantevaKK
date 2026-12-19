@@ -234,6 +234,10 @@ add('sminex_tishinskiy', 873, '01', 'Тишинский бульвар', 'Офи
     'https://sminex.com/tishinskiy-b/office-mansion/podbor-nedvizhimosti-visual',
     sminex_project='Тишинский бульвар', developer='Sminex')
 
+# Бронирование подтверждено публикацией. До появления карточек проверяем каталог отдельно.
+add('upside_grande', 154, '01', 'Upside Гранде', 'Проект на Ленинградском',
+    'https://upside.ru/podbor-nedvizhimosti/ofisy/', developer='Upside Development', research_only=True)
+
 add('valtri', 209, '01', 'Валтри', 'Валтри', 'https://valtri.moscow/offices', developer='ESVE GROUP')
 add('noon', 159, '01', 'NOON', 'НУН', 'https://d-a.ru/projects/offices/noon/choose/#/list/offices',
     developer='Dominanta')
