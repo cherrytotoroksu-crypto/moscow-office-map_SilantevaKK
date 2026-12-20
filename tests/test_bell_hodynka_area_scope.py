@@ -1,15 +1,18 @@
 import json
+import sys
 import unittest
 from pathlib import Path
 
 
 ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT / "scripts"))
+from build_site_classifier import build
 
 
 class BellHodynkaAreaScopeTests(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
-        cls.data = json.loads((ROOT / "data/site_unified_classifier.json").read_text(encoding="utf-8"))
+        cls.data = build(apply_workbook=False)
 
     def rows(self, project_id):
         return {r["subid"]: r for r in self.data["records"] if r.get("canonical_project_id") == project_id}

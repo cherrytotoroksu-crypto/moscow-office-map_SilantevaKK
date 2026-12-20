@@ -388,6 +388,11 @@ const CODIFIER_COLUMNS = [
   // отдельного сбора данных по каждому зданию (сайты застройщиков/ЕИСЖС),
   // не выводится ни из чего уже имеющегося. НЕ гадать/не заполнять наугад.
   {key:'project_phase_todo', label:'Фаза проекта', type:'text', visible:true},
+  {key:'implementation', label:'Форма реализации', type:'text', visible:true},
+  {key:'expert_source_label', label:'Рабочая таблица', type:'text', visible:false},
+  {key:'expert_formed_district', label:'Сформированный район по рабочей таблице', type:'text', visible:false},
+  {key:'expert_forming_district', label:'Формирующийся район по рабочей таблице', type:'text', visible:false},
+  {key:'expert_district_conflict', label:'Расхождение районов с картой', type:'text', visible:false},
   {key:'sale_scheme_todo', label:'Схема продажи проекта (Q4)', type:'text', visible:true},
   // --- площади корпус/проект (join по названию к реестру, см. loadCodifier) ---
   // "Корпус" = сама эта строка кодификатора (здание/башня); "проект" = сумма
@@ -397,6 +402,7 @@ const CODIFIER_COLUMNS = [
   // реестре заполнено пока для единиц зданий (см. project_future_projects_verification
   // memory) — пусто, а не 0/GLA, там где не подтверждено отдельно.
   {key:'reg_project_gba', label:'Общая площадь проекта (реестр), м²', type:'number', visible:true},
+  {key:'project_gla', label:'GLA проекта (реестр), м²', type:'number', visible:true},
   {key:'reg_project_office_area', label:'Площадь офисов проекта (реестр), м²', type:'number', visible:true},
   {key:'sum_project_gba', label:'Сумма GBA корпусов, м²', type:'number', visible:true},
   {key:'sum_project_gla', label:'Сумма GLA корпусов, м²', type:'number', visible:true},

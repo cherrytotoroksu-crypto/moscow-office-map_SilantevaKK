@@ -7,6 +7,7 @@ from recompute_geo import compute_geo
 from classifier_timeline import attach_timeline
 from audit_project_areas import build_project_area_summaries
 from classifier_project_identity import canonicalize_project_rows
+from expert_snapshot import apply_expert_snapshot
 
 ROOT = Path(__file__).resolve().parents[1]
 DATA = ROOT / "data"
@@ -40,7 +41,7 @@ def apply_reviewed_display_names(records, rules):
         row["display_name_source"] = rule["source"]
 
 
-def build():
+def build(apply_workbook=True):
     audited = canonicalize_project_rows(load("unified_classifier_audited_2026-08-27.json")["records"]
                                         + load("classifier_verified_projects.json"))
     q4 = canonicalize_project_rows(load("buildings_202612.json"))
@@ -334,6 +335,8 @@ def build():
             note = "GLA превышает GBA. Проверить единицы и границы учёта площади"
             row["review_reason"] = " · ".join(filter(None, (row.get("review_reason"), note)))
     apply_reviewed_display_names(records, load("classifier_layer_identity_overrides.json"))
+    if apply_workbook:
+        apply_expert_snapshot(records, load("expert_workbook_snapshot.json"), load("expert_workbook_links.json"))
     records.sort(key=lambda r: (r.get("canonical_project_id") is None,
                                 int(r["canonical_project_id"]) if str(r.get("canonical_project_id") or "").isdigit() else 0,
                                 str(r.get("canonical_project_id")), str(r.get("subid")), str(r.get("name"))))

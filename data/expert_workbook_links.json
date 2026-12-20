@@ -1,0 +1,2186 @@
+[
+  {
+    "row": 2,
+    "source_name": "Сиреневый Парк (АФИ2B Тагильская)",
+    "project_id": "108",
+    "subid": null,
+    "project_name": "AFI2B Tagilskaya",
+    "basis": "Проверенное соответствие названия и адреса"
+  },
+  {
+    "row": 3,
+    "source_name": "AFI Park",
+    "project_id": "106",
+    "subid": null,
+    "project_name": "AFI Парк Воронцовский",
+    "basis": "Проверенное соответствие названия и адреса"
+  },
+  {
+    "row": 4,
+    "source_name": "Ahead",
+    "project_id": "109",
+    "subid": null,
+    "project_name": "Ahead",
+    "basis": "Точное название и проверка адреса"
+  },
+  {
+    "row": 5,
+    "source_name": "Fili Centre",
+    "project_id": "122",
+    "subid": null,
+    "project_name": "Fili Centre",
+    "basis": "Точное название и проверка адреса"
+  },
+  {
+    "row": 6,
+    "source_name": "Level Воронцовская",
+    "project_id": "144",
+    "subid": null,
+    "project_name": "Level Воронцовская",
+    "basis": "Точное название и проверка адреса"
+  },
+  {
+    "row": 7,
+    "source_name": "OPUS",
+    "project_id": "165",
+    "subid": null,
+    "project_name": "Opus",
+    "basis": "Точное название и проверка адреса"
+  },
+  {
+    "row": 9,
+    "source_name": "Rail.A",
+    "project_id": "173",
+    "subid": null,
+    "project_name": "Rail.A",
+    "basis": "Точное название и проверка адреса"
+  },
+  {
+    "row": 10,
+    "source_name": "Берников",
+    "project_id": "52",
+    "subid": null,
+    "project_name": "Берников",
+    "basis": "Точное название и проверка адреса"
+  },
+  {
+    "row": 11,
+    "source_name": "ВАРСТ",
+    "project_id": "230",
+    "subid": null,
+    "project_name": "ВАРСТ",
+    "basis": "Точное название и проверка адреса"
+  },
+  {
+    "row": 12,
+    "source_name": "Ликова",
+    "project_id": "266",
+    "subid": null,
+    "project_name": "Ликова",
+    "basis": "Точное название и проверка адреса"
+  },
+  {
+    "row": 13,
+    "source_name": "Лофт-квартал Сколково, 3-10 к",
+    "project_id": "39",
+    "subid": null,
+    "project_name": "Лофт-квартал Сколково, 3-10 к",
+    "basis": "Точное название и проверка адреса"
+  },
+  {
+    "row": 14,
+    "source_name": "На Полесском",
+    "project_id": "46",
+    "subid": null,
+    "project_name": "На Полесском",
+    "basis": "Точное название и проверка адреса"
+  },
+  {
+    "row": 15,
+    "source_name": "Невский Плаза",
+    "project_id": "44",
+    "subid": null,
+    "project_name": "Невский Плаза",
+    "basis": "Точное название и проверка адреса"
+  },
+  {
+    "row": 16,
+    "source_name": "СберСити (А23)",
+    "project_id": "50",
+    "subid": "01",
+    "project_name": "СберСити",
+    "basis": "Точное название и проверка адреса"
+  },
+  {
+    "row": 17,
+    "source_name": "Технопарк Густав",
+    "project_id": "247",
+    "subid": null,
+    "project_name": "Технопарк Густав",
+    "basis": "Точное название и проверка адреса"
+  },
+  {
+    "row": 18,
+    "source_name": "Эйлер",
+    "project_id": "250",
+    "subid": null,
+    "project_name": "Эйлер",
+    "basis": "Точное название и проверка адреса"
+  },
+  {
+    "row": 19,
+    "source_name": "Гагаринский",
+    "project_id": "60",
+    "subid": null,
+    "project_name": "Гагаринский",
+    "basis": "Точное название и проверка адреса"
+  },
+  {
+    "row": 20,
+    "source_name": "Руновский 14",
+    "project_id": "265",
+    "subid": null,
+    "project_name": "Руновский 14",
+    "basis": "Точное название и проверка адреса"
+  },
+  {
+    "row": 21,
+    "source_name": "NOON",
+    "project_id": "159",
+    "subid": null,
+    "project_name": "NOON",
+    "basis": "Точное название и проверка адреса"
+  },
+  {
+    "row": 22,
+    "source_name": "Ходынская ул., 2С9",
+    "project_id": "58",
+    "subid": null,
+    "project_name": "БЦ Ходынский",
+    "basis": "Проверенное соответствие названия и адреса"
+  },
+  {
+    "row": 23,
+    "source_name": "Технопарк \"Alcon DC Nord\"",
+    "project_id": "87",
+    "subid": null,
+    "project_name": "Технопарк \"Алкон Север\"",
+    "basis": "Проверенное соответствие названия и адреса"
+  },
+  {
+    "row": 24,
+    "source_name": "Aspace Хорошевская",
+    "project_id": "113",
+    "subid": null,
+    "project_name": "Aspace Хорошевская",
+    "basis": "Точное название и проверка адреса"
+  },
+  {
+    "row": 25,
+    "source_name": "Edel",
+    "project_id": "120",
+    "subid": null,
+    "project_name": "Edel",
+    "basis": "Точное название и проверка адреса"
+  },
+  {
+    "row": 26,
+    "source_name": "Emotion",
+    "project_id": "262",
+    "subid": null,
+    "project_name": "Emotion",
+    "basis": "Точное название и проверка адреса"
+  },
+  {
+    "row": 27,
+    "source_name": "Silica",
+    "project_id": "333",
+    "subid": null,
+    "project_name": "Silica",
+    "basis": "Точное название и проверка адреса"
+  },
+  {
+    "row": 29,
+    "source_name": "STONE Дмитровский",
+    "project_id": "177",
+    "subid": null,
+    "project_name": "STONE Дмитровская",
+    "basis": "Проверенное соответствие названия и адреса"
+  },
+  {
+    "row": 30,
+    "source_name": "STONE Ходынка 1 ",
+    "project_id": "196",
+    "subid": null,
+    "project_name": "STONE Ходынка I",
+    "basis": "Проверенное соответствие названия и адреса"
+  },
+  {
+    "row": 31,
+    "source_name": "Valtri",
+    "project_id": "209",
+    "subid": null,
+    "project_name": "Valtri",
+    "basis": "Точное название и проверка адреса"
+  },
+  {
+    "row": 33,
+    "source_name": "Бадаевский Восточная лента",
+    "project_id": "282",
+    "subid": "01",
+    "project_name": "Бадаевский",
+    "basis": "Точное название и проверка адреса"
+  },
+  {
+    "row": 34,
+    "source_name": "БЦ WEST PIER",
+    "project_id": "212",
+    "subid": null,
+    "project_name": "БЦ WEST PIER",
+    "basis": "Точное название и проверка адреса"
+  },
+  {
+    "row": 36,
+    "source_name": "СберСити (А25)",
+    "project_id": "61",
+    "subid": "01",
+    "project_name": "СберСити",
+    "basis": "Точное название и проверка адреса"
+  },
+  {
+    "row": 37,
+    "source_name": "СберСити (А26)",
+    "project_id": "104",
+    "subid": "01",
+    "project_name": "СберСити",
+    "basis": "Точное название и проверка адреса"
+  },
+  {
+    "row": 38,
+    "source_name": "Север",
+    "project_id": "37",
+    "subid": null,
+    "project_name": "Север",
+    "basis": "Точное название и проверка адреса"
+  },
+  {
+    "row": 39,
+    "source_name": "Сити-4",
+    "project_id": "245",
+    "subid": null,
+    "project_name": "Сити-4",
+    "basis": "Точное название и проверка адреса"
+  },
+  {
+    "row": 40,
+    "source_name": "Upside Tech Сколково (фаза Альфа)",
+    "project_id": "254",
+    "subid": "01",
+    "project_name": "Upside Tech Сколково",
+    "basis": "Точное название и проверка адреса"
+  },
+  {
+    "row": 41,
+    "source_name": "Технопарк ПАО Сбербанк",
+    "project_id": "102",
+    "subid": null,
+    "project_name": "Технопарк ПАО Сбербанк",
+    "basis": "Точное название и проверка адреса"
+  },
+  {
+    "row": 42,
+    "source_name": "Штаб-квартира Сбера и компаний-партнеров (А27)",
+    "project_id": "316",
+    "subid": "01",
+    "project_name": "Сберсити",
+    "basis": "Проверенное соответствие названия и адреса"
+  },
+  {
+    "row": 43,
+    "source_name": "Легенда. Береговые кварталы",
+    "project_id": "446",
+    "subid": null,
+    "project_name": "Северный порт. Береговые кварталы",
+    "basis": "Проверенное соответствие названия и адреса"
+  },
+  {
+    "row": 44,
+    "source_name": "Вперед",
+    "project_id": "222",
+    "subid": null,
+    "project_name": "Вперед",
+    "basis": "Точное название и проверка адреса"
+  },
+  {
+    "row": 45,
+    "source_name": "Бизнес-хаб «Потапово»",
+    "project_id": "278",
+    "subid": null,
+    "project_name": "Бизнес-хаб «Потапово»",
+    "basis": "Точное название и проверка адреса"
+  },
+  {
+    "row": 46,
+    "source_name": "Dius",
+    "project_id": "269",
+    "subid": null,
+    "project_name": "DIUS",
+    "basis": "Точное название и проверка адреса"
+  },
+  {
+    "row": 47,
+    "source_name": "Новые решения",
+    "project_id": "302",
+    "subid": null,
+    "project_name": "Новые решения",
+    "basis": "Точное название и проверка адреса"
+  },
+  {
+    "row": 48,
+    "source_name": "Мануфактура XIX",
+    "project_id": "270",
+    "subid": null,
+    "project_name": "Мануфактура XIX",
+    "basis": "Точное название и проверка адреса"
+  },
+  {
+    "row": 49,
+    "source_name": "Каминский",
+    "project_id": "368",
+    "subid": null,
+    "project_name": "Каминский",
+    "basis": "Точное название и проверка адреса"
+  },
+  {
+    "row": 50,
+    "source_name": "Upside Tech Сколково (фаза Бета)",
+    "project_id": "254",
+    "subid": "02",
+    "project_name": "Upside Tech Сколково",
+    "basis": "Точное название и проверка адреса"
+  },
+  {
+    "row": 51,
+    "source_name": "Light City",
+    "project_id": "147",
+    "subid": null,
+    "project_name": "Light City",
+    "basis": "Точное название и проверка адреса"
+  },
+  {
+    "row": 53,
+    "source_name": "Сити Строгино",
+    "project_id": "236",
+    "subid": null,
+    "project_name": "МФК Строгино",
+    "basis": "Проверенное соответствие названия и адреса"
+  },
+  {
+    "row": 54,
+    "source_name": "Ольховая SKY",
+    "project_id": "240",
+    "subid": null,
+    "project_name": "Ольховая SKY",
+    "basis": "Точное название и проверка адреса"
+  },
+  {
+    "row": 55,
+    "source_name": "Upside Ямская",
+    "project_id": "208",
+    "subid": null,
+    "project_name": "Upside Ямская",
+    "basis": "Точное название и проверка адреса"
+  },
+  {
+    "row": 56,
+    "source_name": "Цетлин",
+    "project_id": "249",
+    "subid": null,
+    "project_name": "Цетлин",
+    "basis": "Точное название и проверка адреса"
+  },
+  {
+    "row": 57,
+    "source_name": "Avium",
+    "project_id": "115",
+    "subid": null,
+    "project_name": "Avium",
+    "basis": "Точное название и проверка адреса"
+  },
+  {
+    "row": 58,
+    "source_name": "FRAME WORKPLACE",
+    "project_id": "65",
+    "subid": null,
+    "project_name": "FRAME WORKPLACE",
+    "basis": "Точное название и проверка адреса"
+  },
+  {
+    "row": 59,
+    "source_name": "Jenga",
+    "project_id": "132",
+    "subid": null,
+    "project_name": "Jenga",
+    "basis": "Точное название и проверка адреса"
+  },
+  {
+    "row": 60,
+    "source_name": "Jois",
+    "project_id": "134",
+    "subid": null,
+    "project_name": "Jois",
+    "basis": "Точное название и проверка адреса"
+  },
+  {
+    "row": 61,
+    "source_name": "K-City",
+    "project_id": "136",
+    "subid": null,
+    "project_name": "K-city",
+    "basis": "Точное название и проверка адреса"
+  },
+  {
+    "row": 62,
+    "source_name": "Lakes 2",
+    "project_id": "139",
+    "subid": null,
+    "project_name": "Lakes 2",
+    "basis": "Точное название и проверка адреса"
+  },
+  {
+    "row": 63,
+    "source_name": "Lavin",
+    "project_id": "141",
+    "subid": null,
+    "project_name": "Lavin",
+    "basis": "Точное название и проверка адреса"
+  },
+  {
+    "row": 64,
+    "source_name": "Minto",
+    "project_id": "214",
+    "subid": null,
+    "project_name": "Минто (бывший — Workplace Волоколамское)",
+    "basis": "Проверенное соответствие названия и адреса"
+  },
+  {
+    "row": 65,
+    "source_name": "Mount",
+    "project_id": "153",
+    "subid": null,
+    "project_name": "Mount",
+    "basis": "Точное название и проверка адреса"
+  },
+  {
+    "row": 66,
+    "source_name": "Omni tower",
+    "project_id": "161",
+    "subid": null,
+    "project_name": "Omni tower",
+    "basis": "Точное название и проверка адреса"
+  },
+  {
+    "row": 67,
+    "source_name": "Plain",
+    "project_id": "273",
+    "subid": null,
+    "project_name": "Плэйн",
+    "basis": "Проверенное соответствие названия и адреса"
+  },
+  {
+    "row": 68,
+    "source_name": "Set",
+    "project_id": "261",
+    "subid": null,
+    "project_name": "Set",
+    "basis": "Точное название и проверка адреса"
+  },
+  {
+    "row": 69,
+    "source_name": "Solo",
+    "project_id": "175",
+    "subid": null,
+    "project_name": "Solo",
+    "basis": "Точное название и проверка адреса"
+  },
+  {
+    "row": 70,
+    "source_name": "STONE Калужская",
+    "project_id": "180",
+    "subid": null,
+    "project_name": "STONE Калужская",
+    "basis": "Точное название и проверка адреса"
+  },
+  {
+    "row": 71,
+    "source_name": "STONE Римская",
+    "project_id": "192",
+    "subid": null,
+    "project_name": "STONE Римская",
+    "basis": "Точное название и проверка адреса"
+  },
+  {
+    "row": 72,
+    "source_name": "STONE Ходынка 2",
+    "project_id": "197",
+    "subid": null,
+    "project_name": "STONE Ходынка II",
+    "basis": "Проверенное соответствие названия и адреса"
+  },
+  {
+    "row": 73,
+    "source_name": "Дом Правды",
+    "project_id": "231",
+    "subid": null,
+    "project_name": "Дом Правды",
+    "basis": "Точное название и проверка адреса"
+  },
+  {
+    "row": 74,
+    "source_name": "Родина Парк",
+    "project_id": "241",
+    "subid": null,
+    "project_name": "Родина Парк",
+    "basis": "Точное название и проверка адреса"
+  },
+  {
+    "row": 75,
+    "source_name": "Станколит",
+    "project_id": "99",
+    "subid": null,
+    "project_name": "Станколит",
+    "basis": "Точное название и проверка адреса"
+  },
+  {
+    "row": 76,
+    "source_name": "Air",
+    "project_id": "112",
+    "subid": null,
+    "project_name": "Air",
+    "basis": "Точное название и проверка адреса"
+  },
+  {
+    "row": 77,
+    "source_name": "Upside Останкино",
+    "project_id": "253",
+    "subid": null,
+    "project_name": "Upside Останкино",
+    "basis": "Точное название и проверка адреса"
+  },
+  {
+    "row": 78,
+    "source_name": "Ре:Порт",
+    "project_id": "288",
+    "subid": null,
+    "project_name": "БЦ «РЕ:ПОРТ»",
+    "basis": "Проверенное соответствие названия и адреса"
+  },
+  {
+    "row": 79,
+    "source_name": "Пятницкая 40 Шале",
+    "project_id": "272",
+    "subid": null,
+    "project_name": "CHALET Пятницкая 40",
+    "basis": "Проверенное соответствие названия и адреса"
+  },
+  {
+    "row": 80,
+    "source_name": "БЦ Монс",
+    "project_id": "198",
+    "subid": null,
+    "project_name": "БЦ Монс",
+    "basis": "Точное название и проверка адреса"
+  },
+  {
+    "row": 81,
+    "source_name": "Адмирал",
+    "project_id": "156",
+    "subid": null,
+    "project_name": "Адмирал",
+    "basis": "Точное название и проверка адреса"
+  },
+  {
+    "row": 82,
+    "source_name": "Level Нижегородская",
+    "project_id": "267",
+    "subid": null,
+    "project_name": "Level Нижегородская",
+    "basis": "Точное название и проверка адреса"
+  },
+  {
+    "row": 83,
+    "source_name": "МФК Slava (5 очередь)",
+    "project_id": "70",
+    "subid": "01",
+    "project_name": "МФК Slava",
+    "basis": "Точное название и проверка адреса"
+  },
+  {
+    "row": 84,
+    "source_name": "Глоракс Бизнес Римская",
+    "project_id": "551",
+    "subid": null,
+    "project_name": "GloraX Business Римская",
+    "basis": "Проверенное соответствие названия и адреса"
+  },
+  {
+    "row": 85,
+    "source_name": "Энтузиаст",
+    "project_id": "264",
+    "subid": null,
+    "project_name": "Энтузиаст",
+    "basis": "Точное название и проверка адреса"
+  },
+  {
+    "row": 86,
+    "source_name": "Родина Переделкино",
+    "project_id": "567",
+    "subid": null,
+    "project_name": "Родина Переделкино",
+    "basis": "Точное название и проверка адреса"
+  },
+  {
+    "row": 87,
+    "source_name": "Башня Рябов",
+    "project_id": "220",
+    "subid": null,
+    "project_name": "Башня Рябов",
+    "basis": "Проверенное соответствие названия и адреса"
+  },
+  {
+    "row": 88,
+    "source_name": "Лужнецкая, 10А",
+    "project_id": "865",
+    "subid": null,
+    "project_name": "Лужнецкий (Sminex)",
+    "basis": "Проверенное соответствие названия и адреса"
+  },
+  {
+    "row": 89,
+    "source_name": "Bell",
+    "project_id": "117",
+    "subid": null,
+    "project_name": "Bell",
+    "basis": "Точное название и проверка адреса"
+  },
+  {
+    "row": 90,
+    "source_name": "KORP. Молодежная",
+    "project_id": "251",
+    "subid": null,
+    "project_name": "KORP. Молодежная",
+    "basis": "Точное название и проверка адреса"
+  },
+  {
+    "row": 91,
+    "source_name": "Link",
+    "project_id": "150",
+    "subid": null,
+    "project_name": "Link",
+    "basis": "Проверенное соответствие названия и адреса"
+  },
+  {
+    "row": 92,
+    "source_name": "STONE Мневники",
+    "project_id": "73",
+    "subid": null,
+    "project_name": "Stone Мневники",
+    "basis": "Точное название и проверка адреса"
+  },
+  {
+    "row": 94,
+    "source_name": "STONE Сущевский Вал",
+    "project_id": "148",
+    "subid": null,
+    "project_name": "STONE Сущевский Вал",
+    "basis": "Точное название и проверка адреса"
+  },
+  {
+    "row": 95,
+    "source_name": "STONE Ходынка 3",
+    "project_id": "200",
+    "subid": null,
+    "project_name": "Stone Ходынка 3",
+    "basis": "Точное название и проверка адреса"
+  },
+  {
+    "row": 96,
+    "source_name": "Top Tower",
+    "project_id": "204",
+    "subid": null,
+    "project_name": "Top Tower",
+    "basis": "Точное название и проверка адреса"
+  },
+  {
+    "row": 98,
+    "source_name": "Orbital-2",
+    "project_id": "168",
+    "subid": null,
+    "project_name": "Orbital-2",
+    "basis": "Точное название и проверка адреса"
+  },
+  {
+    "row": 99,
+    "source_name": "Вернадский",
+    "project_id": "335",
+    "subid": null,
+    "project_name": "Вернадский",
+    "basis": "Точное название и проверка адреса"
+  },
+  {
+    "row": 100,
+    "source_name": "MYPRIORITY Дубровка",
+    "project_id": "91",
+    "subid": null,
+    "project_name": "MYPRIORITY Дубровка",
+    "basis": "Точное название и проверка адреса"
+  },
+  {
+    "row": 101,
+    "source_name": "MYPRIORITY Мневники",
+    "project_id": "90",
+    "subid": null,
+    "project_name": "БЦ Мнёвники от Гранель",
+    "basis": "Точное название и проверка адреса"
+  },
+  {
+    "row": 102,
+    "source_name": "MYPRIORITY Пресня",
+    "project_id": "628",
+    "subid": null,
+    "project_name": "MYPRIORITY Пресня",
+    "basis": "Точное название и проверка адреса"
+  },
+  {
+    "row": 105,
+    "source_name": "STONE Towers E",
+    "project_id": "283",
+    "subid": null,
+    "project_name": "STONE Tower E",
+    "basis": "Проверенное соответствие названия и адреса"
+  },
+  {
+    "row": 106,
+    "source_name": "Нагорный проезд, вл. 3",
+    "project_id": "297",
+    "subid": null,
+    "project_name": "Нагорный проезд, вл. 3",
+    "basis": "Точное название и проверка адреса"
+  },
+  {
+    "row": 107,
+    "source_name": "Звенигородская от Гранель",
+    "project_id": "97",
+    "subid": null,
+    "project_name": "Звенигородская от Гранель",
+    "basis": "Точное название и проверка адреса"
+  },
+  {
+    "row": 108,
+    "source_name": "Sound",
+    "project_id": "135",
+    "subid": null,
+    "project_name": "Sound",
+    "basis": "Точное название и проверка адреса"
+  },
+  {
+    "row": 109,
+    "source_name": "Раменки Донстрой",
+    "project_id": "252",
+    "subid": null,
+    "project_name": "Бизнес-парк Раменки (бывший — Огни)",
+    "basis": "Проверенное соответствие названия и адреса"
+  },
+  {
+    "row": 110,
+    "source_name": "БЦ на месте экспоцентра в Сити",
+    "project_id": "355",
+    "subid": null,
+    "project_name": "БЦ на месте экспоцентра в Сити",
+    "basis": "Точное название и проверка адреса"
+  },
+  {
+    "row": 112,
+    "source_name": "Дмитровское шоссе, 49к1",
+    "project_id": "631",
+    "subid": null,
+    "project_name": "Дмитровское шоссе, 49к1",
+    "basis": "Точное название и проверка адреса"
+  },
+  {
+    "row": 113,
+    "source_name": "Sezar Tower",
+    "project_id": "268",
+    "subid": null,
+    "project_name": "Sezar Tower",
+    "basis": "Точное название и проверка адреса"
+  },
+  {
+    "row": 114,
+    "source_name": "Mind",
+    "project_id": "152",
+    "subid": null,
+    "project_name": "Mind",
+    "basis": "Точное название и проверка адреса"
+  },
+  {
+    "row": 115,
+    "source_name": "One Tower",
+    "project_id": "164",
+    "subid": null,
+    "project_name": "One Tower",
+    "basis": "Точное название и проверка адреса"
+  },
+  {
+    "row": 116,
+    "source_name": "STONE Мневники 3",
+    "project_id": "189",
+    "subid": null,
+    "project_name": "STONE Мневники III",
+    "basis": "Проверенное соответствие названия и адреса"
+  },
+  {
+    "row": 117,
+    "source_name": "Галс Багратион (РВБ)",
+    "project_id": "78",
+    "subid": null,
+    "project_name": "Галс Багратион",
+    "basis": "Проверенное соответствие названия и адреса"
+  },
+  {
+    "row": 118,
+    "source_name": "Поле",
+    "project_id": "280",
+    "subid": null,
+    "project_name": "Поле",
+    "basis": "Точное название и проверка адреса"
+  },
+  {
+    "row": 119,
+    "source_name": "STONE Кутузовская",
+    "project_id": "140",
+    "subid": null,
+    "project_name": "STONE Кутузовская",
+    "basis": "Точное название и проверка адреса"
+  },
+  {
+    "row": 120,
+    "source_name": "Парк Победы",
+    "project_id": "77",
+    "subid": null,
+    "project_name": "Парк Победы",
+    "basis": "Точное название и проверка адреса"
+  },
+  {
+    "row": 121,
+    "source_name": "Гранард в Крылатском",
+    "project_id": "338",
+    "subid": null,
+    "project_name": "Гранард в Крылатском",
+    "basis": "Точное название и проверка адреса"
+  },
+  {
+    "row": 122,
+    "source_name": "ТПУ «Суворовская»",
+    "project_id": "328",
+    "subid": null,
+    "project_name": "ТПУ «Суворовская»",
+    "basis": "Точное название и проверка адреса"
+  },
+  {
+    "row": 123,
+    "source_name": "Upside на Ленинградском (бывш. FLY)",
+    "project_id": "154",
+    "subid": null,
+    "project_name": "Upside Гранде",
+    "basis": "Проверенное соответствие названия и адреса"
+  },
+  {
+    "row": 124,
+    "source_name": "Мастерс",
+    "project_id": "370",
+    "subid": null,
+    "project_name": "Мастерс",
+    "basis": "Точное название и проверка адреса"
+  },
+  {
+    "row": 127,
+    "source_name": "Светлый проезд, вл. 4",
+    "project_id": "317",
+    "subid": null,
+    "project_name": "Светлый проезд, вл. 4",
+    "basis": "Точное название и проверка адреса"
+  },
+  {
+    "row": 128,
+    "source_name": "STONE Кунцевская",
+    "project_id": "868",
+    "subid": null,
+    "project_name": "STONE Кунцевская",
+    "basis": "Точное название и проверка адреса"
+  },
+  {
+    "row": 129,
+    "source_name": "STONE Ходынка 4",
+    "project_id": "258",
+    "subid": null,
+    "project_name": "STONE SKY Ходынка IV",
+    "basis": "Проверенное соответствие названия и адреса"
+  },
+  {
+    "row": 130,
+    "source_name": "СберСити (А31)",
+    "project_id": "103",
+    "subid": "01",
+    "project_name": "СберСити",
+    "basis": "Точное название и проверка адреса"
+  },
+  {
+    "row": 132,
+    "source_name": "Штаб-квартира Мосинжпроекта",
+    "project_id": "79",
+    "subid": null,
+    "project_name": "Штаб-квартира Мосинжпроекта",
+    "basis": "Точное название и проверка адреса"
+  },
+  {
+    "row": 133,
+    "source_name": "МФК на ул. Удальцова",
+    "project_id": "295",
+    "subid": null,
+    "project_name": "МФК на ул. Удальцова",
+    "basis": "Точное название и проверка адреса"
+  },
+  {
+    "row": 134,
+    "source_name": "БЦ на Люсиновской ",
+    "project_id": "53",
+    "subid": null,
+    "project_name": "БЦ на Люсиновской",
+    "basis": "Точное название и проверка адреса"
+  },
+  {
+    "row": 135,
+    "source_name": "Вернадского 39",
+    "project_id": "82",
+    "subid": null,
+    "project_name": "Вернадского 39",
+    "basis": "Точное название и проверка адреса"
+  },
+  {
+    "row": 136,
+    "source_name": "Тюменская ул., вл. 5.",
+    "project_id": "92",
+    "subid": null,
+    "project_name": "г. Москва, Тюменская ул., вл. 5",
+    "basis": "Проверенное соответствие названия и адреса"
+  },
+  {
+    "row": 137,
+    "source_name": "РостехСити 2",
+    "project_id": "69",
+    "subid": null,
+    "project_name": "РостехСити2",
+    "basis": "Точное название и проверка адреса"
+  },
+  {
+    "row": 138,
+    "source_name": "МФК в Гольяново",
+    "project_id": "290",
+    "subid": null,
+    "project_name": "МФК в Гольяново",
+    "basis": "Точное название и проверка адреса"
+  },
+  {
+    "row": 139,
+    "source_name": "MR в Сокольниках",
+    "project_id": "337",
+    "subid": null,
+    "project_name": "MR в Сокольниках",
+    "basis": "Точное название и проверка адреса"
+  },
+  {
+    "row": 140,
+    "source_name": "Regions development на ул. Краснобогатырская",
+    "project_id": "133",
+    "subid": null,
+    "project_name": "Regions development на ул. Краснобогатырская",
+    "basis": "Точное название и проверка адреса"
+  },
+  {
+    "row": 141,
+    "source_name": "STONE Вернадского",
+    "project_id": "137",
+    "subid": null,
+    "project_name": "STONE Вернадского",
+    "basis": "Точное название и проверка адреса"
+  },
+  {
+    "row": 142,
+    "source_name": "STONE Москва-Сити",
+    "project_id": "143",
+    "subid": null,
+    "project_name": "STONE Москва-Сити",
+    "basis": "Точное название и проверка адреса"
+  },
+  {
+    "row": 143,
+    "source_name": "БЦ в Лужниках",
+    "project_id": "183",
+    "subid": null,
+    "project_name": "БЦ в Лужниках",
+    "basis": "Точное название и проверка адреса"
+  },
+  {
+    "row": 144,
+    "source_name": "БЦ у Океании",
+    "project_id": "218",
+    "subid": null,
+    "project_name": "БЦ у Океании",
+    "basis": "Точное название и проверка адреса"
+  },
+  {
+    "row": 145,
+    "source_name": "Расцветай АДЦ Коммунарка",
+    "project_id": "311",
+    "subid": null,
+    "project_name": "Расцветай АДЦ Коммунарка",
+    "basis": "Точное название и проверка адреса"
+  },
+  {
+    "row": 146,
+    "source_name": "Самолет АДЦ Коммунарка",
+    "project_id": "315",
+    "subid": null,
+    "project_name": "Самолет АДЦ Коммунарка",
+    "basis": "Точное название и проверка адреса"
+  },
+  {
+    "row": 147,
+    "source_name": "Крост АДЦ Коммунарка",
+    "project_id": "246",
+    "subid": null,
+    "project_name": "Крост АДЦ Коммунарка",
+    "basis": "Точное название и проверка адреса"
+  },
+  {
+    "row": 148,
+    "source_name": "Спелое солнце АДЦ Коммунарка",
+    "project_id": "318",
+    "subid": null,
+    "project_name": "Спелое солнце АДЦ Коммунарка",
+    "basis": "Точное название и проверка адреса"
+  },
+  {
+    "row": 149,
+    "source_name": "Кватра инвест АДЦ Коммунарка",
+    "project_id": "239",
+    "subid": null,
+    "project_name": "Кватра инвест АДЦ Коммунарка",
+    "basis": "Точное название и проверка адреса"
+  },
+  {
+    "row": 150,
+    "source_name": "Touch АДЦ Коммунарка",
+    "project_id": "151",
+    "subid": null,
+    "project_name": "Touch АДЦ Коммунарка",
+    "basis": "Точное название и проверка адреса"
+  },
+  {
+    "row": 151,
+    "source_name": "Основа АДЦ Коммунарка",
+    "project_id": "304",
+    "subid": null,
+    "project_name": "Основа АДЦ Коммунарка",
+    "basis": "Точное название и проверка адреса"
+  },
+  {
+    "row": 152,
+    "source_name": "пер. Вознесенский,6/3",
+    "project_id": "307",
+    "subid": null,
+    "project_name": "пер. Вознесенский,6/3",
+    "basis": "Точное название и проверка адреса"
+  },
+  {
+    "row": 153,
+    "source_name": "Шант билдинг",
+    "project_id": "331",
+    "subid": null,
+    "project_name": "Шант билдинг",
+    "basis": "Точное название и проверка адреса"
+  },
+  {
+    "row": 154,
+    "source_name": "AFI Нагатинская",
+    "project_id": "119",
+    "subid": null,
+    "project_name": "AFI Нагатинская",
+    "basis": "Точное название и проверка адреса"
+  },
+  {
+    "row": 155,
+    "source_name": "STONE Пионерская",
+    "project_id": "145",
+    "subid": null,
+    "project_name": "STONE Пионерская",
+    "basis": "Точное название и проверка адреса"
+  },
+  {
+    "row": 156,
+    "source_name": "пр-д Духовской, 17/4",
+    "project_id": "339",
+    "subid": null,
+    "project_name": "пр-д Духовской, 17/4",
+    "basis": "Точное название и проверка адреса"
+  },
+  {
+    "row": 157,
+    "source_name": "Технопарк Электрозавод",
+    "project_id": "325",
+    "subid": null,
+    "project_name": "Технопарк Электрозавод",
+    "basis": "Точное название и проверка адреса"
+  },
+  {
+    "row": 158,
+    "source_name": "Сумма элементов Вавилова",
+    "project_id": "340",
+    "subid": null,
+    "project_name": "Сумма элементов Вавилова",
+    "basis": "Точное название и проверка адреса"
+  },
+  {
+    "row": 160,
+    "source_name": "БЦ на Курской",
+    "project_id": "203",
+    "subid": null,
+    "project_name": "БЦ на Курской",
+    "basis": "Точное название и проверка адреса"
+  },
+  {
+    "row": 161,
+    "source_name": "Coldy на ул. Нижняя Красносельская",
+    "project_id": "123",
+    "subid": null,
+    "project_name": "Coldy на ул. Нижняя Красносельская",
+    "basis": "Точное название и проверка адреса"
+  },
+  {
+    "row": 162,
+    "source_name": "2-ой Силикатный проезд",
+    "project_id": "116",
+    "subid": null,
+    "project_name": "2-ой Силикатный проезд",
+    "basis": "Точное название и проверка адреса"
+  },
+  {
+    "row": 163,
+    "source_name": "БЦ на Текстильщиков",
+    "project_id": "206",
+    "subid": null,
+    "project_name": "БЦ на Текстильщиков",
+    "basis": "Точное название и проверка адреса"
+  },
+  {
+    "row": 164,
+    "source_name": "Insolver на Проспекте 60-летия Октября",
+    "project_id": "127",
+    "subid": null,
+    "project_name": "Insolver на Проспекте 60-летия Октября",
+    "basis": "Точное название и проверка адреса"
+  },
+  {
+    "row": 165,
+    "source_name": "Бевард",
+    "project_id": "162",
+    "subid": null,
+    "project_name": "Бевард",
+    "basis": "Точное название и проверка адреса"
+  },
+  {
+    "row": 166,
+    "source_name": "ГК Север на Савеловской",
+    "project_id": "225",
+    "subid": null,
+    "project_name": "ГК Север на Савеловской",
+    "basis": "Точное название и проверка адреса"
+  },
+  {
+    "row": 167,
+    "source_name": "Сумма элементов Академика Пилюгина, д. 24",
+    "project_id": "341",
+    "subid": null,
+    "project_name": "Сумма элементов Академика Пилюгина, д. 24",
+    "basis": "Точное название и проверка адреса"
+  },
+  {
+    "row": 168,
+    "source_name": "Георгиевский, 3/2",
+    "project_id": "223",
+    "subid": null,
+    "project_name": "Георгиевский, 3/2",
+    "basis": "Точное название и проверка адреса"
+  },
+  {
+    "row": 169,
+    "source_name": "Академика Янгеля, 12",
+    "project_id": "160",
+    "subid": null,
+    "project_name": "Академика Янгеля, 12",
+    "basis": "Точное название и проверка адреса"
+  },
+  {
+    "row": 170,
+    "source_name": "БЦ в Очаково-Матвеевском",
+    "project_id": "187",
+    "subid": null,
+    "project_name": "БЦ в Очаково-Матвеевском",
+    "basis": "Точное название и проверка адреса"
+  },
+  {
+    "row": 171,
+    "source_name": "Территория регбийного стадиона «Фили»",
+    "project_id": "322",
+    "subid": null,
+    "project_name": "Территория регбийного стадиона «Фили»",
+    "basis": "Точное название и проверка адреса"
+  },
+  {
+    "row": 172,
+    "source_name": "Бульвар Генерала Карбышева",
+    "project_id": "166",
+    "subid": null,
+    "project_name": "Бульвар Генерала Карбышева",
+    "basis": "Точное название и проверка адреса"
+  },
+  {
+    "row": 173,
+    "source_name": "Сакко и Ванцетти",
+    "project_id": "314",
+    "subid": null,
+    "project_name": "Сакко и Ванцетти",
+    "basis": "Точное название и проверка адреса"
+  },
+  {
+    "row": 174,
+    "source_name": "Очаковское, 40",
+    "project_id": "305",
+    "subid": null,
+    "project_name": "Очаковское, 40",
+    "basis": "Точное название и проверка адреса"
+  },
+  {
+    "row": 175,
+    "source_name": "Дом Солнца БЦ в Коммунарке",
+    "project_id": "232",
+    "subid": null,
+    "project_name": "Дом Солнца БЦ в Коммунарке",
+    "basis": "Точное название и проверка адреса"
+  },
+  {
+    "row": 176,
+    "source_name": "Мангазея Северный порт",
+    "project_id": "342",
+    "subid": null,
+    "project_name": "Мангазея Северный порт",
+    "basis": "Точное название и проверка адреса"
+  },
+  {
+    "row": 177,
+    "source_name": "2-я Ямская, вл. 2",
+    "project_id": "215",
+    "subid": null,
+    "project_name": "Риф",
+    "basis": "Проверенное соответствие названия и адреса"
+  },
+  {
+    "row": 178,
+    "source_name": "Новослободская, 55, стр. 1",
+    "project_id": "300",
+    "subid": null,
+    "project_name": "Новослободская, 55, стр. 1",
+    "basis": "Точное название и проверка адреса"
+  },
+  {
+    "row": 179,
+    "source_name": "Старые Сосёнки, квартал 30",
+    "project_id": "319",
+    "subid": null,
+    "project_name": "Старые Сосёнки, квартал 30",
+    "basis": "Точное название и проверка адреса"
+  },
+  {
+    "row": 180,
+    "source_name": "Ломоносов-2",
+    "project_id": "257",
+    "subid": null,
+    "project_name": "Ломоносов-2",
+    "basis": "Точное название и проверка адреса"
+  },
+  {
+    "row": 181,
+    "source_name": "Мангазея на Вятской улице",
+    "project_id": "271",
+    "subid": null,
+    "project_name": "Мангазея на Вятской улице",
+    "basis": "Точное название и проверка адреса"
+  },
+  {
+    "row": 182,
+    "source_name": "МФК в Люблино",
+    "project_id": "291",
+    "subid": null,
+    "project_name": "МФК в Люблино",
+    "basis": "Точное название и проверка адреса"
+  },
+  {
+    "row": 183,
+    "source_name": "МФК в Отрадном",
+    "project_id": "293",
+    "subid": null,
+    "project_name": "МФК в Отрадном",
+    "basis": "Точное название и проверка адреса"
+  },
+  {
+    "row": 184,
+    "source_name": "БЦ на Авиамоторной",
+    "project_id": "199",
+    "subid": null,
+    "project_name": "БЦ на Авиамоторной",
+    "basis": "Точное название и проверка адреса"
+  },
+  {
+    "row": 185,
+    "source_name": "МФК в Марьино",
+    "project_id": "292",
+    "subid": null,
+    "project_name": "МФК в Марьино",
+    "basis": "Точное название и проверка адреса"
+  },
+  {
+    "row": 186,
+    "source_name": "Технопарк Ижорский",
+    "project_id": "324",
+    "subid": null,
+    "project_name": "Технопарк Ижорский",
+    "basis": "Точное название и проверка адреса"
+  },
+  {
+    "row": 187,
+    "source_name": "Нижние Мневники, 20",
+    "project_id": "299",
+    "subid": null,
+    "project_name": "Нижние Мневники, 20",
+    "basis": "Точное название и проверка адреса"
+  },
+  {
+    "row": 188,
+    "source_name": "БЦ в Beside",
+    "project_id": "179",
+    "subid": null,
+    "project_name": "БЦ в Beside",
+    "basis": "Точное название и проверка адреса"
+  },
+  {
+    "row": 189,
+    "source_name": "КРТ Теплый стан ",
+    "project_id": "248",
+    "subid": null,
+    "project_name": "КРТ Теплый стан",
+    "basis": "Точное название и проверка адреса"
+  },
+  {
+    "row": 190,
+    "source_name": "Новоясеневский, 5-13",
+    "project_id": "301",
+    "subid": null,
+    "project_name": "Новоясеневский, 5-13",
+    "basis": "Точное название и проверка адреса"
+  },
+  {
+    "row": 191,
+    "source_name": "Академика Опарина, 2",
+    "project_id": "157",
+    "subid": null,
+    "project_name": "Академика Опарина, 2",
+    "basis": "Точное название и проверка адреса"
+  },
+  {
+    "row": 192,
+    "source_name": "МФК на Тушинской улице",
+    "project_id": "294",
+    "subid": null,
+    "project_name": "МФК на Тушинской улице",
+    "basis": "Точное название и проверка адреса"
+  },
+  {
+    "row": 193,
+    "source_name": "Зорге, вл. 21–23",
+    "project_id": "238",
+    "subid": null,
+    "project_name": "Зорге, вл. 21–23",
+    "basis": "Точное название и проверка адреса"
+  },
+  {
+    "row": 194,
+    "source_name": "3-й Силикатный 1к1",
+    "project_id": "118",
+    "subid": null,
+    "project_name": "3-й Силикатный 1к1",
+    "basis": "Точное название и проверка адреса"
+  },
+  {
+    "row": 196,
+    "source_name": "Пролетарский проспект, вл. 20",
+    "project_id": "308",
+    "subid": null,
+    "project_name": "Пролетарский проспект, вл. 20",
+    "basis": "Точное название и проверка адреса"
+  },
+  {
+    "row": 197,
+    "source_name": "Международная, 11 ",
+    "project_id": "281",
+    "subid": null,
+    "project_name": "Международная, 11",
+    "basis": "Точное название и проверка адреса"
+  },
+  {
+    "row": 198,
+    "source_name": "Level Стрелецкая",
+    "project_id": "130",
+    "subid": null,
+    "project_name": "Level Стрелецкая",
+    "basis": "Точное название и проверка адреса"
+  },
+  {
+    "row": 199,
+    "source_name": "БЦ в Филях",
+    "project_id": "190",
+    "subid": null,
+    "project_name": "БЦ в Филях",
+    "basis": "Точное название и проверка адреса"
+  },
+  {
+    "row": 201,
+    "source_name": "Бережковская",
+    "project_id": "80",
+    "subid": null,
+    "project_name": "Бережковская",
+    "basis": "Точное название и проверка адреса"
+  },
+  {
+    "row": 202,
+    "source_name": "Бизнес-центр Клевер парк",
+    "project_id": "51",
+    "subid": null,
+    "project_name": "Бизнес-центр Клевер парк",
+    "basis": "Точное название и проверка адреса"
+  },
+  {
+    "row": 203,
+    "source_name": "БЦ в Южном порту",
+    "project_id": "191",
+    "subid": null,
+    "project_name": "БЦ в Южном порту",
+    "basis": "Точное название и проверка адреса"
+  },
+  {
+    "row": 204,
+    "source_name": "БЦ Ермакова Роща",
+    "project_id": "81",
+    "subid": null,
+    "project_name": "БЦ Ермакова Роща",
+    "basis": "Точное название и проверка адреса"
+  },
+  {
+    "row": 205,
+    "source_name": "БЦ на Трифоновской улице",
+    "project_id": "207",
+    "subid": null,
+    "project_name": "БЦ на Трифоновской улице",
+    "basis": "Точное название и проверка адреса"
+  },
+  {
+    "row": 206,
+    "source_name": "Крутицкая, 1",
+    "project_id": "255",
+    "subid": null,
+    "project_name": "Крутицкая, 1",
+    "basis": "Точное название и проверка адреса"
+  },
+  {
+    "row": 207,
+    "source_name": "Малахитовая улица, 20",
+    "project_id": "210",
+    "subid": null,
+    "project_name": "БЦ на ул. Малахитовой",
+    "basis": "Проверенное соответствие названия и адреса"
+  },
+  {
+    "row": 208,
+    "source_name": "Донстрой в Сити",
+    "project_id": "235",
+    "subid": null,
+    "project_name": "Донстрой в Сити",
+    "basis": "Точное название и проверка адреса"
+  },
+  {
+    "row": 209,
+    "source_name": "Офис на ул. Менжинского",
+    "project_id": "86",
+    "subid": null,
+    "project_name": "Офис на ул. Менжинского",
+    "basis": "Точное название и проверка адреса"
+  },
+  {
+    "row": 212,
+    "source_name": "Офисный комплекс на Даниловской наб.",
+    "project_id": "89",
+    "subid": null,
+    "project_name": "Офисный комплекс на Даниловской наб",
+    "basis": "Точное название и проверка адреса"
+  },
+  {
+    "row": 213,
+    "source_name": "Бумажный пр-д, 2/2",
+    "project_id": "95",
+    "subid": null,
+    "project_name": "Бумажный пр-д, 2/2",
+    "basis": "Точное название и проверка адреса"
+  },
+  {
+    "row": 214,
+    "source_name": "Павелецкий грузовой двор",
+    "project_id": "306",
+    "subid": null,
+    "project_name": "Павелецкий грузовой двор",
+    "basis": "Точное название и проверка адреса"
+  },
+  {
+    "row": 215,
+    "source_name": "Савеловский грузовой двор",
+    "project_id": "313",
+    "subid": null,
+    "project_name": "Савеловский грузовой двор",
+    "basis": "Точное название и проверка адреса"
+  },
+  {
+    "row": 216,
+    "source_name": "Киевский грузовой двор",
+    "project_id": "242",
+    "subid": null,
+    "project_name": "Киевский грузовой двор",
+    "basis": "Точное название и проверка адреса"
+  },
+  {
+    "row": 217,
+    "source_name": "Белорусский грузовой двор",
+    "project_id": "163",
+    "subid": null,
+    "project_name": "Белорусский жилой и деловой кварталы",
+    "basis": "Проверенное соответствие названия и адреса"
+  },
+  {
+    "row": 218,
+    "source_name": "БЦ на ул. Нижегородская",
+    "project_id": "211",
+    "subid": null,
+    "project_name": "БЦ на ул. Нижегородская",
+    "basis": "Точное название и проверка адреса"
+  },
+  {
+    "row": 220,
+    "source_name": "Лобачевского, 118/6",
+    "project_id": "256",
+    "subid": null,
+    "project_name": "Лобачевского, 118/6",
+    "basis": "Точное название и проверка адреса"
+  },
+  {
+    "row": 221,
+    "source_name": "Раздельная, 10С1",
+    "project_id": "310",
+    "subid": null,
+    "project_name": "Раздельная, 10С1",
+    "basis": "Точное название и проверка адреса"
+  },
+  {
+    "row": 222,
+    "source_name": "Неверовского, вл. 9",
+    "project_id": "298",
+    "subid": null,
+    "project_name": "Неверовского, вл. 9",
+    "basis": "Точное название и проверка адреса"
+  },
+  {
+    "row": 223,
+    "source_name": "Промышленный проезд, вл. 7",
+    "project_id": "309",
+    "subid": null,
+    "project_name": "Промышленный проезд, вл. 7",
+    "basis": "Точное название и проверка адреса"
+  },
+  {
+    "row": 224,
+    "source_name": "Поклонная, 5",
+    "project_id": "94",
+    "subid": null,
+    "project_name": "Поклонная, 5",
+    "basis": "Точное название и проверка адреса"
+  },
+  {
+    "row": 225,
+    "source_name": "Триумфальная арка",
+    "project_id": "343",
+    "subid": null,
+    "project_name": "Триумфальная арка",
+    "basis": "Точное название и проверка адреса"
+  },
+  {
+    "row": 226,
+    "source_name": "Жуков проезд, 19",
+    "project_id": "193",
+    "subid": null,
+    "project_name": "БЦ Жуков проезд, 19",
+    "basis": "Проверенное соответствие названия и адреса"
+  },
+  {
+    "row": 227,
+    "source_name": "Наметкина, 14",
+    "project_id": "98",
+    "subid": null,
+    "project_name": "Наметкина, 14",
+    "basis": "Точное название и проверка адреса"
+  },
+  {
+    "row": 228,
+    "source_name": "Рябушинский",
+    "project_id": "47",
+    "subid": null,
+    "project_name": "Рябушинский",
+    "basis": "Точное название и проверка адреса"
+  },
+  {
+    "row": 229,
+    "source_name": "Береговой Эмуна развитие",
+    "project_id": "344",
+    "subid": null,
+    "project_name": "Береговой Эмуна развитие",
+    "basis": "Точное название и проверка адреса"
+  },
+  {
+    "row": 230,
+    "source_name": "Техногород (один корпус)",
+    "project_id": "345",
+    "subid": "01",
+    "project_name": "Техногород",
+    "basis": "Точное название и проверка адреса"
+  },
+  {
+    "row": 231,
+    "source_name": "Деловой квартал у Курского вокзала",
+    "project_id": "229",
+    "subid": null,
+    "project_name": "Деловой квартал у Курского вокзала",
+    "basis": "Точное название и проверка адреса"
+  },
+  {
+    "row": 232,
+    "source_name": "MR Марьина Роща",
+    "project_id": "347",
+    "subid": null,
+    "project_name": "MR Марьина Роща",
+    "basis": "Точное название и проверка адреса"
+  },
+  {
+    "row": 233,
+    "source_name": "Красносельский жилой и деловой квартал",
+    "project_id": "243",
+    "subid": null,
+    "project_name": "Красносельский жилой и деловой квартал",
+    "basis": "Точное название и проверка адреса"
+  },
+  {
+    "row": 234,
+    "source_name": "Кристалл",
+    "project_id": "348",
+    "subid": null,
+    "project_name": "Кристалл",
+    "basis": "Точное название и проверка адреса"
+  },
+  {
+    "row": 235,
+    "source_name": "пр-т Волгоградский, 32",
+    "project_id": "349",
+    "subid": null,
+    "project_name": "пр-т Волгоградский, 32",
+    "basis": "Точное название и проверка адреса"
+  },
+  {
+    "row": 236,
+    "source_name": "ул. Складочная, 5",
+    "project_id": "350",
+    "subid": null,
+    "project_name": "ул. Складочная, 5",
+    "basis": "Точное название и проверка адреса"
+  },
+  {
+    "row": 237,
+    "source_name": "Мангазея Крылатское",
+    "project_id": "351",
+    "subid": null,
+    "project_name": "Мангазея Крылатское",
+    "basis": "Точное название и проверка адреса"
+  },
+  {
+    "row": 238,
+    "source_name": "Мичуринский проспект, вл. 45",
+    "project_id": "352",
+    "subid": null,
+    "project_name": "Мичуринский проспект, вл. 45",
+    "basis": "Точное название и проверка адреса"
+  },
+  {
+    "row": 239,
+    "source_name": "Родина Серебрякова, вл. 2",
+    "project_id": "353",
+    "subid": null,
+    "project_name": "Родина Серебрякова, вл. 2",
+    "basis": "Точное название и проверка адреса"
+  },
+  {
+    "row": 240,
+    "source_name": "Шелепиха",
+    "project_id": "354",
+    "subid": null,
+    "project_name": "БЦ «Шелепиха»",
+    "basis": "Проверенное соответствие названия и адреса"
+  },
+  {
+    "row": 241,
+    "source_name": "Талалихина, 41",
+    "project_id": "356",
+    "subid": null,
+    "project_name": "Талалихина, 41",
+    "basis": "Точное название и проверка адреса"
+  },
+  {
+    "row": 242,
+    "source_name": "5-й Донской, 21Б",
+    "project_id": "357",
+    "subid": null,
+    "project_name": "5-й Донской, 21Б",
+    "basis": "Точное название и проверка адреса"
+  },
+  {
+    "row": 244,
+    "source_name": "Фабрициуса, 19А",
+    "project_id": "359",
+    "subid": null,
+    "project_name": "Фабрициуса, 19А",
+    "basis": "Точное название и проверка адреса"
+  },
+  {
+    "row": 245,
+    "source_name": "КРТ Федосьино",
+    "project_id": "360",
+    "subid": null,
+    "project_name": "КРТ Федосьино",
+    "basis": "Точное название и проверка адреса"
+  },
+  {
+    "row": 246,
+    "source_name": "Сущевский Вал, 31",
+    "project_id": "361",
+    "subid": null,
+    "project_name": "Сущевский Вал, 31",
+    "basis": "Точное название и проверка адреса"
+  },
+  {
+    "row": 247,
+    "source_name": "БЦ на Приречной ул.",
+    "project_id": "362",
+    "subid": null,
+    "project_name": "БЦ на Приречной ул",
+    "basis": "Точное название и проверка адреса"
+  },
+  {
+    "row": 249,
+    "source_name": "Диапазон",
+    "project_id": "363",
+    "subid": null,
+    "project_name": "Диапазон",
+    "basis": "Точное название и проверка адреса"
+  },
+  {
+    "row": 250,
+    "source_name": "Стекло",
+    "project_id": "364",
+    "subid": null,
+    "project_name": "Стекло",
+    "basis": "Точное название и проверка адреса"
+  },
+  {
+    "row": 251,
+    "source_name": "1-й Троицкий переулок, вл. 12/2с",
+    "project_id": "365",
+    "subid": null,
+    "project_name": "1-й Троицкий переулок, вл. 12/2с",
+    "basis": "Точное название и проверка адреса"
+  },
+  {
+    "row": 252,
+    "source_name": "Большая Садовая улица, 3с10",
+    "project_id": "366",
+    "subid": null,
+    "project_name": "Большая Садовая улица, 3с10",
+    "basis": "Точное название и проверка адреса"
+  },
+  {
+    "row": 253,
+    "source_name": "Волгоградский проспект, 177",
+    "project_id": "367",
+    "subid": null,
+    "project_name": "Волгоградский проспект, 177",
+    "basis": "Точное название и проверка адреса"
+  },
+  {
+    "row": 254,
+    "source_name": "Сити-2 лот 5 Центринвест",
+    "project_id": "369",
+    "subid": null,
+    "project_name": "Сити-2 лот 5 Центринвест",
+    "basis": "Точное название и проверка адреса"
+  },
+  {
+    "row": 255,
+    "source_name": "Крт Серп и Молот",
+    "project_id": "371",
+    "subid": null,
+    "project_name": "Крт Серп и Молот",
+    "basis": "Точное название и проверка адреса"
+  },
+  {
+    "row": 256,
+    "source_name": "Феномен города",
+    "project_id": "372",
+    "subid": null,
+    "project_name": "Феномен города",
+    "basis": "Точное название и проверка адреса"
+  },
+  {
+    "row": 257,
+    "source_name": "МЦК Ростокино",
+    "project_id": "373",
+    "subid": null,
+    "project_name": "МЦК Ростокино",
+    "basis": "Точное название и проверка адреса"
+  },
+  {
+    "row": 258,
+    "source_name": "МФК у метро Университет",
+    "project_id": "374",
+    "subid": null,
+    "project_name": "МФК у метро Университет",
+    "basis": "Точное название и проверка адреса"
+  },
+  {
+    "row": 259,
+    "source_name": "2-я Магистральная, 18",
+    "project_id": "375",
+    "subid": null,
+    "project_name": "2-я Магистральная, 18",
+    "basis": "Точное название и проверка адреса"
+  },
+  {
+    "row": 260,
+    "source_name": "Симоновский",
+    "project_id": "376",
+    "subid": null,
+    "project_name": "Симоновский",
+    "basis": "Точное название и проверка адреса"
+  },
+  {
+    "row": 261,
+    "source_name": "проезд Добролюбова, 13",
+    "project_id": "377",
+    "subid": null,
+    "project_name": "проезд Добролюбова, 13",
+    "basis": "Точное название и проверка адреса"
+  },
+  {
+    "row": 262,
+    "source_name": "БЦ у авиапарка",
+    "project_id": "378",
+    "subid": null,
+    "project_name": "БЦ у авиапарка",
+    "basis": "Точное название и проверка адреса"
+  },
+  {
+    "row": 263,
+    "source_name": "КРТ Дербеневская набережная",
+    "project_id": "379",
+    "subid": null,
+    "project_name": "КРТ Дербеневская набережная",
+    "basis": "Точное название и проверка адреса"
+  },
+  {
+    "row": 264,
+    "source_name": "Мневники Центр Инвест",
+    "project_id": "380",
+    "subid": null,
+    "project_name": "Мневники Центр Инвест",
+    "basis": "Точное название и проверка адреса"
+  },
+  {
+    "row": 265,
+    "source_name": "Сельскохозяйственная, 30/1",
+    "project_id": "381",
+    "subid": null,
+    "project_name": "Сельскохозяйственная, 30/1",
+    "basis": "Точное название и проверка адреса"
+  },
+  {
+    "row": 266,
+    "source_name": "Академика Комарова, 1Д",
+    "project_id": "382",
+    "subid": null,
+    "project_name": "Академика Комарова, 1Д",
+    "basis": "Точное название и проверка адреса"
+  },
+  {
+    "row": 267,
+    "source_name": "Дженга Сити-2",
+    "project_id": "384",
+    "subid": null,
+    "project_name": "Дженга Сити-2",
+    "basis": "Точное название и проверка адреса"
+  },
+  {
+    "row": 268,
+    "source_name": "улица Кульнева, 6",
+    "project_id": "385",
+    "subid": null,
+    "project_name": "улица Кульнева, 6",
+    "basis": "Точное название и проверка адреса"
+  },
+  {
+    "row": 269,
+    "source_name": "пр-кт Ленинградский, 47",
+    "project_id": "386",
+    "subid": null,
+    "project_name": "пр-кт Ленинградский, 47",
+    "basis": "Точное название и проверка адреса"
+  },
+  {
+    "row": 271,
+    "source_name": "4-я Магистральная, 4 стр. 11",
+    "project_id": "388",
+    "subid": null,
+    "project_name": "4-я Магистральная, 4 стр. 11",
+    "basis": "Точное название и проверка адреса"
+  },
+  {
+    "row": 272,
+    "source_name": "Кинотеатр \"Октябрь\"",
+    "project_id": "389",
+    "subid": null,
+    "project_name": "Кинотеатр \"Октябрь\"",
+    "basis": "Точное название и проверка адреса"
+  },
+  {
+    "row": 273,
+    "source_name": "Шипиловский пр-д, вл. 55",
+    "project_id": "390",
+    "subid": null,
+    "project_name": "Шипиловский пр-д, вл. 55",
+    "basis": "Точное название и проверка адреса"
+  },
+  {
+    "row": 274,
+    "source_name": "Электролитный проезд, вл. 1, к. 5",
+    "project_id": "391",
+    "subid": null,
+    "project_name": "Электролитный проезд, вл. 1, к. 5",
+    "basis": "Точное название и проверка адреса"
+  },
+  {
+    "row": 275,
+    "source_name": "Солнце",
+    "project_id": "392",
+    "subid": null,
+    "project_name": "Солнце",
+    "basis": "Точное название и проверка адреса"
+  },
+  {
+    "row": 276,
+    "source_name": "Нижний Журавлёв переулок, вл8",
+    "project_id": "393",
+    "subid": null,
+    "project_name": "Нижний Журавлёв переулок, вл8",
+    "basis": "Точное название и проверка адреса"
+  },
+  {
+    "row": 277,
+    "source_name": "офисный центр в Мневниковской пойме",
+    "project_id": "394",
+    "subid": null,
+    "project_name": "офисный центр в Мневниковской пойме",
+    "basis": "Точное название и проверка адреса"
+  },
+  {
+    "row": 278,
+    "source_name": "ул. Лобачевского",
+    "project_id": "395",
+    "subid": null,
+    "project_name": "ул. Лобачевского",
+    "basis": "Точное название и проверка адреса"
+  },
+  {
+    "row": 279,
+    "source_name": "А101 АДЦ Коммунарка",
+    "project_id": "396",
+    "subid": null,
+    "project_name": "А101 АДЦ Коммунарка",
+    "basis": "Точное название и проверка адреса"
+  },
+  {
+    "row": 280,
+    "source_name": "Порт Савеловск",
+    "project_id": "397",
+    "subid": null,
+    "project_name": "Порт Савеловск",
+    "basis": "Точное название и проверка адреса"
+  },
+  {
+    "row": 281,
+    "source_name": "Полбина 21",
+    "project_id": "398",
+    "subid": null,
+    "project_name": "Полбина 21",
+    "basis": "Точное название и проверка адреса"
+  },
+  {
+    "row": 282,
+    "source_name": "БЦ в промзоне Южное Медведково",
+    "project_id": "399",
+    "subid": null,
+    "project_name": "БЦ в промзоне Южное Медведково",
+    "basis": "Точное название и проверка адреса"
+  },
+  {
+    "row": 283,
+    "source_name": "MR Group на Верейской",
+    "project_id": "400",
+    "subid": null,
+    "project_name": "MR Group на Верейской",
+    "basis": "Точное название и проверка адреса"
+  },
+  {
+    "row": 284,
+    "source_name": "Нагатинская ул., вл. 34 стр. 2",
+    "project_id": "401",
+    "subid": null,
+    "project_name": "Нагатинская ул., вл. 34 стр. 2",
+    "basis": "Точное название и проверка адреса"
+  },
+  {
+    "row": 285,
+    "source_name": "Новаторов ул., вл. 15",
+    "project_id": "402",
+    "subid": null,
+    "project_name": "Новаторов ул., вл. 15",
+    "basis": "Точное название и проверка адреса"
+  },
+  {
+    "row": 286,
+    "source_name": "Рябиновая ул., вл. 38А",
+    "project_id": "403",
+    "subid": null,
+    "project_name": "Рябиновая ул., вл. 38А",
+    "basis": "Точное название и проверка адреса"
+  },
+  {
+    "row": 287,
+    "source_name": "Текстильщиков 8-я ул., вл. 8",
+    "project_id": "404",
+    "subid": null,
+    "project_name": "Текстильщиков 8-я ул., вл. 8",
+    "basis": "Точное название и проверка адреса"
+  },
+  {
+    "row": 288,
+    "source_name": "Дениса Давыдова ул., вл. 4",
+    "project_id": "405",
+    "subid": null,
+    "project_name": "Дениса Давыдова ул., вл. 4",
+    "basis": "Точное название и проверка адреса"
+  },
+  {
+    "row": 290,
+    "source_name": "1-й Южнопортовый пр-д",
+    "project_id": "629",
+    "subid": null,
+    "project_name": "1-й Южнопортовый пр-д",
+    "basis": "Точное название и проверка адреса"
+  },
+  {
+    "row": 291,
+    "source_name": "ул. Наметкина, 10А",
+    "project_id": "630",
+    "subid": null,
+    "project_name": "ул. Наметкина, 10А",
+    "basis": "Точное название и проверка адреса"
+  },
+  {
+    "row": 294,
+    "source_name": "ДЦ Домников",
+    "project_id": "844",
+    "subid": null,
+    "project_name": "Домников",
+    "basis": "Проверенное соответствие названия и адреса"
+  },
+  {
+    "row": 295,
+    "source_name": "Авиамоторная улица, 24",
+    "project_id": "632",
+    "subid": null,
+    "project_name": "Авиамоторная улица, 24",
+    "basis": "Точное название и проверка адреса"
+  },
+  {
+    "row": 296,
+    "source_name": "МФК на Верхней Сыромятнической",
+    "project_id": "633",
+    "subid": null,
+    "project_name": "МФК на Верхней Сыромятнической",
+    "basis": "Точное название и проверка адреса"
+  },
+  {
+    "row": 297,
+    "source_name": "Гранель",
+    "project_id": "634",
+    "subid": null,
+    "project_name": "БЦ Павелецкая от Гранель",
+    "basis": "Проверенное соответствие названия и адреса"
+  },
+  {
+    "row": 309,
+    "source_name": "Риплэйс (Башня А)",
+    "project_id": "864",
+    "subid": "01",
+    "project_name": "Риплейс (Страна.Офисы, Рижская)",
+    "basis": "Проверенное соответствие названия и адреса"
+  },
+  {
+    "row": 315,
+    "source_name": "Сплит",
+    "project_id": "861",
+    "subid": null,
+    "project_name": "Сплит",
+    "basis": "Точное название и проверка адреса"
+  }
+]

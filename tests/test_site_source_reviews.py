@@ -1,14 +1,17 @@
 import json
+import sys
 import unittest
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT / "scripts"))
+from build_site_classifier import build
 
 
 class SiteSourceReviewTests(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
-        cls.rows = json.loads((ROOT / "data/site_unified_classifier.json").read_text(encoding="utf-8"))["records"]
+        cls.rows = build(apply_workbook=False)["records"]
         cls.by_id = {r["canonical_building_id"]: r for r in cls.rows if r.get("canonical_building_id")}
 
     def test_prime_requires_approval(self):

@@ -32,7 +32,8 @@ class LifecycleReviewBatchTests(unittest.TestCase):
         self.assertIsNone(event["subid"])
         self.assertEqual((event["kind"], event["year"], event["quarter"]),
                          ("commission_planned", 2030, 2))
-        self.assertIn("январь 2027", event["qualifier"])
+        self.assertIn("феврале 2027", event["qualifier"])
+        self.assertIn("бронирование", event["qualifier"])
         self.assertEqual(row["commission_year"], 2028)
 
 

@@ -1,17 +1,18 @@
 import json
+import sys
 import unittest
 from pathlib import Path
 
 
 ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT / "scripts"))
+from build_site_classifier import build
 
 
 class StoneProjectAreaScopeTests(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
-        cls.data = json.loads(
-            (ROOT / 'data/site_unified_classifier.json').read_text(encoding='utf-8')
-        )
+        cls.data = build(apply_workbook=False)
 
     def test_project_office_areas_are_not_tower_totals(self):
         for project_id, office_area, tower_count in [('180', 59100, 3), ('188', 33500, 2), ('868', 51900, 2)]:

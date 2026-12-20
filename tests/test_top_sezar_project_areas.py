@@ -10,7 +10,7 @@ from build_site_classifier import build
 
 class TopSezarProjectAreaTests(unittest.TestCase):
     def test_project_areas_preserve_source_scope_and_class(self):
-        result = build()
+        result = build(apply_workbook=False)
         for pid, total, offices in [('204', 155000, 97500), ('268', 190600, 133350)]:
             with self.subTest(project=pid):
                 rows = [r for r in result['records'] if str(r.get('canonical_project_id')) == pid]
