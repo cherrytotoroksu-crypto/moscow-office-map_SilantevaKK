@@ -57,12 +57,14 @@ def build():
             s = hits[0]
             result[key] = {"floors": int(s["floors"]), "source": s["source_url"]}
     # Explicit, source-reviewed corpus records take precedence over name matching.
+    project_ids = {str(b.get("canonical_project_id")) for b in buildings}
     for key, record in load("building_floors_reviewed.json").items():
         sections = record.get("sections")
         valid = (isinstance(sections, list) and bool(sections)
                  and all(type(n) is int and n > 0 for n in sections)) if sections is not None else (
                      type(record.get("floors")) is int and record["floors"] > 0)
-        if key not in candidates or not valid or not str(record.get("source") or "").startswith("https://"):
+        known_key = key in candidates or (key.startswith("project:") and key[8:] in project_ids)
+        if not known_key or not valid or not str(record.get("source") or "").startswith("https://"):
             raise ValueError(f"Invalid reviewed record: {key}")
         result[key] = record
     return dict(sorted(result.items()))

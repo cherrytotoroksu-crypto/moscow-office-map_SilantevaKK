@@ -3628,6 +3628,7 @@ async function loadFutureProjects() {
     // The map layer may contain only a project-level row. Use the classifier's
     // explicit project/SubID pairs to expose its linked buildings.
     for (const project of registryRows) {
+      project.floor_summary = floorLookup['project:' + String(project.project_no)] || null;
       if (project.site_only) {
         project.floor_info = floorLookup[project.canonical_building_id] || null;
         if (project.corpora) for (const c of project.corpora)
@@ -4114,6 +4115,7 @@ function fpPopupHtml(p) {
     ['Область учёта площадей', p.project_area_scope],
     ['Класс', p.cls],
     ['Этажность по корпусам', floorSummary(p.corpora?.length ? p.corpora : [p])],
+    ['Этажность комплекса без привязки к корпусам', p.floor_summary ? floorValue(p.floor_summary) : null],
     ['Ввод', [p.commission_quarter ? 'Q' + p.commission_quarter : null, p.commission_year].filter(Boolean).join(' ') || null],
     ['Статус', p.status],
     ['Каналы рынка', (p.market_channel || []).map(c => MARKET_CHANNEL_LABEL[c] || c).join(', ') || 'Вне рынка'],
@@ -4152,7 +4154,7 @@ function fpPopupHtml(p) {
     rows.map(([l, v]) =>
       `<div class="prow"><span class="plabel">${l}</span><span class="pval">${l === 'Координаты' ? v : (v == null || v === '' ? '—' : escapeHtml(String(v)))}</span></div>`
     ).join('') +
-    `<div class="prow" style="display:block;"><span class="plabel">Источник</span><div style="margin-top:2px;font-size:10px;word-break:break-all;">${src || escapeHtml(p.source_sheets || 'Не указан')}</div></div>`;
+    `<div class="prow" style="display:block;"><span class="plabel">Источник</span><div style="margin-top:2px;font-size:10px;word-break:break-all;">${src || escapeHtml(p.source_sheets || 'Не указан')}${p.floor_summary ? floorSource(p.floor_summary) : ''}</div></div>`;
 }
 
 function renderFuture() {

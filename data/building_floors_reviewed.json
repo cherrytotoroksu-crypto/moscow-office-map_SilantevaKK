@@ -1,12 +1,179 @@
 {
   "258:01": {
     "floors": 52,
-    "source": "https://stone.ru/commercial/sky-hodinka",
-    "note": "F1, число этажей из официального каталога STONE, зафиксировано в qa_notes классификатора."
+    "source": "https://stone.ru/commercial/sky-hodinka"
   },
   "258:02": {
     "floors": 16,
-    "source": "https://stone.ru/commercial/sky-hodinka",
-    "note": "F2, число этажей из официального каталога STONE, зафиксировано в qa_notes классификатора."
+    "source": "https://stone.ru/commercial/sky-hodinka"
+  },
+  "115:01": {
+    "floors": 34,
+    "source": "https://towers.city/catalog/bc-avium"
+  },
+  "115:02": {
+    "floors": 34,
+    "source": "https://towers.city/catalog/bc-avium"
+  },
+  "150:01": {
+    "floors": 29,
+    "source": "https://link-bc.ru/"
+  },
+  "150:02": {
+    "floors": 11,
+    "source": "https://link-bc.ru/"
+  },
+  "180:01": {
+    "floors": 23,
+    "source": "https://stone.ru/commercial/kaluzhskaya"
+  },
+  "180:02": {
+    "floors": 13,
+    "source": "https://stone.ru/commercial/kaluzhskaya"
+  },
+  "180:03": {
+    "floors": 20,
+    "source": "https://stone.ru/commercial/kaluzhskaya3"
+  },
+  "184:01": {
+    "floors": 23,
+    "source": "https://stone-s3.storage.yandexcloud.net/STONE_Office_1156d0b659.pdf"
+  },
+  "184:02": {
+    "floors": 12,
+    "source": "https://stone-s3.storage.yandexcloud.net/STONE_Office_1156d0b659.pdf"
+  },
+  "197:01": {
+    "floors": 23,
+    "source": "https://stone-s3.storage.yandexcloud.net/STONE_Office_1156d0b659.pdf"
+  },
+  "197:02": {
+    "floors": 11,
+    "source": "https://stone-s3.storage.yandexcloud.net/STONE_Office_1156d0b659.pdf"
+  },
+  "197:03": {
+    "floors": 19,
+    "source": "https://stone-s3.storage.yandexcloud.net/STONE_Office_1156d0b659.pdf"
+  },
+  "189:01": {
+    "floors": 27,
+    "source": "https://stone.ru/commercial/mnevniki3"
+  },
+  "189:02": {
+    "floors": 17,
+    "source": "https://stone.ru/commercial/mnevniki3"
+  },
+  "192:01": {
+    "floors": 18,
+    "source": "https://stone.ru/commercial/rimskaya"
+  },
+  "192:02": {
+    "floors": 23,
+    "source": "https://stone.ru/commercial/rimskaya"
+  },
+  "194:01": {
+    "floors": 24,
+    "source": "https://stone.ru/commercial/savelovskaya"
+  },
+  "194:02": {
+    "floors": 24,
+    "source": "https://stone.ru/commercial/savelovskaya"
+  },
+  "196:01": {
+    "floors": 23,
+    "source": "https://realty.rbc.ru/news/64ffef279a79473f88d020cb"
+  },
+  "196:02": {
+    "floors": 18,
+    "source": "https://realty.rbc.ru/news/64ffef279a79473f88d020cb"
+  },
+  "196:03": {
+    "floors": 13,
+    "source": "https://realty.rbc.ru/news/64ffef279a79473f88d020cb"
+  },
+  "244:01": {
+    "floors": 12,
+    "source": "https://www.e1.ru/text/realty/2024/02/21/73243730/"
+  },
+  "244:02": {
+    "floors": 12,
+    "source": "https://www.e1.ru/text/realty/2024/02/21/73243730/"
+  },
+  "245:01": {
+    "floors": 18,
+    "source": "https://sezar-group.ru/projects/city4"
+  },
+  "245:02": {
+    "floors": 18,
+    "source": "https://sezar-group.ru/projects/city4"
+  },
+  "261:01": {
+    "floors": 20,
+    "source": "https://set-veer.mr-group.ru/"
+  },
+  "261:02": {
+    "floors": 38,
+    "source": "https://set-veer.mr-group.ru/"
+  },
+  "263:02": {
+    "floors": 35,
+    "source": "https://realty.rbc.ru/news/69e23ee09a79472a33ae8d67"
+  },
+  "877:01": {
+    "floors": 10,
+    "source": "https://stone.ru/commercial/belorusskaya2"
+  },
+  "project:138": {
+    "sections": [
+      7,
+      9
+    ],
+    "source": "https://upside-towers.ru/assets/docs/Upside_Development.pdf#page=39"
+  },
+  "project:253": {
+    "sections": [
+      8,
+      15
+    ],
+    "source": "https://upside.ru/projects/upside-ostankino"
+  },
+  "project:147": {
+    "sections": [
+      18,
+      18,
+      18,
+      37
+    ],
+    "source": "https://archi.ru/projects/russia/21075/magistralnaya-light-city"
+  },
+  "project:112": {
+    "sections": [
+      14,
+      20,
+      34
+    ],
+    "source": "https://tekta.ru/news/sajt-biznes-centra-eir-polucil-mezdunarodnuu-premiu-v-oblasti-veb-dizajna-awwwards"
+  },
+  "project:134": {
+    "sections": [
+      14,
+      43
+    ],
+    "source": "https://mhburo.ru/mr-office-jois"
+  },
+  "project:216": {
+    "sections": [
+      12,
+      13
+    ],
+    "source": "https://a101.ru/commercial/news/aprelskie-skidki-do-18-na-kommercheskie-pomeshcheniya-v-biznes-kvartale-prokshino"
+  },
+  "254:01": {
+    "floors": 6,
+    "source": "https://upside.ru/podbor-nedvizhimosti/tekhnoparki/upside-tech-office-korpus-alpha-6-k-11/"
+  },
+  "254:02": {
+    "floors": 6,
+    "source": "https://upside-towers.ru/assets/docs/Upside_Development.pdf#page=29"
   }
 }
