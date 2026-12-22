@@ -168,6 +168,27 @@
   </aside>
 
   <main class="content" id="anaContent" aria-busy="true">
+    <details id="runAnalytics" style="background:white;border:1px solid #e3e5ea;border-radius:8px;padding:14px;flex-shrink:0">
+      <summary style="cursor:pointer;font-weight:700;color:#1b2a4a">Динамика по датам выгрузок</summary>
+      <p style="margin:10px 0;color:#666">Продажа. Каждый замер соответствует отдельному прогону. Время московское.</p>
+      <div style="display:flex;flex-wrap:wrap;gap:10px;align-items:end">
+        <label>Проект<br><select id="runProject"></select></label>
+        <label>Корпус<br><select id="runCorpus"></select></label>
+        <label>Показатель<br><select id="runMetric">
+          <option value="price">Ср. взв. цена, руб/кв.м</option>
+          <option value="area">Площадь лотов, кв.м</option>
+          <option value="lots">Лотов, шт.</option>
+        </select></label>
+        <label>С<br><input type="date" id="runFrom"></label>
+        <label>По<br><input type="date" id="runTo"></label>
+        <label><input type="checkbox" id="runOverlay" checked> Показать корпуса</label>
+      </div>
+      <p id="runStatus" role="status" style="margin:10px 0;color:#666"></p>
+      <div id="runGraph"></div>
+      <details><summary style="cursor:pointer">Значения по прогонам</summary>
+        <div style="overflow:auto"><table id="runTable" style="border-collapse:collapse;width:100%;text-align:left"></table></div>
+      </details>
+    </details>
     <div id="anaCaption" aria-live="polite">Загрузка…</div>
     <div id="anaChartWrap"><canvas id="analyticsChart"></canvas></div>
     <div id="anaTableWrap" style="display:none;"><table id="analyticsTable"></table></div>
@@ -884,5 +905,6 @@ initAnalyticsConstructor().catch(error => {
   document.getElementById('anaContent').setAttribute('aria-busy', 'false');
 });
 </script>
+<script src="run-analytics.js"></script>
 </body>
 </html>

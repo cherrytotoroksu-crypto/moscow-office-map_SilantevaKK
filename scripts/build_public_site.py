@@ -78,6 +78,7 @@ ROOT_ALLOW_PATTERNS = [
     re.compile(r"^classifier_legacy.*\.html$"),
     re.compile(r"^codifier\.html$"),
     re.compile(r"^analytics\.html$"),
+    re.compile(r"^run-analytics\.js$"),
     re.compile(r"^market-quality\.html$"),
     re.compile(r"^.+\.md$"),
     re.compile(r"^qa_.+\.json$"),
@@ -153,7 +154,8 @@ def build_data_dir():
     history = os.path.join(src_data, "lot_history")
     if os.path.isdir(history):
         for folder, pattern in (("", r"^(index|state)\.json$"), ("events", r"^\d{4}-\d{2}\.json$"),
-                                ("runs", r"^\d{4}-\d{2}\.json$")):
+                                ("runs", r"^\d{4}-\d{2}\.json$"),
+                                ("series", r"^(index|\d{4}-\d{2})\.json$")):
             src = os.path.join(history, folder)
             if not os.path.isdir(src):
                 continue

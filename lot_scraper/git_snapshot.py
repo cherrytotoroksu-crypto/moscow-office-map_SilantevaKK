@@ -10,6 +10,7 @@ import sqlite3
 from pathlib import Path
 
 import snapshot_history as history
+import analytics_series
 
 ROOT = Path(__file__).resolve().parents[1]
 PUBLIC = ROOT / 'data' / 'lot_history'
@@ -238,6 +239,7 @@ def publish(run_key, public=PUBLIC):
             raise ValueError('This run has already been published')
         summary = dict(key=run_key, started=started, finished=finished, counts=counts,
                        coverage=dict(reliable=reliable, total=len(attempts)), attempts=attempts)
+        analytics_series.export_run(db, run_id, public / 'series')
         manifest['last_run'] = {k: v for k, v in summary.items() if k != 'attempts'}
         manifest['months'] = sorted(set(manifest['months']) | {month}, reverse=True)
         write(event_path, month_events + events)

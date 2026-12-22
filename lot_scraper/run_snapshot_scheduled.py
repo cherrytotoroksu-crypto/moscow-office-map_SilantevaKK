@@ -17,4 +17,9 @@ with (logs / (dt.datetime.now().strftime('%Y-%m-%d_%H-%M-%S') + '.log')).open('w
             [sys.executable, '-X', 'utf8', '-u', str(here / 'snapshot_history.py'), 'retry', '--workers', '2'],
             cwd=here, stdout=log, stderr=subprocess.STDOUT,
         )
+    if result.returncode == 0:
+        result = subprocess.run(
+            [sys.executable, '-X', 'utf8', str(here / 'analytics_series.py'), '--latest'],
+            cwd=here, stdout=log, stderr=subprocess.STDOUT,
+        )
 sys.exit(result.returncode)

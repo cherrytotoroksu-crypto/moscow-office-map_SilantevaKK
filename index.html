@@ -786,9 +786,13 @@
       <label>Уровень:
         <select id="dynLevel">
           <option value="division">По делениям</option>
-          <option value="building">По зданиям</option>
+          <option value="project">По проектам и корпусам</option>
+          <option value="building">По корпусам</option>
           <option value="drawn">По нарисованной области</option>
         </select>
+      </label>
+      <label id="dynProjectWrap" style="display:none;">Проект:
+        <select id="dynProject" style="max-width:260px;"></select>
       </label>
       <label id="dynDivWrap">Деление:
         <select id="dynDivision">
@@ -5027,7 +5031,11 @@ function syncDynMetricOptions() {
   const level = levelSel.value;
   const sel = document.getElementById('dynMetric');
   const prev = sel.value;
-  sel.innerHTML = level !== 'building'
+  sel.innerHTML = level === 'project'
+    ? (coworkingMode ? DYN_METRIC_OPTIONS_DIVISION_COWORK
+       : rentMode ? '<option value="wavg">Ср. взв. ставка, руб/кв.м/год</option><option value="volume">Площадь в аренду, кв.м</option><option value="lots">Лотов в аренде, шт.</option>'
+       : '<option value="wavg">Ср. взв. цена, руб/кв.м</option><option value="volume">Площадь лотов в продаже, кв.м</option><option value="lots">Лотов, шт.</option><option value="count">Корпусов с данными</option>')
+    : level !== 'building'
     ? (coworkingMode ? DYN_METRIC_OPTIONS_DIVISION_COWORK : rentMode ? DYN_METRIC_OPTIONS_DIVISION_RENT : DYN_METRIC_OPTIONS_DIVISION)
     : (coworkingMode ? DYN_METRIC_OPTIONS_BUILDING_COWORK
        : rentMode ? DYN_METRIC_OPTIONS_BUILDING_RENT : DYN_METRIC_OPTIONS_BUILDING_SALE);
@@ -5136,18 +5144,64 @@ function buildingSearchKey(name) {
   return [n, translit(n), latToCyr(n), syn].join(' ');
 }
 
-// единый список зданий по всем кварталам (по id, каноническое имя)
+// История проекта и корпуса связывается по ID проекта и subid корпуса.
+// Старые срезы без subid сохраняются только на уровне проекта.
 let dynBuildingList = [];
+let dynProjectList = [];
+let dynBuildingHistory = new Map(), dynProjectHistory = new Map(), dynBuildingAliases = new Map();
+function dynProjectId(b) {
+  const id = String(b.canonical_project_id ?? '').trim().replace(/^proj-/i, '');
+  return id && id !== 'null' ? id : null;
+}
+function dynSubId(b) {
+  const id = String(b.subid ?? '').trim();
+  return id && id !== 'null' ? id.padStart(2, '0') : null;
+}
 function buildDynBuildingList() {
-  const seen = new Map();
+  const seen = new Map(), projects = new Map();
+  dynBuildingHistory = new Map();
+  dynProjectHistory = new Map();
+  dynBuildingAliases = new Map();
   for (const q of QUARTERS) {
     for (const b of (allBuildings[q.id] || [])) {
-      const nid = normId(b);
-      if (!nid) continue;
+      const pid = dynProjectId(b), sid = dynSubId(b), alias = normId(b);
+      if (!alias) continue;
+      if (pid) {
+        if (!projects.has(pid)) {
+          const name = b.project_name || (sid ? b.name.replace(/\s*\((?:башня\s*|корпус\s*|[kк])[^)]*\)\s*$/i, '') : b.name);
+          projects.set(pid, { id: pid, name });
+        }
+        if (!dynProjectHistory.has(pid)) dynProjectHistory.set(pid, new Map());
+        const history = dynProjectHistory.get(pid);
+        if (!history.has(q.id)) history.set(q.id, []);
+        history.get(q.id).push(b);
+      }
+      if (pid && !sid) continue;
+      const nid = pid && sid ? 'corpus:' + pid + ':' + sid : 'name:' + alias;
+      dynBuildingAliases.set(alias, nid);
       if (!seen.has(nid)) seen.set(nid, { id: nid, name: b.name, key: buildingSearchKey(b.name) });
+      if (!dynBuildingHistory.has(nid)) dynBuildingHistory.set(nid, new Map());
+      dynBuildingHistory.get(nid).set(q.id, b);
     }
   }
+  // Для проектов без известных корпусов сохраняем единый объект в списке зданий.
+  for (const [pid, history] of dynProjectHistory) {
+    if ([...history.values()].some(rows => rows.some(b => dynSubId(b)))) continue;
+    const nid = 'project-building:' + pid;
+    const first = [...history.values()][0][0];
+    seen.set(nid, { id:nid, name:first.name, key:buildingSearchKey(first.name) });
+    const bh = new Map();
+    for (const [qid, rows] of history) for (const b of rows) {
+      bh.set(qid, b);
+      dynBuildingAliases.set(normId(b), nid);
+    }
+    dynBuildingHistory.set(nid, bh);
+  }
   dynBuildingList = [...seen.values()].sort((a,b)=>(a.name||'').localeCompare(b.name||'','ru'));
+  dynProjectList = [...projects.values()].sort((a,b)=>a.name.localeCompare(b.name,'ru'));
+  const sel = document.getElementById('dynProject'), previous = sel.value;
+  sel.replaceChildren(...dynProjectList.map(p => new Option(p.name, p.id)));
+  if (projects.has(previous)) sel.value = previous;
 }
 function fillDynBuildingSelect(query, keepId) {
   const sel = document.getElementById('dynBuilding');
@@ -5156,7 +5210,60 @@ function fillDynBuildingSelect(query, keepId) {
   const list = !q ? dynBuildingList
     : dynBuildingList.filter(b => variants.some(v => b.key.includes(v)));
   sel.innerHTML = list.map(b=>`<option value="${b.id}">${b.name}</option>`).join('');
-  if (keepId != null && list.some(b=>String(b.id)===String(keepId))) sel.value = keepId;
+  const target = dynBuildingAliases.get(keepId) || keepId;
+  if (target != null && list.some(b=>String(b.id)===String(target))) sel.value = target;
+}
+function selectDynEntity(b) {
+  const alias = normId(b), pid = dynProjectId(b);
+  if (!dynBuildingAliases.has(alias) && pid && dynProjectHistory.has(pid)) {
+    document.getElementById('dynLevel').value = 'project';
+    document.getElementById('dynProject').value = pid;
+  } else {
+    document.getElementById('dynLevel').value = 'building';
+    fillDynBuildingSelect('', alias);
+  }
+}
+function dynProjectRows(rows) {
+  if (!rows?.length) return [];
+  const split = rows.filter(b => dynSubId(b));
+  if (!split.length) return [rows[0]];
+  return [...new Map(split.map(b => [dynSubId(b), b])).values()];
+}
+function dynProjectValue(rows, qid, metric) {
+  const bs = dynProjectRows(rows);
+  if (!bs.length) return null;
+  if (coworkingMode) {
+    const cs = [...new Set(bs.flatMap(b => coworkingsInBuilding(b, allCoworking[qid] || [])))];
+    if (!cs.length) return null;
+    if (metric === 'count') return cs.length;
+    if (metric === 'seats' || metric === 'vacancy') return cs.reduce((n,c)=>n+(c[metric]||0),0);
+    const priced = cs.filter(c=>c.rate > 0);
+    if (!priced.length) return null;
+    const weighted = priced.filter(c=>c.seats > 0);
+    if (metric !== 'avgRate' && weighted.length)
+      return weighted.reduce((n,c)=>n+c.rate*c.seats,0)/weighted.reduce((n,c)=>n+c.seats,0);
+    return priced.reduce((n,c)=>n+c.rate,0)/priced.length;
+  }
+  if (rentMode) {
+    const source = allRentLots[qid] || {}, keys = new Set();
+    const lots = bs.flatMap(b => {
+      const key = Object.hasOwn(source,b.name) ? b.name : b.name_orig;
+      if (!key || keys.has(key)) return [];
+      keys.add(key);
+      return source[key] || [];
+    });
+    if (metric === 'lots') return lots.length;
+    if (!lots.length) return null;
+    if (metric === 'volume') return lots.reduce((n,l)=>n+(l.area||0),0);
+    const priced = lots.filter(l=>l.rate>0 && l.area>0);
+    return priced.length ? priced.reduce((n,l)=>n+l.rate*l.area,0)/priced.reduce((n,l)=>n+l.area,0) : null;
+  }
+  if (metric === 'count') return bs.filter(b=>dynSubId(b)).length || null;
+  if (metric === 'lots') return bs.reduce((n,b)=>n+(b.lots||0),0);
+  if (metric === 'volume') return bs.reduce((n,b)=>n+(b.volume||0),0);
+  const priced = bs.filter(b=>b.price>0 && (b.priced_area ?? b.volume)>0);
+  const area = b => b.priced_area ?? b.volume;
+  return priced.length ? priced.reduce((n,b)=>n+b.price*area(b),0)/priced.reduce((n,b)=>n+area(b),0) : null;
 }
 
 let dynChart = null;
@@ -5212,8 +5319,7 @@ window.openBuildingAnalytics = async function(idx) {
   const b = buildingsData[idx]; if (!b) return;
   await precomputeAll();
   buildDynBuildingList();
-  document.getElementById('dynLevel').value = 'building';
-  fillDynBuildingSelect('', normId(b));
+  selectDynEntity(b);
   document.getElementById('dynBuildingSearch').value = '';
   syncDynModeButtons();
   document.getElementById('dynModalBg').classList.add('open');
@@ -5224,12 +5330,10 @@ window.openBuildingAnalytics = async function(idx) {
 // как кнопки Продажа/Аренда внутри модалки)
 window.openCoworkingAnalytics = async function(idx) {
   const b = buildingsData[idx]; if (!b) return;
-  const nid = normId(b);
   await setMode('coworking');
   await precomputeAll();
   buildDynBuildingList();
-  document.getElementById('dynLevel').value = 'building';
-  fillDynBuildingSelect('', nid);
+  selectDynEntity(b);
   document.getElementById('dynBuildingSearch').value = '';
   syncDynModeButtons();
   document.getElementById('dynModalBg').classList.add('open');
@@ -5245,6 +5349,7 @@ async function renderDynamics() {
   const level = document.getElementById('dynLevel').value;
   const metric = document.getElementById('dynMetric').value;
   document.getElementById('dynDivWrap').style.display = level==='division' ? '' : 'none';
+  document.getElementById('dynProjectWrap').style.display = level==='project' ? '' : 'none';
   document.getElementById('dynBldWrap').style.display = level==='building' ? '' : 'none';
   if (level !== 'building') document.getElementById('dynRentNote').style.display = 'none';
   const qs = quartersChrono();
@@ -5274,14 +5379,35 @@ async function renderDynamics() {
         data: values.map(v => v==null?null:Math.round(v)),
         borderColor: CHART_COLORS[0], backgroundColor:'rgba(166,9,61,0.08)', tension:0.2, spanGaps:false, fill:true });
     }
+  } else if (level === 'project') {
+    const id = document.getElementById('dynProject').value;
+    const history = dynProjectHistory.get(id) || new Map();
+    const name = dynProjectList.find(p=>p.id===id)?.name || 'Проект';
+    const series = (label, getRows, color, fill=false) => ({
+      label, data:qs.map(q=>{const v=dynProjectValue(getRows(q.id),q.id,metric); return v==null?null:Math.round(v);}),
+      borderColor:color, backgroundColor:fill?'rgba(166,9,61,0.08)':'transparent', tension:0.2, spanGaps:false, fill
+    });
+    datasets.push(series(name+' · весь проект', qid=>history.get(qid), CHART_COLORS[0], true));
+    const buildings = new Map();
+    for (const rows of history.values()) for (const b of rows) {
+      const sid = dynSubId(b);
+      if (sid && !buildings.has(sid)) buildings.set(sid,b.name);
+    }
+    let i=1;
+    for (const [sid,label] of buildings) {
+      datasets.push(series(label, qid=>(history.get(qid)||[]).filter(b=>dynSubId(b)===sid),
+        CHART_COLORS[i++%CHART_COLORS.length]));
+    }
+    document.getElementById('dynRentNote').style.display = 'none';
   } else {
     const id = document.getElementById('dynBuilding').value;
-    const name = (buildById[id] && Object.values(buildById[id])[0]?.name) || 'Здание';
+    const history = dynBuildingHistory.get(id);
+    const anyB = history ? [...history.values()][0] : null;
+    const name = anyB?.name || 'Здание';
     // для коворкингов матчинг гео-точкой: если здания нет в своде квартала,
     // берём его координаты из любого другого квартала
-    const anyB = buildById[id] ? Object.values(buildById[id])[0] : null;
     const values = qs.map(q => {
-      const b = buildById[id]?.[q.id];
+      const b = history?.get(q.id);
       if (coworkingMode) return bldCoworkVal(b || anyB, q.id, metric);
       return rentMode ? bldRentVal(b, q.id, metric) : bldVal(b, metric);
     });
@@ -5295,7 +5421,11 @@ async function renderDynamics() {
       : '';
     document.getElementById('dynRentNote').style.display = noData ? 'block' : 'none';
   }
-  const metricLabel = (level==='building'
+  const metricLabel = level==='project'
+    ? ({...(coworkingMode ? METRIC_NAMES_COWORK_DIVISION : rentMode ? METRIC_NAMES_RENT_DIVISION : METRIC_NAMES),
+        lots:rentMode ? 'Лотов в аренде, шт.' : 'Лотов, шт.',
+        count:coworkingMode ? 'Кол-во площадок' : 'Корпусов с данными'})[metric]
+    : (level==='building'
     ? (coworkingMode ? METRIC_NAMES_COWORK_BUILDING : rentMode ? METRIC_NAMES_RENT_BUILDING : METRIC_NAMES)
     : (coworkingMode ? METRIC_NAMES_COWORK_DIVISION : rentMode ? METRIC_NAMES_RENT_DIVISION : METRIC_NAMES))[metric];
   const hasData = datasets.some(ds => ds.data.some(v => v != null && isFinite(v)));
@@ -5366,7 +5496,7 @@ document.getElementById('openDrawnDynamics').addEventListener('click', async fun
 });
 document.getElementById('dynClose').addEventListener('click', ()=>document.getElementById('dynModalBg').classList.remove('open'));
 document.getElementById('dynModalBg').addEventListener('click', e=>{ if(e.target.id==='dynModalBg') e.currentTarget.classList.remove('open'); });
-['dynLevel','dynDivision','dynBuilding','dynMetric'].forEach(id=>
+['dynLevel','dynDivision','dynProject','dynBuilding','dynMetric'].forEach(id=>
   document.getElementById(id).addEventListener('change', renderDynamics));
 document.getElementById('dynDownload').addEventListener('click', async ()=>{
   if (!dynChart) return;
