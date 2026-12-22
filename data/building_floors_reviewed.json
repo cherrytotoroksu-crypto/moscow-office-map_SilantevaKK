@@ -1,0 +1,12 @@
+{
+  "258:01": {
+    "floors": 52,
+    "source": "https://stone.ru/commercial/sky-hodinka",
+    "note": "F1, число этажей из официального каталога STONE, зафиксировано в qa_notes классификатора."
+  },
+  "258:02": {
+    "floors": 16,
+    "source": "https://stone.ru/commercial/sky-hodinka",
+    "note": "F2, число этажей из официального каталога STONE, зафиксировано в qa_notes классификатора."
+  }
+}

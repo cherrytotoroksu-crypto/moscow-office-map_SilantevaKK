@@ -23,5 +23,5 @@ jobs:
       - run: python -m unittest discover -s tests -p test_forma_network_health.py -v
       - run: python -m unittest discover -s tests -p test_a101_pagination.py -v
       - run: python -m unittest discover -s tests -p test_geolog_office_filter.py -v
-      - run: node --test tests/test_future_map_interaction.js tests/test_map_quality_regression.js tests/test_site_only_projects.js
+      - run: node --test tests/test_future_map_interaction.js tests/test_map_quality_regression.js tests/test_site_only_projects.js tests/test_building_floors.js
       - run: python scripts/build_market_quality.py --output "${{ runner.temp }}/market_quality.json"

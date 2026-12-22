@@ -1,0 +1,52 @@
+{
+  "11:01": {
+    "floors": 5,
+    "source": "https://mosprimeoffice.ru/business-centers/pangeya"
+  },
+  "165:01": {
+    "floors": 5,
+    "source": "https://mosprimeoffice.ru/business-centers/opus"
+  },
+  "16:01": {
+    "floors": 24,
+    "source": "https://mosprimeoffice.ru/business-centers/dinastiya-plaza"
+  },
+  "177:01": {
+    "floors": 12,
+    "source": "https://mosprimeoffice.ru/business-centers/stone-dmitrovskaya"
+  },
+  "228:01": {
+    "floors": 4,
+    "source": "https://mosprimeoffice.ru/business-centers/gulden"
+  },
+  "258:01": {
+    "floors": 52,
+    "source": "https://stone.ru/commercial/sky-hodinka",
+    "note": "F1, число этажей из официального каталога STONE, зафиксировано в qa_notes классификатора."
+  },
+  "258:02": {
+    "floors": 16,
+    "source": "https://stone.ru/commercial/sky-hodinka",
+    "note": "F2, число этажей из официального каталога STONE, зафиксировано в qa_notes классификатора."
+  },
+  "363:01": {
+    "floors": 9,
+    "source": "https://mosprimeoffice.ru/business-centers/diapazon"
+  },
+  "493:01": {
+    "floors": 12,
+    "source": "https://mosprimeoffice.ru/business-centers/afi-square"
+  },
+  "497:01": {
+    "floors": 14,
+    "source": "https://mosprimeoffice.ru/business-centers/jazz"
+  },
+  "52:01": {
+    "floors": 10,
+    "source": "https://mosprimeoffice.ru/business-centers/bernikov"
+  },
+  "proj-176:01": {
+    "floors": 9,
+    "source": "https://mosprimeoffice.ru/business-centers/afi-galereya"
+  }
+}

@@ -37,6 +37,7 @@ BUILDING_DATES_PUBLIC_FIELDS = {
 # LAYER_CFG, fetchJSON('data/building_dates.json'), <img src="data/nf_group_logo.png">)
 # плюс data/all_projects_layer.json — читает codifier.html (см. ниже).
 DATA_ALLOW_PATTERNS = [
+    re.compile(r"^building_floors\.json$"),
     re.compile(r"^site_unified_classifier\.json$"),
     re.compile(r"^project_review_202612\.json$"),
     re.compile(r"^parser_health\.json$"),
