@@ -4074,7 +4074,8 @@ function floorSummary(corpora) {
 
 function floorSource(info) {
   if (!info || !/^https:\/\//i.test(info.source || '')) return '';
-  return ` <a href="${escapeHtml(info.source)}" target="_blank" rel="noopener noreferrer">источник</a>`;
+  const label = info.source_type === 'secondary' ? 'внешний источник' : 'источник';
+  return ` <a href="${escapeHtml(info.source)}" target="_blank" rel="noopener noreferrer">${label}</a>`;
 }
 
 function fpPopupHtml(p) {

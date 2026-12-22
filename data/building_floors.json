@@ -1,175 +1,178 @@
 {
   "115:01": {
     "floors": 34,
-    "source": "https://towers.city/catalog/bc-avium"
+    "source": "https://avium.ru/news/bts-avium-mosgosstroynadzor-soobshchaet-o-nachale-aktivnogo-stroitelstva",
+    "source_type": "developer"
   },
   "115:02": {
     "floors": 34,
-    "source": "https://towers.city/catalog/bc-avium"
-  },
-  "11:01": {
-    "floors": 5,
-    "source": "https://mosprimeoffice.ru/business-centers/pangeya"
+    "source": "https://avium.ru/news/bts-avium-mosgosstroynadzor-soobshchaet-o-nachale-aktivnogo-stroitelstva",
+    "source_type": "developer"
   },
   "150:01": {
     "floors": 29,
-    "source": "https://link-bc.ru/"
+    "source": "https://link-bc.ru/",
+    "source_type": "developer"
   },
   "150:02": {
     "floors": 11,
-    "source": "https://link-bc.ru/"
+    "source": "https://link-bc.ru/",
+    "source_type": "developer"
   },
   "165:01": {
-    "floors": 5,
-    "source": "https://mosprimeoffice.ru/business-centers/opus"
-  },
-  "16:01": {
-    "floors": 24,
-    "source": "https://mosprimeoffice.ru/business-centers/dinastiya-plaza"
+    "floors": 13,
+    "source": "https://opus-bc.ru/news/pioneer-otkryl-bronirovanie-ofisov-v-biznes-tsentre-opus-na-derbenevskoy-ulitse",
+    "source_type": "developer"
   },
   "177:01": {
-    "floors": 12,
-    "source": "https://mosprimeoffice.ru/business-centers/stone-dmitrovskaya"
+    "floors": 23,
+    "source": "https://stone.ru/catalog/offices/dmitrovskaya",
+    "source_type": "developer"
   },
   "180:01": {
     "floors": 23,
-    "source": "https://stone.ru/commercial/kaluzhskaya"
+    "source": "https://stone.ru/commercial/kaluzhskaya",
+    "source_type": "developer"
   },
   "180:02": {
     "floors": 13,
-    "source": "https://stone.ru/commercial/kaluzhskaya"
+    "source": "https://stone.ru/commercial/kaluzhskaya",
+    "source_type": "developer"
   },
   "180:03": {
     "floors": 20,
-    "source": "https://stone.ru/commercial/kaluzhskaya3"
+    "source": "https://stone.ru/commercial/kaluzhskaya3",
+    "source_type": "developer"
   },
   "184:01": {
     "floors": 23,
-    "source": "https://stone-s3.storage.yandexcloud.net/STONE_Office_1156d0b659.pdf"
+    "source": "https://stone-s3.storage.yandexcloud.net/STONE_Office_1156d0b659.pdf",
+    "source_type": "developer"
   },
   "184:02": {
     "floors": 12,
-    "source": "https://stone-s3.storage.yandexcloud.net/STONE_Office_1156d0b659.pdf"
+    "source": "https://stone-s3.storage.yandexcloud.net/STONE_Office_1156d0b659.pdf",
+    "source_type": "developer"
   },
   "189:01": {
     "floors": 27,
-    "source": "https://stone.ru/commercial/mnevniki3"
+    "source": "https://stone.ru/commercial/mnevniki3",
+    "source_type": "developer"
   },
   "189:02": {
     "floors": 17,
-    "source": "https://stone.ru/commercial/mnevniki3"
+    "source": "https://stone.ru/commercial/mnevniki3",
+    "source_type": "developer"
   },
   "192:01": {
     "floors": 18,
-    "source": "https://stone.ru/commercial/rimskaya"
+    "source": "https://stone.ru/catalog/offices/rimskaya/r1-1810",
+    "source_type": "developer"
   },
   "192:02": {
     "floors": 23,
-    "source": "https://stone.ru/commercial/rimskaya"
+    "source": "https://stone.ru/commercial/rimskaya",
+    "source_type": "developer"
   },
   "194:01": {
     "floors": 24,
-    "source": "https://stone.ru/commercial/savelovskaya"
+    "source": "https://stone.ru/commercial/savelovskaya",
+    "source_type": "developer"
   },
   "194:02": {
     "floors": 24,
-    "source": "https://stone.ru/commercial/savelovskaya"
+    "source": "https://stone.ru/commercial/savelovskaya",
+    "source_type": "developer"
   },
   "196:01": {
     "floors": 23,
-    "source": "https://realty.rbc.ru/news/64ffef279a79473f88d020cb"
+    "source": "https://stone.ru/catalog/offices/hodinka1/h1-1701",
+    "source_type": "developer"
   },
   "196:02": {
     "floors": 18,
-    "source": "https://realty.rbc.ru/news/64ffef279a79473f88d020cb"
+    "source": "https://stone.ru/catalog/offices/hodinka1/h2-1213",
+    "source_type": "developer"
   },
   "196:03": {
     "floors": 13,
-    "source": "https://realty.rbc.ru/news/64ffef279a79473f88d020cb"
+    "source": "https://stone.ru/catalog/offices/hodinka1/h3-1302",
+    "source_type": "developer"
   },
   "197:01": {
     "floors": 23,
-    "source": "https://stone-s3.storage.yandexcloud.net/STONE_Office_1156d0b659.pdf"
+    "source": "https://stone.ru/catalog/offices/hodinka2/g1-1103",
+    "source_type": "developer"
   },
   "197:02": {
     "floors": 11,
-    "source": "https://stone-s3.storage.yandexcloud.net/STONE_Office_1156d0b659.pdf"
+    "source": "https://stone-s3.storage.yandexcloud.net/STONE_Office_1156d0b659.pdf",
+    "source_type": "developer"
   },
   "197:03": {
     "floors": 19,
-    "source": "https://stone-s3.storage.yandexcloud.net/STONE_Office_1156d0b659.pdf"
-  },
-  "228:01": {
-    "floors": 4,
-    "source": "https://mosprimeoffice.ru/business-centers/gulden"
+    "source": "https://stone.ru/catalog/offices/hodinka2/g3-1902",
+    "source_type": "developer"
   },
   "244:01": {
     "floors": 12,
-    "source": "https://www.e1.ru/text/realty/2024/02/21/73243730/"
+    "source": "https://www.e1.ru/text/realty/2024/02/21/73243730/",
+    "source_type": "secondary"
   },
   "244:02": {
     "floors": 12,
-    "source": "https://www.e1.ru/text/realty/2024/02/21/73243730/"
+    "source": "https://www.e1.ru/text/realty/2024/02/21/73243730/",
+    "source_type": "secondary"
   },
   "245:01": {
     "floors": 18,
-    "source": "https://sezar-group.ru/projects/city4"
+    "source": "https://sezar-group.ru/projects/city4",
+    "source_type": "developer"
   },
   "245:02": {
     "floors": 18,
-    "source": "https://sezar-group.ru/projects/city4"
+    "source": "https://sezar-group.ru/projects/city4",
+    "source_type": "developer"
   },
   "254:01": {
     "floors": 6,
-    "source": "https://upside.ru/podbor-nedvizhimosti/tekhnoparki/upside-tech-office-korpus-alpha-6-k-11/"
+    "source": "https://upside.ru/podbor-nedvizhimosti/tekhnoparki/upside-tech-office-korpus-alpha-6-k-11/",
+    "source_type": "developer"
   },
   "254:02": {
     "floors": 6,
-    "source": "https://upside-towers.ru/assets/docs/Upside_Development.pdf#page=29"
+    "source": "https://upside-towers.ru/assets/docs/Upside_Development.pdf#page=29",
+    "source_type": "developer"
   },
   "258:01": {
     "floors": 52,
-    "source": "https://stone.ru/commercial/sky-hodinka"
+    "source": "https://stone.ru/commercial/sky-hodinka",
+    "source_type": "developer"
   },
   "258:02": {
     "floors": 16,
-    "source": "https://stone.ru/commercial/sky-hodinka"
+    "source": "https://stone.ru/commercial/sky-hodinka",
+    "source_type": "developer"
   },
   "261:01": {
     "floors": 20,
-    "source": "https://set-veer.mr-group.ru/"
+    "source": "https://set-veer.mr-group.ru/",
+    "source_type": "developer"
   },
   "261:02": {
     "floors": 38,
-    "source": "https://set-veer.mr-group.ru/"
+    "source": "https://set-veer.mr-group.ru/",
+    "source_type": "developer"
   },
   "263:02": {
     "floors": 35,
-    "source": "https://realty.rbc.ru/news/69e23ee09a79472a33ae8d67"
-  },
-  "363:01": {
-    "floors": 9,
-    "source": "https://mosprimeoffice.ru/business-centers/diapazon"
-  },
-  "493:01": {
-    "floors": 12,
-    "source": "https://mosprimeoffice.ru/business-centers/afi-square"
-  },
-  "497:01": {
-    "floors": 14,
-    "source": "https://mosprimeoffice.ru/business-centers/jazz"
-  },
-  "52:01": {
-    "floors": 10,
-    "source": "https://mosprimeoffice.ru/business-centers/bernikov"
+    "source": "https://realty.rbc.ru/news/69e23ee09a79472a33ae8d67",
+    "source_type": "secondary"
   },
   "877:01": {
     "floors": 10,
-    "source": "https://stone.ru/commercial/belorusskaya2"
-  },
-  "proj-176:01": {
-    "floors": 9,
-    "source": "https://mosprimeoffice.ru/business-centers/afi-galereya"
+    "source": "https://stone.ru/commercial/belorusskaya2",
+    "source_type": "developer"
   },
   "project:112": {
     "sections": [
@@ -177,21 +180,24 @@
       20,
       34
     ],
-    "source": "https://tekta.ru/news/sajt-biznes-centra-eir-polucil-mezdunarodnuu-premiu-v-oblasti-veb-dizajna-awwwards"
+    "source": "https://tekta.ru/news/sajt-biznes-centra-eir-polucil-mezdunarodnuu-premiu-v-oblasti-veb-dizajna-awwwards",
+    "source_type": "developer"
   },
   "project:134": {
     "sections": [
       14,
       43
     ],
-    "source": "https://mhburo.ru/mr-office-jois"
+    "source": "https://mhburo.ru/mr-office-jois",
+    "source_type": "secondary"
   },
   "project:138": {
     "sections": [
       7,
       9
     ],
-    "source": "https://upside-towers.ru/assets/docs/Upside_Development.pdf#page=39"
+    "source": "https://upside-towers.ru/assets/docs/Upside_Development.pdf#page=39",
+    "source_type": "developer"
   },
   "project:147": {
     "sections": [
@@ -200,20 +206,31 @@
       18,
       37
     ],
-    "source": "https://archi.ru/projects/russia/21075/magistralnaya-light-city"
+    "source": "https://archi.ru/projects/russia/21075/magistralnaya-light-city",
+    "source_type": "secondary"
   },
   "project:216": {
     "sections": [
       12,
       13
     ],
-    "source": "https://a101.ru/commercial/news/aprelskie-skidki-do-18-na-kommercheskie-pomeshcheniya-v-biznes-kvartale-prokshino"
+    "source": "https://a101.ru/commercial/news/aprelskie-skidki-do-18-na-kommercheskie-pomeshcheniya-v-biznes-kvartale-prokshino",
+    "source_type": "developer"
   },
   "project:253": {
     "sections": [
       8,
       15
     ],
-    "source": "https://upside.ru/projects/upside-ostankino"
+    "source": "https://upside.ru/projects/upside-ostankino",
+    "source_type": "developer"
+  },
+  "project:493": {
+    "sections": [
+      9,
+      20
+    ],
+    "source": "https://afi-development.com/news/afi-development-vvela-v-ekspluatatsiyu-biznes-tsentr-afi-square",
+    "source_type": "developer"
   }
 }
