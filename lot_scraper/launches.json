@@ -187,5 +187,18 @@
     "evidence_url": "https://rnrf.ru/news/39984-ofisnyy-proekt-na-leningradke-vyshel-v-bronirovanie/",
     "checked": "2026-12-20",
     "note": "Два планируемых корпуса. Цена 580–750 тыс. руб./м² опубликована в новости, индивидуальные карточки не подтверждены. Проверка каталога в research_targets; в объём продажи не включать."
+  },
+  {
+    "project_id": 878,
+    "sub_id": "01",
+    "project": "КОРП.Нагатинская",
+    "corpus": "П1, 1-я очередь",
+    "developer": "Аквилон",
+    "status": "Продажи подтверждены",
+    "launch_date": null,
+    "url": "https://korp-akvilon.ru/commercial/nagatinskaya",
+    "evidence_url": "https://korp-akvilon.ru/commercial/nagatinskaya",
+    "checked": "2026-12-22",
+    "note": "Локальный ID 878. Официальный каталог подтверждает офисы П1. При скидке используем old_price, без скидки price."
   }
 ]

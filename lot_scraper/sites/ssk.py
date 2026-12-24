@@ -3,7 +3,7 @@ import time
 from collections import Counter
 
 import requests
-from core import HEAD, Result, num
+from core import HEAD, Result, num, post
 from finishes import from_fields
 
 API = 'https://apiv2.sskuban.ru/api/v2/objects/filter_objects'
@@ -37,8 +37,8 @@ def _post(body):
     last = None
     for attempt in range(2):
         try:
-            response = requests.post(API, json=body, headers={**HEAD, 'Accept': 'application/json',
-                                     'Origin': 'https://sskuban.ru'}, timeout=15)
+            response = post(API, json=body, headers={**HEAD, 'Accept': 'application/json',
+                            'Origin': 'https://sskuban.ru', 'Referer': 'https://sskuban.ru/msk/lots'}, timeout=15)
             if not response.status_code:
                 raise requests.ConnectionError('Нет HTTP-ответа')
             response.raise_for_status()
@@ -121,10 +121,15 @@ def run(target):
                 value = num(row.get(key))
                 if row.get(flag) and value and value > 0:
                     flags.append(f'альтернативная цена по акции {value:,.0f} ₽: проверить условия'.replace(',', ' '))
+            attributes = from_fields(row, url)
+            attribute_flags = attributes.pop('flags', None)
+            if attribute_flags:
+                flags.append(attribute_flags)
             result.add(lot_id=str(row['apartment_number']) if row.get('apartment_number') is not None else str(row['apartment_id']),
                        lot_name=row.get('apartment_name') or 'Офис', area=num(row.get('apartment_area_total')),
                        floor=num(row.get('apartment_floor')), price_total=base, status='В продаже', url=url,
-                       **from_fields(row, url), flags='; '.join(flags) or None)
+                       **attributes, flags='; '.join(flags) or None)
+        result.complete_empty = not rows
         result.notes.append(f'ССК: {len(rows)} уникальных офисов, все страницы проверены')
         if skipped:
             result.notes.append('Не взято: ' + ', '.join(f'{status}: {count}' for status, count in skipped.items()))

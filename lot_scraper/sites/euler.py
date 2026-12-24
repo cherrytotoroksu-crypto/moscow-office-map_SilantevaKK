@@ -60,7 +60,14 @@ def _read_lot(url, path):
     if not info or not re.fullmatch(r'https://static\.tildacdn\.com/[^?#]+\.svg', info['data-original']):
         raise ValueError('Инфографика с параметрами офиса не найдена')
     source = info['data-original']
-    drawing = get(source, timeout=12, retries=2).content
+    try:
+        drawing = get(source, timeout=12, retries=2).content
+    except RuntimeError:
+        from browser import public_svg
+        try:
+            drawing = public_svg(source)
+        except Exception as exc:
+            raise RuntimeError(f'SVG недоступен через Chrome: {type(exc).__name__}') from exc
     if sha256(drawing).hexdigest() != fingerprint:
         raise ValueError('Инфографика изменилась, нужно сверить параметры')
     price, previous_price = _price(drawing)

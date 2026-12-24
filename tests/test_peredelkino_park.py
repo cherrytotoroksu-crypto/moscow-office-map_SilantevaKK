@@ -4,7 +4,7 @@ import unittest
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'lot_scraper'))
-from sites.peredelkino_park import parse_catalog
+from sites.peredelkino_park import parse_catalog, parse_listing, parse_detail
 
 
 def fixture(rows, count=None):
@@ -30,6 +30,31 @@ def office(**kw):
 
 
 class PeredelkinoParkTests(unittest.TestCase):
+    def test_listing_uses_only_offices_and_valid_links(self):
+        html = '''<div class="table-row-content"><span class="w-cell-num">№ 1.2.03</span>
+        <span class="w-cell-building">1</span><span class="w-cell-type">офис</span>
+        <span class="w-cell-sq">52,8 м 2</span><span class="w-cell-floor">2</span>
+        <span class="w-cell-price">19,8 млн ₽</span><span class="w-cell-finishing">Готовая отделка</span>
+        <a href="/vybor-po-parametram/ofis-1-2-03/"></a></div>
+        <div class="table-row-content"><span class="w-cell-building">1</span>
+        <span class="w-cell-type">ритейл</span></div>'''
+        self.assertEqual(parse_listing(html, '1'), [dict(number='1.2.03', area=52.8, floor=2,
+                         price=19800000, finish='Готовая отделка',
+                         url='https://peredelkino-park.ru/vybor-po-parametram/ofis-1-2-03/')])
+        self.assertEqual(parse_listing(html, '2'), [])
+
+    def test_detail_checks_identity_and_exact_price(self):
+        fields = dict(num='1.2.03', building='1', project='Переделкино', type='office',
+                      forsale='1', salecomment='Y', currency='rub', sq='52.8',
+                      real_price_rub='19815840', floor='2', finishing='Готовая отделка',
+                      real_price_c='x', price_mln_display='x')
+        data = list(fields.values())
+        data.append({k: i for i, k in enumerate(fields)})
+        html = '<script id="__NUXT_DATA__">' + json.dumps(data) + '</script>'
+        self.assertEqual(parse_detail(html, '1.2.03', '1')['price_total'], 19815840)
+        with self.assertRaises(ValueError):
+            parse_detail(html, '1.2.04', '1')
+
     def test_building_status_type_and_distinct_layout_numbers(self):
         html = fixture([office(), office(num='1.2.03_1'), office(num='1.2.03.1'),
                         office(building='2'), office(forsale=''), office(type='ритейл'),

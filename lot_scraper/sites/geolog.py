@@ -1,7 +1,7 @@
 """geolog2.moscow: строки div.offices__row, кнопка «показать ещё», рендер в браузере."""
 import re
 from bs4 import BeautifulSoup
-from core import num, Result
+from core import num, Result, get
 from browser import render
 
 SEL = 'div.offices__row'
@@ -9,11 +9,25 @@ SEL = 'div.offices__row'
 
 def run(t):
     r = Result(t)
+    initial = None
     try:
-        html = render('https://geolog2.moscow/', SEL, scroll=False, click='.offices__list-more button')
+        initial = get('https://geolog2.moscow/', retries=1, timeout=15).text
+    except Exception:
+        pass
+    try:
+        if initial and BeautifulSoup(initial, 'lxml').select(SEL) and not BeautifulSoup(initial, 'lxml').select_one('.offices__list-more'):
+            html = initial
+        else:
+            html = render('https://geolog2.moscow/', SEL, scroll=False, click='.offices__list-more button')
+            if BeautifulSoup(html, 'lxml').select_one('.offices__list-more button:not([disabled])'):
+                r.notes.append('выгрузка неполная: GEOLOG показывает кнопку дозагрузки')
     except Exception as e:
-        r.error = f'{type(e).__name__}: {str(e)[:80]}'
-        return r
+        if initial and BeautifulSoup(initial, 'lxml').select(SEL):
+            html = initial
+            r.notes.append(f'выгрузка неполная: дозагрузка GEOLOG не завершена ({type(e).__name__})')
+        else:
+            r.error = f'{type(e).__name__}: {str(e)[:80]}'
+            return r
     excluded = 0
     for row in BeautifulSoup(html, 'lxml').select(SEL):
         txt = row.get_text(' | ', strip=True).replace('\xa0', ' ')

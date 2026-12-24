@@ -3,6 +3,7 @@
 Корпус, который продаётся целиком, на сайте задан не лотами, а строкой «площадь здания × ₽/м²» в тексте страницы."""
 import re
 from core import get, num, Result
+from lot_attributes import structured_fields
 
 _cache = {}
 
@@ -45,7 +46,8 @@ def run(t):
             other[v.get('st')] = other.get(v.get('st'), 0) + 1
             continue
         r.add(lot_id=v.get('tn'), lot_name='Офис', area=v.get('sq'), floor=v.get('f'), status='В продаже',
-              price_total=v.get('tc'), price_m2=round(v['cpm']) if v.get('cpm') else None, url=t['page'])
+              price_total=v.get('tc'), price_m2=round(v['cpm']) if v.get('cpm') else None,
+              **structured_fields(v, t['page']), url=t['page'])
     if other:
         r.notes.append('не в продаже (код статуса: шт.): ' + ', '.join(f'{k}: {n}' for k, n in sorted(other.items(), key=str)))
     return r

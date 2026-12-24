@@ -5,7 +5,7 @@
 Цена в объявлении может не совпадать с прайсом застройщика, поэтому в пометки идёт «источник: Roomfi»."""
 import re, time, html
 import requests
-from core import HEAD, num, Result
+from core import HEAD, num, Result, get
 
 MAX_PAGES = 12
 PAUSE = 1.5
@@ -15,7 +15,7 @@ def _get(url):
     last = None
     for i in range(3):
         try:
-            r = requests.get(url, headers=HEAD, timeout=40)
+            r = get(url, headers=HEAD, timeout=40, retries=1)
             if r.status_code == 200:
                 return r.text
             last = f'HTTP {r.status_code}'

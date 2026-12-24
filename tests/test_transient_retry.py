@@ -9,6 +9,14 @@ from unittest.mock import patch
 
 
 class TransientRetryTests(unittest.TestCase):
+    def test_a101_and_profitbase_share_only_identical_catalogues(self):
+        a = dict(site='a101', a101_project='one')
+        self.assertEqual(collection_group(a), collection_group(dict(a, sub_id='02')))
+        self.assertNotEqual(collection_group(a), collection_group(dict(a, a101_project='two')))
+        p = dict(site='profitbase', pb_domain='pb.example', pb_referer='https://example.com')
+        self.assertEqual(collection_group(p), collection_group(dict(p, pb_house=2)))
+        self.assertNotEqual(collection_group(p), collection_group(dict(p, pb_domain='other.example')))
+
     def test_stone_catalogues_are_isolated_but_corpora_share_a_query(self):
         a = dict(site='stone', stone_projects='617')
         self.assertEqual(collection_group(a), collection_group(dict(a, sub_id='02')))

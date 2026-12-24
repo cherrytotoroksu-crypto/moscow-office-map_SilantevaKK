@@ -2,6 +2,7 @@
 import re
 from bs4 import BeautifulSoup
 from core import num, Result
+from lot_attributes import card_fields
 from browser import render
 
 SEL = '.offices-list > li:not(.js-ajax-list-promo)'
@@ -24,7 +25,7 @@ def run(t):
         m_f = re.search(r'Этаж\s*(\d+)', txt)
         m_p = re.findall(r'([\d ]{6,})\s*₽', txt)
         a = li.find('a', href=True)
-        r.add(lot_id=m_n.group(1) if m_n else None, lot_name=txt[:60], area=num(m_a.group(1)) if m_a else None,
+        r.add(**card_fields(li, t['url']), lot_id=m_n.group(1) if m_n else None, lot_name=txt[:60], area=num(m_a.group(1)) if m_a else None,
               floor=int(m_f.group(1)) if m_f else None, status='В продаже',
               price_total=num(m_p[-1]) if m_p else None,
               url=('https://air.pro' + a['href']) if a and a['href'].startswith('/') else t['url'])

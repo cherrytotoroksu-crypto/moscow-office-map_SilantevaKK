@@ -189,7 +189,7 @@ def assemble(as_of, latest=None):
     for row in primary + supplement:
         old[key_of(row['ID проекта'], row['SubID корпуса'])].append(row)
     candidates, notes, zero = quarter_candidates(as_of, latest, targets)
-    q4, comparison, corpora = [], [], []
+    q4, comparison, corpora, lot_attributes = [], [], [], []
     all_dropped = collections.Counter()
     for key in sorted(registry.keys() | old.keys() | candidates.keys()):
         reg = registry.get(key, {})
@@ -238,6 +238,14 @@ def assemble(as_of, latest=None):
                 data.update({'НДС': rate, 'Цена лота без НДС': net,
                              'Цена лота руб./кв.м безНДС': net / data['Площадь лота']})
             q4.append([data.get(name) for name in COLS])
+            terrace = row.get('terrace')
+            terrace_area = terrace if type(terrace) in (int, float) and terrace > 0 else None
+            terrace_status = 'Да' if terrace_area or terrace == 'да' else 'Нет' if terrace == 'нет' else 'Не определено'
+            lot_attributes.append([int(pid), sub, data['Название проекта'], data['Название корпуса'],
+                                   row.get('lot_id'), row.get('finish') or 'Не определено',
+                                   row.get('finish_evidence'), row.get('finish_source'),
+                                   terrace_status, terrace_area, row.get('terrace_evidence'),
+                                   row.get('terrace_source'), spreadsheet_date(row['slice_date'])])
         name = reg.get('project') or (prior[0].get('Название проекта') if prior else None)
         phase = reg.get('corpus') or (prior[0].get('Название корпуса') if prior else None)
         age = max((row['slice_date'] for row in selected), default=None)
@@ -248,6 +256,7 @@ def assemble(as_of, latest=None):
     counts = collections.Counter(r.status for r in comparison)
     return {'as_of': as_of.isoformat(), 'q3_file': Path(svod_path()).name, 'q3_count': len(primary),
             'q3_supplement': len(supplement), 'q4_headers': COLS, 'q4': q4, 'comparison': comparison,
+            'lot_attributes': lot_attributes,
             'comparison_headers': COMPARISON_HEADERS, 'comparison_widths': COMPARISON_WIDTHS,
             'corpora': corpora, 'comparison_counts': counts, 'removed': all_dropped}
 

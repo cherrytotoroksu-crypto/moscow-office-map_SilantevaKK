@@ -4,6 +4,7 @@ import re
 from urllib.parse import quote
 from bs4 import BeautifulSoup
 from core import get, num, Result
+from lot_attributes import structured_fields
 
 
 def _published_offer():
@@ -107,7 +108,7 @@ def run(t):
         r.complete_empty = True
     for x in data:
         r.add(lot_id=x.get('num'), lot_name=x.get('type') or 'Офис', area=num(x.get('sq')), floor=num(x.get('floor')),
-              finish=x.get('finishing') or None, status='В продаже', price_total=num(x.get('real_price')), url=t['url'])
+              **structured_fields(x, t['url']), status='В продаже', price_total=num(x.get('real_price')), url=t['url'])
     if not data and d.get('count', 0) > 0:
         r.notes.append('В каталоге нет свободных офисов среди опубликованных карточек')
     return r

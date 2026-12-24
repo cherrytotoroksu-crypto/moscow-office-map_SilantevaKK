@@ -24,11 +24,13 @@ def _collect():
     from playwright.sync_api import sync_playwright
     proxy = os.environ.get('HTTPS_PROXY') or os.environ.get('https_proxy')
     with sync_playwright() as p:
-        b = p.chromium.launch(proxy={'server': proxy} if proxy else None)
+        from interactive_browser import goto_with_manual, launch_options
+        from timeout_policy import browser_timeout_ms
+        b = p.chromium.launch(proxy={'server': proxy} if proxy else None, **launch_options())
         pg = b.new_page(viewport={'width': 1400, 'height': 900})
         try:
-            pg.goto(URL, wait_until='domcontentloaded', timeout=60000)
-            pg.wait_for_selector('.ParamsCard', state='attached', timeout=40000)
+            goto_with_manual(pg, URL, wait_until='domcontentloaded', timeout=browser_timeout_ms(60000))
+            pg.wait_for_selector('.ParamsCard', state='attached', timeout=browser_timeout_ms(40000))
             pg.wait_for_timeout(2500)
             body = pg.inner_text('body')
             m = re.search(r'(\d+)\s*предложени', body)

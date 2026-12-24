@@ -2,6 +2,7 @@
 import re
 from bs4 import BeautifulSoup
 from core import get, num, Result
+from lot_attributes import structured_fields
 
 URL = 'https://tsetlin.moscow/local/ajax/content/catalog_items.php'
 
@@ -30,7 +31,10 @@ def run(t):
                           for p in it.select('.catalog__item-parameter')}
                 price = it.select_one('.catalog__item-price')
                 ppm = it.select_one('.catalog__item-price-alt')
-                r.add(lot_id=lot, lot_name=f'Офис {lot}', area=num(params.get('Площадь, м²')),
+                attrs = {key: params[label] for label, key in
+                         [('Отделка', 'finish'), ('Терраса', 'terrace'), ('Площадь террасы', 'terrace_area')]
+                         if label in params}
+                r.add(**structured_fields(attrs, URL), lot_id=lot, lot_name=f'Офис {lot}', area=num(params.get('Площадь, м²')),
                       floor=num(params.get('Этаж')), status='В продаже',
                       price_total=num(price.get_text()) if price else None,
                       price_m2=num(ppm.get_text()) if ppm else None, url='https://tsetlin.moscow/')

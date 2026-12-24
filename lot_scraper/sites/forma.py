@@ -4,7 +4,7 @@
 price — цена, которую показывает сайт; «Выгодная цена N%» (benefits.cash) — акция при полной оплате, идёт в пометки.
 Забронированные (status=reserve) берём, но помечаем."""
 import time, threading, requests, json, re
-from core import HEAD, num, terr, Result
+from core import HEAD, num, terr, Result, get, post
 from finishes import forma_finish
 
 _cache = {}
@@ -26,8 +26,7 @@ def _catalog_page(project, page, min_area=None):
             params = {'projects': str(project), 'page': page}
             if min_area is not None:
                 params['area_min'] = str(min_area)
-            response = requests.get(url, params=params,
-                                    headers=HEAD, timeout=(8, 25))
+            response = get(url, params=params, headers=HEAD, timeout=(8, 25), retries=1)
             response.raise_for_status()
             match = re.search(r'<script\b[^>]*\bid=["\']__NEXT_DATA__["\'][^>]*>(.*?)</script>',
                               response.text, re.S | re.I)
@@ -41,7 +40,7 @@ def _catalog_page(project, page, min_area=None):
             if any(str((flat.get('block') or {}).get('id')) != str(project) for flat in flats):
                 raise ValueError('в каталоге лоты другого проекта')
             return {'flats': flats, 'total': catalog['total'], 'countPage': pagination['countPage']}
-        except (requests.RequestException, ValueError, KeyError, TypeError) as exc:
+        except (requests.RequestException, RuntimeError, ValueError, KeyError, TypeError) as exc:
             last = exc
             if attempt == 0:
                 time.sleep(1)
@@ -64,7 +63,7 @@ def _post(project, page):
     last = None
     for i in range(2):
         try:
-            r = requests.post(API, json=body, headers=hdr, timeout=15)
+            r = post(API, json=body, headers=hdr, timeout=15)
             with _network_lock:
                 _network_failures = 0
                 _network_open_until = 0.0

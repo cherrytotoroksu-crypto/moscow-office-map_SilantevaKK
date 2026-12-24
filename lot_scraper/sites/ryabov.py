@@ -7,6 +7,22 @@ CATALOG = 'https://sales.tovarishestvo.com/'
 API = CATALOG + 'ajax/get_squares.php'
 
 
+def deduplicate_catalog(data):
+    """Удаляем только полностью совпадающие записи одного номера."""
+    if not isinstance(data, list):
+        return data, 0
+    rows, seen, removed = [], {}, 0
+    for item in data:
+        if isinstance(item, dict) and item.get('name'):
+            name = str(item['name']).strip()
+            if name in seen and item == seen[name]:
+                removed += 1
+                continue
+            seen[name] = item
+        rows.append(item)
+    return rows, removed
+
+
 def parse_catalog(data):
     if not isinstance(data, list) or not data:
         raise ValueError('Башня Рябов: пустая или неизвестная выдача')
@@ -34,6 +50,9 @@ def run(target):
     result = Result(target)
     try:
         data = get(API, headers={'Referer': CATALOG}).json()
+        data, removed = deduplicate_catalog(data)
+        if removed:
+            result.notes.append(f'Удалено точных дублей карточек: {removed}')
         for row in parse_catalog(data):
             result.add(**row)
     except Exception as exc:

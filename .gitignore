@@ -15,6 +15,7 @@ scripts/__pycache__/
 *.gpkg-*
 
 # Локальные артефакты
+/lot_scraper/evidence/
 *.log
 .DS_Store
 Thumbs.db

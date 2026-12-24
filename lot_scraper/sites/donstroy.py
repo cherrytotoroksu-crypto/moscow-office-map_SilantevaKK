@@ -1,6 +1,6 @@
 """donstroy.moscow (БП Раменки): POST JSON API, куки не нужны (проверено 30.10.2026)."""
 import requests
-from core import HEAD, Result
+from core import HEAD, Result, post
 
 API = 'https://donstroy.moscow/api/v1/offices/choose_params_api_flats/'
 
@@ -14,7 +14,7 @@ def run(t):
     lots, total = [], None
     try:
         for page in range(1, 30):
-            d = requests.post(API, json={**body, 'page': page}, headers=head, timeout=30).json()
+            d = post(API, json={**body, 'page': page}, headers=head, timeout=30).json()
             total = d.get('total_flats', 0)
             if not d.get('flats'):
                 break

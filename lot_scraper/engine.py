@@ -128,8 +128,12 @@ def load_last(t):
         return None
 
 
+def incomplete(r):
+    return any('выгрузка неполная' in str(note).casefold() for note in r.notes)
+
+
 def save_last(r):
-    if r.error or getattr(r, 'stale', None) or not r.lots:
+    if r.error or getattr(r, 'stale', None) or incomplete(r) or not r.lots:
         return
     HISTORY.mkdir(exist_ok=True)
     _hist_path(r.t).write_text(json.dumps({'date': datetime.date.today().isoformat(), 'lots': r.lots},
@@ -261,6 +265,11 @@ def run_targets(targets, on_update=None):
     """Запустить парсеры для targets (элементы targets.T). on_update(key, state, result|None) для прогресса.
     Перед запуском проверяется связь с доменами (мёртвые не мучаем повторами), после — контроль аномалий;
     если сайт не ответил, берётся последняя удачная выгрузка с пометкой «устарело»."""
+    targets = list(targets)
+    if 'browser' in sys.modules:
+        sys.modules['browser'].clear_render_cache()
+    if 'coldy' in sys.modules:
+        sys.modules['coldy'].clear_catalog_cache()
     emit = on_update or (lambda *a: None)
     alive = preflight(targets)
     # Сбой сети, прокси или DNS среды запуска может сделать недоступными сразу все сайты.
@@ -326,7 +335,7 @@ def compare_runs(results):
     """Сравнение каждого корпуса с его прошлой удачной выгрузкой (r.prev, своя дата у каждого корпуса)."""
     rows, dates = [], []
     for r in results:
-        if r.error or r.stale or not r.prev or not r.prev.get('lots'):
+        if r.error or r.stale or incomplete(r) or not r.prev or not r.prev.get('lots'):
             continue
         dates.append(r.prev['date'])
         old = {_lot_key(l): l for l in r.prev['lots']}
@@ -376,7 +385,8 @@ def write_raw(results, path):
     ws.append(FIELDS)
     rep = wb.create_sheet('Отчёт')
     rep.append(['ID проекта', 'SubID', 'Проект', 'Корпус', 'Лотов сейчас', 'Лотов Q3', 'Площадь сейчас',
-                'Площадь Q3', 'Без цены', 'Без площади', 'Замечание'])
+                'Площадь Q3', 'Без цены', 'Без площади', 'Замечание',
+                'Без данных об отделке', 'Без данных о террасе', 'Терраса подтверждена'])
     for sh in (ws, rep):
         for c in sh[1]:
             c.font = Font(bold=True)
@@ -399,7 +409,10 @@ def write_raw(results, path):
         msg += r.notes
         rep.append([r.t['project_id'], r.t['sub_id'], r.t['project'], r.t['corpus'], n, q[0], round(area, 1), q[1],
                     sum(1 for lot in r.lots if not lot['price_total']), sum(1 for lot in r.lots if not lot['area']),
-                    '; '.join(msg)])
+                    '; '.join(msg),
+                    sum(not lot.get('finish') for lot in r.lots),
+                    sum(lot.get('terrace') is None for lot in r.lots),
+                    sum(bool(lot.get('terrace')) and lot.get('terrace') != 'нет' for lot in r.lots)])
     ws.freeze_panes = 'A2'
     wb.save(path)
 
@@ -436,7 +449,7 @@ TERRACE_REVIEW_SITES = {'sminex_manual', 'mr_api', 'mr_price_pdf', 'manual_csv',
 
 
 def terrace_review_reason(result, lot, today):
-    if not lot.get('terrace'):
+    if not lot.get('terrace') or lot.get('terrace') == 'нет':
         return 'Терраса не подтверждена источником'
     if result.error or result.stale or lot.get('collected') != today:
         return 'Требуется повторная проверка наличия'
@@ -473,6 +486,8 @@ def export_terraces(results):
         for lot in r.lots:
             terrace = lot.get('terrace')
             evidence = lot.get('terrace_evidence')
+            if terrace == 'нет':
+                continue
             if not terrace and not evidence:
                 continue
             reason = terrace_review_reason(r, lot, today)
@@ -557,7 +572,11 @@ add_auto_targets()
 
 
 if __name__ == '__main__':
+    import os
     args = sys.argv[1:]
+    if '--interactive' in args:
+        os.environ['OFFICE_INTERACTIVE_BROWSER'] = '1'
+        args.remove('--interactive')
     if not args:
         print(__doc__)
         sys.exit(0)
@@ -566,6 +585,8 @@ if __name__ == '__main__':
     chosen = T if args == ['--all'] else [t for t in T if key_of(t['project_id'], t['sub_id']) in args]
     if not chosen:
         sys.exit('Нет парсеров для указанных корпусов')
+    from broker_recovery import remind_official_sources
+    remind_official_sources()
     try:
         res = run_targets(chosen, lambda k, s, r: print(k, s, (len(r.lots) if r else '')))
     except NetworkPreflightError as e:

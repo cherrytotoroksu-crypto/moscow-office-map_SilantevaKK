@@ -1,8 +1,11 @@
 """stone.ru: GET /api/lots (JSON, без куки). Один запрос на набор проектов, корпус выбирается по полю housing.
 status=1 в фильтре = свободно. Цена selling_price уже со скидкой застройщика; цена до скидки идёт в пометку."""
 import json
+import math
+import os
 import re
 import threading
+import time
 from concurrent.futures import Future
 
 from bs4 import BeautifulSoup
@@ -30,15 +33,50 @@ def _housing_key(value):
 def _load_uncached(projects, direction):
     key = (projects, direction)
     if key not in _cache:
-        lots, seen, page, expected = [], set(), 1, None
+        lots, seen, page, expected, skipped = [], set(), 1, None, []
+        consecutive_failures = 0
+        started = time.monotonic()
+        retry = os.environ.get('OFFICE_SNAPSHOT_RETRY')
+        if os.environ.get('OFFICE_SNAPSHOT_SLOW') == '1':
+            budget = 210 if retry else 150
+        else:
+            budget = 75 if retry else (45 if os.environ.get('OFFICE_SNAPSHOT_ACTIVE') else None)
         while True:
+            if expected is not None and budget is not None and time.monotonic() - started >= budget:
+                break
             url = (f'https://stone.ru/api/lots?filter[direction]={direction}&filter[status]=1&sort=lots.selling_price'
-                   f'&filter[projects]={projects}&page={page}&per_page={PAGE}')
+                   f'&filter[projects]={projects}&per_page={PAGE}')
+            if page > 1:
+                url += f'&from={(page - 1) * PAGE}'
             # STONE иногда сбрасывает чтение при нескольких одновременных запросах.
             # Ограничиваем нагрузку на общий API и даём ему второй шанс на длинном ответе.
-            with _api_semaphore:
-                d = get(url, retries=2, timeout=25,
-                        headers={'Accept': 'application/json', 'Referer': 'https://stone.ru/'}).json()
+            try:
+                with _api_semaphore:
+                    d = get(url, retries=2, timeout=25,
+                            headers={'Accept': 'application/json', 'Referer': 'https://stone.ru/'}).json()
+            except RuntimeError as exc:
+                transient = any(s in str(exc).casefold() for s in
+                                ('timeout', 'connectionerror', 'connection refused', 'name resolution'))
+                circuit_open = 'три сетевых таймаута' in str(exc).casefold()
+                transient = transient or circuit_open
+                if page == 1 and transient and os.environ.get('OFFICE_SNAPSHOT_SLOW') == '1':
+                    try:
+                        from browser import stone_catalog_page
+                        with _api_semaphore:
+                            d = stone_catalog_page(url)
+                    except Exception as browser_exc:
+                        reason = str(browser_exc).splitlines()[0][:240]
+                        raise RuntimeError(f'{exc}; Chrome: {type(browser_exc).__name__}: {reason}') from exc
+                else:
+                    if expected is None or not transient:
+                        raise
+                    skipped.append(page)
+                    consecutive_failures += 1
+                    if circuit_open or page >= math.ceil(expected / PAGE) or consecutive_failures >= 3:
+                        break
+                    page += 1
+                    continue
+            consecutive_failures = 0
             batch = d.get('data', [])
             if any(x.get('id') is None for x in batch):
                 raise RuntimeError('STONE: у лота отсутствует идентификатор')
@@ -53,10 +91,52 @@ def _load_uncached(projects, direction):
                 raise RuntimeError('STONE: число уникальных лотов превышает размер каталога')
             if len(lots) >= total:
                 break
+            if skipped and page >= math.ceil(expected / PAGE):
+                break
             if not new or page >= 500:
                 raise RuntimeError(f'STONE: получено {len(lots)} уникальных лотов из {total}; страница {page} пустая или повторяется')
             page += 1
-        _cache[key] = (lots, total)
+        # Revisit only the pages that failed. A partial response must never be
+        # promoted to a complete catalogue without the advertised unique count.
+        recovery_seconds = 90 if retry and os.environ.get('OFFICE_SNAPSHOT_SLOW') == '1' else 30
+        recovery_deadline = time.monotonic() + recovery_seconds
+        if budget is not None:
+            recovery_deadline = min(recovery_deadline, started + budget + recovery_seconds)
+        for missing_page in skipped:
+            if time.monotonic() >= recovery_deadline:
+                break
+            url = (f'https://stone.ru/api/lots?filter[direction]={direction}&filter[status]=1&sort=lots.selling_price'
+                   f'&filter[projects]={projects}&from={(missing_page - 1) * PAGE}&per_page={PAGE}')
+            try:
+                with _api_semaphore:
+                    recovered = get(url, retries=1, timeout=12,
+                                    headers={'Accept': 'application/json', 'Referer': 'https://stone.ru/'}).json()
+            except RuntimeError as exc:
+                transient = any(s in str(exc).casefold() for s in
+                                ('timeout', 'connectionerror', 'connection refused', 'name resolution', 'сетевых таймаутов'))
+                if not transient or os.environ.get('OFFICE_SNAPSHOT_SLOW') != '1':
+                    continue
+                try:
+                    from browser import stone_catalog_page
+                    with _api_semaphore:
+                        recovered = stone_catalog_page(url)
+                except Exception:
+                    continue
+            if (recovered.get('meta') or {}).get('total') != expected:
+                continue
+            batch = recovered.get('data', [])
+            if any(not isinstance(x, dict) or x.get('id') is None for x in batch):
+                continue
+            for lot in batch:
+                if lot['id'] not in seen:
+                    seen.add(lot['id'])
+                    lots.append(lot)
+            if len(lots) > expected:
+                raise RuntimeError('STONE: число уникальных лотов превышает размер каталога')
+        # A partial catalogue must be fetched again on the next attempt.
+        if len(lots) == total:
+            _cache[key] = (lots, total)
+        return lots, total
     return _cache[key]
 
 
@@ -219,13 +299,16 @@ def run(t):
             flags.append('сайт скрывает цену')
         r.add(lot_id=x.get('number'), lot_name=x.get('sub_type_name') or x.get('type_name'), area=num(x.get('area')),
               **_finish_fields(x, t['url']),
-              floor=num(x.get('floor')), status='В продаже', price_total=num(x.get('selling_price')),
-              price_m2=num(x.get('selling_price_per_meter')), url=t['url'], flags='; '.join(flags) or None,
+              floor=num(x.get('floor')), status='В продаже',
+              price_total=num(x.get('selling_price')) if x.get('show_price_flg', True) else None,
+              price_m2=num(x.get('selling_price_per_meter')) if x.get('show_price_flg', True) else None,
+              url=t['url'], flags='; '.join(flags) or None,
               **_terrace_fields(x))
     if other:
         r.notes.append('на сайте есть корпуса вне реестра Q3: ' + ', '.join(f'{k}: {v}' for k, v in sorted(other.items(), key=lambda i: str(i[0]))))
     if total != len(lots):
         r.notes.append(f'сайт заявил {total}, получено {len(lots)}')
+        r.notes.append('выгрузка неполная: STONE не все страницы доступны, отсутствие лотов не подтверждено')
     if t.get('stone_offices_only') and not r.lots:
         r.complete_empty = _confirmed_no_offices(t, lots, total)
         if t.get('stone_project_scan'):

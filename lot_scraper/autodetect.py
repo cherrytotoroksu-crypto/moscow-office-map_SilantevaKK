@@ -219,16 +219,19 @@ def terrace_of(f):
 
 def to_lots(arr, sch):
     """Сопоставление строк массива полям core.FIELDS. Возвращает список dict для Result.add()."""
+    from finishes import from_fields
     lots = []
     for x in arr:
         if not isinstance(x, dict):
             continue
         f = _flat(x)
+        terrace = terrace_of(f)
         lots.append(dict(lot_id=f.get(sch['id']) if sch['id'] else None, area=_num(f.get(sch['area'])),
                          floor=_num(f.get(sch['floor'])) if sch['floor'] else None,
                          price_total=_num(f.get(sch['price'])) if sch['price'] else None,
                          price_m2=_num(f.get(sch['price_m2'])) if sch['price_m2'] else None,
-                         terrace=terrace_of(f),
+                         terrace=terrace, terrace_evidence='Признак из полей или названия лота' if terrace else None,
+                         **from_fields(x),
                          _status=f.get(sch['status']) if sch['status'] else None))
     return lots
 

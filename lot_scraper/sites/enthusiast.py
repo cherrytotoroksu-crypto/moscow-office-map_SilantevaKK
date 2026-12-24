@@ -1,7 +1,12 @@
 """«Энтузиаст»: каталог и сведения об офисах с сайта «Объекта Гарант»."""
 import re
 from concurrent.futures import ThreadPoolExecutor
-from urllib.parse import urlencode, urljoin
+from urllib.parse import urlencode, urljoin, urlparse
+
+
+def _same_catalog_host(base, url):
+    origin, destination = urlparse(base), urlparse(url)
+    return destination.scheme == 'https' and destination.netloc == origin.netloc
 
 from bs4 import BeautifulSoup
 
@@ -16,6 +21,8 @@ def catalog_links(base, tower=None):
     url = base + '?' + urlencode(filters)
     pages, links = set(), {}
     while url:
+        if not _same_catalog_host(base, url):
+            raise ValueError('Энтузиаст: страница каталога ведёт на другой сайт')
         if url in pages or len(pages) >= 100:
             raise ValueError('Энтузиаст: цикл или превышен лимит страниц')
         pages.add(url)
@@ -30,6 +37,8 @@ def catalog_links(base, tower=None):
             if not link or not office:
                 raise ValueError(f'Энтузиаст: некорректная карточка в выдаче {url}')
             detail = urljoin(base, link['href'])
+            if not _same_catalog_host(base, detail):
+                raise ValueError('Энтузиаст: карточка ведёт на другой сайт')
             if detail in links:
                 raise ValueError(f'Энтузиаст: повторная карточка {detail}')
             links[detail] = office.group(1)
@@ -84,10 +93,13 @@ def run(target):
 
     def load(entry):
         url, number = entry
-        response = get(url, timeout=15, status_codes=(200, 404, 410))
-        if response.status_code != 200:
-            return None, f'№{number} (HTTP {response.status_code})'
-        return parse_detail(response.text, url, number, tower), None
+        try:
+            response = get(url, timeout=15, status_codes=(200, 404, 410))
+            if response.status_code != 200:
+                return None, f'№{number} (HTTP {response.status_code})'
+            return parse_detail(response.text, url, number, tower), None
+        except Exception as exc:  # noqa: BLE001
+            return None, f'№{number}: {exc}'
 
     try:
         links = catalog_links(target['url'], tower)
@@ -99,7 +111,7 @@ def run(target):
         result.notes.append(f'Проверены все карточки секции {tower}: {len(links)}, свободно {len(result.lots)}')
         missing = [label for _, label in rows if label]
         if missing:
-            result.notes.append('Карточки сняты или недоступны: ' + ', '.join(missing))
+            result.notes.append('выгрузка неполная: карточки сняты или недоступны: ' + ', '.join(missing))
     except (RuntimeError, ValueError) as exc:
         result.error = str(exc)
     return result

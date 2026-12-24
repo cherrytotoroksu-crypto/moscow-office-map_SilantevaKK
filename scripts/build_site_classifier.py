@@ -337,6 +337,8 @@ def build(apply_workbook=True):
     apply_reviewed_display_names(records, load("classifier_layer_identity_overrides.json"))
     if apply_workbook:
         apply_expert_snapshot(records, load("expert_workbook_snapshot.json"), load("expert_workbook_links.json"))
+    apply_project_geo_anchors(records, fields)
+    refresh_territories(records, fields)
     records.sort(key=lambda r: (r.get("canonical_project_id") is None,
                                 int(r["canonical_project_id"]) if str(r.get("canonical_project_id") or "").isdigit() else 0,
                                 str(r.get("canonical_project_id")), str(r.get("subid")), str(r.get("name"))))
@@ -376,6 +378,45 @@ def build(apply_workbook=True):
             row.setdefault("registry_timeline", []).append(timeline)
     return {"schema_version": 1, "review_count": len(pending), "records": records, "layer_links": links,
             "project_area_summaries": scoped_area_summaries(records)}
+
+
+def refresh_territories(records, fields):
+    """Keep map territories synchronized with the final coordinates after all overrides."""
+    for row in records:
+        lat, lng = row.get("latitude"), row.get("longitude")
+        valid = (isinstance(lat, (int, float)) and not isinstance(lat, bool)
+                 and isinstance(lng, (int, float)) and not isinstance(lng, bool)
+                 and 55.3 <= lat <= 56.2 and 36.8 <= lng <= 38.2)
+        geo = compute_geo(lat, lng) if valid else {}
+        for src, dst in fields.items():
+            row[dst] = geo.get(src) or None
+        row["geo_source"] = "Координаты и границы карты" if valid else None
+        if not valid:
+            row["geo_review_status"] = "Координаты не подтверждены"
+
+
+def apply_project_geo_anchors(records, fields):
+    """Apply reviewed, project-specific approximate locations after source reviews."""
+    anchors = load("project_geo_anchors.json")
+    for row in records:
+        anchor = anchors.get(str(row.get("canonical_project_id")))
+        if not anchor or str(row.get("subid")).zfill(2) not in anchor["subids"]:
+            continue
+        lat, lng = row.get("latitude"), row.get("longitude")
+        missing = lat is None or lng is None
+        matches = any(isinstance(lat, (int, float)) and isinstance(lng, (int, float))
+                      and abs(lat - a[0]) < 0.000001 and abs(lng - a[1]) < 0.000001
+                      for a in anchor.get("previous", []))
+        if not (missing or matches):
+            continue
+        row["latitude"], row["longitude"] = anchor["lat"], anchor["lng"]
+        row["coordinates_status"] = "project_anchor_approximate"
+        row["geo_anchor_source"] = anchor["source"]
+        row["geo_source"] = "Координаты проекта и границы карты"
+        row["geo_review_status"] = "Приблизительная точка проекта"
+        geo = compute_geo(row["latitude"], row["longitude"])
+        for src, dst in fields.items():
+            row[dst] = geo[src] or None
 
 
 def scoped_area_summaries(records):

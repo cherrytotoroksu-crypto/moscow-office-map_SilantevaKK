@@ -33,6 +33,9 @@ def run(t):
     except Exception as e:
         r.error = str(e)
         return r
+    if not isinstance(d, dict) or not isinstance(d.get('apartments'), dict):
+        r.error = 'Ответ Hydra не содержит каталога apartments'
+        return r
     free = t.get('free_status', 1)
     other = {}
     for key, v in d.get('apartments', {}).items():
@@ -50,7 +53,8 @@ def run(t):
         finishing = from_fields(v, t.get('page', t['url']))
         if not finishing and normalize_finish(typ):
             finishing = finish_fields(typ, t.get('page', t['url']))
-        r.add(lot_id=str(v.get('tr_n') or v.get('n')), lot_name=typ, area=v.get('sq'), floor=v.get('f'),
+        identity = v.get('tr_n') or v.get('n')
+        r.add(lot_id=str(identity) if identity is not None else None, lot_name=typ, area=v.get('sq'), floor=v.get('f'),
               **finishing, **_terrace_fields(t, v), status='В продаже', price_total=v.get('tc'), price_m2=v.get('cpm'),
               url=t.get('page', t['url']), flags='; '.join(flags) or None)
     if other:

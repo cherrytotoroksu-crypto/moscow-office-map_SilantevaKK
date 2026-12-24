@@ -2,6 +2,7 @@
 Проверяем полный каталог, затем отбираем продажу (RENT=N) со статусом AVAILABLE.
 Корпус — PROPERTIES.BUILDING (korpus-1/korpus-2)."""
 from core import get, num, terr, Result
+from lot_attributes import structured_fields
 
 _cache = {}
 PER = 100
@@ -53,11 +54,9 @@ def run(t):
     for p in building_rows:
         if p.get('RENT') != 'N' or p.get('SOLD') != 'N' or p.get('STATUS') != 'AVAILABLE':
             continue
-        terrace = terr(p.get('TERRACE_SIZE'))
         r.add(lot_id=p.get('NUM_PRINT') or p.get('NUM'), lot_name='Офис', area=num(p.get('SQ')), floor=num(p.get('FLOOR')),
-              finish=p.get('FINISHING') or None, status='В продаже', price_total=num(p.get('PRICE') or p.get('REAL_PRICE')),
-              price_m2=num(p.get('PRICE_SQM')), url=t['url'], terrace=terrace,
-              terrace_evidence='Площадь из поля TERRACE_SIZE. Лоджия хранится в LOGGIA_SIZE' if terrace else None)
+              **structured_fields(p, t['url']), status='В продаже', price_total=num(p.get('PRICE') or p.get('REAL_PRICE')),
+              price_m2=num(p.get('PRICE_SQM')), url=t['url'])
     # An absent building or unknown flags cannot establish that it has no offers.
     r.complete_empty = bool(building_rows and not r.lots and all(
         p.get('RENT') in ('Y', 'N') and p.get('SOLD') in ('Y', 'N')

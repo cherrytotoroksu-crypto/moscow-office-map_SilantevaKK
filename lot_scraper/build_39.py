@@ -87,7 +87,7 @@ def build(src, out_path=None, *, report_all=True):
     ws.title = 'Продажа'
     ws.append(COLS)
     bad = PatternFill('solid', fgColor='F8CBAD')
-    flags_rows, finish_rows = [], []
+    flags_rows, finish_rows, terrace_rows = [], [], []
     from targets import RESEARCH_TARGETS, T
     targets = {(int(t['project_id']), normalize_sub_id(t['sub_id'])): t for t in T}
     research_targets = {(int(t['project_id']), normalize_sub_id(t['sub_id'])): t for t in RESEARCH_TARGETS}
@@ -145,6 +145,15 @@ def build(src, out_path=None, *, report_all=True):
                             date,
                             'Определена' if finish_label(r[R['finish']]) else
                             'Не распознана / конфликт' if evidence else 'Нет данных об отделке'])
+        terrace = extra('terrace')
+        terrace_evidence = extra('terrace_evidence')
+        terrace_area = terrace if type(terrace) in (int, float) and terrace > 0 else None
+        terrace_status = ('Да' if terrace_area or terrace == 'да' else
+                          'Нет' if terrace == 'нет' else
+                          'Не определено')
+        terrace_rows.append([k[0], k[1], r[R['project']], r[R['lot_id']], terrace_status,
+                             terrace_area, terrace_evidence, extra('terrace_source') or
+                             ((r[R['url']] or r[R['source']]) if terrace_evidence else None), date])
         n = ws.max_row + 1
         put('Стоимость лота с НДС', r[R['price_total']])
         put('Цена лота без НДС', f'=IF(Z{n}="","",IF(V{n}="ДДУ",Z{n},IF(AA{n}="","",Z{n}/(1+AA{n}))))')
@@ -276,6 +285,21 @@ def build(src, out_path=None, *, report_all=True):
         row[5].alignment = Alignment(wrap_text=True, vertical='top')
         if row[4].value is None:
             row[9].fill = PatternFill('solid', fgColor='FFF2CC')
+
+    ter = wb.create_sheet('Террасы по лотам')
+    ter.append(['ID проекта', 'SubID', 'Проект', 'ID лота', 'Есть терраса', 'Площадь террасы, м²',
+                'Подтверждение', 'Источник', 'Дата сбора'])
+    for row in terrace_rows:
+        ter.append(row)
+    ter.freeze_panes = 'A2'
+    ter.auto_filter.ref = ter.dimensions
+    for cell in ter[1]:
+        cell.font = Font(bold=True)
+    for col, width in {'C': 28, 'D': 18, 'E': 22, 'F': 23, 'G': 60, 'H': 55}.items():
+        ter.column_dimensions[col].width = width
+    for row in ter.iter_rows(min_row=2):
+        if row[4].value == 'Не определено':
+            row[4].fill = PatternFill('solid', fgColor='FFF2CC')
 
     from launches import load_launches
     starts = wb.create_sheet('Новые старты')

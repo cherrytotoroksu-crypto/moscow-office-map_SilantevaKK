@@ -78,8 +78,9 @@ _stone(197, '02', 'STONE Ходынка II', 'Башня G2', 'catalog/offices/k
 _stone(197, '03', 'STONE Ходынка II', 'Башня G3', 'catalog/offices/khodyinka-2', '7,583', 'Башня G3')
 _stone(258, '01', 'STONE SKY Ходынка IV', 'Небоскреб F1', 'catalog/offices/sky-khodyinka', '7210', 'Небоскреб F1')
 _stone(258, '02', 'STONE SKY Ходынка IV', 'Камерная башня F2', 'catalog/offices/sky-khodyinka', '7210', 'Камерная башня F2')
-_stone(562, '01', 'STONE Towers. Tower D', 'Tower D', 'commercial/tower-d', '36,7106,7066', 'Tower D',
+_stone(562, '01', 'STONE Towers', 'Tower D', 'commercial/tower-d', '36,7106,7066', 'Tower D',
        stone_direction='1,4,3', stone_offices_only=True)
+_stone(562, '02', 'STONE Towers', 'Башня C', 'catalog/offices', '2', 'Башня C')
 _stone(283, '01', 'STONE Tower E', 'Tower E', 'commercial/tower-e', '7139', 'Tower E', stone_direction='1,4,3')
 _stone(289, '01', 'STONE Савеловская 2', 'Башня C1', 'catalog/offices/savelovskaya2', '7177,7216', 'Башня C1')
 _stone(289, '02', 'STONE Савеловская 2', 'Башня C2', 'commercial/savelovskaya2c2', '7216', 'C2')
@@ -91,7 +92,8 @@ _stone(877, '01', 'STONE Белорусская 2', 'Здание целиком
 
 # --- Upside Останкино: Hydra commerce
 _UO = 'https://upside-ostankino.ru'
-add('hydra_commerce', 253, '02', 'Upside Останкино', 'Корпус 2', _UO + '/api/hydra/data/commerce', page=_UO + '/plans', hc_building=2)
+add('upside_offices', 253, '02', 'Upside Останкино', 'Корпус 2', 'https://upside.ru/ofisy/',
+    upside_code='ostankino', upside_building='korpus-2', developer='Upside Development')
 add('hydra_commerce', 253, '01', 'Upside Останкино', 'Корпус 1', _UO + '/plans', page=_UO + '/plans', hc_whole='1')
 
 # --- Level (business.level.ru), Мираполис (API gk-osnova), Twist
@@ -127,6 +129,8 @@ add('krost', 155, '01', 'Nevsky Plaza', 'Башня Север', 'https://krost.
 add('profitbase', 244, '01', 'Рублево Бизнес-Парк', 'Башня А', 'https://rb-park.ru/', pb_domain='pb1988.profitbase.ru', pb_referer='https://rb-park.ru', pb_house=105658)
 add('profitbase', 244, '02', 'Рублево Бизнес-Парк', 'Башня B', 'https://rb-park.ru/', pb_domain='pb1988.profitbase.ru', pb_referer='https://rb-park.ru', pb_house=133690)
 add('profitbase', 230, '01', 'ВАРСТ', 'ВАРСТ', 'https://wwgroup.ru/varst', pb_domain='pb15020.profitbase.ru', pb_referer='https://wwgroup.ru', pb_house=145922)
+add('sezar_city4', 245, '01', 'Сити-4', 'Блок Б', 'https://sezar-group.ru/commercial?project=city4', city4_block='Б', developer='Sezar Group')
+add('omni_tower', 161, '01', 'Omni Tower', 'Omni Tower', 'https://omnitower.moscow/offices/', developer='Sense')
 add('profitbase', 862, '01', 'Каминский', 'Каминский', 'https://wwgroup.ru/kaminskiy', pb_domain='pb15020.profitbase.ru', pb_referer='https://wwgroup.ru', pb_house=156593)
 
 # --- Upside Кунцево (Bitrix API)
@@ -140,8 +144,8 @@ _stone(196, '03', 'STONE Ходынка I', 'Башня H3', 'catalog/offices/kh
 _stone(194, '02', 'STONE Савеловская', 'Башня 2', 'catalog/offices/savelovskaya', '1,7065', 'Башня 2')
 
 # --- Upside Ямская
-add('upside_yamskaya', 208, '01', 'Upside Ямская', 'Корпус 1', 'https://upside-yamskaya.ru/vizualnyj-vybor',
-    ay_complex='3c8fc3b8-ea20-4162-913f-9a704692f66f', ay_building=1)
+add('upside_offices', 208, '01', 'Upside Ямская', 'Корпус 1', 'https://upside.ru/ofisy/',
+    upside_code='yamskaya', upside_building='yamskaya-9', developer='Upside Development')
 
 for sub, house in (('01', 'Альфа'), ('02', 'Бета')):
     add('upside_tech', 254, sub, 'Upside Tech Сколково', f'Корпус {house}',
@@ -150,6 +154,8 @@ for sub, house in (('01', 'Альфа'), ('02', 'Бета')):
 
 # --- платформа Monique/Ida: KORP, РЕ:ПОРТ (карточки отрисовывает скрипт; догрузка кнопкой «Показать ещё»)
 add('monique_korp', 251, '01', 'KORP. Молодежная', 'Корпус 1', 'https://korp-akvilon.ru/commercial')
+add('korp_nagatinskaya', 878, '01', 'КОРП.Нагатинская', 'П1, 1-я очередь',
+    'https://korp-akvilon.ru/commercial/nagatinskaya', developer='Аквилон')
 add('monique', 288, '01', 'БЦ «РЕ:ПОРТ»', 'РЕ:ПОРТ', 'https://plus.dev/commercial',
     monique_project='Бизнес-центр РЕ:ПОРТ')
 add('monique', 269, '01', 'DIUS', 'Корпус 0', 'https://dius-mfk.ru/commercial')

@@ -5,7 +5,7 @@ import re, html, time
 import requests
 from urllib.parse import urljoin, urlparse, parse_qs
 from bs4 import BeautifulSoup
-from core import HEAD, num, Result, get
+from core import HEAD, num, Result, get, post
 
 URL = 'https://bc-sirenevyj-park.ru/ajax/getSelection.php'
 _cache = {}
@@ -38,7 +38,7 @@ def _post(index):
     last = None
     for i in range(3):
         try:
-            r = requests.post(URL, data={'AJAX': 'Y', 'TYPE': 'floor-plan', 'INDEX': index, 'PRE_FILTER': 'offices'}, headers=hdr, timeout=60)
+            r = post(URL, data={'AJAX': 'Y', 'TYPE': 'floor-plan', 'INDEX': index, 'PRE_FILTER': 'offices'}, headers=hdr, timeout=60)
             if r.status_code == 200:
                 if r.history or '/ajax/getSelection.php' not in r.url:
                     raise ValueError(f'AFI: запрос подбора перенаправлен на {r.url}; каталог требует проверки')

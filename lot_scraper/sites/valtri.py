@@ -77,16 +77,24 @@ def run(target):
     result = Result(target)
     try:
         rows = parse_catalog(get(CATALOG, timeout=15, retries=1).text)
-        offers = []
-        for row in rows:
-            url = CATALOG + '/' + str(row['id'])
-            page = get(url, timeout=15, retries=1)
-            if urlparse(page.url).netloc != 'valtri.moscow' or page.url.rstrip('/') != url:
-                raise ValueError('VÁLTRI: перенаправление с карточки')
-            offers.append((row, parse_detail(page.text, row), url))
     except Exception as exc:  # noqa: BLE001
         result.error = str(exc)
         return result
+    offers = []
+    failures = []
+    for row in rows:
+        url = CATALOG + '/' + str(row['id'])
+        try:
+            page = get(url, timeout=15, retries=1)
+            if urlparse(page.url).netloc != 'valtri.moscow' or page.url.rstrip('/') != url:
+                raise ValueError('VÁLTRI: перенаправление с карточки')
+            detail = parse_detail(page.text, row)
+        except Exception as exc:  # noqa: BLE001
+            failures.append(f'{row["number"]}: {exc}')
+            continue
+        offers.append((row, detail, url))
+    if failures:
+        result.notes.append('выгрузка неполная: карточки не подтверждены ' + '; '.join(failures))
     for row, detail, url in offers:
         result.add(lot_id=str(row['number']), lot_name='Офис', area=row['square'],
                    floor=detail['floor'], price_total=row['price'], price_m2=row['priceM'],

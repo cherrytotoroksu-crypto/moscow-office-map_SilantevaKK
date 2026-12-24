@@ -17,6 +17,8 @@ def response(page=1, project=2144):
     }
     data = {'props': {'pageProps': {'initialState': {'catalog': catalog}}}}
     result = Mock()
+    result.status_code = 200
+    result.headers = {}
     result.text = '<script id="__NEXT_DATA__" type="application/json">' + json.dumps(data) + '</script>'
     return result
 

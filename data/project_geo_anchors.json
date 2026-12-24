@@ -1,0 +1,147 @@
+{
+  "78": {
+    "subids": ["01"],
+    "previous": [[55.748361, 37.543775]],
+    "lat": 55.748432,
+    "lng": 37.543813,
+    "source": "https://archi.ru/projects/russia/17995/ofisnyi-neboskreb-u-mosta-bagration-moskva-siti",
+    "scope": "project_approximate"
+  },
+  "153": {
+    "subids": ["01"],
+    "previous": [[55.751624, 37.4278746825309]],
+    "lat": 55.662938,
+    "lng": 37.427408,
+    "source": "https://archi.ru/projects/russia/21139/interery-biznes-centra-maunt",
+    "scope": "project_approximate"
+  },
+  "159": {
+    "subids": ["01"],
+    "previous": [[55.717639, 37.775002]],
+    "lat": 55.717225,
+    "lng": 37.774551,
+    "source": "https://archi.ru/projects/russia/18611/biznes-centr-noon",
+    "scope": "project_approximate"
+  },
+  "164": {
+    "subids": ["01"],
+    "previous": [[55.751553, 37.539949]],
+    "lat": 55.751573,
+    "lng": 37.539893,
+    "source": "https://archi.ru/projects/russia/14366/tower",
+    "scope": "project_approximate"
+  },
+  "268": {
+    "subids": ["01"],
+    "previous": [[55.752219, 37.541865]],
+    "lat": 55.752105,
+    "lng": 37.542080,
+    "source": "https://archi.ru/projects/russia/21023/bc-sezar-tauer",
+    "scope": "project_approximate"
+  },
+  "117": {
+    "subids": ["01"],
+    "previous": [[55.69527, 37.58495]],
+    "lat": 55.780818,
+    "lng": 37.584241,
+    "source": "https://archi.ru/projects/russia/20241/biznes-centr-bell",
+    "scope": "project_approximate"
+  },
+  "141": {
+    "subids": ["02"],
+    "previous": [],
+    "lat": 55.857680,
+    "lng": 37.542507,
+    "source": "https://archi.ru/projects/russia/20492/bc-lavin",
+    "scope": "project_approximate"
+  },
+  "192": {
+    "subids": ["01", "02"],
+    "previous": [[55.748916, 37.68313]],
+    "lat": 55.748516,
+    "lng": 37.683777,
+    "source": "https://archi.ru/projects/russia/19335/stone-rimskaya",
+    "scope": "project_approximate"
+  },
+  "245": {
+    "subids": ["01", "02"],
+    "previous": [[55.747165, 37.541225]],
+    "lat": 55.747395,
+    "lng": 37.540950,
+    "source": "https://archi.ru/projects/russia/9740/siti",
+    "scope": "project_approximate"
+  },
+  "264": {
+    "subids": ["01", "02", "03"],
+    "previous": [[55.748686, 37.705274]],
+    "lat": 55.74744052987909,
+    "lng": 37.70687778724544,
+    "source": "https://www.mos.ru/upload/documents/files/5045/5_Prilojenie5.pdf#page=432",
+    "scope": "project_approximate"
+  },
+  "878": {
+    "subids": ["01"],
+    "previous": [],
+    "lat": 55.787150,
+    "lng": 37.668525,
+    "source": "https://archi.ru/projects/russia/20626/zhiloi-mnogofunkcionalnyi-kompleks-kod-sokolniki",
+    "scope": "project_approximate"
+  },
+  "628": {
+    "subids": ["01"],
+    "previous": [[55.789537, 37.677036]],
+    "lat": 55.7660934203191,
+    "lng": 37.510270816699,
+    "source": "https://www.mos.ru/upload/documents/files/1430/5_Prilojenie5.pdf#page=315",
+    "scope": "project_approximate"
+  },
+  "91": {
+    "subids": ["01"],
+    "previous": [[55.799628, 37.677036]],
+    "lat": 55.720877,
+    "lng": 37.677218,
+    "source": "https://orooms.ru/novostroyki/zhk-mypriority-dubrovka-14879/",
+    "scope": "project_approximate"
+  },
+  "289": {
+    "subids": [],
+    "previous": [],
+    "lat": 55.79372,
+    "lng": 37.60402,
+    "source": "https://prawdom.ru/dom.php?hm=sushhevskijval77_31+%EF%BF%BD%EF%BF%BD%EF%BF%BD.1",
+    "scope": "project_only"
+  },
+  "867": {
+    "subids": ["01", "02"],
+    "previous": [],
+    "lat": 55.73958,
+    "lng": 37.51164,
+    "source": "https://www.mos.ru/upload/documents/files/9349/1_Prilojenie2_ReestrMNO.pdf#page=245",
+    "scope": "project_approximate"
+  },
+  "244": {
+    "zoneFallback": "ZA-MKAD",
+    "subids": ["01", "02"],
+    "previous": [[55.800797, 37.381693]],
+    "lat": 55.801242664737,
+    "lng": 37.3828039763786,
+    "source": "https://realty-guide.ru/offices/objects/5c325a83-58b7-4322-946d-469162008ae8/?operation=Rent",
+    "scope": "project_approximate"
+  },
+  "253": {
+    "subids": ["01", "02"],
+    "previous": [[55.818786, 37.595546]],
+    "lat": 55.818763,
+    "lng": 37.596156,
+    "source": "https://2gis.ru/moscow/firm/70000001111743207",
+    "scope": "project_approximate"
+  },
+  "274": {
+    "subids": ["01", "02", "03", "04", "05"],
+    "previous": [[55.814897, 37.60098]],
+    "lat": 55.816376,
+    "lng": 37.601498,
+    "source": "https://archi.ru/projects/russia/16402/ostankino-business-park",
+    "scope": "project_approximate"
+  }
+}

@@ -13,6 +13,7 @@ from bs4 import BeautifulSoup
 from build_39 import svod_path
 from core import Result, get, normalize_sub_id, num
 from finishes import finish_fields
+from lot_attributes import structured_fields
 
 SITEMAP = 'https://www.sminex.com/sitemap/roompicker/sitemap.xml'
 SITEMAP_SLUGS = {'Мануфактура XIX': 'manufaktura-xix'}
@@ -131,8 +132,16 @@ def parse_card(html, url, project):
     price = offer.get('price')
     if not area or not num(area[1]) or not floor or not isinstance(price, (int, float)) or price <= 0:
         raise ValueError('В карточке отсутствуют точная площадь, этаж или цена')
+    terrace = {}
+    for label, key in [('Терраса', 'terrace'), ('Площадь террасы', 'terrace_area')]:
+        if fields.get(label):
+            terrace[key] = fields[label]
+    attributes = structured_fields(terrace, url)
+    if attributes.get('flags'):
+        flags.append(attributes.pop('flags'))
     return dict(lot_id=number[1], lot_name='Офис', area=num(area[1]), floor=int(floor[1]),
                 price_total=price, status='В продаже', url=url, flags='; '.join(dict.fromkeys(flags)) or None,
+                **attributes,
                 **(finish_fields(fields['Отделка'], url) if fields.get('Отделка') else {}))
 
 
@@ -151,9 +160,9 @@ def run(target):
         try:
             page = get(url, timeout=12, retries=2, status_codes=(200, 404, 410))
             if page.status_code != 200:
-                return None, f'HTTP {page.status_code}'
+                return None, f'{url}: HTTP {page.status_code}'
             if _card_key(page.url) != _card_key(url):
-                return None, 'перенаправление с карточки'
+                return None, f'перенаправление с карточки {url} → {page.url}'
             lot = parse_card(page.content, url, target['sminex_project'])
             return lot, 'в продаже' if lot else 'бронь или закрытая карточка'
         except (RuntimeError, ValueError) as exc:

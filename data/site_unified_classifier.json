@@ -44,7 +44,8 @@
         "geo_bizFormed": null
       },
       "geo_source": "Координаты и границы карты",
-      "geo_review_status": "Координаты требуют проверки"
+      "geo_review_status": "Координаты требуют проверки",
+      "geo_bizForming": null
     },
     {
       "unified_id": "UC-VERIFIED-OKTYABRSKOE-POLE",
@@ -91,6 +92,8 @@
       },
       "geo_source": "Координаты и границы карты",
       "geo_review_status": "Координаты требуют проверки",
+      "geo_bizFormed": null,
+      "geo_bizForming": null,
       "registry_timeline": [
         {
           "sales_start_year": null,
@@ -3119,7 +3122,7 @@
       "geo_ao": "Северо-Западный",
       "geo_raion": "Покровское-Стрешнево",
       "geo_zone": "ТТК-МКАД",
-      "geo_submarket": "ТТК-МКАД Северо-Запад",
+      "geo_submarket": "ТТК-МКАД Запад",
       "geo_bizFormed": null,
       "geo_bizForming": null,
       "canonical_project_id": "46",
@@ -3501,7 +3504,7 @@
       "geo_ao": "Новомосковский",
       "geo_raion": "\"Мосрентген\"",
       "geo_zone": "за МКАД",
-      "geo_submarket": "За МКАД",
+      "geo_submarket": "Новая Москва",
       "geo_bizFormed": null,
       "geo_bizForming": null,
       "canonical_project_id": "51",
@@ -4757,7 +4760,7 @@
       "geo_ao": "Северо-Западный",
       "geo_raion": "Покровское-Стрешнево",
       "geo_zone": "ТТК-МКАД",
-      "geo_submarket": "ТТК-МКАД Северо-Запад",
+      "geo_submarket": "ТТК-МКАД Запад",
       "geo_bizFormed": null,
       "geo_bizForming": null,
       "canonical_project_id": "69",
@@ -5038,7 +5041,7 @@
       "review_reason": "no conservative layer match",
       "canonical_no": 214,
       "geo_ao": "Северо-Западный",
-      "geo_raion": "Хорошево-Мневники",
+      "geo_raion": "Хорошёво-Мнёвники",
       "geo_zone": "ТТК-МКАД",
       "geo_submarket": "ТТК-МКАД Запад",
       "geo_bizFormed": null,
@@ -5308,7 +5311,7 @@
       "review_reason": "no conservative layer match",
       "canonical_no": 555,
       "geo_ao": "Западный",
-      "geo_raion": "Филевский Парк",
+      "geo_raion": "Дорогомилово",
       "geo_zone": "ТТК-МКАД",
       "geo_submarket": "ТТК-МКАД Запад",
       "geo_bizFormed": null,
@@ -5383,9 +5386,9 @@
       "commission_year": 2030,
       "commission_quarter": null,
       "status": "Строится",
-      "latitude": 55.748361,
-      "longitude": 37.543775,
-      "coordinates_status": "workbook_reference",
+      "latitude": 55.748432,
+      "longitude": 37.543813,
+      "coordinates_status": "project_anchor_approximate",
       "legacy_ids": [],
       "quarter_offer_refs": [],
       "market_channel": [],
@@ -5405,7 +5408,7 @@
       "geo_ao": "Центральный",
       "geo_raion": "Пресненский",
       "geo_zone": "СК-ТТК",
-      "geo_submarket": "ТТК Запад",
+      "geo_submarket": "Москва-Сити",
       "geo_bizFormed": "Москва-Сити",
       "geo_bizForming": "Москва-Сити",
       "canonical_project_id": "78",
@@ -5419,7 +5422,7 @@
       "data_source": "Аудированный классификатор",
       "canonical_building_id": "78:01",
       "geo_source": "Координаты и границы карты",
-      "geo_review_status": "Координаты требуют проверки",
+      "geo_review_status": "Приблизительная точка проекта",
       "expert_previous_values": {
         "developer": "Галс-Девелопмент",
         "market_status": null,
@@ -5470,7 +5473,8 @@
         "basis": "Проверенное соответствие названия и адреса",
         "source_url": null,
         "website": null
-      }
+      },
+      "geo_anchor_source": "https://archi.ru/projects/russia/17995/ofisnyi-neboskreb-u-mosta-bagration-moskva-siti"
     },
     {
       "unified_id": "UC-OBJ-0130",
@@ -5508,7 +5512,7 @@
       "review_reason": "no conservative layer match",
       "canonical_no": 697,
       "geo_ao": "Северо-Западный",
-      "geo_raion": "Хорошево-Мневники",
+      "geo_raion": "Хорошёво-Мнёвники",
       "geo_zone": "ТТК-МКАД",
       "geo_submarket": "ТТК-МКАД Запад",
       "geo_bizFormed": null,
@@ -5699,7 +5703,7 @@
       "review_reason": "no conservative layer match",
       "canonical_no": 284,
       "geo_ao": "Центральный",
-      "geo_raion": "Пресненский район",
+      "geo_raion": "Пресненский",
       "geo_zone": "ТТК-МКАД",
       "geo_submarket": "ТТК-МКАД Запад",
       "geo_bizFormed": null,
@@ -6396,9 +6400,9 @@
       "review_reason": "no conservative layer match",
       "canonical_no": 182,
       "geo_ao": "Западный",
-      "geo_raion": "Хорошево-Мневники",
-      "geo_zone": "СК-ТТК",
-      "geo_submarket": "ТТК Юг",
+      "geo_raion": "Филёвский Парк",
+      "geo_zone": "ТТК-МКАД",
+      "geo_submarket": "ТТК-МКАД Запад",
       "geo_bizFormed": null,
       "geo_bizForming": null,
       "canonical_project_id": "90",
@@ -6492,9 +6496,9 @@
       "commission_year": 2029,
       "commission_quarter": null,
       "status": "Проектный",
-      "latitude": 55.799628,
-      "longitude": 37.677036,
-      "coordinates_status": "workbook_reference",
+      "latitude": 55.720877,
+      "longitude": 37.677218,
+      "coordinates_status": "project_anchor_approximate",
       "legacy_ids": [],
       "quarter_offer_refs": [],
       "market_channel": [],
@@ -6516,7 +6520,7 @@
       "geo_ao": "Юго-Восточный",
       "geo_raion": "Южнопортовый",
       "geo_zone": "СК-ТТК",
-      "geo_submarket": "ТТК Юг",
+      "geo_submarket": "ТТК Восток",
       "geo_bizFormed": null,
       "geo_bizForming": null,
       "canonical_project_id": "91",
@@ -6529,7 +6533,7 @@
       "data_source": "Аудированный классификатор",
       "canonical_building_id": "91:01",
       "geo_source": "Координаты и границы карты",
-      "geo_review_status": "По точным координатам",
+      "geo_review_status": "Приблизительная точка проекта",
       "expert_previous_values": {
         "market_status": null,
         "construction_stage": null,
@@ -6577,7 +6581,8 @@
         "basis": "Точное название и проверка адреса",
         "source_url": "https://t.me/stroi_news/6446",
         "website": null
-      }
+      },
+      "geo_anchor_source": "https://orooms.ru/novostroyki/zhk-mypriority-dubrovka-14879/"
     },
     {
       "unified_id": "UC-OBJ-0155",
@@ -7032,7 +7037,7 @@
       "subid": "01",
       "tower_label": "БЦ «Звенигородская от Гранель»",
       "geo_ao": "Северо-Западный",
-      "geo_raion": "Хорошево-Мневники",
+      "geo_raion": "Хорошёво-Мнёвники",
       "geo_zone": "ТТК-МКАД",
       "geo_submarket": "ТТК-МКАД Запад",
       "geo_bizFormed": null,
@@ -7500,7 +7505,7 @@
       "review_reason": "no conservative layer match",
       "canonical_no": 655,
       "geo_ao": "Западный",
-      "geo_raion": "Кунцево",
+      "geo_raion": "Можайский",
       "geo_zone": "за МКАД",
       "geo_submarket": "За МКАД",
       "geo_bizFormed": null,
@@ -8215,7 +8220,7 @@
       "subid": "01",
       "tower_label": "Ahead",
       "geo_ao": "Западный",
-      "geo_raion": "Филевский парк",
+      "geo_raion": "Филёвский Парк",
       "geo_zone": "ТТК-МКАД",
       "geo_submarket": "ТТК-МКАД Запад",
       "geo_bizFormed": null,
@@ -8447,7 +8452,7 @@
       "tower_label": "Корпус 1",
       "canonical_project_id": "112",
       "geo_ao": "Северный",
-      "geo_raion": "Хорошевский",
+      "geo_raion": "Хорошёвский",
       "geo_zone": "ТТК-МКАД",
       "geo_submarket": "ТТК-МКАД Северо-Запад",
       "geo_bizFormed": "Ленинградский",
@@ -8601,7 +8606,7 @@
       "tower_label": "Корпус 2",
       "canonical_project_id": "112",
       "geo_ao": "Северный",
-      "geo_raion": "Хорошевский",
+      "geo_raion": "Хорошёвский",
       "geo_zone": "ТТК-МКАД",
       "geo_submarket": "ТТК-МКАД Северо-Запад",
       "geo_bizFormed": "Ленинградский",
@@ -8752,7 +8757,7 @@
       "subid": "01",
       "tower_label": "",
       "geo_ao": "Северный",
-      "geo_raion": "Хорошевский район",
+      "geo_raion": "Хорошёвский",
       "geo_zone": "ТТК-МКАД",
       "geo_submarket": "ТТК-МКАД Запад",
       "geo_bizFormed": null,
@@ -8937,9 +8942,9 @@
       "subid": "01",
       "tower_label": "",
       "geo_ao": "Северо-Западный",
-      "geo_raion": "Хорошево-Мневники",
+      "geo_raion": "Хорошёво-Мнёвники",
       "geo_zone": "ТТК-МКАД",
-      "geo_submarket": "ТТК-МКАД Северо-Запад",
+      "geo_submarket": "ТТК-МКАД Запад",
       "geo_bizFormed": null,
       "geo_bizForming": null,
       "project_name": "Avium",
@@ -9115,9 +9120,9 @@
       "tower_label": "Башня B",
       "canonical_project_id": "115",
       "geo_ao": "Северо-Западный",
-      "geo_raion": "Хорошево-Мневники",
+      "geo_raion": "Хорошёво-Мнёвники",
       "geo_zone": "ТТК-МКАД",
-      "geo_submarket": "ТТК-МКАД Северо-Запад",
+      "geo_submarket": "ТТК-МКАД Запад",
       "geo_bizFormed": null,
       "geo_bizForming": null,
       "project_name": "Avium",
@@ -9295,7 +9300,7 @@
       "review_reason": "no conservative layer match",
       "canonical_no": 119,
       "geo_ao": "Северо-Западный",
-      "geo_raion": "Хорошево-Мневники",
+      "geo_raion": "Хорошёво-Мнёвники",
       "geo_zone": "ТТК-МКАД",
       "geo_submarket": "ТТК-МКАД Запад",
       "geo_bizFormed": null,
@@ -9366,9 +9371,9 @@
       "commission_year": 2029,
       "commission_quarter": 2,
       "status": "Строится",
-      "latitude": 55.69527,
-      "longitude": 37.58495,
-      "coordinates_status": "workbook_reference",
+      "latitude": 55.780818,
+      "longitude": 37.584241,
+      "coordinates_status": "project_anchor_approximate",
       "legacy_ids": [
         "proj-117"
       ],
@@ -9409,7 +9414,7 @@
       "geo_raion": "Беговой",
       "geo_zone": "СК-ТТК",
       "geo_submarket": "ТТК Север",
-      "geo_bizFormed": null,
+      "geo_bizFormed": "Ленинградский",
       "geo_bizForming": null,
       "project_name": "Bell",
       "building_parts": [
@@ -9450,7 +9455,7 @@
       },
       "commission_date_kind": "commission_planned",
       "geo_source": "Координаты и границы карты",
-      "geo_review_status": "Координаты требуют проверки",
+      "geo_review_status": "Приблизительная точка проекта",
       "previous_source_values": {
         "cls": "Prime",
         "gba": 84790,
@@ -9518,6 +9523,7 @@
         "source_url": null,
         "website": null
       },
+      "geo_anchor_source": "https://archi.ru/projects/russia/20241/biznes-centr-bell",
       "registry_timeline": [
         {
           "sales_start_year": null,
@@ -9571,7 +9577,7 @@
       "review_reason": "no conservative layer match",
       "canonical_no": 126,
       "geo_ao": "Северо-Западный",
-      "geo_raion": "Хорошево-Мневники",
+      "geo_raion": "Хорошёво-Мнёвники",
       "geo_zone": "ТТК-МКАД",
       "geo_submarket": "ТТК-МКАД Запад",
       "geo_bizFormed": null,
@@ -9672,7 +9678,7 @@
       "geo_ao": "Южный",
       "geo_raion": "Нагатино-Садовники",
       "geo_zone": "ТТК-МКАД",
-      "geo_submarket": "ТТК-МКАД Юго-Запад",
+      "geo_submarket": "ТТК-МКАД Юг",
       "geo_bizFormed": null,
       "geo_bizForming": null,
       "canonical_project_id": "119",
@@ -9965,7 +9971,7 @@
       "subid": "01",
       "tower_label": "Fili Centre",
       "geo_ao": "Западный",
-      "geo_raion": "Филевский парк",
+      "geo_raion": "Филёвский Парк",
       "geo_zone": "ТТК-МКАД",
       "geo_submarket": "ТТК-МКАД Запад",
       "geo_bizFormed": null,
@@ -11241,7 +11247,7 @@
       "tower_label": "CREDO",
       "canonical_project_id": "134",
       "geo_ao": "Северо-Западный",
-      "geo_raion": "Хорошево-Мневники",
+      "geo_raion": "Хорошёво-Мнёвники",
       "geo_zone": "ТТК-МКАД",
       "geo_submarket": "ТТК-МКАД Запад",
       "geo_bizFormed": null,
@@ -11391,7 +11397,7 @@
       "tower_label": "MAST",
       "canonical_project_id": "134",
       "geo_ao": "Северо-Западный",
-      "geo_raion": "Хорошево-Мневники",
+      "geo_raion": "Хорошёво-Мнёвники",
       "geo_zone": "ТТК-МКАД",
       "geo_submarket": "ТТК-МКАД Запад",
       "geo_bizFormed": null,
@@ -11803,7 +11809,7 @@
       "geo_ao": "Западный",
       "geo_raion": "Раменки",
       "geo_zone": "ТТК-МКАД",
-      "geo_submarket": "ТТК-МКАД Юго-Запад",
+      "geo_submarket": "ТТК-МКАД Запад",
       "geo_bizFormed": null,
       "geo_bizForming": null,
       "canonical_project_id": "137",
@@ -12238,7 +12244,7 @@
       "review_reason": "no conservative layer match",
       "canonical_no": 212,
       "geo_ao": "Западный",
-      "geo_raion": "Дорогомилово",
+      "geo_raion": "Фили-Давыдково",
       "geo_zone": "ТТК-МКАД",
       "geo_submarket": "ТТК-МКАД Запад",
       "geo_bizFormed": null,
@@ -12592,7 +12598,7 @@
       "project_longitude": 37.543285,
       "project_phase_todo": "Монтаж средних этажей",
       "expert_source_label": "__БУДУЩИЕ ПРОЕКТЫ.xlsx · РАБОЧАЯ, строка 63",
-      "geo_source": "Рабочая таблица будущих проектов",
+      "geo_source": "Координаты и границы карты",
       "expert_districts": {
         "formed_district": "Другое",
         "forming_district": null
@@ -12609,6 +12615,12 @@
         "source_url": "https://workplace.forma.ru/projects/lavin",
         "website": "https://workplace.forma.ru/projects/lavin"
       },
+      "latitude": 55.85768,
+      "longitude": 37.542507,
+      "coordinates_status": "project_anchor_approximate",
+      "geo_anchor_source": "https://archi.ru/projects/russia/20492/bc-lavin",
+      "geo_review_status": "Приблизительная точка проекта",
+      "geo_ao": "Северный",
       "registry_timeline": [
         {
           "sales_start_year": null,
@@ -14170,9 +14182,9 @@
       "review_reason": "no conservative layer match",
       "canonical_no": 226,
       "geo_ao": "Новомосковский",
-      "geo_raion": "Коммунарка",
+      "geo_raion": "Сосенское",
       "geo_zone": "за МКАД",
-      "geo_submarket": "Новая Москва",
+      "geo_submarket": null,
       "geo_bizFormed": null,
       "geo_bizForming": "Новая Москва",
       "canonical_project_id": "151",
@@ -14275,10 +14287,10 @@
       "canonical_project_id": "152",
       "subid": "01",
       "tower_label": "Корпус 1",
-      "geo_ao": "Северный",
-      "geo_raion": "Аэропорт",
-      "geo_zone": "ТТК-МКАД",
-      "geo_submarket": "ТТК-МКАД Север",
+      "geo_ao": "Центральный",
+      "geo_raion": "Пресненский",
+      "geo_zone": "СК-ТТК",
+      "geo_submarket": "Москва-Сити",
       "geo_bizFormed": "Москва-Сити",
       "geo_bizForming": "Москва-Сити",
       "project_name": "Mind",
@@ -14386,9 +14398,9 @@
       "commission_year": 2028,
       "commission_quarter": 2,
       "status": "Строится",
-      "latitude": 55.751624,
-      "longitude": 37.4278746825309,
-      "coordinates_status": "workbook_reference",
+      "latitude": 55.662938,
+      "longitude": 37.427408,
+      "coordinates_status": "project_anchor_approximate",
       "legacy_ids": [
         "proj-153"
       ],
@@ -14423,7 +14435,7 @@
       "geo_ao": "Западный",
       "geo_raion": "Солнцево",
       "geo_zone": "за МКАД",
-      "geo_submarket": "За МКАД",
+      "geo_submarket": "Новая Москва",
       "geo_bizFormed": null,
       "geo_bizForming": null,
       "project_name": "Mount",
@@ -14438,7 +14450,7 @@
       "sale_scheme_todo": "ДКПБВ",
       "canonical_building_id": "153:01",
       "geo_source": "Координаты и границы карты",
-      "geo_review_status": "Координаты требуют проверки",
+      "geo_review_status": "Приблизительная точка проекта",
       "previous_source_values": {
         "cls": "A",
         "gba": 37254,
@@ -14505,6 +14517,7 @@
         "source_url": "https://cre.ru/news/99080",
         "website": "https://workplace.forma.ru/projects/mount"
       },
+      "geo_anchor_source": "https://archi.ru/projects/russia/21139/interery-biznes-centra-maunt",
       "registry_timeline": [
         {
           "sales_start_year": null,
@@ -14560,7 +14573,7 @@
       "review_reason": "На участке планируются два корпуса. По публикации 15 декабря открыто бронирование, договоры планируют подписывать в феврале 2027. Восьмиэтажный корпус предлагается целиком, 24-этажный отдельными офисами. Площадь около 40 500 м² арендопригодной, около 62 600 м² общей. Деление площади по корпусам не подтверждено. Значения GBA и GLA отдельных корпусов не опубликованы, поле 01 представляет проект до уточнения состава. Точные значения 62 635 и 40 578 м² взяты из экспертной таблицы будущих проектов; публичная публикация округляет площади.",
       "canonical_no": 229,
       "geo_ao": "Северный",
-      "geo_raion": "Хорошевский",
+      "geo_raion": "Хорошёвский",
       "geo_zone": "ТТК-МКАД",
       "geo_submarket": "ТТК-МКАД Северо-Запад",
       "geo_bizFormed": "Ленинградский",
@@ -15052,9 +15065,9 @@
       "commission_year": 2027,
       "commission_quarter": null,
       "status": "Строится",
-      "latitude": 55.717639,
-      "longitude": 37.775002,
-      "coordinates_status": "workbook_reference",
+      "latitude": 55.717225,
+      "longitude": 37.774551,
+      "coordinates_status": "project_anchor_approximate",
       "legacy_ids": [
         "proj-159"
       ],
@@ -15094,7 +15107,7 @@
       "geo_ao": "Юго-Восточный",
       "geo_raion": "Рязанский",
       "geo_zone": "ТТК-МКАД",
-      "geo_submarket": "ТТК-МКАД Юг",
+      "geo_submarket": "ТТК-МКАД Восток",
       "geo_bizFormed": null,
       "geo_bizForming": null,
       "project_name": "NOON",
@@ -15121,7 +15134,7 @@
         }
       ],
       "geo_source": "Координаты и границы карты",
-      "geo_review_status": "Координаты требуют проверки",
+      "geo_review_status": "Приблизительная точка проекта",
       "previous_source_values": {
         "cls": "B",
         "gba": 16400,
@@ -15185,6 +15198,7 @@
         "source_url": null,
         "website": null
       },
+      "geo_anchor_source": "https://archi.ru/projects/russia/18611/biznes-centr-noon",
       "registry_timeline": [
         {
           "sales_start_year": null,
@@ -15543,7 +15557,7 @@
       "geo_ao": "Центральный",
       "geo_raion": "Пресненский",
       "geo_zone": "СК-ТТК",
-      "geo_submarket": "ТТК Запад",
+      "geo_submarket": "ТТК Север",
       "geo_bizFormed": null,
       "geo_bizForming": null,
       "canonical_project_id": "163",
@@ -15612,9 +15626,9 @@
       "commission_year": 2030,
       "commission_quarter": 2,
       "status": "Строится",
-      "latitude": 55.751553,
-      "longitude": 37.539949,
-      "coordinates_status": "workbook_reference",
+      "latitude": 55.751573,
+      "longitude": 37.539893,
+      "coordinates_status": "project_anchor_approximate",
       "legacy_ids": [
         "proj-164"
       ],
@@ -15654,7 +15668,7 @@
       "geo_ao": "Центральный",
       "geo_raion": "Пресненский",
       "geo_zone": "СК-ТТК",
-      "geo_submarket": "ТТК Запад",
+      "geo_submarket": "Москва-Сити",
       "geo_bizFormed": "Москва-Сити",
       "geo_bizForming": "Москва-Сити",
       "project_name": "One Tower",
@@ -15699,7 +15713,7 @@
         "geo_submarket": "Сити (ТТК Запад) / City (TTR West)"
       },
       "geo_source": "Координаты и границы карты",
-      "geo_review_status": "Координаты требуют проверки",
+      "geo_review_status": "Приблизительная точка проекта",
       "previous_source_values": {
         "cls": "A",
         "gba": 281608,
@@ -15765,6 +15779,7 @@
         "source_url": null,
         "website": null
       },
+      "geo_anchor_source": "https://archi.ru/projects/russia/14366/tower",
       "registry_timeline": [
         {
           "sales_start_year": 2025,
@@ -16129,8 +16144,8 @@
       "canonical_project_id": "168",
       "subid": "01",
       "tower_label": "",
-      "geo_ao": "Северный",
-      "geo_raion": "Хорошевский район",
+      "geo_ao": "Центральный",
+      "geo_raion": "Пресненский",
       "geo_zone": "ТТК-МКАД",
       "geo_submarket": "ТТК-МКАД Запад",
       "geo_bizFormed": null,
@@ -16679,7 +16694,15 @@
       ],
       "data_as_of": null,
       "data_source": "Аудированный классификатор",
-      "canonical_building_id": "172:01"
+      "canonical_building_id": "172:01",
+      "geo_ao": null,
+      "geo_raion": null,
+      "geo_zone": null,
+      "geo_submarket": null,
+      "geo_bizFormed": null,
+      "geo_bizForming": null,
+      "geo_source": null,
+      "geo_review_status": "Координаты не подтверждены"
     },
     {
       "unified_id": "UC-OBJ-0168",
@@ -17058,7 +17081,15 @@
       ],
       "data_as_of": null,
       "data_source": "Аудированный классификатор",
-      "canonical_building_id": "176:01"
+      "canonical_building_id": "176:01",
+      "geo_ao": null,
+      "geo_raion": null,
+      "geo_zone": null,
+      "geo_submarket": null,
+      "geo_bizFormed": null,
+      "geo_bizForming": null,
+      "geo_source": null,
+      "geo_review_status": "Координаты не подтверждены"
     },
     {
       "unified_id": "UC-OBJ-0683",
@@ -17285,7 +17316,15 @@
       ],
       "data_as_of": null,
       "data_source": "Аудированный классификатор",
-      "canonical_building_id": "178:01"
+      "canonical_building_id": "178:01",
+      "geo_ao": null,
+      "geo_raion": null,
+      "geo_zone": null,
+      "geo_submarket": null,
+      "geo_bizFormed": null,
+      "geo_bizForming": null,
+      "geo_source": null,
+      "geo_review_status": "Координаты не подтверждены"
     },
     {
       "unified_id": "UC-OBJ-0247",
@@ -17326,7 +17365,7 @@
       "geo_ao": "Юго-Восточный",
       "geo_raion": "Нижегородский",
       "geo_zone": "ТТК-МКАД",
-      "geo_submarket": "ТТК-МКАД Юг",
+      "geo_submarket": "ТТК-МКАД Восток",
       "geo_bizFormed": null,
       "geo_bizForming": null,
       "canonical_project_id": "179",
@@ -18057,7 +18096,7 @@
       "canonical_no": 278,
       "geo_ao": "Центральный",
       "geo_raion": "Хамовники",
-      "geo_zone": "СК-ТТК",
+      "geo_zone": "ТТК-МКАД",
       "geo_submarket": "ТТК Запад",
       "geo_bizFormed": null,
       "geo_bizForming": null,
@@ -18727,6 +18766,8 @@
         "project_aboveground_area",
         "project_office_area"
       ],
+      "geo_source": null,
+      "geo_review_status": "Координаты не подтверждены",
       "registry_timeline": [
         {
           "sales_start_year": 2024,
@@ -18803,7 +18844,7 @@
       "tower_label": "Башня M3.1",
       "canonical_project_id": "189",
       "geo_ao": "Северо-Западный",
-      "geo_raion": "Хорошево-Мневники",
+      "geo_raion": "Хорошёво-Мнёвники",
       "geo_zone": "ТТК-МКАД",
       "geo_submarket": "ТТК-МКАД Запад",
       "geo_bizFormed": null,
@@ -18949,7 +18990,7 @@
       "tower_label": "Башня M3.2",
       "canonical_project_id": "189",
       "geo_ao": "Северо-Западный",
-      "geo_raion": "Хорошево-Мневники",
+      "geo_raion": "Хорошёво-Мнёвники",
       "geo_zone": "ТТК-МКАД",
       "geo_submarket": "ТТК-МКАД Запад",
       "geo_bizFormed": null,
@@ -19086,7 +19127,7 @@
       "review_reason": "no conservative layer match",
       "canonical_no": 282,
       "geo_ao": "Западный",
-      "geo_raion": "Филевский Парк",
+      "geo_raion": "Филёвский Парк",
       "geo_zone": "ТТК-МКАД",
       "geo_submarket": "ТТК-МКАД Запад",
       "geo_bizFormed": null,
@@ -19248,9 +19289,9 @@
       "commission_year": 2028,
       "commission_quarter": 2,
       "status": "Строится",
-      "latitude": 55.748916,
-      "longitude": 37.68313,
-      "coordinates_status": "unverified",
+      "latitude": 55.748516,
+      "longitude": 37.683777,
+      "coordinates_status": "project_anchor_approximate",
       "legacy_ids": [
         "proj-192"
       ],
@@ -19292,8 +19333,8 @@
       "tower_label": "Башня R1",
       "geo_ao": "Юго-Восточный",
       "geo_raion": "Лефортово",
-      "geo_zone": "ТТК-МКАД",
-      "geo_submarket": "ТТК-МКАД Восток",
+      "geo_zone": "СК-ТТК",
+      "geo_submarket": "ТТК Восток",
       "geo_bizFormed": null,
       "geo_bizForming": null,
       "project_name": "STONE Римская",
@@ -19330,7 +19371,7 @@
         }
       ],
       "geo_source": "Координаты и границы карты",
-      "geo_review_status": "Координаты требуют проверки",
+      "geo_review_status": "Приблизительная точка проекта",
       "previous_source_values": {
         "cls": "A",
         "gba": 72100,
@@ -19398,6 +19439,7 @@
         "source_url": null,
         "website": null
       },
+      "geo_anchor_source": "https://archi.ru/projects/russia/19335/stone-rimskaya",
       "registry_timeline": [
         {
           "sales_start_year": null,
@@ -19426,9 +19468,9 @@
       "commission_year": 2028,
       "commission_quarter": null,
       "status": "Строится",
-      "latitude": 55.748916,
-      "longitude": 37.68313,
-      "coordinates_status": "unverified",
+      "latitude": 55.748516,
+      "longitude": 37.683777,
+      "coordinates_status": "project_anchor_approximate",
       "legacy_ids": [
         "proj-192",
         "tower-192-02"
@@ -19460,8 +19502,8 @@
       "canonical_project_id": "192",
       "geo_ao": "Юго-Восточный",
       "geo_raion": "Лефортово",
-      "geo_zone": "ТТК-МКАД",
-      "geo_submarket": "ТТК-МКАД Восток",
+      "geo_zone": "СК-ТТК",
+      "geo_submarket": "ТТК Восток",
       "geo_bizFormed": null,
       "geo_bizForming": null,
       "project_name": "STONE Римская",
@@ -19499,7 +19541,7 @@
         }
       ],
       "geo_source": "Координаты и границы карты",
-      "geo_review_status": "Координаты требуют проверки",
+      "geo_review_status": "Приблизительная точка проекта",
       "previous_source_values": {
         "cls": "A",
         "gba": 72100,
@@ -19567,6 +19609,7 @@
         "source_url": null,
         "website": null
       },
+      "geo_anchor_source": "https://archi.ru/projects/russia/19335/stone-rimskaya",
       "registry_timeline": [
         {
           "sales_start_year": null,
@@ -19951,7 +19994,15 @@
       ],
       "data_as_of": null,
       "data_source": "Аудированный классификатор",
-      "canonical_building_id": "195:01"
+      "canonical_building_id": "195:01",
+      "geo_ao": null,
+      "geo_raion": null,
+      "geo_zone": null,
+      "geo_submarket": null,
+      "geo_bizFormed": null,
+      "geo_bizForming": null,
+      "geo_source": null,
+      "geo_review_status": "Координаты не подтверждены"
     },
     {
       "unified_id": "UC-OBJ-ADD-225",
@@ -20009,7 +20060,7 @@
       "tower_label": "Башня H1",
       "canonical_project_id": "196",
       "geo_ao": "Северный",
-      "geo_raion": "Хорошевский",
+      "geo_raion": "Хорошёвский",
       "geo_zone": "ТТК-МКАД",
       "geo_submarket": "ТТК-МКАД Северо-Запад",
       "geo_bizFormed": "Ленинградский",
@@ -20154,7 +20205,7 @@
       "tower_label": "Башня H2",
       "canonical_project_id": "196",
       "geo_ao": "Северный",
-      "geo_raion": "Хорошевский",
+      "geo_raion": "Хорошёвский",
       "geo_zone": "ТТК-МКАД",
       "geo_submarket": "ТТК-МКАД Северо-Запад",
       "geo_bizFormed": "Ленинградский",
@@ -20303,7 +20354,7 @@
       "tower_label": "Башня H3",
       "canonical_project_id": "196",
       "geo_ao": "Северный",
-      "geo_raion": "Хорошевский",
+      "geo_raion": "Хорошёвский",
       "geo_zone": "ТТК-МКАД",
       "geo_submarket": "ТТК-МКАД Северо-Запад",
       "geo_bizFormed": "Ленинградский",
@@ -20478,7 +20529,7 @@
       "tower_label": "Башня G1",
       "canonical_project_id": "197",
       "geo_ao": "Северный",
-      "geo_raion": "Хорошевский",
+      "geo_raion": "Хорошёвский",
       "geo_zone": "ТТК-МКАД",
       "geo_submarket": "ТТК-МКАД Северо-Запад",
       "geo_bizFormed": "Ленинградский",
@@ -20630,7 +20681,7 @@
       "tower_label": "G2",
       "canonical_project_id": "197",
       "geo_ao": "Северный",
-      "geo_raion": "Хорошевский",
+      "geo_raion": "Хорошёвский",
       "geo_zone": "ТТК-МКАД",
       "geo_submarket": "ТТК-МКАД Северо-Запад",
       "geo_bizFormed": "Ленинградский",
@@ -20777,7 +20828,7 @@
       "tower_label": "Башня G3",
       "canonical_project_id": "197",
       "geo_ao": "Северный",
-      "geo_raion": "Хорошевский",
+      "geo_raion": "Хорошёвский",
       "geo_zone": "ТТК-МКАД",
       "geo_submarket": "ТТК-МКАД Северо-Запад",
       "geo_bizFormed": "Ленинградский",
@@ -20915,7 +20966,7 @@
       "review_reason": "no conservative layer match",
       "canonical_no": 292,
       "geo_ao": "Северо-Восточный",
-      "geo_raion": "Бутырский район",
+      "geo_raion": "Бутырский",
       "geo_zone": "ТТК-МКАД",
       "geo_submarket": "ТТК-МКАД Север",
       "geo_bizFormed": null,
@@ -21132,7 +21183,7 @@
       "subid": "01",
       "tower_label": "",
       "geo_ao": "Северный",
-      "geo_raion": "Хорошевский",
+      "geo_raion": "Хорошёвский",
       "geo_zone": "ТТК-МКАД",
       "geo_submarket": "ТТК-МКАД Северо-Запад",
       "geo_bizFormed": "Ленинградский",
@@ -22242,7 +22293,7 @@
       "subid": "01",
       "tower_label": "Корпус 1",
       "geo_ao": "Центральный",
-      "geo_raion": "Беговой",
+      "geo_raion": "Пресненский",
       "geo_zone": "СК-ТТК",
       "geo_submarket": "ТТК Север",
       "geo_bizFormed": "Белорусский",
@@ -22376,7 +22427,7 @@
       "geo_ao": "Северо-Восточный",
       "geo_raion": "Ростокино",
       "geo_zone": "ТТК-МКАД",
-      "geo_submarket": "ТТК-МКАД Восток",
+      "geo_submarket": "ТТК-МКАД Север",
       "geo_bizFormed": null,
       "geo_bizForming": null,
       "canonical_project_id": "210",
@@ -22560,7 +22611,7 @@
       "subid": "01",
       "tower_label": "",
       "geo_ao": "Северо-Западный",
-      "geo_raion": "Хорошево-Мневники",
+      "geo_raion": "Хорошёво-Мнёвники",
       "geo_zone": "ТТК-МКАД",
       "geo_submarket": "ТТК-МКАД Запад",
       "geo_bizFormed": null,
@@ -24128,8 +24179,8 @@
       "canonical_no": 351,
       "geo_ao": "Центральный",
       "geo_raion": "Тверской",
-      "geo_zone": "ЦДР (внутри БК)",
-      "geo_submarket": "ЦДР",
+      "geo_zone": "Центральное ядро (БК)",
+      "geo_submarket": "БК",
       "geo_bizFormed": "ЦДР",
       "geo_bizForming": null,
       "canonical_project_id": "223",
@@ -24967,7 +25018,7 @@
       "geo_ao": "Новомосковский",
       "geo_raion": "Сосенское",
       "geo_zone": "за МКАД",
-      "geo_submarket": "Новая Москва",
+      "geo_submarket": null,
       "geo_bizFormed": null,
       "geo_bizForming": "Новая Москва",
       "canonical_project_id": "232",
@@ -25182,7 +25233,7 @@
       "review_reason": "no conservative layer match",
       "canonical_no": 387,
       "geo_ao": "Центральный",
-      "geo_raion": "Пресненский район",
+      "geo_raion": "Пресненский",
       "geo_zone": "ТТК-МКАД",
       "geo_submarket": "ТТК-МКАД Запад",
       "geo_bizFormed": null,
@@ -25439,8 +25490,8 @@
       "geo_raion": "Щукино",
       "geo_zone": "ТТК-МКАД",
       "geo_submarket": "ТТК-МКАД Запад",
-      "geo_bizFormed": "",
-      "geo_bizForming": "",
+      "geo_bizFormed": null,
+      "geo_bizForming": null,
       "canonical_project_id": "237",
       "subid": "01",
       "project_name": "На Берзарина",
@@ -25591,9 +25642,9 @@
       "review_reason": "no conservative layer match",
       "canonical_no": 405,
       "geo_ao": "Новомосковский",
-      "geo_raion": "Коммунарка",
+      "geo_raion": "Сосенское",
       "geo_zone": "за МКАД",
-      "geo_submarket": "Новая Москва",
+      "geo_submarket": null,
       "geo_bizFormed": null,
       "geo_bizForming": "Новая Москва",
       "canonical_project_id": "239",
@@ -25693,9 +25744,9 @@
       "subid": "01",
       "tower_label": "",
       "geo_ao": "Новомосковский",
-      "geo_raion": "Коммунарка",
+      "geo_raion": "Сосенское",
       "geo_zone": "за МКАД",
-      "geo_submarket": "Новая Москва",
+      "geo_submarket": null,
       "geo_bizFormed": null,
       "geo_bizForming": "Новая Москва",
       "project_name": "Ольховая SKY",
@@ -26108,9 +26159,9 @@
       "commission_year": 2026,
       "commission_quarter": 3,
       "status": "Сдан",
-      "latitude": 55.800797,
-      "longitude": 37.381693,
-      "coordinates_status": "unverified",
+      "latitude": 55.801242664737,
+      "longitude": 37.3828039763786,
+      "coordinates_status": "project_anchor_approximate",
       "legacy_ids": [
         "proj-244",
         "rublevo-k1"
@@ -26179,7 +26230,7 @@
         "geo_submarket": "За МКАД Запад"
       },
       "geo_source": "Координаты и границы карты",
-      "geo_review_status": "Координаты требуют проверки",
+      "geo_review_status": "Приблизительная точка проекта",
       "previous_source_values": {
         "cls": "A",
         "gba": 73355,
@@ -26196,6 +26247,7 @@
         "project_total_area",
         "project_office_area"
       ],
+      "geo_anchor_source": "https://realty-guide.ru/offices/objects/5c325a83-58b7-4322-946d-469162008ae8/?operation=Rent",
       "registry_timeline": [
         {
           "sales_start_year": 2020,
@@ -26224,9 +26276,9 @@
       "commission_year": 2026,
       "commission_quarter": 3,
       "status": "Сдан",
-      "latitude": 55.800797,
-      "longitude": 37.381693,
-      "coordinates_status": "unverified",
+      "latitude": 55.801242664737,
+      "longitude": 37.3828039763786,
+      "coordinates_status": "project_anchor_approximate",
       "legacy_ids": [
         "proj-244",
         "rublevo-k2"
@@ -26295,7 +26347,7 @@
         "geo_submarket": "За МКАД Запад"
       },
       "geo_source": "Координаты и границы карты",
-      "geo_review_status": "Координаты требуют проверки",
+      "geo_review_status": "Приблизительная точка проекта",
       "previous_source_values": {
         "cls": "A",
         "gba": 32000,
@@ -26312,6 +26364,7 @@
         "project_total_area",
         "project_office_area"
       ],
+      "geo_anchor_source": "https://realty-guide.ru/offices/objects/5c325a83-58b7-4322-946d-469162008ae8/?operation=Rent",
       "registry_timeline": [
         {
           "sales_start_year": 2020,
@@ -26340,9 +26393,9 @@
       "commission_year": 2027,
       "commission_quarter": 2,
       "status": "Строится",
-      "latitude": 55.747165,
-      "longitude": 37.541225,
-      "coordinates_status": "unverified",
+      "latitude": 55.747395,
+      "longitude": 37.54095,
+      "coordinates_status": "project_anchor_approximate",
       "legacy_ids": [
         "proj-245",
         "city4-a"
@@ -26375,8 +26428,8 @@
       "canonical_project_id": "245",
       "geo_ao": "Центральный",
       "geo_raion": "Пресненский",
-      "geo_zone": "БК-СК",
-      "geo_submarket": "Сити (ТТК Запад)",
+      "geo_zone": "СК-ТТК",
+      "geo_submarket": "Москва-Сити",
       "geo_bizFormed": "Москва-Сити",
       "geo_bizForming": "Москва-Сити",
       "project_name": "Сити-4",
@@ -26388,7 +26441,7 @@
       "data_source": "Аудированный классификатор",
       "canonical_building_id": "245:01",
       "geo_source": "Координаты и границы карты",
-      "geo_review_status": "Координаты требуют проверки",
+      "geo_review_status": "Приблизительная точка проекта",
       "previous_source_values": {
         "cls": "A",
         "gba": 58800,
@@ -26458,6 +26511,7 @@
         "source_url": null,
         "website": null
       },
+      "geo_anchor_source": "https://archi.ru/projects/russia/9740/siti",
       "registry_timeline": [
         {
           "sales_start_year": null,
@@ -26486,9 +26540,9 @@
       "commission_year": 2027,
       "commission_quarter": 2,
       "status": "Строится",
-      "latitude": 55.747165,
-      "longitude": 37.541225,
-      "coordinates_status": "unverified",
+      "latitude": 55.747395,
+      "longitude": 37.54095,
+      "coordinates_status": "project_anchor_approximate",
       "legacy_ids": [
         "proj-245",
         "city4-b"
@@ -26521,8 +26575,8 @@
       "canonical_project_id": "245",
       "geo_ao": "Центральный",
       "geo_raion": "Пресненский",
-      "geo_zone": "БК-СК",
-      "geo_submarket": "Сити (ТТК Запад)",
+      "geo_zone": "СК-ТТК",
+      "geo_submarket": "Москва-Сити",
       "geo_bizFormed": "Москва-Сити",
       "geo_bizForming": "Москва-Сити",
       "project_name": "Сити-4",
@@ -26534,7 +26588,7 @@
       "data_source": "Аудированный классификатор",
       "canonical_building_id": "245:02",
       "geo_source": "Координаты и границы карты",
-      "geo_review_status": "Координаты требуют проверки",
+      "geo_review_status": "Приблизительная точка проекта",
       "previous_source_values": {
         "cls": "A",
         "gba": 26200,
@@ -26604,6 +26658,7 @@
         "source_url": null,
         "website": null
       },
+      "geo_anchor_source": "https://archi.ru/projects/russia/9740/siti",
       "registry_timeline": [
         {
           "sales_start_year": null,
@@ -26656,7 +26711,7 @@
       "geo_ao": "Новомосковский",
       "geo_raion": "Сосенское",
       "geo_zone": "за МКАД",
-      "geo_submarket": "Новая Москва",
+      "geo_submarket": null,
       "geo_bizFormed": null,
       "geo_bizForming": "Новая Москва",
       "canonical_project_id": "246",
@@ -26922,8 +26977,8 @@
       "construction_stage": "Проект",
       "construction_type": "Новое строительство",
       "implementation": "Продажа",
-      "geo_zone": "ТТК-МКАД",
-      "geo_submarket": "ТТК-МКАД Юг",
+      "geo_zone": null,
+      "geo_submarket": null,
       "mpt_krt": "КРТ",
       "headquarters": "нет",
       "geo_bizFormed": null,
@@ -26931,7 +26986,7 @@
       "project_status": "Проектный",
       "project_phase_todo": "Проект",
       "expert_source_label": "__БУДУЩИЕ ПРОЕКТЫ.xlsx · РАБОЧАЯ, строка 189",
-      "geo_source": "Рабочая таблица будущих проектов",
+      "geo_source": null,
       "expert_districts": {
         "formed_district": "Другое",
         "forming_district": null
@@ -26947,7 +27002,10 @@
         "basis": "Точное название и проверка адреса",
         "source_url": "https://t.me/officesmokingroom/665",
         "website": null
-      }
+      },
+      "geo_ao": null,
+      "geo_raion": null,
+      "geo_review_status": "Координаты не подтверждены"
     },
     {
       "unified_id": "UC-OBJ-0360",
@@ -27154,7 +27212,7 @@
       "subid": "01",
       "tower_label": "Эйлер",
       "geo_ao": "Западный",
-      "geo_raion": "Филевский парк",
+      "geo_raion": "Филёвский Парк",
       "geo_zone": "ТТК-МКАД",
       "geo_submarket": "ТТК-МКАД Запад",
       "geo_bizFormed": null,
@@ -27567,9 +27625,9 @@
       "commission_year": 2028,
       "commission_quarter": null,
       "status": "Строится",
-      "latitude": 55.818786,
-      "longitude": 37.595546,
-      "coordinates_status": "unverified",
+      "latitude": 55.818763,
+      "longitude": 37.596156,
+      "coordinates_status": "project_anchor_approximate",
       "legacy_ids": [
         "proj-253"
       ],
@@ -27604,7 +27662,7 @@
       "subid": "01",
       "tower_label": "Корпус 1",
       "geo_ao": "Северо-Восточный",
-      "geo_raion": "Бутырский район",
+      "geo_raion": "Бутырский",
       "geo_zone": "ТТК-МКАД",
       "geo_submarket": "ТТК-МКАД Север",
       "geo_bizFormed": null,
@@ -27621,7 +27679,7 @@
       "sale_scheme_todo": "ДКПБВ",
       "canonical_building_id": "253:01",
       "geo_source": "Координаты и границы карты",
-      "geo_review_status": "Координаты требуют проверки",
+      "geo_review_status": "Приблизительная точка проекта",
       "previous_source_values": {
         "cls": "A",
         "gba": 44854,
@@ -27684,6 +27742,7 @@
         "source_url": "https://t.me/Commers_Estate/3016",
         "website": null
       },
+      "geo_anchor_source": "https://2gis.ru/moscow/firm/70000001111743207",
       "registry_timeline": [
         {
           "sales_start_year": null,
@@ -27712,9 +27771,9 @@
       "commission_year": 2028,
       "commission_quarter": null,
       "status": "Строится",
-      "latitude": 55.818786,
-      "longitude": 37.595546,
-      "coordinates_status": "unverified",
+      "latitude": 55.818763,
+      "longitude": 37.596156,
+      "coordinates_status": "project_anchor_approximate",
       "legacy_ids": [
         "proj-253",
         "proj-253-02"
@@ -27744,7 +27803,7 @@
       "tower_label": "Корпус 2",
       "canonical_project_id": "253",
       "geo_ao": "Северо-Восточный",
-      "geo_raion": "Бутырский район",
+      "geo_raion": "Бутырский",
       "geo_zone": "ТТК-МКАД",
       "geo_submarket": "ТТК-МКАД Север",
       "geo_bizFormed": null,
@@ -27762,7 +27821,7 @@
       "sale_scheme_todo": "ДКПБВ",
       "canonical_building_id": "253:02",
       "geo_source": "Координаты и границы карты",
-      "geo_review_status": "Координаты требуют проверки",
+      "geo_review_status": "Приблизительная точка проекта",
       "previous_source_values": {
         "cls": "A",
         "gba": 44854,
@@ -27825,6 +27884,7 @@
         "source_url": "https://t.me/Commers_Estate/3016",
         "website": null
       },
+      "geo_anchor_source": "https://2gis.ru/moscow/firm/70000001111743207",
       "registry_timeline": [
         {
           "sales_start_year": null,
@@ -28431,7 +28491,7 @@
       "tower_label": "Небоскреб F1",
       "canonical_project_id": "258",
       "geo_ao": "Северный",
-      "geo_raion": "Хорошевский",
+      "geo_raion": "Хорошёвский",
       "geo_zone": "ТТК-МКАД",
       "geo_submarket": "ТТК-МКАД Северо-Запад",
       "geo_bizFormed": "Ленинградский",
@@ -28617,7 +28677,7 @@
       "tower_label": "Камерная башня F2",
       "canonical_project_id": "258",
       "geo_ao": "Северный",
-      "geo_raion": "Хорошевский",
+      "geo_raion": "Хорошёвский",
       "geo_zone": "ТТК-МКАД",
       "geo_submarket": "ТТК-МКАД Северо-Запад",
       "geo_bizFormed": "Ленинградский",
@@ -29226,7 +29286,7 @@
       "subid": "01",
       "tower_label": "Корпус 1, секция 3",
       "geo_ao": "Северо-Западный",
-      "geo_raion": "Хорошево-Мневники",
+      "geo_raion": "Хорошёво-Мнёвники",
       "geo_zone": "ТТК-МКАД",
       "geo_submarket": "ТТК-МКАД Запад",
       "geo_bizFormed": null,
@@ -29563,9 +29623,9 @@
       "commission_year": 2028,
       "commission_quarter": 2,
       "status": "Проектный",
-      "latitude": 55.748686,
-      "longitude": 37.705274,
-      "coordinates_status": "unverified",
+      "latitude": 55.74744052987909,
+      "longitude": 37.70687778724544,
+      "coordinates_status": "project_anchor_approximate",
       "legacy_ids": [
         "proj-264"
       ],
@@ -29616,7 +29676,7 @@
         "geo_submarket": null
       },
       "geo_source": "Координаты и границы карты",
-      "geo_review_status": "Координаты требуют проверки",
+      "geo_review_status": "Приблизительная точка проекта",
       "previous_source_values": {
         "cls": "B+",
         "gba": 37300.0,
@@ -29679,6 +29739,7 @@
         "source_url": null,
         "website": null
       },
+      "geo_anchor_source": "https://www.mos.ru/upload/documents/files/5045/5_Prilojenie5.pdf#page=432",
       "registry_timeline": [
         {
           "sales_start_year": null,
@@ -29773,7 +29834,7 @@
       "project_longitude": 37.705274,
       "project_phase_todo": "Монтаж средних этажей",
       "expert_source_label": "__БУДУЩИЕ ПРОЕКТЫ.xlsx · РАБОЧАЯ, строка 85",
-      "geo_source": "Рабочая таблица будущих проектов",
+      "geo_source": "Координаты и границы карты",
       "expert_districts": {
         "formed_district": "Другое",
         "forming_district": null
@@ -29790,6 +29851,12 @@
         "source_url": null,
         "website": null
       },
+      "latitude": 55.74744052987909,
+      "longitude": 37.70687778724544,
+      "coordinates_status": "project_anchor_approximate",
+      "geo_anchor_source": "https://www.mos.ru/upload/documents/files/5045/5_Prilojenie5.pdf#page=432",
+      "geo_review_status": "Приблизительная точка проекта",
+      "geo_ao": "Юго-Восточный",
       "registry_timeline": [
         {
           "sales_start_year": null,
@@ -29884,7 +29951,7 @@
       "project_longitude": 37.705274,
       "project_phase_todo": "Монтаж средних этажей",
       "expert_source_label": "__БУДУЩИЕ ПРОЕКТЫ.xlsx · РАБОЧАЯ, строка 85",
-      "geo_source": "Рабочая таблица будущих проектов",
+      "geo_source": "Координаты и границы карты",
       "expert_districts": {
         "formed_district": "Другое",
         "forming_district": null
@@ -29901,6 +29968,12 @@
         "source_url": null,
         "website": null
       },
+      "latitude": 55.74744052987909,
+      "longitude": 37.70687778724544,
+      "coordinates_status": "project_anchor_approximate",
+      "geo_anchor_source": "https://www.mos.ru/upload/documents/files/5045/5_Prilojenie5.pdf#page=432",
+      "geo_review_status": "Приблизительная точка проекта",
+      "geo_ao": "Юго-Восточный",
       "registry_timeline": [
         {
           "sales_start_year": null,
@@ -30099,9 +30172,9 @@
       "subid": "01",
       "tower_label": "",
       "geo_ao": "Новомосковский",
-      "geo_raion": "Внуково",
+      "geo_raion": "Внуковское",
       "geo_zone": "за МКАД",
-      "geo_submarket": "За МКАД",
+      "geo_submarket": "Новая Москва",
       "geo_bizFormed": null,
       "geo_bizForming": null,
       "project_name": "Ликова",
@@ -30328,9 +30401,9 @@
       "commission_year": 2030,
       "commission_quarter": null,
       "status": "Строится",
-      "latitude": 55.752219,
-      "longitude": 37.541865,
-      "coordinates_status": "workbook_reference",
+      "latitude": 55.752105,
+      "longitude": 37.54208,
+      "coordinates_status": "project_anchor_approximate",
       "legacy_ids": [
         "proj-268"
       ],
@@ -30361,7 +30434,7 @@
       "geo_ao": "Центральный",
       "geo_raion": "Пресненский",
       "geo_zone": "СК-ТТК",
-      "geo_submarket": "ТТК Запад",
+      "geo_submarket": "Москва-Сити",
       "geo_bizFormed": "Москва-Сити",
       "geo_bizForming": "Москва-Сити",
       "project_name": "Sezar Tower",
@@ -30372,7 +30445,7 @@
       "data_source": "Аудированный классификатор",
       "canonical_building_id": "268:01",
       "geo_source": "Координаты и границы карты",
-      "geo_review_status": "Координаты требуют проверки",
+      "geo_review_status": "Приблизительная точка проекта",
       "previous_source_values": {
         "cls": "A",
         "gba": 179502.0,
@@ -30436,6 +30509,7 @@
         "source_url": null,
         "website": null
       },
+      "geo_anchor_source": "https://archi.ru/projects/russia/21023/bc-sezar-tauer",
       "registry_timeline": [
         {
           "sales_start_year": null,
@@ -31130,7 +31204,7 @@
       "geo_ao": "Северо-Западный",
       "geo_raion": "Щукино",
       "geo_zone": "ТТК-МКАД",
-      "geo_submarket": "ТТК-МКАД Северо-Запад",
+      "geo_submarket": "ТТК-МКАД Запад",
       "geo_bizFormed": null,
       "geo_bizForming": null,
       "project_name": "Плэйн",
@@ -31240,9 +31314,9 @@
       "commission_year": 2025,
       "commission_quarter": 3,
       "status": "Введён",
-      "latitude": 55.814897,
-      "longitude": 37.60098,
-      "coordinates_status": "unverified",
+      "latitude": 55.816376,
+      "longitude": 37.601498,
+      "coordinates_status": "project_anchor_approximate",
       "legacy_ids": [
         "proj-274",
         "ostankino-k1"
@@ -31302,7 +31376,8 @@
       "data_source": "Аудированный классификатор",
       "canonical_building_id": "274:01",
       "geo_source": "Координаты и границы карты",
-      "geo_review_status": "Координаты требуют проверки",
+      "geo_review_status": "Приблизительная точка проекта",
+      "geo_anchor_source": "https://archi.ru/projects/russia/16402/ostankino-business-park",
       "registry_timeline": [
         {
           "sales_start_year": null,
@@ -31331,9 +31406,9 @@
       "commission_year": 2022,
       "commission_quarter": 4,
       "status": "Введён",
-      "latitude": 55.814897,
-      "longitude": 37.60098,
-      "coordinates_status": "unverified",
+      "latitude": 55.816376,
+      "longitude": 37.601498,
+      "coordinates_status": "project_anchor_approximate",
       "legacy_ids": [
         "proj-274",
         "ostankino-k23"
@@ -31393,7 +31468,8 @@
       "data_source": "Аудированный классификатор",
       "canonical_building_id": "274:02",
       "geo_source": "Координаты и границы карты",
-      "geo_review_status": "Координаты требуют проверки",
+      "geo_review_status": "Приблизительная точка проекта",
+      "geo_anchor_source": "https://archi.ru/projects/russia/16402/ostankino-business-park",
       "registry_timeline": [
         {
           "sales_start_year": null,
@@ -31422,9 +31498,9 @@
       "commission_year": 2023,
       "commission_quarter": 3,
       "status": "Введён",
-      "latitude": 55.814897,
-      "longitude": 37.60098,
-      "coordinates_status": "unverified",
+      "latitude": 55.816376,
+      "longitude": 37.601498,
+      "coordinates_status": "project_anchor_approximate",
       "legacy_ids": [
         "proj-274",
         "ostankino-k4"
@@ -31484,7 +31560,8 @@
       "data_source": "Аудированный классификатор",
       "canonical_building_id": "274:03",
       "geo_source": "Координаты и границы карты",
-      "geo_review_status": "Координаты требуют проверки",
+      "geo_review_status": "Приблизительная точка проекта",
+      "geo_anchor_source": "https://archi.ru/projects/russia/16402/ostankino-business-park",
       "registry_timeline": [
         {
           "sales_start_year": null,
@@ -31513,9 +31590,9 @@
       "commission_year": 2023,
       "commission_quarter": 3,
       "status": "Введён",
-      "latitude": 55.814897,
-      "longitude": 37.60098,
-      "coordinates_status": "unverified",
+      "latitude": 55.816376,
+      "longitude": 37.601498,
+      "coordinates_status": "project_anchor_approximate",
       "legacy_ids": [
         "proj-274",
         "ostankino-k5"
@@ -31575,7 +31652,8 @@
       "data_source": "Аудированный классификатор",
       "canonical_building_id": "274:04",
       "geo_source": "Координаты и границы карты",
-      "geo_review_status": "Координаты требуют проверки",
+      "geo_review_status": "Приблизительная точка проекта",
+      "geo_anchor_source": "https://archi.ru/projects/russia/16402/ostankino-business-park",
       "registry_timeline": [
         {
           "sales_start_year": null,
@@ -31604,9 +31682,9 @@
       "commission_year": 2024,
       "commission_quarter": 2,
       "status": "Введён",
-      "latitude": 55.814897,
-      "longitude": 37.60098,
-      "coordinates_status": "unverified",
+      "latitude": 55.816376,
+      "longitude": 37.601498,
+      "coordinates_status": "project_anchor_approximate",
       "legacy_ids": [
         "proj-274",
         "ostankino-k6"
@@ -31676,7 +31754,7 @@
         "geo_submarket": null
       },
       "geo_source": "Координаты и границы карты",
-      "geo_review_status": "Координаты требуют проверки",
+      "geo_review_status": "Приблизительная точка проекта",
       "previous_source_values": {
         "cls": "A",
         "gba": 22250,
@@ -31691,6 +31769,7 @@
         "gba",
         "gla"
       ],
+      "geo_anchor_source": "https://archi.ru/projects/russia/16402/ostankino-business-park",
       "registry_timeline": [
         {
           "sales_start_year": null,
@@ -32073,9 +32152,9 @@
       "subid": "01",
       "tower_label": "",
       "geo_ao": "Новомосковский",
-      "geo_raion": "Коммунарка",
+      "geo_raion": "Сосенское",
       "geo_zone": "за МКАД",
-      "geo_submarket": "За МКАД",
+      "geo_submarket": null,
       "geo_bizFormed": null,
       "geo_bizForming": "Новая Москва",
       "project_name": "Бизнес-хаб «Потапово»",
@@ -32194,9 +32273,9 @@
       "tower_label": "Корпус 2",
       "canonical_project_id": "278",
       "geo_ao": "Новомосковский",
-      "geo_raion": "Коммунарка",
+      "geo_raion": "Сосенское",
       "geo_zone": "за МКАД",
-      "geo_submarket": "За МКАД",
+      "geo_submarket": null,
       "geo_bizFormed": null,
       "geo_bizForming": "Новая Москва",
       "project_name": "Бизнес-хаб «Потапово»",
@@ -32316,9 +32395,9 @@
       "tower_label": "Корпус 3",
       "canonical_project_id": "278",
       "geo_ao": "Новомосковский",
-      "geo_raion": "Коммунарка",
+      "geo_raion": "Сосенское",
       "geo_zone": "за МКАД",
-      "geo_submarket": "За МКАД",
+      "geo_submarket": null,
       "geo_bizFormed": null,
       "geo_bizForming": "Новая Москва",
       "project_name": "Бизнес-хаб «Потапово»",
@@ -32814,7 +32893,7 @@
       "canonical_project_id": "280",
       "qa_notes": null,
       "geo_ao": "Северный",
-      "geo_raion": "Хорошевский",
+      "geo_raion": "Хорошёвский",
       "geo_zone": "ТТК-МКАД",
       "geo_submarket": "ТТК-МКАД Северо-Запад",
       "geo_bizFormed": "Ленинградский",
@@ -32965,7 +33044,7 @@
       "canonical_project_id": "280",
       "qa_notes": null,
       "geo_ao": "Северный",
-      "geo_raion": "Хорошевский",
+      "geo_raion": "Хорошёвский",
       "geo_zone": "ТТК-МКАД",
       "geo_submarket": "ТТК-МКАД Северо-Запад",
       "geo_bizFormed": "Ленинградский",
@@ -34909,7 +34988,7 @@
       "geo_ao": "Южный",
       "geo_raion": "Нагорный",
       "geo_zone": "ТТК-МКАД",
-      "geo_submarket": "ТТК-МКАД Юго-Запад",
+      "geo_submarket": "ТТК-МКАД Юг",
       "geo_bizFormed": null,
       "geo_bizForming": null,
       "canonical_project_id": "297",
@@ -35175,8 +35254,8 @@
       "canonical_no": 513,
       "geo_ao": "Центральный",
       "geo_raion": "Тверской",
-      "geo_zone": "ТТК-МКАД",
-      "geo_submarket": "ТТК-МКАД Запад",
+      "geo_zone": "СК-ТТК",
+      "geo_submarket": "ТТК Север",
       "geo_bizFormed": null,
       "geo_bizForming": "Савеловский деловой район",
       "canonical_project_id": "300",
@@ -35356,9 +35435,9 @@
       "review_reason": "no conservative layer match",
       "canonical_no": 515,
       "geo_ao": "Новомосковский",
-      "geo_raion": "Новомосковский",
+      "geo_raion": "Сосенское",
       "geo_zone": "за МКАД",
-      "geo_submarket": "Новая Москва",
+      "geo_submarket": null,
       "geo_bizFormed": null,
       "geo_bizForming": "Новая Москва",
       "canonical_project_id": "302",
@@ -35507,9 +35586,9 @@
       "review_reason": "no conservative layer match",
       "canonical_no": 524,
       "geo_ao": "Новомосковский",
-      "geo_raion": "Коммунарка",
+      "geo_raion": "Сосенское",
       "geo_zone": "за МКАД",
-      "geo_submarket": "Новая Москва",
+      "geo_submarket": null,
       "geo_bizFormed": null,
       "geo_bizForming": "Новая Москва",
       "canonical_project_id": "304",
@@ -35778,8 +35857,8 @@
       "canonical_no": 556,
       "geo_ao": "Центральный",
       "geo_raion": "Пресненский",
-      "geo_zone": "ЦДР (внутри БК)",
-      "geo_submarket": "ЦДР",
+      "geo_zone": "Центральное ядро (БК)",
+      "geo_submarket": "БК",
       "geo_bizFormed": "ЦДР",
       "geo_bizForming": null,
       "canonical_project_id": "307",
@@ -35959,7 +36038,7 @@
       "review_reason": "no conservative layer match",
       "canonical_no": 570,
       "geo_ao": "Западный",
-      "geo_raion": "Филевский Парк",
+      "geo_raion": "Филёвский Парк",
       "geo_zone": "ТТК-МКАД",
       "geo_submarket": "ТТК-МКАД Запад",
       "geo_bizFormed": null,
@@ -36140,9 +36219,9 @@
       "review_reason": "no conservative layer match",
       "canonical_no": 577,
       "geo_ao": "Новомосковский",
-      "geo_raion": "Коммунарка",
+      "geo_raion": "Сосенское",
       "geo_zone": "за МКАД",
-      "geo_submarket": "Новая Москва",
+      "geo_submarket": null,
       "geo_bizFormed": null,
       "geo_bizForming": "Новая Москва",
       "canonical_project_id": "311",
@@ -36463,9 +36542,9 @@
       "review_reason": "no conservative layer match",
       "canonical_no": 596,
       "geo_ao": "Новомосковский",
-      "geo_raion": "Коммунарка",
+      "geo_raion": "Сосенское",
       "geo_zone": "за МКАД",
-      "geo_submarket": "Новая Москва",
+      "geo_submarket": null,
       "geo_bizFormed": null,
       "geo_bizForming": "Новая Москва",
       "canonical_project_id": "315",
@@ -36743,9 +36822,9 @@
       "review_reason": "no conservative layer match",
       "canonical_no": 625,
       "geo_ao": "Новомосковский",
-      "geo_raion": "Коммунарка",
+      "geo_raion": "Сосенское",
       "geo_zone": "за МКАД",
-      "geo_submarket": "Новая Москва",
+      "geo_submarket": null,
       "geo_bizFormed": null,
       "geo_bizForming": "Новая Москва",
       "canonical_project_id": "318",
@@ -37789,7 +37868,7 @@
       "review_reason": "no conservative layer match",
       "canonical_no": 199,
       "geo_ao": "Северо-Западный",
-      "geo_raion": "Хорошево-Мневники",
+      "geo_raion": "Хорошёво-Мнёвники",
       "geo_zone": "ТТК-МКАД",
       "geo_submarket": "ТТК-МКАД Запад",
       "geo_bizFormed": null,
@@ -38717,7 +38796,7 @@
       "review_reason": "no conservative layer match",
       "canonical_no": 253,
       "geo_ao": "Западный",
-      "geo_raion": "Филевский Парк",
+      "geo_raion": "Филёвский Парк",
       "geo_zone": "ТТК-МКАД",
       "geo_submarket": "ТТК-МКАД Запад",
       "geo_bizFormed": null,
@@ -39564,7 +39643,7 @@
       "review_reason": "no conservative layer match",
       "canonical_no": 274,
       "geo_ao": "Центральный",
-      "geo_raion": "Пресненский район",
+      "geo_raion": "Пресненский",
       "geo_zone": "ТТК-МКАД",
       "geo_submarket": "ТТК-МКАД Запад",
       "geo_bizFormed": null,
@@ -39657,7 +39736,7 @@
       "geo_ao": "Центральный",
       "geo_raion": "Пресненский",
       "geo_zone": "СК-ТТК",
-      "geo_submarket": "ТТК Запад",
+      "geo_submarket": "Москва-Сити",
       "geo_bizFormed": "Москва-Сити",
       "geo_bizForming": "Москва-Сити",
       "canonical_project_id": "355",
@@ -40071,8 +40150,8 @@
       "canonical_no": 425,
       "geo_ao": "Западный",
       "geo_raion": "Ново-Переделкино",
-      "geo_zone": "ТТК-МКАД",
-      "geo_submarket": "ТТК-МКАД Запад",
+      "geo_zone": "за МКАД",
+      "geo_submarket": "Новая Москва",
       "geo_bizFormed": null,
       "geo_bizForming": null,
       "canonical_project_id": "360",
@@ -40253,8 +40332,8 @@
       "canonical_no": 312,
       "geo_ao": "Западный",
       "geo_raion": "Ново-Переделкино",
-      "geo_zone": "ТТК-МКАД",
-      "geo_submarket": "ТТК-МКАД Запад",
+      "geo_zone": "за МКАД",
+      "geo_submarket": "Новая Москва",
       "geo_bizFormed": null,
       "geo_bizForming": null,
       "canonical_project_id": "362",
@@ -40346,7 +40425,7 @@
       "geo_ao": "Северо-Западный",
       "geo_raion": "Щукино",
       "geo_zone": "ТТК-МКАД",
-      "geo_submarket": "ТТК-МКАД Северо-Запад",
+      "geo_submarket": "ТТК-МКАД Запад",
       "geo_bizFormed": null,
       "geo_bizForming": null,
       "canonical_project_id": "363",
@@ -40795,8 +40874,8 @@
       "canonical_no": 402,
       "geo_ao": "Центральный",
       "geo_raion": "Мещанский",
-      "geo_zone": "ЦДР (внутри БК)",
-      "geo_submarket": "ЦДР",
+      "geo_zone": "Центральное ядро (БК)",
+      "geo_submarket": "БК",
       "geo_bizFormed": "ЦДР",
       "geo_bizForming": null,
       "canonical_project_id": "368",
@@ -40920,7 +40999,7 @@
       "review_reason": "no conservative layer match",
       "canonical_no": 617,
       "geo_ao": "Центральный",
-      "geo_raion": "Пресненский район",
+      "geo_raion": "Пресненский",
       "geo_zone": "СК-ТТК",
       "geo_submarket": "ТТК Запад",
       "geo_bizFormed": "Москва-Сити",
@@ -41015,7 +41094,7 @@
       "review_reason": "no conservative layer match",
       "canonical_no": 461,
       "geo_ao": "Северный",
-      "geo_raion": "Хорошевский",
+      "geo_raion": "Хорошёвский",
       "geo_zone": "ТТК-МКАД",
       "geo_submarket": "ТТК-МКАД Северо-Запад",
       "geo_bizFormed": "Ленинградский",
@@ -41292,7 +41371,7 @@
       "geo_ao": "Северо-Восточный",
       "geo_raion": "Ростокино",
       "geo_zone": "ТТК-МКАД",
-      "geo_submarket": "ТТК-МКАД Восток",
+      "geo_submarket": "ТТК-МКАД Север",
       "geo_bizFormed": null,
       "geo_bizForming": null,
       "canonical_project_id": "373",
@@ -41467,7 +41546,7 @@
       "review_reason": "no conservative layer match",
       "canonical_no": 120,
       "geo_ao": "Северный",
-      "geo_raion": "Хорошевский район",
+      "geo_raion": "Хорошёвский",
       "geo_zone": "ТТК-МКАД",
       "geo_submarket": "ТТК-МКАД Запад",
       "geo_bizFormed": null,
@@ -41555,8 +41634,8 @@
       "canonical_no": 611,
       "geo_ao": "Южный",
       "geo_raion": "Даниловский",
-      "geo_zone": "ТТК-МКАД",
-      "geo_submarket": "ТТК-МКАД Юг",
+      "geo_zone": "СК-ТТК",
+      "geo_submarket": "ТТК Восток",
       "geo_bizFormed": null,
       "geo_bizForming": null,
       "canonical_project_id": "376",
@@ -41730,7 +41809,7 @@
       "review_reason": "no conservative layer match",
       "canonical_no": 327,
       "geo_ao": "Северный",
-      "geo_raion": "Хорошевский",
+      "geo_raion": "Хорошёвский",
       "geo_zone": "ТТК-МКАД",
       "geo_submarket": "ТТК-МКАД Северо-Запад",
       "geo_bizFormed": "Ленинградский",
@@ -42210,7 +42289,7 @@
       "review_reason": "no conservative layer match",
       "canonical_no": 380,
       "geo_ao": "Центральный",
-      "geo_raion": "Пресненский район",
+      "geo_raion": "Пресненский",
       "geo_zone": "СК-ТТК",
       "geo_submarket": "ТТК Запад",
       "geo_bizFormed": "Москва-Сити",
@@ -42382,7 +42461,7 @@
       "review_reason": "no conservative layer match",
       "canonical_no": 563,
       "geo_ao": "Северный",
-      "geo_raion": "Хорошевский",
+      "geo_raion": "Хорошёвский",
       "geo_zone": "ТТК-МКАД",
       "geo_submarket": "ТТК-МКАД Северо-Запад",
       "geo_bizFormed": "Ленинградский",
@@ -42472,7 +42551,7 @@
       "geo_ao": "Северный",
       "geo_raion": "Хорошёвский",
       "geo_zone": "ТТК-МКАД",
-      "geo_submarket": "ТТК-МКАД Северо-Запад",
+      "geo_submarket": "ТТК-МКАД Запад",
       "geo_bizFormed": null,
       "geo_bizForming": "Большой Сити",
       "canonical_project_id": "388",
@@ -43110,7 +43189,7 @@
       "geo_ao": "Западный",
       "geo_raion": "Раменки",
       "geo_zone": "ТТК-МКАД",
-      "geo_submarket": "ТТК-МКАД Юго-Запад",
+      "geo_submarket": "ТТК-МКАД Запад",
       "geo_bizFormed": null,
       "geo_bizForming": null,
       "canonical_project_id": "395",
@@ -43195,9 +43274,9 @@
       "review_reason": "no conservative layer match",
       "canonical_no": 232,
       "geo_ao": "Новомосковский",
-      "geo_raion": "Коммунарка",
+      "geo_raion": "Сосенское",
       "geo_zone": "за МКАД",
-      "geo_submarket": "Новая Москва",
+      "geo_submarket": null,
       "geo_bizFormed": null,
       "geo_bizForming": "Новая Москва",
       "canonical_project_id": "396",
@@ -43549,7 +43628,7 @@
       "geo_ao": "Западный",
       "geo_raion": "Можайский",
       "geo_zone": "ТТК-МКАД",
-      "geo_submarket": "ТТК-МКАД Юго-Запад",
+      "geo_submarket": "ТТК-МКАД Запад",
       "geo_bizFormed": null,
       "geo_bizForming": "Кутузовский деловой район",
       "canonical_project_id": "400",
@@ -43807,7 +43886,7 @@
       "geo_ao": "Западный",
       "geo_raion": "Очаково-Матвеевское",
       "geo_zone": "ТТК-МКАД",
-      "geo_submarket": "ТТК-МКАД Юго-Запад",
+      "geo_submarket": "ТТК-МКАД Запад",
       "geo_bizFormed": null,
       "geo_bizForming": null,
       "canonical_project_id": "403",
@@ -44462,7 +44541,15 @@
       ],
       "data_as_of": null,
       "data_source": "Аудированный классификатор",
-      "canonical_building_id": "414:01"
+      "canonical_building_id": "414:01",
+      "geo_ao": null,
+      "geo_raion": null,
+      "geo_zone": null,
+      "geo_submarket": null,
+      "geo_bizFormed": null,
+      "geo_bizForming": null,
+      "geo_source": null,
+      "geo_review_status": "Координаты не подтверждены"
     },
     {
       "unified_id": "UC-OBJ-0470",
@@ -47966,7 +48053,15 @@
       ],
       "data_as_of": null,
       "data_source": "Аудированный классификатор",
-      "canonical_building_id": "482:01"
+      "canonical_building_id": "482:01",
+      "geo_ao": null,
+      "geo_raion": null,
+      "geo_zone": null,
+      "geo_submarket": null,
+      "geo_bizFormed": null,
+      "geo_bizForming": null,
+      "geo_source": null,
+      "geo_review_status": "Координаты не подтверждены"
     },
     {
       "unified_id": "UC-OBJ-0565",
@@ -51453,8 +51548,8 @@
       "canonical_no": 156,
       "geo_ao": "Юго-Восточный",
       "geo_raion": "Нижегородский",
-      "geo_zone": "СК-ТТК",
-      "geo_submarket": "ТТК Восток",
+      "geo_zone": "ТТК-МКАД",
+      "geo_submarket": "ТТК-МКАД Восток",
       "geo_bizFormed": null,
       "geo_bizForming": null,
       "canonical_project_id": "551",
@@ -52385,8 +52480,8 @@
       "needs_review": true,
       "review_reason": "Общая площадь офисного центра по сайту проекта. Продаются блоки.",
       "canonical_no": 586,
-      "geo_ao": "Западный",
-      "geo_raion": "Ново-Переделкино",
+      "geo_ao": "Новомосковский",
+      "geo_raion": "Московский",
       "geo_zone": "за МКАД",
       "geo_submarket": "Новая Москва",
       "geo_bizFormed": null,
@@ -55369,9 +55464,9 @@
       "commission_year": 2029,
       "commission_quarter": null,
       "status": "Строится",
-      "latitude": 55.789537,
-      "longitude": 37.677036,
-      "coordinates_status": "workbook_reference",
+      "latitude": 55.7660934203191,
+      "longitude": 37.510270816699,
+      "coordinates_status": "project_anchor_approximate",
       "legacy_ids": [],
       "quarter_offer_refs": [],
       "market_channel": [],
@@ -55389,12 +55484,12 @@
       "classification_note": null,
       "needs_review": true,
       "review_reason": "imported_from_user_xlsx_not_verified",
-      "geo_ao": "Восточный",
-      "geo_raion": "Хорошево-Мневники",
+      "geo_ao": "Северо-Западный",
+      "geo_raion": "Хорошёво-Мнёвники",
       "geo_zone": "ТТК-МКАД",
       "geo_submarket": "ТТК-МКАД Запад",
       "geo_bizFormed": null,
-      "geo_bizForming": null,
+      "geo_bizForming": "Большой Сити",
       "canonical_project_id": "628",
       "subid": "01",
       "project_name": "MYPRIORITY Пресня",
@@ -55405,7 +55500,7 @@
       "data_source": "Аудированный классификатор",
       "canonical_building_id": "628:01",
       "geo_source": "Координаты и границы карты",
-      "geo_review_status": "Координаты требуют проверки",
+      "geo_review_status": "Приблизительная точка проекта",
       "expert_previous_values": {
         "market_status": null,
         "construction_stage": null,
@@ -55458,7 +55553,8 @@
         "basis": "Точное название и проверка адреса",
         "source_url": "https://t.me/stroi_news/6446",
         "website": null
-      }
+      },
+      "geo_anchor_source": "https://www.mos.ru/upload/documents/files/1430/5_Prilojenie5.pdf#page=315"
     },
     {
       "unified_id": "UC-OBJ-ADD-011",
@@ -64731,7 +64827,9 @@
           "layer_project_id": "remain-only-0003"
         }
       ],
-      "canonical_building_id": "769:01"
+      "canonical_building_id": "769:01",
+      "geo_source": null,
+      "geo_review_status": "Координаты не подтверждены"
     },
     {
       "unified_id": "UC-OBJ-ADD-260",
@@ -69058,7 +69156,7 @@
       "geo_ao": "Центральный",
       "geo_raion": "Красносельский",
       "geo_zone": "СК-ТТК",
-      "geo_submarket": "ТТК Восток",
+      "geo_submarket": "ТТК Север",
       "geo_bizFormed": null,
       "geo_bizForming": null,
       "project_name": "Домников",
@@ -70240,7 +70338,8 @@
         "basis": "Проверенное соответствие названия и адреса",
         "source_url": "https://strana.com/msk/offices/premium/replace/",
         "website": "https://strana.com/msk/offices/premium/replace/"
-      }
+      },
+      "geo_ao": "Северо-Восточный"
     },
     {
       "building_parts": [
@@ -70255,7 +70354,7 @@
       "geo_bizFormed": null,
       "geo_bizForming": null,
       "geo_zone": "ТТК-МКАД",
-      "geo_submarket": "ТТК-МКАД Запад",
+      "geo_submarket": "ТТК Запад",
       "canonical_project_id": "865",
       "subid": "01",
       "data_as_of": "2026-12-13",
@@ -70344,7 +70443,8 @@
         "basis": "Проверенное соответствие названия и адреса",
         "source_url": "https://max.ru/propertyinsider/AaAAnHj_ewo",
         "website": null
-      }
+      },
+      "geo_ao": "Центральный"
     },
     {
       "building_parts": [
@@ -70392,7 +70492,11 @@
         "https://nordgate.business/",
         "https://only.digital/projects/nord-gate",
         "https://pioneer.ru/project/nord-gate"
-      ]
+      ],
+      "geo_ao": null,
+      "geo_raion": null,
+      "geo_source": null,
+      "geo_review_status": "Координаты не подтверждены"
     },
     {
       "building_parts": [
@@ -70405,9 +70509,9 @@
       "tower_label": "Башня N1",
       "developer": "STONE",
       "geo_bizFormed": null,
-      "geo_bizForming": null,
-      "geo_zone": null,
-      "geo_submarket": null,
+      "geo_bizForming": "Большой Сити",
+      "geo_zone": "ТТК-МКАД",
+      "geo_submarket": "ТТК-МКАД Запад",
       "canonical_project_id": "867",
       "subid": "01",
       "data_as_of": "2026-12-13",
@@ -70438,7 +70542,15 @@
       ],
       "source_links": [
         "https://stone.ru/commercial/park-pobedy"
-      ]
+      ],
+      "latitude": 55.73958,
+      "longitude": 37.51164,
+      "coordinates_status": "project_anchor_approximate",
+      "geo_anchor_source": "https://www.mos.ru/upload/documents/files/9349/1_Prilojenie2_ReestrMNO.pdf#page=245",
+      "geo_source": "Координаты и границы карты",
+      "geo_review_status": "Приблизительная точка проекта",
+      "geo_ao": "Западный",
+      "geo_raion": "Дорогомилово"
     },
     {
       "building_parts": [
@@ -70451,9 +70563,9 @@
       "tower_label": "Башня N2",
       "developer": "STONE",
       "geo_bizFormed": null,
-      "geo_bizForming": null,
-      "geo_zone": null,
-      "geo_submarket": null,
+      "geo_bizForming": "Большой Сити",
+      "geo_zone": "ТТК-МКАД",
+      "geo_submarket": "ТТК-МКАД Запад",
       "canonical_project_id": "867",
       "subid": "02",
       "data_as_of": "2026-12-13",
@@ -70484,7 +70596,15 @@
       ],
       "source_links": [
         "https://stone.ru/commercial/park-pobedy"
-      ]
+      ],
+      "latitude": 55.73958,
+      "longitude": 37.51164,
+      "coordinates_status": "project_anchor_approximate",
+      "geo_anchor_source": "https://www.mos.ru/upload/documents/files/9349/1_Prilojenie2_ReestrMNO.pdf#page=245",
+      "geo_source": "Координаты и границы карты",
+      "geo_review_status": "Приблизительная точка проекта",
+      "geo_ao": "Западный",
+      "geo_raion": "Дорогомилово"
     },
     {
       "building_parts": [
@@ -70498,8 +70618,8 @@
       "developer": "STONE",
       "geo_bizFormed": null,
       "geo_bizForming": null,
-      "geo_zone": "ТТК-МКАД",
-      "geo_submarket": "ТТК-МКАД Запад",
+      "geo_zone": null,
+      "geo_submarket": null,
       "canonical_project_id": "868",
       "subid": "01",
       "data_as_of": "2026-12-13",
@@ -70558,7 +70678,7 @@
       "construction_stage": "Проект",
       "construction_type": "Новое строительство",
       "implementation": "Продажа",
-      "geo_raion": "Кунцево",
+      "geo_raion": null,
       "metro": "Кунцевская",
       "mpt_krt": "КРТ",
       "headquarters": "нет",
@@ -70572,7 +70692,7 @@
       "project_longitude": 37.435199,
       "project_phase_todo": "Проект",
       "expert_source_label": "__БУДУЩИЕ ПРОЕКТЫ.xlsx · РАБОЧАЯ, строка 128",
-      "geo_source": "Рабочая таблица будущих проектов",
+      "geo_source": null,
       "expert_districts": {
         "formed_district": "Другое",
         "forming_district": null
@@ -70588,7 +70708,9 @@
         "basis": "Точное название и проверка адреса",
         "source_url": "https://stone.ru/commercial/kuntsevskaya",
         "website": "https://stone.ru/commercial/kuntsevskaya"
-      }
+      },
+      "geo_ao": null,
+      "geo_review_status": "Координаты не подтверждены"
     },
     {
       "building_parts": [
@@ -70602,8 +70724,8 @@
       "developer": "STONE",
       "geo_bizFormed": null,
       "geo_bizForming": null,
-      "geo_zone": "ТТК-МКАД",
-      "geo_submarket": "ТТК-МКАД Запад",
+      "geo_zone": null,
+      "geo_submarket": null,
       "canonical_project_id": "868",
       "subid": "02",
       "data_as_of": "2026-12-13",
@@ -70662,7 +70784,7 @@
       "construction_stage": "Проект",
       "construction_type": "Новое строительство",
       "implementation": "Продажа",
-      "geo_raion": "Кунцево",
+      "geo_raion": null,
       "metro": "Кунцевская",
       "mpt_krt": "КРТ",
       "headquarters": "нет",
@@ -70676,7 +70798,7 @@
       "project_longitude": 37.435199,
       "project_phase_todo": "Проект",
       "expert_source_label": "__БУДУЩИЕ ПРОЕКТЫ.xlsx · РАБОЧАЯ, строка 128",
-      "geo_source": "Рабочая таблица будущих проектов",
+      "geo_source": null,
       "expert_districts": {
         "formed_district": "Другое",
         "forming_district": null
@@ -70692,7 +70814,9 @@
         "basis": "Точное название и проверка адреса",
         "source_url": "https://stone.ru/commercial/kuntsevskaya",
         "website": "https://stone.ru/commercial/kuntsevskaya"
-      }
+      },
+      "geo_ao": null,
+      "geo_review_status": "Координаты не подтверждены"
     },
     {
       "building_parts": [
@@ -70756,7 +70880,11 @@
         "gla",
         "project_total_area",
         "project_office_area"
-      ]
+      ],
+      "geo_ao": null,
+      "geo_raion": null,
+      "geo_source": null,
+      "geo_review_status": "Координаты не подтверждены"
     },
     {
       "unified_id": "UC-VERIFIED-TISHINSKY-OFFICE",
@@ -70830,7 +70958,8 @@
         "gba",
         "project_total_area",
         "project_office_area"
-      ]
+      ],
+      "geo_bizForming": null
     },
     {
       "unified_id": "UC-OBJ-ADD-381",
@@ -70955,7 +71084,19 @@
           "source": "https://n-era.com/media/28"
         }
       ],
-      "canonical_building_id": "878:01"
+      "canonical_building_id": "878:01",
+      "latitude": 55.78715,
+      "longitude": 37.668525,
+      "coordinates_status": "project_anchor_approximate",
+      "geo_anchor_source": "https://archi.ru/projects/russia/20626/zhiloi-mnogofunkcionalnyi-kompleks-kod-sokolniki",
+      "geo_source": "Координаты и границы карты",
+      "geo_review_status": "Приблизительная точка проекта",
+      "geo_ao": "Восточный",
+      "geo_raion": "Сокольники",
+      "geo_zone": "ТТК-МКАД",
+      "geo_submarket": "ТТК-МКАД Восток",
+      "geo_bizFormed": null,
+      "geo_bizForming": null
     },
     {
       "unified_id": "UC-OBJ-0441",
@@ -70991,12 +71132,12 @@
       "needs_review": true,
       "review_reason": "Опубликован проект второй очереди Avium на том же участке. Отдельный офисный корпус, состав и продажи требуют подтверждения. Первая очередь включает две башни.",
       "canonical_no": 136,
-      "geo_ao": "Северо-Западный",
-      "geo_raion": "Хорошёво-Мнёвники",
-      "geo_zone": "ТТК-МКАД",
-      "geo_submarket": "ТТК-МКАД Запад",
+      "geo_ao": null,
+      "geo_raion": null,
+      "geo_zone": null,
+      "geo_submarket": null,
       "geo_bizFormed": null,
-      "geo_bizForming": "Большой Сити",
+      "geo_bizForming": null,
       "canonical_project_id": null,
       "subid": null,
       "project_name": "Avium 2 очередь",
@@ -71004,7 +71145,9 @@
       "source_subid": "01",
       "candidate_project_id": "115",
       "canonical_building_id": null,
-      "office_area": null
+      "office_area": null,
+      "geo_source": null,
+      "geo_review_status": "Координаты не подтверждены"
     }
   ],
   "layer_links": [

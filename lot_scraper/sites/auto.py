@@ -20,7 +20,8 @@ def _capture(url):
     bodies, blobs = [], []
     proxy = os.environ.get('HTTPS_PROXY') or os.environ.get('https_proxy')
     with sync_playwright() as p:
-        b = p.chromium.launch(proxy={'server': proxy} if proxy else None)
+        from interactive_browser import goto_with_manual, launch_options
+        b = p.chromium.launch(proxy={'server': proxy} if proxy else None, **launch_options())
         pg = b.new_page()
 
         def on(r):
@@ -43,7 +44,7 @@ def _capture(url):
                 blobs.append(body.decode('utf-8', 'ignore'))
 
         pg.on('response', on)
-        pg.goto(url, wait_until='domcontentloaded', timeout=60000)
+        goto_with_manual(pg, url, wait_until='domcontentloaded', timeout=60000)
         pg.wait_for_timeout(4000)
         for _ in range(8):                                       # дозагрузка прокруткой
             pg.mouse.wheel(0, 4000)
@@ -81,7 +82,8 @@ def _more_pages(url, first_rows, path):
         cur = cur + size if key in ('offset', 'from', 'skip', 'start') else cur + 1
         q[key] = str(cur)
         try:
-            d = requests.get(urlunparse(u._replace(query=urlencode(q))), headers={**HEAD, 'Accept': 'application/json'}, timeout=40).json()
+            from core import get
+            d = get(urlunparse(u._replace(query=urlencode(q))), headers={**HEAD, 'Accept': 'application/json'}, timeout=40, retries=1).json()
         except Exception:                                        # noqa: BLE001
             break
         got = next((arr for p2, arr, _s in A.find_lot_arrays(d) if p2 == path), None)

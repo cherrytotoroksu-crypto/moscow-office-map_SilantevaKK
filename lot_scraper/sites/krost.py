@@ -1,6 +1,7 @@
 """krost.ru: GET /api/commercial/building/<id>/ (floor_set с total_count) -> /api/commercial/floor/<id>/ (commercial_set), JSON без куки.
 Берём только этажи, где total_count > 0, и продажу (deal_type=1) со статусом «свободно» (status=1)."""
 from concurrent.futures import ThreadPoolExecutor
+import time
 
 from core import get, num, Result
 
@@ -14,9 +15,27 @@ def run(t):
         b = get(f"{BASE}building/{t['krost_building']}/", retries=1, timeout=15, headers=HDR).json()
         floors = [f for f in b.get('floor_set', []) if f.get('total_count')]
         def floor_items(floor):
-            return get(f"{BASE}floor/{floor['id']}/", retries=1, timeout=15, headers=HDR).json().get('commercial_set', [])
+            try:
+                data = get(f"{BASE}floor/{floor['id']}/", retries=1, timeout=15, headers=HDR).json()
+                if not isinstance(data.get('commercial_set'), list):
+                    raise ValueError('нет списка помещений')
+                return data['commercial_set'], None
+            except Exception as exc:  # noqa: BLE001
+                return [], f"этаж {floor['id']}: {exc}"
         with ThreadPoolExecutor(max_workers=min(6, max(1, len(floors)))) as pool:
-            items = [item for batch in pool.map(floor_items, floors) for item in batch]
+            batches = list(pool.map(floor_items, floors))
+        retry_indices = [i for i, (_, error) in enumerate(batches)
+                         if error and any(s in error.casefold() for s in ('timeout', 'connectionerror'))]
+        if retry_indices:
+            time.sleep(2)
+            with ThreadPoolExecutor(max_workers=2) as pool:
+                for i, batch in zip(retry_indices, pool.map(floor_items, (floors[i] for i in retry_indices))):
+                    if not batch[1]:
+                        batches[i] = batch
+        items = [item for batch, _ in batches for item in batch]
+        failures = [error for _, error in batches if error]
+        if failures:
+            r.notes.append('выгрузка неполная: ' + '; '.join(failures))
     except Exception as e:                           # noqa: BLE001
         r.error = str(e)
         if any(marker in r.error.casefold() for marker in ('timeout', 'connectionerror', 'connection refused', 'name resolution')):

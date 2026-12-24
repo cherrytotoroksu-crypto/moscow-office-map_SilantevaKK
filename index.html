@@ -1357,8 +1357,30 @@ async function preloadAll() {
   // тяжёлая часть медленной загрузки.
   await Promise.all([
     fetchGeoJSON(activeLayerKey),
+    ...['zones', 'submarkets', 'bizFormed', 'bizForming'].map(fetchGeoJSON),
     loadBuildingDates(),
+    loadProjectGeoAnchors(),
   ]);
+}
+
+let projectGeoAnchors = {};
+async function loadProjectGeoAnchors() {
+  projectGeoAnchors = await fetchJSON('data/project_geo_anchors.json', {});
+}
+function applyProjectGeoAnchor(b) {
+  const anchor = projectGeoAnchors[String(b.canonical_project_id ?? b.project_no)];
+  const subid = String(b.subid ?? '').padStart(2, '0');
+  if (!anchor || !anchor.subids.includes(subid)) return;
+  const missing = b.lat == null || b.lng == null;
+  const previous = (anchor.previous || []).some(([lat, lng]) =>
+    Math.abs(b.lat - lat) < 0.000001 && Math.abs(b.lng - lng) < 0.000001);
+  const same = Math.abs(b.lat - anchor.lat) < 0.000001 && Math.abs(b.lng - anchor.lng) < 0.000001;
+  if (!missing && !previous && !same) return;
+  b.lat = anchor.lat;
+  b.lng = anchor.lng;
+  b.geoApproximate = true;
+  b.geoSource = anchor.source;
+  b.geoZoneFallback = anchor.zoneFallback || null;
 }
 
 // ============================================================
@@ -2600,6 +2622,7 @@ async function loadBuildings() {
       if (b.cls === 'Prime') b.cls = null;
       if (b.identity_review) continue;
       const key = `${b.canonical_project_id}:${String(b.subid ?? '').padStart(2, '0')}`;
+      applyProjectGeoAnchor(b);
       if (b.canonical_project_id != null && b.subid != null && !b.identity_review)
         b.floor_info = floors[key] || null;
       const review = reviews.get(key);
@@ -2653,12 +2676,16 @@ function assignGeoToRows(rows) {
   ];
   for (const b of rows) {
     for (const [prop, key, field] of cfgs) {
-      b[prop] = '';
       const fc = geojsonCache[key];
+      const sourceProp = { geoZone: 'zone', geoSubmarket: 'submarket',
+        geoBizFormed: 'bizFormed', geoBizForming: 'bizForming' }[prop];
+      b[prop] = b[sourceProp] ?? b[prop] ?? '';
       if (!fc || b.lat == null || b.lng == null || !isFinite(b.lat) || !isFinite(b.lng)) continue;
+      b[prop] = '';
       for (const f of fc.features) {
         if (pointInFeature(b.lng, b.lat, f)) { b[prop] = f.properties[field] || ''; break; }
       }
+      if (prop === 'geoZone' && !b[prop] && b.geoZoneFallback) b[prop] = b.geoZoneFallback;
     }
   }
 }
@@ -3650,6 +3677,11 @@ async function loadFutureProjects() {
         floor_info: floorLookup[r.canonical_building_id] || null
       }));
       if (!project.area_summary) project.area_summary = unified.project_area_summaries?.[String(project.project_no)] ?? null;
+      for (const corpus of project.corpora || []) applyProjectGeoAnchor(corpus);
+      const anchor = projectGeoAnchors[String(project.canonical_project_id ?? project.project_no)];
+      if (anchor?.scope === 'project_only' && (project.lat == null || project.lng == null)) {
+        project.lat = anchor.lat; project.lng = anchor.lng;
+      }
       if (project.lat == null || project.lng == null) {
         const located = project.corpora.find(c => validFutureCoords(c));
         if (located) { project.lat = located.lat; project.lng = located.lng; }

@@ -52,10 +52,11 @@ def run_korp_molodezhnaya(t):
     proxy = os.environ.get('HTTPS_PROXY') or os.environ.get('https_proxy')
     try:
         with sync_playwright() as p:
-            browser = p.chromium.launch(proxy={'server': proxy} if proxy else None)
+            from interactive_browser import goto_with_manual, launch_options
+            browser = p.chromium.launch(proxy={'server': proxy} if proxy else None, **launch_options())
             try:
                 page = browser.new_page()
-                page.goto(t['url'], wait_until='commit', timeout=65000)
+                goto_with_manual(page, t['url'], wait_until='commit', timeout=65000)
                 def fetch(payload):
                     return page.evaluate("""async ({path, payload}) => {
                       const response = await fetch(path, {method: 'POST',
@@ -108,10 +109,11 @@ def parse_text(text):
         pm = re.search(r'или\s*([\d ]+?)\s*\|?\s*руб', p)
         prices = [num(x) for x in re.findall(r'(\d[\d ]{4,}?)\s*\|?\s*руб\.', p.split('или')[0])]
         kind = re.search(r'\|\s*(Офис[^|]*|[^|]*помещени[^|]*|[^|]*Здание[^|]*)\|', p)
-        if not (mn and fl and ar and prices):
+        if not (mn and fl and ar):
             continue
         out.append((mn.group(1).strip(), int(fl.group(1)), kind.group(1).strip() if kind else 'Офис', num(ar.group(1)),
-                    prices[0], prices[1] if len(prices) > 1 else prices[0], num(pm.group(1)) if pm else None, p[-60:]))
+                    prices[0] if prices else None, prices[1] if len(prices) > 1 else prices[0] if prices else None,
+                    num(pm.group(1)) if pm else None, p[-60:]))
     return out
 
 
@@ -119,10 +121,11 @@ def _render(url):
     from playwright.sync_api import sync_playwright
     proxy = os.environ.get('HTTPS_PROXY') or os.environ.get('https_proxy')
     with sync_playwright() as p:
-        b = p.chromium.launch(proxy={'server': proxy} if proxy else None)
+        from interactive_browser import goto_with_manual, launch_options
+        b = p.chromium.launch(proxy={'server': proxy} if proxy else None, **launch_options())
         pg = b.new_page()
         try:
-            pg.goto(url, wait_until='domcontentloaded', timeout=60000)
+            goto_with_manual(pg, url, wait_until='domcontentloaded', timeout=60000)
             pg.wait_for_selector(CARD_SELECTOR, timeout=40000)
             prev = -1
             for _ in range(60):

@@ -42,6 +42,10 @@ def key(t):
 
 def collection_group(t):
     site = t['site']
+    if site == 'a101':
+        return (site, str(t.get('a101_project')))
+    if site == 'profitbase':
+        return (site, str(t.get('pb_domain')), str(t.get('pb_referer')))
     if site == 'stone':
         # A failed catalogue query must not block unrelated STONE projects.
         if t.get('stone_whole'):
@@ -50,7 +54,9 @@ def collection_group(t):
     return (site,)
 
 
-def run_source_group(source, indices, folder, timeout, retry, stone_gate):
+def run_source_group(source, indices, folder, timeout, retry, source_gate):
+    from timeout_policy import process_timeout
+    timeout = process_timeout(source[0], timeout)
     if source[0] in ('sminex_cards', 'sminex_tishinskiy'):
         # This source verifies individual public cards from the official sitemap.
         timeout = max(timeout, 180)
@@ -59,36 +65,55 @@ def run_source_group(source, indices, folder, timeout, retry, stone_gate):
         timeout = max(timeout, 240)
     if source[0] == 'glincom':
         timeout = max(timeout, 240)
-    if source[0] == 'stone':
-        with stone_gate:
-            return run_group(indices, folder, timeout, retry)
-    return run_group(indices, folder, timeout, retry)
+    if source[0] == 'profitbase':
+        timeout = max(timeout, 180)
+    if source[0] in ('stone', 'a101', 'profitbase'):
+        with source_gate:
+            return run_group(indices, folder, timeout, retry, source[0])
+    return run_group(indices, folder, timeout, retry, source[0])
 
 
 def group_worker(indices, folder):
     # Share the adapters' in-process caches across corpora of the same source.
     import core
+    from timeout_policy import request_timeout
     original_get = core.get
     failures = {}
     host_failures = {}
     def bounded_get(url, *args, **kwargs):
-        from urllib.parse import urlparse
+        from urllib.parse import parse_qs, urlparse
         host = urlparse(url).hostname
-        if url in failures:
-            raise RuntimeError(failures[url])
-        if host_failures.get(host, 0) >= 3:
-            raise RuntimeError(f'{host}: три сетевых таймаута подряд, дальнейшие запросы пропущены')
+        # Query parameters distinguish pages of the same catalog.
+        cache_key = (url, repr(kwargs.get('params')))
+        now_mono = time.monotonic()
+        if cache_key in failures and now_mono - failures[cache_key][0] < 15:
+            raise RuntimeError(failures[cache_key][1])
+        count, last_failure = host_failures.get(host, (0, 0))
+        if count >= 3 and now_mono - last_failure < 20:
+            raise RuntimeError(f'{host}: три сетевых таймаута подряд, пауза перед повторной проверкой')
+        if count >= 3:
+            host_failures.pop(host, None)
         limit = 30 if os.environ.get('OFFICE_SNAPSHOT_RETRY') else 20
-        kwargs['timeout'] = min(kwargs.get('timeout', 25), limit)
-        kwargs['retries'] = 1
+        timeout = kwargs.get('timeout', 25)
+        if os.environ.get('OFFICE_SNAPSHOT_SLOW') == '1':
+            kwargs['timeout'] = request_timeout(timeout)
+        else:
+            kwargs['timeout'] = (tuple(min(part, limit) if part is not None else limit for part in timeout)
+                                 if isinstance(timeout, tuple) else min(timeout, limit))
+        retry = bool(os.environ.get('OFFICE_SNAPSHOT_RETRY'))
+        query = parse_qs(urlparse(url).query)
+        first_page = query.get('page') == ['1'] or query.get('offset') == ['0']
+        kwargs['retries'] = (3 if retry and first_page and
+                             os.environ.get('OFFICE_SNAPSHOT_SLOW') == '1' else 2 if retry else 1)
         try:
             response = original_get(url, *args, **kwargs)
             host_failures.pop(host, None)
             return response
         except Exception as exc:
-            failures[url] = str(exc)
             if any(word in str(exc).casefold() for word in ('timeout', 'connectionerror', 'name resolution')):
-                host_failures[host] = host_failures.get(host, 0) + 1
+                host_failures[host] = (host_failures.get(host, (0, 0))[0] + 1, time.monotonic())
+            else:
+                failures[cache_key] = (time.monotonic(), str(exc))
             raise
     core.get = bounded_get
     entries = targets()
@@ -107,7 +132,7 @@ def group_worker(indices, folder):
         tmp.replace(folder / f'{index}.json')
 
 
-def run_group(indices, folder, timeout, retry=False):
+def run_group(indices, folder, timeout, retry=False, source=None):
     folder = Path(folder)
     folder.mkdir()
     results = {}
@@ -118,12 +143,22 @@ def run_group(indices, folder, timeout, retry=False):
             active.unlink()
         cmd = [sys.executable, str(Path(__file__).resolve()), '_group', json.dumps(remaining), str(folder)]
         env = os.environ.copy()
+        env['OFFICE_SNAPSHOT_ACTIVE'] = '1'
+        from timeout_policy import SLOW_SOURCES
+        if source in SLOW_SOURCES:
+            env['OFFICE_SNAPSHOT_SLOW'] = '1'
+        else:
+            env.pop('OFFICE_SNAPSHOT_SLOW', None)
+        if env.get('OFFICE_INTERACTIVE_BROWSER') == '1':
+            env['OFFICE_INTERACTIVE_WAIT_DIR'] = str(folder.resolve())
         if retry:
             env['OFFICE_SNAPSHOT_RETRY'] = '1'
         p = subprocess.Popen(cmd, cwd=HERE, env=env, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL,
                              creationflags=getattr(subprocess, 'CREATE_NEW_PROCESS_GROUP', 0))
         current, since = None, time.monotonic()
         while p.poll() is None:
+            if env.get('OFFICE_INTERACTIVE_BROWSER') == '1' and any(folder.glob('interactive-*.wait')):
+                since = time.monotonic()
             try:
                 value = active.read_text(encoding='ascii')
                 index = int(value) if value else None
@@ -329,7 +364,13 @@ def collection_lock():
 
 def collect(args):
     with collection_lock():
-        collect_locked(args)
+        return collect_locked(args)
+
+
+def progress_event(args, done, total, target, status):
+    if getattr(args, 'progress_events', False):
+        print('PROGRESS=' + json.dumps(dict(done=done, total=total, target=target, status=status),
+                                       ensure_ascii=False), flush=True)
 
 
 def collect_locked(args):
@@ -341,7 +382,11 @@ def collect_locked(args):
     db.commit()
     counts = Counter()
     groups = defaultdict(list)
+    selected = getattr(args, 'selected_keys', None)
+    total = sum(selected is None or key(t) in selected for t, _ in entries)
     for i, (target, research) in enumerate(entries):
+        if selected is not None and key(target) not in selected:
+            continue
         if target['site'] == 'auto' and not getattr(args, 'include_auto', False):
             # Auto-detection never produces trusted history. Keep its target
             # visible without starting a potentially long browser process.
@@ -349,12 +394,14 @@ def collect_locked(args):
                             dict(lots=[], notes=['Автоопределение пропущено до ручной проверки']))
             counts[status] += 1
             db.commit()
+            progress_event(args, sum(counts.values()), total, key(target), status)
             continue
         groups[collection_group(target)].append(i)
     stone_gate = BoundedSemaphore(2)
     with tempfile.TemporaryDirectory(prefix='office-snap-', dir=STORE) as temp:
         with futures.ThreadPoolExecutor(max_workers=args.workers) as pool:
-            jobs = {pool.submit(run_source_group, source, indices, Path(temp) / str(n), args.timeout, False, stone_gate): indices
+            jobs = {pool.submit(run_source_group, source, indices, Path(temp) / str(n), args.timeout,
+                                getattr(args, 'retry_network', False), stone_gate): indices
                     for n, (source, indices) in enumerate(sorted(groups.items(), key=lambda item: item[0][0] == 'stone'))}
             for job in futures.as_completed(jobs):
                 try:
@@ -367,11 +414,13 @@ def collect_locked(args):
                     status = record(db, run_id, t, research, result)
                     db.commit()
                     counts[status] += 1
+                    progress_event(args, sum(counts.values()), total, key(t), status)
                     print(key(t), t['project'], status, len(result.get('lots') or []), flush=True)
     db.execute('UPDATE runs SET finished=? WHERE id=?', (now(), run_id))
     db.commit()
     db.close()
     print('Run', run_id, dict(counts))
+    return run_id
 
 
 def failure_reason(detail):
@@ -449,6 +498,18 @@ def reconcile_cached(db, run_id, entries):
             record(db, run_id, t, research, result)
 
 
+def preserve_previous_attempt(raw, status, result):
+    """Не заменяем полезную частичную выдачу более короткой повторной попыткой."""
+    if result.get('complete_empty'):
+        return False
+    if not result.get('error') and 'Использован официальный список Переделкино' in (result.get('notes') or []):
+        return False
+    previous = json.loads(raw) if isinstance(raw, str) else raw
+    if status != 'partial_review' and not (status == 'error' and result.get('error')):
+        return False
+    return len(result.get('lots') or []) < len((previous or {}).get('lots') or [])
+
+
 def retry_failed(args):
     from collections import defaultdict
     from threading import BoundedSemaphore
@@ -457,20 +518,28 @@ def retry_failed(args):
         run = db.execute('SELECT id,finished FROM runs ORDER BY id DESC LIMIT 1').fetchone()
         if not run or not run[1]:
             raise RuntimeError('Нет завершённого прогона для повторной проверки')
+        expected_run = getattr(args, 'expected_run_id', None)
+        if expected_run is not None and run[0] != expected_run:
+            db.close()
+            raise RuntimeError('После этого запуска появился новый прогон. Откройте последнюю выгрузку.')
         entries = targets()
         indices = {key(t): i for i, (t, _) in enumerate(entries)}
         reconcile_cached(db, run[0], entries)
         failed = db.execute("""SELECT target,raw_json,status,detail FROM attempts WHERE run_id=?
-                              AND status IN ('error','identity_review','partial_review','empty_unverified','auto_review')""",
+                              AND status IN ('error','manual_error','identity_review','partial_review','empty_unverified','auto_review')""",
                             (run[0],)).fetchall()
         groups = defaultdict(list)
         previous = {}
         for target, raw, status, detail in failed:
+            if getattr(args, 'selected_keys', None) is not None and target not in args.selected_keys:
+                continue
             if getattr(args, 'transient_only', False) and (status != 'error' or not retryable_error(detail)):
                 continue
             if target not in indices:
                 continue
             i = indices[target]
+            if status == 'manual_error' and entries[i][0]['site'] in MANUAL:
+                continue
             if entries[i][0]['site'] == 'auto' and not getattr(args, 'include_auto', False):
                 continue
             if status == 'auto_review' and not getattr(args, 'include_auto', False):
@@ -480,6 +549,8 @@ def retry_failed(args):
             groups[collection_group(entries[i][0])].append(i)
             previous[i] = (raw, status)
         stone_gate = BoundedSemaphore(2)
+        done = 0
+        total = len(previous)
         with tempfile.TemporaryDirectory(prefix='office-retry-', dir=STORE) as temp:
             with futures.ThreadPoolExecutor(max_workers=args.workers) as pool:
                 jobs = {pool.submit(run_source_group, source, group, Path(temp) / str(n), args.timeout, True, stone_gate): group
@@ -497,9 +568,18 @@ def retry_failed(args):
                                        (run[0], k, now(), json.dumps(previous[i], ensure_ascii=False)))
                             # Preserve a useful review result if a retry fails.
                             if previous[i][1] != 'error' and results[i].get('error'):
+                                done += 1
+                                progress_event(args, done, total, k, previous[i][1])
+                                continue
+                            old_result, old_status = previous[i]
+                            if preserve_previous_attempt(old_result, old_status, results[i]):
+                                done += 1
+                                progress_event(args, done, total, k, old_status)
                                 continue
                             db.execute('DELETE FROM attempts WHERE run_id=? AND target=?', (run[0], k))
                             status = record(db, run[0], t, research, results[i])
+                        done += 1
+                        progress_event(args, done, total, k, status)
                         print(k, t['project'], status, flush=True)
         db.close()
     report()
@@ -542,9 +622,16 @@ if __name__ == '__main__':
                             help='Повторить только временные сетевые ошибки')
         parser.add_argument('--include-auto', action='store_true',
                             help='Запустить автоопределение для ручной проверки (результат не попадает в историю)')
+        parser.add_argument('--interactive', action='store_true',
+                            help='Открывать Chrome для ручной проверки доступа')
         args = parser.parse_args()
+        if args.interactive:
+            os.environ['OFFICE_INTERACTIVE_BROWSER'] = '1'
         if args.workers < 1 or args.timeout < 1:
             parser.error('workers и timeout должны быть положительными')
+        if args.action in ('collect', 'retry', 'export'):
+            from broker_recovery import remind_official_sources
+            remind_official_sources()
         if args.action == 'collect':
             collect(args)
             report()

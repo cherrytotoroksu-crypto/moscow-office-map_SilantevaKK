@@ -3,6 +3,8 @@
 в проектных декларациях https://river-park.ru/info/docs/ . В API эти лоты
 маркированы как «апартаменты». Жилые квартиры и бронь пропускаем.
 """
+import json
+import re
 from core import get, num, Result
 from finishes import finish_fields, normalize_finish
 from sites.riverpark_office_registry import is_office_lot
@@ -21,6 +23,27 @@ def _finish_fields(lot, url):
     if len(names) == 1:
         return finish_fields(names.pop(), url)
     return {}
+
+
+def _terrace_fields(lot, url):
+    """Только активное преимущество конкретного лота с явной подписью террасы."""
+    labels = []
+    for item in lot.get('advantages') or []:
+        if not isinstance(item, dict) or item.get('active') != 'Y':
+            continue
+        name = str(item.get('name') or '').strip()
+        if re.fullmatch(r'(?:(?:с|приватная|собственная)\s+)?террас(?:а|ой)(?:\s+[\d.,]+\s*м\s*[²2])?', name, re.I):
+            labels.append(name)
+    if not labels:
+        return {}
+    areas = {num(m[1]) for label in labels
+             if (m := re.search(r'([\d.,]+)\s*м\s*[²2]', label, re.I))}
+    value = next(iter(areas)) if len(areas) == 1 else 'да'
+    fields = dict(terrace=value, terrace_evidence=json.dumps(sorted(set(labels)), ensure_ascii=False),
+                  terrace_source=url)
+    if len(areas) > 1:
+        fields['flags'] = 'Площадь террасы противоречива'
+    return fields
 
 
 def run(t):
@@ -52,7 +75,7 @@ def run(t):
         r.add(lot_id=x.get('lotcode') or x.get('num'), lot_name=f"Корпус {x['building']}, секция {x['section']}",
               area=num(x.get('sq')), floor=num(x.get('floor')), status='В продаже',
               price_total=num(x.get('real_price')), price_m2=num(x.get('real_meterprice')),
-              url=url, **_finish_fields(x, url))
+              url=url, **_finish_fields(x, url), **_terrace_fields(x, url))
     if d.get('count') is not None and len(d.get('data', [])) != d['count']:
         r.notes.append(f"сайт заявил {d['count']}, получено {len(d.get('data', []))}")
     if skipped_res:

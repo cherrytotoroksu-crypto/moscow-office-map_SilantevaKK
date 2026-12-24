@@ -71,7 +71,14 @@ def parse(html):
 def run(target):
     result = Result(target)
     try:
-        rows = parse(get(target['url'], retries=1, timeout=20).content)
+        try:
+            rows = parse(get(target['url'], retries=1, timeout=20).content)
+        except Exception as exc:
+            # JS-каталог может отсутствовать в исходном HTML.
+            from browser import render
+            html = render(target['url'], 'a[href^="#zeropopup"]')
+            rows = parse(html)
+            result.notes.append(f'Использован Chrome/Chromium после сбоя HTML: {type(exc).__name__}')
         for row in rows:
             result.add(**row, lot_name='Офис', status='В продаже', url=target['url'])
         result.notes.append('Выгрузка неполная: подтверждены видимые карточки RUNOVSKY; '

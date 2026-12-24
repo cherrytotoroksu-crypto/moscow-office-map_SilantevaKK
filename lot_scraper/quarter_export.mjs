@@ -16,6 +16,7 @@ const workbook = Workbook.create();
 const buildings = data.buildings ? workbook.worksheets.add("Проекты Q4") : null;
 let summary = buildings ? null : workbook.worksheets.add("Срез Q4");
 const sale = workbook.worksheets.add("Продажа Q4");
+const attributes = data.lot_attributes ? workbook.worksheets.add("Отделка и террасы") : null;
 const built = buildings ? workbook.worksheets.add("Предложение в построенных") : null;
 const unpriced = buildings ? workbook.worksheets.add("Лоты без цен") : null;
 const comparison = workbook.worksheets.add("Сопоставление с Q3");
@@ -52,6 +53,13 @@ function table(sheet, headers, rows, widths, formats, name) {
   Object.entries(formats).forEach(([col, code]) => {
     if (rows.length) sheet.getRangeByIndexes(1, Number(col), rows.length, 1).setNumberFormat(code);
   });
+}
+
+if (attributes) {
+  table(attributes, ["ID проекта", "SubID корпуса", "Проект", "Корпус", "ID лота", "Отделка",
+    "Описание отделки", "Источник отделки", "Есть терраса", "Площадь террасы, м²", "Подтверждение террасы",
+    "Источник террасы", "Дата источника"], data.lot_attributes,
+    [12, 14, 28, 24, 18, 22, 45, 50, 20, 20, 45, 50, 14], { 1: "@", 9: area, 12: date }, "LotAttributesQ4");
 }
 
 const lotWidths = [10, 10, 20, 25, 32, 25, 13, 9, 40, 13, 11, 17, 19, 17, 17, 17, 17, 29, 15, 10,
