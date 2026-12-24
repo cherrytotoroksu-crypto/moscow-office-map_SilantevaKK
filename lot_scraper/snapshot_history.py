@@ -215,6 +215,8 @@ def connect(path=DB):
     # adapter alongside the state so IDs from different catalogues never mix.
     if 'site' not in {r[1] for r in db.execute('PRAGMA table_info(target_state)')}:
         db.execute('ALTER TABLE target_state ADD COLUMN site TEXT')
+    if 'source_signature' not in {r[1] for r in db.execute('PRAGMA table_info(target_state)')}:
+        db.execute('ALTER TABLE target_state ADD COLUMN source_signature TEXT')
     db.execute("""INSERT OR IGNORE INTO target_state(target,last_run,site)
       SELECT a.target,a.run_id,a.site FROM attempts a JOIN
       (SELECT target,MAX(run_id) AS run_id FROM attempts
@@ -259,6 +261,12 @@ def identity_issues(ids):
 
 
 def record(db, run_id, t, research, result):
+    import hashlib
+    # A changed catalogue or scope may reuse lot numbers for different offers.
+    source_config = {k: v for k, v in t.items() if k not in
+                     ('project_id', 'sub_id', 'project', 'corpus', 'developer')}
+    signature = hashlib.sha256(json.dumps(source_config, sort_keys=True, ensure_ascii=False,
+                                          default=str).encode('utf-8')).hexdigest()
     k = key(t)
     lots = result.get('lots') or []
     eligible = [r for r in lots if str(r.get('status') or '').strip().casefold() == 'в продаже']
@@ -287,8 +295,9 @@ def record(db, run_id, t, research, result):
         detail.append('Проверка ID: ' + json.dumps(identity_issues(ids), ensure_ascii=False))
     else:
         status = 'ok'
-    prior_target = db.execute('SELECT last_run,site FROM target_state WHERE target=?', (k,)).fetchone()
-    same_source = bool(prior_target and prior_target[1] == t['site'])
+    prior_target = db.execute('SELECT last_run,site,source_signature FROM target_state WHERE target=?', (k,)).fetchone()
+    same_source = bool(prior_target and prior_target[1] == t['site'] and
+                       prior_target[2] in (None, signature))
     prev = db.execute('SELECT COUNT(*) FROM lot_state WHERE target=? AND absent=0', (k,)).fetchone()[0]
     if status == 'ok' and same_source and prev >= 5 and len(ids) < prev * .5:
         status = 'partial_review'
@@ -305,8 +314,8 @@ def record(db, run_id, t, research, result):
         # Old observations and events remain in the audit history. Only the
         # current comparison state is replaced after a successful collection.
         db.execute('DELETE FROM lot_state WHERE target=?', (k,))
-    db.execute('INSERT OR REPLACE INTO target_state(target,last_run,site) VALUES(?,?,?)',
-               (k, run_id, t['site']))
+    db.execute('INSERT OR REPLACE INTO target_state(target,last_run,site,source_signature) VALUES(?,?,?,?)',
+               (k, run_id, t['site'], signature))
     old = {row[0]: row[1:] for row in db.execute(
         'SELECT lot_id,price,price_m2,missing,absent FROM lot_state WHERE target=?', (k,))}
     def event(identity, kind, before, price, ppm):
