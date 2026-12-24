@@ -180,6 +180,9 @@ def seed(public=PUBLIC):
             sources = state_sources(public, state)
             db.executemany('INSERT OR IGNORE INTO target_state(target,last_run,site) VALUES(?,0,?)',
                            [(t, sources.get(t)) for t in targets])
+            for target, signature in (state.get('source_signatures') or {}).items():
+                if target in targets and isinstance(signature, str) and re.fullmatch(r'[0-9a-f]{64}', signature):
+                    db.execute('UPDATE target_state SET source_signature=? WHERE target=?', (signature, target))
     finally:
         db.close()
 
@@ -232,6 +235,8 @@ def publish(run_key, public=PUBLIC):
         successful_targets = [r[0] for r in db.execute('SELECT target FROM target_state ORDER BY target')]
         target_sources = {target: source_name(site) for target, site in
                           db.execute('SELECT target,site FROM target_state ORDER BY target')}
+        source_signatures = {target: signature for target, signature in
+                             db.execute('SELECT target,source_signature FROM target_state WHERE source_signature IS NOT NULL')}
         month = started[:7]
         event_path, run_path = public / 'events' / (month + '.json'), public / 'runs' / (month + '.json')
         month_events, month_runs = read(event_path, []), read(run_path, [])
@@ -245,7 +250,7 @@ def publish(run_key, public=PUBLIC):
         write(event_path, month_events + events)
         write(run_path, month_runs + [summary])
         write(public / 'state.json', {'version': 1, 'lots': lots, 'successful_targets': successful_targets,
-                                      'target_sources': target_sources})
+                                      'target_sources': target_sources, 'source_signatures': source_signatures})
         write(public / 'index.json', manifest)
         print('Published', run_key, 'targets', counts, 'lots', len(lots), 'events', len(events))
     finally:

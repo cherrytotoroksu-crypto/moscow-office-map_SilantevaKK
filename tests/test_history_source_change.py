@@ -102,6 +102,19 @@ class SourceChangeTests(unittest.TestCase):
         self.assertEqual([e['kind'] for e in events], ['baseline', 'baseline'])
         self.assertEqual(export.read(public / 'state.json', {})['target_sources'], {'171|01': 'qoob'})
 
+    def test_catalog_signature_survives_reseed(self):
+        public = self.root / 'public'
+        self.target['url'] = 'https://example.com/a'
+        self.collect('roomfi', ['A'])
+        export.publish('first', public)
+        (self.root / 'db.sqlite3').unlink()
+        export.seed(public)
+        self.target['url'] = 'https://example.com/b'
+        self.collect('roomfi', ['A'], price=200)
+        db = history.connect()
+        self.assertEqual(db.execute('SELECT kind FROM events').fetchall(), [('baseline',)])
+        db.close()
+
     def test_legacy_sqlite_schema_upgrades(self):
         path = self.root / 'legacy.sqlite3'
         db = sqlite3.connect(path)
