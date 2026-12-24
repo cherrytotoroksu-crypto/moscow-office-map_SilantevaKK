@@ -11,6 +11,17 @@ import snapshot_history as history
 
 
 class SourceChangeTests(unittest.TestCase):
+    def test_catalog_change_with_same_adapter_starts_new_baseline(self):
+        self.target['url'] = 'https://example.com/catalog-a'
+        self.collect('roomfi', ['A'])
+        self.target['url'] = 'https://example.com/catalog-b'
+        self.collect('roomfi', ['A'], price=200)
+        self.collect('roomfi', ['A'], price=250)
+        db = history.connect()
+        self.assertEqual(db.execute('SELECT kind FROM events ORDER BY id').fetchall(),
+                         [('baseline',), ('baseline',), ('price_changed',)])
+        db.close()
+
     def setUp(self):
         self.tmp = tempfile.TemporaryDirectory()
         self.root = Path(self.tmp.name)
